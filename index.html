@@ -447,11 +447,32 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .pdf-empty{font-size:13px;color:var(--mut);padding:4px 0}
 #plat .hi .pick{padding:8px 14px;font-size:14px;width:auto}
 
-#viewer{position:fixed;inset:0;z-index:50;background:var(--soft);overflow:auto;padding:env(safe-area-inset-top,0px) 14px 28px}
+#viewer{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,var(--soft));overflow:auto;display:flex;flex-direction:column;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px))}
 #viewer[hidden]{display:none}
-#viewer .bar{position:sticky;top:0;display:flex;gap:8px;padding:12px 0;background:var(--soft);z-index:2;max-width:860px;margin-inline:auto}
-#viewer .bar>*{flex:1;margin:0;padding:10px 8px;text-align:center;font-size:14.5px}
-.pg{position:relative;background:#fff;width:100%;max-width:min(820px,92vw);margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);overflow:hidden;border-radius:2px}
+#viewer .bar{position:sticky;top:0;z-index:3;width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--bd);box-shadow:var(--sh-hv);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex:none}
+.vbar-meta{display:none;min-width:0;flex:1;padding-left:4px;flex-direction:column;gap:1px}
+.vbar-meta b{font-family:var(--font-disp);font-size:14px;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar-meta span{font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:720px){.vbar-meta{display:flex}}
+.vbar-acts{display:flex;align-items:center;justify-content:center;gap:8px;flex:1}
+@media (min-width:720px){.vbar-acts{flex:0 0 auto}}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:10px;font-size:13.5px;font-weight:650;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;border:1px solid transparent;width:auto;flex:0 0 auto;transition:background .15s,border-color .15s,color .15s,transform .12s,box-shadow .15s}
+.vbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vbtn.pri{background:var(--acc);color:var(--on);box-shadow:0 2px 10px -2px color-mix(in srgb,var(--acc) 45%,transparent)}
+.vbtn.pri:hover{background:var(--acc-h)}
+.vbtn.sec{background:var(--soft);color:var(--fg);border-color:var(--bd)}
+.vbtn.sec:hover{background:color-mix(in srgb,var(--acc) 9%,var(--soft));border-color:color-mix(in srgb,var(--acc) 42%,var(--bd));color:var(--acc-txt)}
+.vbtn.vclose{background:transparent;color:var(--mut);border-color:var(--bd);padding:0 13px}
+.vbtn.vclose:hover{background:color-mix(in srgb,#dc2626 10%,transparent);border-color:color-mix(in srgb,#dc2626 40%,var(--bd));color:#dc2626}
+:root[data-theme="dark"] .vbtn.vclose:hover{color:#f87171}
+@media (max-width:719.98px){
+ #viewer .bar{padding:6px;border-radius:14px}
+ .vbar-acts{width:100%;gap:6px}
+ .vbtn{flex:1 1 0;min-height:46px;padding:6px 4px;flex-direction:column;gap:4px;font-size:11.5px;border-radius:10px}
+ .vbtn svg{width:18px;height:18px}
+}
+#pages{width:100%;max-width:860px;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:14px 0 6px}
+.pg{position:relative;background:#fff;width:min(760px,92vw,max(200px,calc((100dvh - 118px) * var(--ar, 0.7071))));margin:0 auto;box-shadow:0 10px 32px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.08);overflow:hidden;border-radius:4px}
 .pg img{position:absolute;display:block}
 @media print{:root{padding:0!important}html,body{background:#fff!important;margin:0!important;padding:0!important;max-width:none!important}
 body>*:not(#viewer){display:none!important}
@@ -1156,13 +1177,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <button class="g ic" id="menu" aria-controls="drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
    <a href="#home" class="sn-brand" id="nav_logo"><img src="icon-192.png" alt=""><span>Pocket<em>Docs</em></span></a>
   </div>
-  <nav class="sn-links" aria-label="Primary">
-   <button type="button" data-v="home" id="nav_all">All Tools</button>
-   <button type="button" data-v="ms" id="nav_ms">Merge PDF</button>
-   <button type="button" data-v="comp" id="nav_comp">Resize</button>
-   <button type="button" data-v="conv" id="nav_conv">Convert</button>
-   <button type="button" data-v="docs" id="nav_docs">My Docs</button>
-   <button type="button" data-v="settings" id="nav_set">Settings</button>
+   <nav class="sn-links" aria-label="Primary">
+   <button type="button" data-v="home" id="nav_all" data-i18n="nav_all">All Tools</button>
+   <button type="button" data-v="ms" id="nav_ms" data-i18n="nav_ms">Merge PDF</button>
+   <button type="button" data-v="comp" id="nav_comp" data-i18n="nav_comp">Resize</button>
+   <button type="button" data-v="conv" id="nav_conv" data-i18n="nav_conv">Convert</button>
+   <button type="button" data-v="docs" id="nav_docs" data-i18n="nav_docs">My Docs</button>
+   <button type="button" data-v="settings" id="nav_set" data-i18n="nav_set">Settings</button>
   </nav>
   <div class="sn-actions">
    <button type="button" class="sn-theme" id="nav_theme" aria-label="Toggle theme" title="Toggle light or dark theme"><svg id="nav_theme_ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></svg></button>
@@ -1175,16 +1196,16 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  <div class="brand"><div class="logo" style="background:#fff;padding:0;overflow:hidden;border:1px solid var(--bd)"><img src="icon-192.png" alt="PocketDocs logo" style="width:100%;height:100%;object-fit:cover;display:block"></div><b>PocketDocs</b><button class="g sm ic" id="dclose" aria-label="Close menu">✕</button></div>
  <button class="me" id="me" type="button"><span class="av" id="av">?</span><span class="mt"><b id="mename">Guest</b><small id="mesub">Tap to set up your profile</small></span></button>
  <nav class="nav" aria-label="Main">
-  <button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>All Tools</button>
-  <button data-v="ms"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Merge &amp; Split</button>
-  <button data-v="conv"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg>File Converter</button>
-  <button data-v="add"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>PrintFit</button>
-  <button data-v="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg>My Documents</button>
-  <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
-  <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
-  <button data-v="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>Help &amp; FAQ</button>
+  <button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span data-i18n="nav_all">All Tools</span></button>
+  <button data-v="ms"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="t_ms">Merge &amp; Split</span></button>
+  <button data-v="conv"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg><span data-i18n="t_conv">File Converter</span></button>
+  <button data-v="add"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg><span data-i18n="t_pf">PrintFit</span></button>
+  <button data-v="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span data-i18n="nav_docs_full">My Documents</span></button>
+  <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="nav_profile">Profile</span></button>
+  <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="nav_set">Settings</span></button>
+  <button data-v="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span data-i18n="nav_help">Help &amp; FAQ</span></button>
  </nav>
- <div class="dfoot"><button class="g sm" id="dupd" style="margin-bottom:10px">Check for updates</button><div id="dfoot"></div></div>
+ <div class="dfoot"><button class="g sm" id="dupd" style="margin-bottom:10px" data-i18n="set_upd_btn">Check for updates</button><div id="dfoot"></div></div>
 </aside>
 <div id="scrim"></div>
 
@@ -1193,17 +1214,17 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div id="tab_stage">
 <div class="page-head" id="page_head" hidden>
  <div class="page-crumb">
-  <button type="button" id="backhome" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All tools</span></button>
-  <button type="button" id="backset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Settings</span></button>
+  <button type="button" id="backhome" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="crumb_tools">All tools</span></button>
+  <button type="button" id="backset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="nav_set">Settings</span></button>
  </div>
  <h1 id="vtitle">Home</h1>
  <p class="page-sub" id="vsub"></p>
  <details class="tool-doc" id="tool_doc" hidden>
-  <summary><span class="tool-doc-sum"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>How to use this tool</span><small id="doc_hint"></small></span></summary>
+  <summary><span class="tool-doc-sum"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i18n="doc_how">How to use this tool</span><small id="doc_hint"></small></span></summary>
   <div class="tool-doc-grid">
-   <div class="tool-doc-col"><b>What it does</b><p id="doc_what"></p></div>
-   <div class="tool-doc-col"><b>3 quick steps</b><ol id="doc_steps"></ol></div>
-   <div class="tool-doc-col"><b>Supported formats</b><p id="doc_fmt"></p></div>
+   <div class="tool-doc-col"><b data-i18n="doc_what">What it does</b><p id="doc_what"></p></div>
+   <div class="tool-doc-col"><b data-i18n="doc_steps">3 quick steps</b><ol id="doc_steps"></ol></div>
+   <div class="tool-doc-col"><b data-i18n="doc_fmt">Supported formats</b><p id="doc_fmt"></p></div>
   </div>
  </details>
 </div>
@@ -1211,51 +1232,51 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <section class="view" id="v-home">
  <div class="hero-studio">
   <div class="hero-main">
-   <p class="hero-kicker"><span class="hello-nm" id="hello">Your daily document helper</span> · Simple, fast &amp; private</p>
-   <h1 class="hero-title">Everything you need for everyday documents, made simple</h1>
+   <p class="hero-kicker"><span class="hello-nm" id="hello">Your daily document helper</span> · <span data-i18n="hero_tail">Simple, fast &amp; private</span></p>
+   <h1 class="hero-title" data-i18n="hero_title">Everything you need for everyday documents, made simple</h1>
    <p class="home-sub" id="home_sub" role="button" tabindex="0" title="Click to open featured tool"></p>
    <div class="hero-controls">
-    <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, resize…)"><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
-    <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all">All</button><button type="button" data-cat="pdf">PDF</button><button type="button" data-cat="id">Photos &amp; ID</button><button type="button" data-cat="sec">Privacy</button><button type="button" data-cat="biz">Billing</button></div>
+    <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, resize…)" data-i18n-ph="search_ph"><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
+    <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all" data-i18n="cat_all">All</button><button type="button" data-cat="pdf" data-i18n="cat_pdf">PDF</button><button type="button" data-cat="id" data-i18n="cat_id">Photos &amp; ID</button><button type="button" data-cat="sec" data-i18n="cat_sec">Privacy</button><button type="button" data-cat="biz" data-i18n="cat_biz">Billing</button></div>
    </div>
   </div>
   <aside class="qdrop" id="home_qdrop" aria-label="Quick drop and launch">
-   <div class="qdrop-hd"><b>Quick Drop &amp; Launch</b><span>Local &amp; instant</span></div>
-   <button type="button" class="pick big" id="hq_dz"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><b>Drop a PDF or photo here</b><small>Drag &amp; drop, paste (Ctrl+V), or tap to launch into any tool</small></button>
+   <div class="qdrop-hd"><b data-i18n="qdrop_title">Quick Drop &amp; Launch</b><span data-i18n="qdrop_badge">Local &amp; instant</span></div>
+   <button type="button" class="pick big" id="hq_dz"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><b data-i18n="qdrop_cta">Drop a PDF or photo here</b><small data-i18n="qdrop_sub">Drag &amp; drop, paste (Ctrl+V), or tap to launch into any tool</small></button>
    <input id="hq_f" type="file" accept=".pdf,application/pdf,image/*,.zip,application/zip,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml" hidden>
    <div class="qdrop-file" id="hq_file" hidden>
     <div class="qdrop-meta"><b id="hq_name"></b><span id="hq_meta"></span></div>
-    <button type="button" class="g sm" id="hq_clr">Change</button>
+    <button type="button" class="g sm" id="hq_clr" data-i18n="qdrop_chg">Change</button>
    </div>
    <div class="qdrop-routes" id="hq_routes" hidden></div>
-   <p class="qdrop-foot" id="hq_tip">Files stay inside your browser memory and open directly in your chosen tool.</p>
+   <p class="qdrop-foot" id="hq_tip" data-i18n="qdrop_foot">Files stay inside your browser memory and open directly in your chosen tool.</p>
   </aside>
  </div>
 
  <div class="thub">
-  <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2>Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
-  <div class="tools-bar"><div class="sec-hd"><h2>Document &amp; PDF Tools</h2><span id="tools_cnt">18 tools</span></div></div>
+  <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2 data-i18n="sec_pinned">Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
+  <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">18 tools</span></div></div>
   <div class="tgrid">
-   <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b>Merge &amp; Split PDF</b></div><small>Combine multiple PDFs or images in any order, or extract and split specific pages.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_comp" data-cat="id pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b>Resize</b></div><small>Resize PDFs and photos to exact dimensions or KB/MB upload size limits.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_conv" data-cat="pdf" data-kw="convert pdf word docx powerpoint pptx excel xlsx xls ods photoshop psd psb affinity afphoto afdesign afpub svg bmp ico rtf odt epub ebook jpg png webp txt markdown html csv tsv json xml yaml format change"><div class="tcard-hd"><span class="tic" style="background:#0284c7"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg></span><b>File Converter</b></div><small>Convert PDF, Word, Excel, PowerPoint, Photoshop, Affinity, SVG, BMP, ICO, JPG, PNG, WebP, EPUB, CSV, JSON &amp; more.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_prd" data-cat="id" data-kw="aadhaar pan voter id card driving licence certificate passbook print size mm cm inches crop straighten"><div class="tcard-hd"><span class="tic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><b>PrintFit</b></div><small>Straighten ID cards, certificates, and photos to exact millimeter print sizes on A4.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_ocr" data-cat="pdf" data-kw="ocr text extract searchable pdf scan image read words copy hindi tamil"><div class="tcard-hd"><span class="tic" style="background:#4f46e5"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><b>OCR Scanner</b></div><small>Extract editable text from scanned PDFs and photos, or build searchable PDFs.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_sign" data-cat="pdf" data-kw="sign signature stamp draw pdf image document multiple"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Sign &amp; Stamp</b></div><small>Draw signatures in custom ink colors and place them anywhere on your PDF pages.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_pp" data-cat="id" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi multiple people copies"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Passport Photo</b></div><small>Tile 1 or multiple people onto 4×6, 5×7, or A4 sheets with per-person copy counts and precision crop.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_red" data-cat="sec pdf" data-kw="redact mask hide blur pixelate checkered black out sensitive private"><div class="tcard-hd"><span class="tic" style="background:#e11d48"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><b>Redact &amp; Mask</b></div><small>Permanently black out, blur, or pixelate sensitive numbers across PDF pages.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_lock" data-cat="sec pdf" data-kw="pdf lock unlock password protect encrypt decrypt security"><div class="tcard-hd"><span class="tic" style="background:#0f766e"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>PDF Lock &amp; Unlock</b></div><small>Encrypt PDFs with password protection or remove passwords from PDFs you own.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_meta" data-cat="sec" data-kw="metadata exif gps strip edit author title remove privacy clean photo pdf"><div class="tcard-hd"><span class="tic" style="background:#334155"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Metadata Stripper</b></div><small>Inspect, edit PDF tags, or strip hidden EXIF GPS coordinates and camera info.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_qr" data-cat="biz" data-kw="qr code barcode generate scan wifi upi link"><div class="tcard-hd"><span class="tic" style="background:#0891b2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2"/></svg></span><b>QR Studio</b></div><small>Generate crisp QR codes for links, Wi-Fi, and UPI payments, or scan from files.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_inv" data-cat="biz" data-kw="invoice receipt bill payment pdf maker gst tax"><div class="tcard-hd"><span class="tic" style="background:#d97706"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><b>Invoice &amp; Receipt</b></div><small>Build itemized PDF invoices and payment receipts with tax, discounts, and signature.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_crop" data-cat="id pdf" data-kw="crop trim perspective circle round corner straighten angle cut photo pdf"><div class="tcard-hd"><span class="tic" style="background:#0d9488"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><b>Advanced Crop</b></div><small>Crop photos and PDF pages with ratio presets, rounded corners, straighten, and 4-corner warp.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_pdfed" data-cat="pdf" data-kw="pdf editor edit text annotate draw highlight whiteout shape stamp organize pages"><div class="tcard-hd"><span class="tic" style="background:#dc2626"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg></span><b>PDF Editor</b></div><small>Add text, whiteout boxes, highlights, shapes, stamps, and reorder or edit PDF pages.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_collage" data-cat="id" data-kw="collage photo grid layout stitch combine pictures frame gallery"><div class="tcard-hd"><span class="tic" style="background:#ec4899"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><b>Image Collage</b></div><small>Combine multiple photos into customizable grids, strips, and print-ready frames.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_imgedit" data-cat="id" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b>Image Editor</b></div><small>Adjust brightness, contrast, color, filters, sharpness, orientation, and quick markup.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b>ZIP Compress &amp; Unzip</b></div><small>Compress large files into smaller ZIP archives or inspect and extract ZIP contents locally.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_bgrem" data-cat="id" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b>Background Remover</b></div><small>Cut out subjects, remove paper backgrounds from signatures, refine edges, and swap backdrops.</small><span class="tcta">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b data-i18n="t_ms_full">Merge &amp; Split PDF</b></div><small data-i18n="d_ms">Combine multiple PDFs or images in any order, or extract and split specific pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_comp" data-cat="id pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b data-i18n="t_comp">Resize</b></div><small data-i18n="d_comp">Resize PDFs and photos to exact dimensions or KB/MB upload size limits.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_conv" data-cat="pdf" data-kw="convert pdf word docx powerpoint pptx excel xlsx xls ods photoshop psd psb affinity afphoto afdesign afpub svg bmp ico rtf odt epub ebook jpg png webp txt markdown html csv tsv json xml yaml format change"><div class="tcard-hd"><span class="tic" style="background:#0284c7"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg></span><b data-i18n="t_conv">File Converter</b></div><small data-i18n="d_conv">Convert PDF, Word, Excel, PowerPoint, Photoshop, Affinity, SVG, BMP, ICO, JPG, PNG, WebP, EPUB, CSV, JSON &amp; more.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_prd" data-cat="id" data-kw="aadhaar pan voter id card driving licence certificate passbook print size mm cm inches crop straighten"><div class="tcard-hd"><span class="tic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><b data-i18n="t_pf">PrintFit</b></div><small data-i18n="d_pf">Straighten ID cards, certificates, and photos to exact millimeter print sizes on A4.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_ocr" data-cat="pdf" data-kw="ocr text extract searchable pdf scan image read words copy hindi tamil"><div class="tcard-hd"><span class="tic" style="background:#4f46e5"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><b data-i18n="t_ocr">OCR Scanner</b></div><small data-i18n="d_ocr">Extract editable text from scanned PDFs and photos, or build searchable PDFs.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_sign" data-cat="pdf" data-kw="sign signature stamp draw pdf image document multiple"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b data-i18n="t_sign">Sign &amp; Stamp</b></div><small data-i18n="d_sign">Draw signatures in custom ink colors and place them anywhere on your PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_pp" data-cat="id" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi multiple people copies"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b data-i18n="t_pp">Passport Photo</b></div><small data-i18n="d_pp">Tile 1 or multiple people onto 4×6, 5×7, or A4 sheets with per-person copy counts and precision crop.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_red" data-cat="sec pdf" data-kw="redact mask hide blur pixelate checkered black out sensitive private"><div class="tcard-hd"><span class="tic" style="background:#e11d48"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><b data-i18n="t_red">Redact &amp; Mask</b></div><small data-i18n="d_red">Permanently black out, blur, or pixelate sensitive numbers across PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_lock" data-cat="sec pdf" data-kw="pdf lock unlock password protect encrypt decrypt security"><div class="tcard-hd"><span class="tic" style="background:#0f766e"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b data-i18n="t_lock">PDF Lock &amp; Unlock</b></div><small data-i18n="d_lock">Encrypt PDFs with password protection or remove passwords from PDFs you own.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_meta" data-cat="sec" data-kw="metadata exif gps strip edit author title remove privacy clean photo pdf"><div class="tcard-hd"><span class="tic" style="background:#334155"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b data-i18n="t_meta">Metadata Stripper</b></div><small data-i18n="d_meta">Inspect, edit PDF tags, or strip hidden EXIF GPS coordinates and camera info.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_qr" data-cat="biz" data-kw="qr code barcode generate scan wifi upi link"><div class="tcard-hd"><span class="tic" style="background:#0891b2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2"/></svg></span><b data-i18n="t_qr">QR Studio</b></div><small data-i18n="d_qr">Generate crisp QR codes for links, Wi-Fi, and UPI payments, or scan from files.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_inv" data-cat="biz" data-kw="invoice receipt bill payment pdf maker gst tax"><div class="tcard-hd"><span class="tic" style="background:#d97706"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><b data-i18n="t_inv">Invoice &amp; Receipt</b></div><small data-i18n="d_inv">Build itemized PDF invoices and payment receipts with tax, discounts, and signature.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_crop" data-cat="id pdf" data-kw="crop trim perspective circle round corner straighten angle cut photo pdf"><div class="tcard-hd"><span class="tic" style="background:#0d9488"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><b data-i18n="t_crop">Advanced Crop</b></div><small data-i18n="d_crop">Crop photos and PDF pages with ratio presets, rounded corners, straighten, and 4-corner warp.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_pdfed" data-cat="pdf" data-kw="pdf editor edit text annotate draw highlight whiteout shape stamp organize pages"><div class="tcard-hd"><span class="tic" style="background:#dc2626"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg></span><b data-i18n="t_pdfed">PDF Editor</b></div><small data-i18n="d_pdfed">Add text, whiteout boxes, highlights, shapes, stamps, and reorder or edit PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_collage" data-cat="id" data-kw="collage photo grid layout stitch combine pictures frame gallery"><div class="tcard-hd"><span class="tic" style="background:#ec4899"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><b data-i18n="t_collage">Image Collage</b></div><small data-i18n="d_collage">Combine multiple photos into customizable grids, strips, and print-ready frames.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_imgedit" data-cat="id" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Editor</b></div><small data-i18n="d_imgedit">Adjust brightness, contrast, color, filters, sharpness, orientation, and quick markup.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b data-i18n="t_zip">ZIP Compress &amp; Unzip</b></div><small data-i18n="d_zip">Compress large files into smaller ZIP archives or inspect and extract ZIP contents locally.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_bgrem" data-cat="id" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b data-i18n="t_bgrem">Background Remover</b></div><small data-i18n="d_bgrem">Cut out subjects, remove paper backgrounds from signatures, refine edges, and swap backdrops.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
   </div>
-  <div class="fav-empty" id="tool_empty" hidden style="margin-top:14px;text-align:center">No matching tools found. Try searching "merge", "resize", "print", or "sign".</div>
+  <div class="fav-empty" id="tool_empty" hidden style="margin-top:14px;text-align:center" data-i18n="tool_empty">No matching tools found. Try searching "merge", "resize", "print", or "sign".</div>
  </div>
 
  <div class="home-recent" id="home_recent" hidden>
@@ -1430,7 +1451,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="two" style="margin-top:10px">
 <label class="pick alt mob-only" id="ocr_cam_lbl"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h5L14.5 6H16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" transform="translate(1 0)"/><circle cx="12" cy="12.5" r="3"/></svg>Camera<input id="ocr_cam" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="pick alt desk-only" id="ocr_paste_btn"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste image</button>
-<div class="field" style="margin:0"><select id="ocr_lang" aria-label="OCR language"><option value="eng" selected>English</option><option value="hin">Hindi</option><option value="tam">Tamil</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option></select></div>
+<div class="field" style="margin:0"><select id="ocr_lang" aria-label="OCR language"><option value="eng" selected>English</option><option value="hin">Hindi</option><option value="ben">Bengali</option><option value="tam">Tamil</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option></select></div>
 </div>
 <div class="ocr-bar" id="ocr_bar" hidden><i id="ocr_prog"></i></div>
 <div class="hint" id="ocr_st"></div>
@@ -2517,14 +2538,25 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </section>
 
 <section class="view" id="v-settings" hidden>
-<div class="card"><div class="hd"><h2>Appearance</h2><span id="theme_badge" class="tbadge" style="margin:0">Light</span></div>
-<div class="seg" id="themeseg" style="margin-bottom:8px"><button type="button" data-t="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" data-t="dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button></div>
+<div class="card"><div class="hd"><h2 data-i18n="set_app">Appearance</h2><span id="theme_badge" class="tbadge" style="margin:0">Light</span></div>
+<div class="seg" id="themeseg" style="margin-bottom:8px"><button type="button" data-t="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i18n="theme_light">Light</span></button><button type="button" data-t="dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i18n="theme_dark">Dark</span></button></div>
 <p class="hint set-foot" id="theme_hint" style="margin:0">Choose between Light and Dark mode.</p></div>
-<div class="card" style="margin-top:14px"><div class="hd"><h2>Defaults</h2></div>
-<label class="swrow"><span>Remember my choices<small>Keeps your last size, paper and file type</small></span><input type="checkbox" class="swi" id="s_remember"></label></div>
+<div class="card" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_lang_def">Language &amp; Defaults</h2><span id="lang_badge" class="tbadge" style="margin:0">English</span></div>
+<div class="field" style="margin-bottom:10px"><label for="s_lang"><span data-i18n="set_lang_lbl">App language</span> <small style="display:inline;font-weight:500;color:var(--mut)" data-i18n="set_lang_sub">(UI &amp; default OCR)</small></label>
+<select id="s_lang">
+ <option value="en">English</option>
+ <option value="hi">हिन्दी (Hindi)</option>
+ <option value="bn">বাংলা (Bengali)</option>
+ <option value="ta">தமிழ் (Tamil)</option>
+ <option value="es">Español (Spanish)</option>
+ <option value="fr">Français (French)</option>
+ <option value="de">Deutsch (German)</option>
+ <option value="ar">العربية (Arabic)</option>
+</select></div>
+<label class="swrow"><span><span data-i18n="set_rem">Remember my choices</span><small data-i18n="set_rem_sub">Keeps your last size, paper and file type</small></span><input type="checkbox" class="swi" id="s_remember"></label></div>
 <div class="card" id="sync_card" style="margin-top:14px">
- <div class="hd"><h2>Cloud Sync &amp; Backup</h2><span id="s_sync_badge" class="tbadge" style="margin:0">Off</span></div>
- <label class="swrow"><span>Auto-backup My Documents to Google Drive<small id="s_sync_sub">Automatically backs up new vault documents and restores them across devices</small></span><input type="checkbox" class="swi" id="s_drive_sync"></label>
+ <div class="hd"><h2 data-i18n="set_sync">Cloud Sync &amp; Backup</h2><span id="s_sync_badge" class="tbadge" style="margin:0">Off</span></div>
+ <label class="swrow"><span><span data-i18n="set_sync_auto">Auto-backup My Documents to Google Drive</span><small id="s_sync_sub" data-i18n="set_sync_sub">Automatically backs up new vault documents and restores them across devices</small></span><input type="checkbox" class="swi" id="s_drive_sync"></label>
  <div class="sync-panel set-foot" id="s_sync_panel">
   <div class="sync-panel-hd">
    <div><b id="s_sync_acct">Google Drive not connected</b><small id="s_sync_st">Enable Cloud Sync and sign in with Google to back up My Documents.</small></div>
@@ -2548,25 +2580,25 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    </button>
   </div>
   <div class="sync-acts" id="s_sync_ctrl" hidden>
-   <button type="button" class="sm" id="s_sync_now">Sync &amp; restore now</button>
-   <button type="button" class="g sm" id="s_sync_out">Sign out</button>
+   <button type="button" class="sm" id="s_sync_now" data-i18n="set_sync_now">Sync &amp; restore now</button>
+   <button type="button" class="g sm" id="s_sync_out" data-i18n="set_sync_out">Sign out</button>
   </div>
  </div>
 </div>
-<div class="card" style="margin-top:14px"><div class="hd"><h2>Offline Backup &amp; Data</h2></div>
-<p class="s" style="margin:0 0 12px">Export your My Documents vault and QR History as a local ZIP file, or restore a backup on another device without signing in.</p>
+<div class="card" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_offline">Offline Backup &amp; Data</h2></div>
+<p class="s" style="margin:0 0 12px" data-i18n="set_offline_sub">Export your My Documents vault and QR History as a local ZIP file, or restore a backup on another device without signing in.</p>
 <div class="set-acts">
-<div class="two"><button type="button" class="g sm" id="s_exp_vault">Export Vault (.zip)</button><button type="button" class="g sm" id="s_imp_vault">Restore Vault (.zip)</button><input id="s_imp_file" type="file" accept=".zip,application/zip" hidden></div>
-<div class="two"><button class="g sm" id="s_clrdocs">Delete documents</button><button class="g sm" id="s_reset">Reset settings</button></div>
+<div class="two"><button type="button" class="g sm" id="s_exp_vault" data-i18n="set_exp">Export Vault (.zip)</button><button type="button" class="g sm" id="s_imp_vault" data-i18n="set_imp">Restore Vault (.zip)</button><input id="s_imp_file" type="file" accept=".zip,application/zip" hidden></div>
+<div class="two"><button class="g sm" id="s_clrdocs" data-i18n="set_del_docs">Delete documents</button><button class="g sm" id="s_reset" data-i18n="set_reset">Reset settings</button></div>
 </div>
 <div class="hint" id="s_msg"></div></div>
-<div class="card" id="updcard" style="margin-top:14px"><div class="hd"><h2>App updates</h2></div>
+<div class="card" id="updcard" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_upd">App updates</h2></div>
 <p class="s" id="upd_ver" style="margin:0 0 12px"></p>
-<button id="upd_btn" class="g set-foot">Check for updates</button>
+<button id="upd_btn" class="g set-foot" data-i18n="set_upd_btn">Check for updates</button>
 <div class="hint" id="upd_msg"></div></div>
-<div class="card" style="margin-top:14px"><div class="hd"><h2>Support &amp; App</h2></div>
-<button type="button" class="slink" id="go_help"><span>Help and support</span><span>→</span></button>
-<button type="button" class="slink" id="go_get"><span>Get the app</span><span>→</span></button></div>
+<div class="card" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_supp">Support &amp; App</h2></div>
+<button type="button" class="slink" id="go_help"><span data-i18n="set_help">Help and support</span><span>→</span></button>
+<button type="button" class="slink" id="go_get"><span data-i18n="set_get">Get the app</span><span>→</span></button></div>
 </section>
 
 <section class="view" id="v-help" hidden>
@@ -2598,16 +2630,27 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </footer>
 </div>
 <nav class="app-dock" id="app_dock" aria-label="Quick navigation">
- <button type="button" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Home</span></button>
- <button type="button" data-v="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span>Docs</span></button>
- <button type="button" data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></button>
- <button type="button" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+ <button type="button" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span data-i18n="nav_home">Home</span></button>
+ <button type="button" data-v="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span data-i18n="nav_docs_short">Docs</span></button>
+ <button type="button" data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="nav_profile">Profile</span></button>
+ <button type="button" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="nav_set">Settings</span></button>
 </nav>
 <div id="upd" hidden><span>A new version is ready</span><button class="g2" id="upd_later">Later</button><button id="upd_now">Update</button></div>
 <div id="pick_modal" hidden><div class="psheet" role="dialog" aria-label="Choose source"><h3>Choose where to add from</h3><div class="psheet-opts"><button type="button" class="popt" id="pm_photos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg><span>Photos<small>Google Photos or device gallery</small></span></button><button type="button" class="popt" id="pm_files"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span>Files<small>Device files and documents</small></span></button><button type="button" class="popt" id="pm_cam"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h5L14.5 6H16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" transform="translate(1 0)"/><circle cx="12" cy="12.5" r="3"/></svg><span>Camera<small>Take a new photo</small></span></button></div><button type="button" class="g sm" id="pm_cancel" style="margin-top:4px;width:100%">Cancel</button></div></div>
 <div id="conf_modal" hidden><div class="conf-card" role="dialog" aria-modal="true" aria-labelledby="conf_title"><div class="conf-hd"><span class="conf-ico" id="conf_ico" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg></span><h3 id="conf_title">Confirm action</h3></div><p id="conf_body"></p><div class="conf-detail" id="conf_detail" hidden></div><div class="conf-acts"><button type="button" class="g sm" id="conf_cancel">Cancel</button><button type="button" class="sm" id="conf_ok">Confirm</button></div></div></div>
 <div id="app_toast" hidden role="status" aria-live="polite"><span id="app_toast_msg"></span><button type="button" id="app_toast_x" aria-label="Dismiss notification">×</button></div>
-<div id="viewer" hidden><div class="bar"><button id="vp">Print</button><a id="vd" class="pick alt" download="print-ready-docs.pdf" href="#">Download</a><button class="g" id="vs">Share</button><button class="g" id="vc">Close</button></div><div id="pages"></div></div>
+<div id="viewer" hidden>
+ <div class="bar">
+  <div class="vbar-meta"><b id="vdoc_title">Document Preview</b><span id="vdoc_meta">Ready to print or save</span></div>
+  <div class="vbar-acts">
+   <button type="button" id="vp" class="vbtn pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg><span data-i18n="v_print">Print</span></button>
+   <a id="vd" class="vbtn sec" download="print-ready-docs.pdf" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-i18n="v_dl">Download</span></a>
+   <button type="button" class="vbtn sec" id="vs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg><span data-i18n="v_share">Share</span></button>
+   <button type="button" class="vbtn vclose" id="vc" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="v_close">Close</span></button>
+  </div>
+ </div>
+ <div id="pages"></div>
+</div>
 <style id="pst"></style>
 <script src="downloads.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -3635,9 +3678,122 @@ async function updatePreview(){
 const BUILD=156;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const CFG=window.APPCFG||{};
-const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'light'};
+const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'light',lang:'en'};
 const SET=Object.assign({},DEF,store.get('prd_settings')||{});
 if(SET.theme!=='dark'&&SET.theme!=='light')SET.theme='light';
+const LANG_META={en:{name:'English',ocr:'eng'},hi:{name:'हिन्दी',ocr:'hin'},bn:{name:'বাংলা',ocr:'ben'},ta:{name:'தமிழ்',ocr:'tam'},es:{name:'Español',ocr:'spa'},fr:{name:'Français',ocr:'fra'},de:{name:'Deutsch',ocr:'deu'},ar:{name:'العربية',ocr:'ara'}};
+if(!LANG_META[SET.lang])SET.lang='en';
+const I18N={
+ en:{theme_light_using:'Using Light theme.',theme_dark_using:'Using Dark theme.',hero_helper:'Your daily document helper',welcome_back:'Welcome back, ',share_dl_fb:'Native sharing is blocked here — downloaded file instead.'},
+ hi:{
+  nav_all:'सभी टूल',nav_ms:'PDF मर्ज',nav_comp:'रीसाइज़',nav_conv:'कन्वर्टर',nav_docs:'मेरे दस्तावेज़',nav_docs_full:'मेरे दस्तावेज़',nav_docs_short:'दस्तावेज़',nav_set:'सेटिंग्स',nav_profile:'प्रोफ़ाइल',nav_help:'सहायता',crumb_tools:'सभी टूल',
+  hero_helper:'आपका दैनिक दस्तावेज़ सहायक',welcome_back:'वापसी पर स्वागत है, ',hero_tail:'सरल, तेज़ और निजी',hero_title:'आपके रोज़मर्रा के दस्तावेज़ों के लिए सब कुछ, बेहद आसान',
+  search_ph:'टूल खोजें (मर्ज, प्रिंट, रीसाइज़…)',cat_all:'सभी',cat_pdf:'PDF',cat_id:'फ़ोटो और आईडी',cat_sec:'गोपनीयता',cat_biz:'बिलिंग',
+  qdrop_title:'त्वरित ड्रॉप और लॉन्च',qdrop_badge:'लोकल और तुरंत',qdrop_cta:'PDF या फ़ोटो यहाँ छोड़ें',qdrop_sub:'खींचें और छोड़ें, पेस्ट करें (Ctrl+V), या किसी टूल में खोलने के लिए टैप करें',qdrop_chg:'बदलें',qdrop_foot:'फ़ाइलें आपके ब्राउज़र में ही रहती हैं और सीधे चुने हुए टूल में खुलती हैं।',
+  sec_pinned:'पिन किए गए शॉर्टकट',sec_tools:'दस्तावेज़ और PDF टूल',open_tool:'टूल खोलें →',tool_empty:'कोई मिलता टूल नहीं मिला। "मर्ज", "रीसाइज़", "प्रिंट" या "साइन" खोजें।',
+  doc_how:'इस टूल का उपयोग कैसे करें',doc_what:'यह क्या करता है',doc_steps:'3 त्वरित चरण',doc_fmt:'समर्थित फ़ॉर्मेट',
+  t_ms:'मर्ज और स्प्लिट',t_ms_full:'PDF मर्ज और स्प्लिट',t_comp:'रीसाइज़',t_conv:'फ़ाइल कन्वर्टर',t_pf:'प्रिंटफिट',t_ocr:'OCR स्कैनर',t_sign:'हस्ताक्षर और स्टैम्प',t_pp:'पासपोर्ट फ़ोटो',t_red:'रिडैक्ट और मास्क',t_lock:'PDF लॉक और अनलॉक',t_meta:'मेटाडेटा हटाएँ',t_qr:'QR स्टूडियो',t_inv:'इनवॉइस और रसीद',t_crop:'एडवांस्ड क्रॉप',t_pdfed:'PDF एडिटर',t_collage:'इमेज कोलाज',t_imgedit:'इमेज एडिटर',t_zip:'ZIP संपीड़ित और अनज़िप',t_bgrem:'बैकग्राउंड रिमूवर',
+  set_app:'दिखावट',theme_light:'लाइट',theme_dark:'डार्क',theme_light_using:'लाइट थीम सक्रिय है।',theme_dark_using:'डार्क थीम सक्रिय है।',
+  set_lang_def:'भाषा और डिफ़ॉल्ट',set_lang_lbl:'ऐप भाषा',set_lang_sub:'(इंटरफ़ेस व डिफ़ॉल्ट OCR)',set_rem:'मेरी पसंद याद रखें',set_rem_sub:'पिछला आकार, पेपर और फ़ाइल प्रकार सहेजता है',
+  set_sync:'क्लाउड सिंक और बैकअप',set_sync_auto:'मेरे दस्तावेज़ Google Drive में ऑटो-बैकअप करें',set_sync_sub:'नए दस्तावेज़ स्वचालित रूप से बैकअप करता है और सभी डिवाइस पर सिंक रखता है',set_sync_now:'अभी सिंक करें',set_sync_out:'साइन आउट',
+  set_offline:'ऑफ़लाइन बैकअप और डेटा',set_offline_sub:'अपने दस्तावेज़ और QR इतिहास को ZIP फ़ाइल में एक्सपोर्ट करें या बिना साइन इन किए रीस्टोर करें।',set_exp:'वॉल्ट एक्सपोर्ट (.zip)',set_imp:'वॉल्ट रीस्टोर (.zip)',set_del_docs:'दस्तावेज़ हटाएँ',set_reset:'सेटिंग्स रीसेट करें',
+  set_upd:'ऐप अपडेट',set_upd_btn:'अपडेट जांचें',set_supp:'सहायता और ऐप',set_help:'सहायता और समर्थन',set_get:'ऐप डाउनलोड करें',
+  v_print:'प्रिंट',v_dl:'डाउनलोड',v_share:'शेयर',v_close:'बंद करें',share_dl_fb:'यहाँ सीधा शेयर समर्थित नहीं है — फ़ाइल डाउनलोड हो रही है।'
+ },
+ bn:{
+  nav_all:'সব টুল',nav_ms:'PDF মার্জ',nav_comp:'রিসাইজ',nav_conv:'কনভার্টার',nav_docs:'আমার ডকুমেন্ট',nav_docs_full:'আমার ডকুমেন্ট',nav_docs_short:'ডকুমেন্ট',nav_set:'সেটিংস',nav_profile:'প্রোফাইল',nav_help:'সাহায্য',crumb_tools:'সব টুল',
+  hero_helper:'আপনার দৈনন্দিন ডকুমেন্ট সহায়ক',welcome_back:'স্বাগতম, ',hero_tail:'সহজ, দ্রুত ও ব্যক্তিগত',hero_title:'প্রতিদিনের ডকুমেন্টের সব কাজ, একদম সহজ',
+  search_ph:'টুল খুঁজুন (মার্জ, প্রিন্ট, রিসাইজ…)',cat_all:'সব',cat_pdf:'PDF',cat_id:'ফটো ও আইডি',cat_sec:'গোপনীয়তা',cat_biz:'বিলিং',
+  qdrop_title:'দ্রুত ড্রপ ও লঞ্চ',qdrop_badge:'লোকাল ও তাৎক্ষণিক',qdrop_cta:'এখানে PDF বা ছবি ছাড়ুন',qdrop_sub:'টেনে আনুন, পেস্ট করুন (Ctrl+V), বা ট্যাপ করে যেকোনো টুলে খুলুন',qdrop_chg:'পরিবর্তন',qdrop_foot:'ফাইল আপনার ব্রাউজারেই থাকে এবং সরাসরি নির্বাচিত টুলে খোলে।',
+  sec_pinned:'পিন করা শর্টকাট',sec_tools:'ডকুমেন্ট ও PDF টুল',open_tool:'টুল খুলুন →',tool_empty:'মিলছে এমন কোনো টুল পাওয়া যায়নি। "মার্জ", "রিসাইজ" বা "প্রিন্ট" লিখে খুঁজুন।',
+  doc_how:'এই টুলটি কীভাবে ব্যবহার করবেন',doc_what:'এটি কী করে',doc_steps:'৩টি সহজ ধাপ',doc_fmt:'সমর্থিত ফরম্যাট',
+  t_ms:'মার্জ ও স্প্লিট',t_ms_full:'PDF মার্জ ও স্প্লিট',t_comp:'রিসাইজ',t_conv:'ফাইল কনভার্টার',t_pf:'প্রিন্টফিট',t_ocr:'OCR স্ক্যানার',t_sign:'সাক্ষর ও স্ট্যাম্প',t_pp:'পাসপোর্ট ফটো',t_red:'রিড্যাক্ট ও মাস্ক',t_lock:'PDF লক ও আনলক',t_meta:'মেটাডেটা মুছুন',t_qr:'QR স্টুডিও',t_inv:'ইনভয়েস ও রসিদ',t_crop:'অ্যাডভান্সড ক্রপ',t_pdfed:'PDF এডিটর',t_collage:'ইমেজ কোলাজ',t_imgedit:'ইমেজ এডিটর',t_zip:'ZIP কম্প্রেস ও আনজিপ',t_bgrem:'ব্যাকগ্রাউন্ড রিমুভার',
+  set_app:'চেহারা',theme_light:'লাইট',theme_dark:'ডার্ক',theme_light_using:'লাইট থিম চালু আছে।',theme_dark_using:'ডার্ক থিম চালু আছে।',
+  set_lang_def:'ভাষা ও ডিফল্ট',set_lang_lbl:'অ্যাপের ভাষা',set_lang_sub:'(ইন্টারফেস ও ডিফল্ট OCR)',set_rem:'আমার পছন্দ মনে রাখুন',set_rem_sub:'শেষ ব্যবহৃত সাইজ, কাগজ ও ফাইল টাইপ সংরক্ষণ করে',
+  set_sync:'ক্লাউড সিঙ্ক ও ব্যাকআপ',set_sync_auto:'Google Drive-এ ডকুমেন্ট অটো-ব্যাকআপ করুন',set_sync_sub:'নতুন ডকুমেন্ট স্বয়ংক্রিয়ভাবে ব্যাকআপ নেয় ও সব ডিভাইসে সিঙ্ক রাখে',set_sync_now:'এখনই সিঙ্ক করুন',set_sync_out:'সাইন আউট',
+  set_offline:'অফলাইন ব্যাকআপ ও ডেটা',set_offline_sub:'আপনার ডকুমেন্ট ও QR ইতিহাস ZIP ফাইলে এক্সপোর্ট করুন বা লগইন ছাড়াই রিস্টোর করুন।',set_exp:'ভল্ট এক্সপোর্ট (.zip)',set_imp:'ভল্ট রিস্টোর (.zip)',set_del_docs:'ডকুমেন্ট মুছুন',set_reset:'সেটিংস রিসেট করুন',
+  set_upd:'অ্যাপ আপডেট',set_upd_btn:'আপডেট খুঁজুন',set_supp:'সাহায্য ও অ্যাপ',set_help:'সাহায্য ও সাপোর্ট',set_get:'অ্যাপ ডাউনলোড করুন',
+  v_print:'প্রিন্ট',v_dl:'ডাউনলোড',v_share:'শেয়ার',v_close:'বন্ধ',share_dl_fb:'এখানে সরাসরি শেয়ার করা যাচ্ছে না — ফাইলটি ডাউনলোড করা হচ্ছে।'
+ },
+ ta:{
+  nav_all:'அனைத்து கருவிகள்',nav_ms:'PDF இணை',nav_comp:'அளவு மாற்று',nav_conv:'மாற்றி',nav_docs:'என் ஆவணங்கள்',nav_docs_full:'என் ஆவணங்கள்',nav_docs_short:'ஆவணங்கள்',nav_set:'அமைப்புகள்',nav_profile:'சுயவிவரம்',nav_help:'உதவி',crumb_tools:'அனைத்து கருவிகள்',
+  hero_helper:'உங்கள் தினசரி ஆவண உதவியாளர்',welcome_back:'மீண்டும் வருக, ',hero_tail:'எளியது, வேகமானது & பாதுகாப்பானது',hero_title:'தினசரி ஆவணத் தேவைகள் அனைத்தும் எளிமையாக ஒரே இடத்தில்',
+  search_ph:'கருவிகளைத் தேடு (இணை, அச்சு, அளவு…)',cat_all:'அனைத்தும்',cat_pdf:'PDF',cat_id:'புகைப்படம் & ஐடி',cat_sec:'தனியுரிமை',cat_biz:'பில்லிங்',
+  qdrop_title:'விரைவு இழுத்து விடு & தொடங்கு',qdrop_badge:'உடனடி & உள்ளூர்',qdrop_cta:'PDF அல்லது புகைப்படத்தை இங்கே இடவும்',qdrop_sub:'இழுத்து விடவும், ஒட்டவும் (Ctrl+V), அல்லது கருவியில் திறக்க தட்டவும்',qdrop_chg:'மாற்று',qdrop_foot:'கோப்புகள் உங்கள் உலாவியிலேயே பாதுகாப்பாக இருக்கும்.',
+  sec_pinned:'பொருத்தப்பட்ட குறுக்குவழிகள்',sec_tools:'ஆவணம் & PDF கருவிகள்',open_tool:'கருவியைத் திற →',tool_empty:'பொருந்தும் கருவி இல்லை.',
+  doc_how:'பயன்படுத்தும் முறை',doc_what:'என்ன செய்கிறது',doc_steps:'3 எளிய படிகள்',doc_fmt:'ஆதரிக்கும் வடிவங்கள்',
+  t_ms:'இணை & பிரி',t_ms_full:'PDF இணை & பிரி',t_comp:'அளவு மாற்று',t_conv:'கோப்பு மாற்றி',t_pf:'பிரிண்ட்ஃபிட்',t_ocr:'OCR ஸ்கேனர்',t_sign:'கையொப்பம் & முத்திரை',t_pp:'பாஸ்போர்ட் புகைப்படம்',t_red:'மறை & தணிக்கை',t_lock:'PDF பூட்டு & திற',t_meta:'மெட்டாடேட்டா நீக்கி',t_qr:'QR ஸ்டுடியோ',t_inv:'விலைப்பட்டியல் & ரசீது',t_crop:'மேம்பட்ட வெட்டு',t_pdfed:'PDF எடிட்டர்',t_collage:'படக் கொலாஜ்',t_imgedit:'பட எடிட்டர்',t_zip:'ZIP சுருக்கு & பிரி',t_bgrem:'பின்னணி நீக்கி',
+  set_app:'தோற்றம்',theme_light:'வெளிச்சம்',theme_dark:'இருள்',theme_light_using:'வெளிச்ச தீம் பயன்பாட்டில் உள்ளது.',theme_dark_using:'இருள் தீம் பயன்பாட்டில் உள்ளது.',
+  set_lang_def:'மொழி & இயல்புநிலைகள்',set_lang_lbl:'ஆப் மொழி',set_lang_sub:'(இடைமுகம் & OCR மொழி)',set_rem:'என் தேர்வுகளை நினைவில் வை',set_rem_sub:'கடைசி அளவு, தாள் மற்றும் கோப்பு வகையைச் சேமிக்கும்',
+  set_sync:'கிளவுட் ஒத்திசைவு & காப்பு',set_sync_auto:'ஆவணங்களை Google Drive-ல் தானாகச் சேமி',set_sync_sub:'புதிய ஆவணங்களைத் தானாக காப்பு எடுத்து சாதனங்களில் ஒத்திசைக்கும்',set_sync_now:'இப்போது ஒத்திசை',set_sync_out:'வெளியேறு',
+  set_offline:'ஆஃப்லைன் காப்பு & தரவு',set_offline_sub:'உங்கள் ஆவணங்கள் மற்றும் QR வரலாற்றை ZIP கோப்பாக ஏற்றுமதி அல்லது மீட்டெடுக்கவும்.',set_exp:'வால்ட் ஏற்றுமதி (.zip)',set_imp:'வால்ட் மீட்டெடு (.zip)',set_del_docs:'ஆவணங்களை நீக்கு',set_reset:'அமைப்புகளை மீட்டமை',
+  set_upd:'ஆப் புதுப்பிப்புகள்',set_upd_btn:'புதுப்பிப்புகளைச் சரிபார்',set_supp:'உதவி & ஆப்',set_help:'உதவி மற்றும் ஆதரவு',set_get:'ஆப் பெறுக',
+  v_print:'அச்சிடு',v_dl:'பதிவிறக்கு',v_share:'பகிர்',v_close:'மூடு',share_dl_fb:'இங்கே நேரடிப் பகிர்வு இல்லை — கோப்பு பதிவிறக்கப்படுகிறது.'
+ },
+ es:{
+  nav_all:'Herramientas',nav_ms:'Unir PDF',nav_comp:'Redimensionar',nav_conv:'Convertir',nav_docs:'Mis Docs',nav_docs_full:'Mis Documentos',nav_docs_short:'Docs',nav_set:'Ajustes',nav_profile:'Perfil',nav_help:'Ayuda',crumb_tools:'Todas las herramientas',
+  hero_helper:'Tu asistente diario de documentos',welcome_back:'Bienvenido de nuevo, ',hero_tail:'Simple, rápido y privado',hero_title:'Todo lo que necesitas para tus documentos diarios, hecho simple',
+  search_ph:'Buscar herramientas (unir, imprimir, tamaño…)',cat_all:'Todo',cat_pdf:'PDF',cat_id:'Fotos e ID',cat_sec:'Privacidad',cat_biz:'Facturas',
+  qdrop_title:'Soltar y abrir rápido',qdrop_badge:'Local e instantáneo',qdrop_cta:'Suelta un PDF o foto aquí',qdrop_sub:'Arrastra, pega (Ctrl+V) o toca para abrir en cualquier herramienta',qdrop_chg:'Cambiar',qdrop_foot:'Tus archivos permanecen en la memoria del navegador.',
+  sec_pinned:'Accesos fijados',sec_tools:'Herramientas PDF y de Documentos',open_tool:'Abrir herramienta →',tool_empty:'No se encontraron herramientas.',
+  doc_how:'Cómo usar esta herramienta',doc_what:'Qué hace',doc_steps:'3 pasos rápidos',doc_fmt:'Formatos compatibles',
+  t_ms:'Unir y Dividir',t_ms_full:'Unir y Dividir PDF',t_comp:'Redimensionar',t_conv:'Convertidor',t_pf:'PrintFit',t_ocr:'Escáner OCR',t_sign:'Firmar y Sellar',t_pp:'Foto Carnet',t_red:'Ocultar y Censurar',t_lock:'Bloquear PDF',t_meta:'Quitar Metadatos',t_qr:'Estudio QR',t_inv:'Factura y Recibo',t_crop:'Recorte Avanzado',t_pdfed:'Editor PDF',t_collage:'Collage de Fotos',t_imgedit:'Editor de Imagen',t_zip:'Comprimir y Extraer ZIP',t_bgrem:'Quitar Fondo',
+  set_app:'Apariencia',theme_light:'Claro',theme_dark:'Oscuro',theme_light_using:'Usando tema Claro.',theme_dark_using:'Usando tema Oscuro.',
+  set_lang_def:'Idioma y Valores',set_lang_lbl:'Idioma de la app',set_lang_sub:'(Interfaz y OCR)',set_rem:'Recordar mis opciones',set_rem_sub:'Guarda tu último tamaño, papel y formato',
+  set_sync:'Sincronización y Respaldo',set_sync_auto:'Respaldar Mis Documentos en Google Drive',set_sync_sub:'Respalda nuevos documentos automáticamente entre dispositivos',set_sync_now:'Sincronizar ahora',set_sync_out:'Cerrar sesión',
+  set_offline:'Respaldo sin conexión',set_offline_sub:'Exporta tus documentos y registros QR en ZIP o restaura una copia local.',set_exp:'Exportar (.zip)',set_imp:'Restaurar (.zip)',set_del_docs:'Borrar documentos',set_reset:'Restablecer ajustes',
+  set_upd:'Actualizaciones',set_upd_btn:'Buscar actualizaciones',set_supp:'Soporte y App',set_help:'Ayuda y soporte',set_get:'Obtener la app',
+  v_print:'Imprimir',v_dl:'Descargar',v_share:'Compartir',v_close:'Cerrar',share_dl_fb:'No se puede compartir aquí — descargando el archivo.'
+ },
+ fr:{
+  nav_all:'Outils',nav_ms:'Fusionner PDF',nav_comp:'Redimensionner',nav_conv:'Convertir',nav_docs:'Mes Docs',nav_docs_full:'Mes Documents',nav_docs_short:'Docs',nav_set:'Paramètres',nav_profile:'Profil',nav_help:'Aide',crumb_tools:'Tous les outils',
+  hero_helper:'Votre assistant documents',welcome_back:'Bon retour, ',hero_tail:'Simple, rapide et privé',hero_title:'Tout ce dont vous avez besoin pour vos documents, en toute simplicité',
+  search_ph:'Rechercher un outil (fusionner, imprimer, recadrer…)',cat_all:'Tous',cat_pdf:'PDF',cat_id:'Photos & ID',cat_sec:'Confidentialité',cat_biz:'Facturation',
+  qdrop_title:'Dépôt & Lancement rapide',qdrop_badge:'Local et instantané',qdrop_cta:'Déposez un PDF ou une photo ici',qdrop_sub:'Glissez-déposez, collez (Ctrl+V) ou cliquez pour ouvrir dans un outil',qdrop_chg:'Changer',qdrop_foot:'Vos fichiers restent dans la mémoire de votre navigateur.',
+  sec_pinned:'Raccourcis épinglés',sec_tools:'Outils Documents & PDF',open_tool:'Ouvrir l’outil →',tool_empty:'Aucun outil trouvé.',
+  doc_how:'Comment utiliser cet outil',doc_what:'Ce qu’il fait',doc_steps:'3 étapes rapides',doc_fmt:'Formats pris en charge',
+  t_ms:'Fusionner & Diviser',t_ms_full:'Fusionner & Diviser PDF',t_comp:'Redimensionner',t_conv:'Convertisseur',t_pf:'PrintFit',t_ocr:'Scanner OCR',t_sign:'Signer & Tamponner',t_pp:'Photo d’identité',t_red:'Masquer & Biffer',t_lock:'Verrouiller PDF',t_meta:'Effacer Métadonnées',t_qr:'Studio QR',t_inv:'Facture & Reçu',t_crop:'Recadrage Avancé',t_pdfed:'Éditeur PDF',t_collage:'Collage Photo',t_imgedit:'Éditeur Image',t_zip:'Compresser & Extraire ZIP',t_bgrem:'Supprimer le Fond',
+  set_app:'Apparence',theme_light:'Clair',theme_dark:'Sombre',theme_light_using:'Thème Clair activé.',theme_dark_using:'Thème Sombre activé.',
+  set_lang_def:'Langue & Préférences',set_lang_lbl:'Langue de l’app',set_lang_sub:'(Interface & OCR)',set_rem:'Mémoriser mes choix',set_rem_sub:'Conserve la dernière taille, le papier et le format',
+  set_sync:'Sync Cloud & Sauvegarde',set_sync_auto:'Sauvegarder Mes Documents sur Google Drive',set_sync_sub:'Sauvegarde automatiquement les nouveaux documents entre appareils',set_sync_now:'Synchroniser',set_sync_out:'Déconnexion',
+  set_offline:'Sauvegarde hors ligne',set_offline_sub:'Exportez votre coffre et historique QR en ZIP ou restaurez-les localement.',set_exp:'Exporter (.zip)',set_imp:'Restaurer (.zip)',set_del_docs:'Supprimer documents',set_reset:'Réinitialiser',
+  set_upd:'Mises à jour',set_upd_btn:'Vérifier les mises à jour',set_supp:'Aide & App',set_help:'Aide et support',set_get:'Installer l’app',
+  v_print:'Imprimer',v_dl:'Télécharger',v_share:'Partager',v_close:'Fermer',share_dl_fb:'Partage direct bloqué ici — téléchargement du fichier.'
+ },
+ de:{
+  nav_all:'Alle Tools',nav_ms:'PDF verbinden',nav_comp:'Größe ändern',nav_conv:'Konvertieren',nav_docs:'Dokumente',nav_docs_full:'Meine Dokumente',nav_docs_short:'Doks',nav_set:'Einstellungen',nav_profile:'Profil',nav_help:'Hilfe',crumb_tools:'Alle Tools',
+  hero_helper:'Ihr täglicher Dokumentenhelfer',welcome_back:'Willkommen zurück, ',hero_tail:'Einfach, schnell & privat',hero_title:'Alles für Ihre täglichen Dokumente, einfach gemacht',
+  search_ph:'Tools suchen (zusammenführen, drucken, zuschneiden…)',cat_all:'Alle',cat_pdf:'PDF',cat_id:'Fotos & Ausweis',cat_sec:'Datenschutz',cat_biz:'Rechnungen',
+  qdrop_title:'Schnell-Ablage & Start',qdrop_badge:'Lokal & sofort',qdrop_cta:'PDF oder Foto hier ablegen',qdrop_sub:'Ziehen, einfügen (Strg+V) oder antippen zum Öffnen in einem Tool',qdrop_chg:'Ändern',qdrop_foot:'Ihre Dateien bleiben lokal im Browser-Speicher.',
+  sec_pinned:'Angeheftete Shortcuts',sec_tools:'Dokument- & PDF-Tools',open_tool:'Tool öffnen →',tool_empty:'Keine passenden Tools gefunden.',
+  doc_how:'Anleitung',doc_what:'Funktion',doc_steps:'3 schnelle Schritte',doc_fmt:'Unterstützte Formate',
+  t_ms:'Verbinden & Teilen',t_ms_full:'PDF verbinden & teilen',t_comp:'Größe ändern',t_conv:'Dateikonverter',t_pf:'PrintFit',t_ocr:'OCR-Scanner',t_sign:'Unterschreiben',t_pp:'Passfoto-Bogen',t_red:'Schwärzen & Verdecken',t_lock:'PDF Sperren & Entsperren',t_meta:'Metadaten entfernen',t_qr:'QR-Studio',t_inv:'Rechnung & Beleg',t_crop:'Profi-Zuschnitt',t_pdfed:'PDF-Editor',t_collage:'Fotocollage',t_imgedit:'Bildeditor',t_zip:'ZIP Packen & Entpacken',t_bgrem:'Hintergrund entfernen',
+  set_app:'Darstellung',theme_light:'Hell',theme_dark:'Dunkel',theme_light_using:'Helles Design aktiv.',theme_dark_using:'Dunkles Design aktiv.',
+  set_lang_def:'Sprache & Standards',set_lang_lbl:'App-Sprache',set_lang_sub:'(Oberfläche & OCR)',set_rem:'Auswahl merken',set_rem_sub:'Speichert zuletzt gewählte Größe, Papier und Dateityp',
+  set_sync:'Cloud-Sync & Backup',set_sync_auto:'Dokumente automatisch in Google Drive sichern',set_sync_sub:'Sichert neue Dokumente automatisch geräteübergreifend',set_sync_now:'Jetzt syncen',set_sync_out:'Abmelden',
+  set_offline:'Offline-Backup & Daten',set_offline_sub:'Exportieren Sie Dokumente und QR-Verlauf als lokale ZIP-Datei oder stellen Sie ein Backup wieder her.',set_exp:'Exportieren (.zip)',set_imp:'Wiederherstellen (.zip)',set_del_docs:'Dokumente löschen',set_reset:'Zurücksetzen',
+  set_upd:'App-Updates',set_upd_btn:'Nach Updates suchen',set_supp:'Hilfe & App',set_help:'Hilfe & Support',set_get:'App installieren',
+  v_print:'Drucken',v_dl:'Download',v_share:'Teilen',v_close:'Schließen',share_dl_fb:'Direktes Teilen hier blockiert — Datei wird heruntergeladen.'
+ },
+ ar:{
+  nav_all:'كل الأدوات',nav_ms:'دمج PDF',nav_comp:'تغيير الحجم',nav_conv:'محول الملفات',nav_docs:'مستنداتي',nav_docs_full:'مستنداتي',nav_docs_short:'المستندات',nav_set:'الإعدادات',nav_profile:'الملف الشخصي',nav_help:'المساعدة',crumb_tools:'كل الأدوات',
+  hero_helper:'مساعدك اليومي للمستندات',welcome_back:'مرحباً بعودتك، ',hero_tail:'بسيط وسريع وخاص',hero_title:'كل ما تحتاجه لمستنداتك اليومية بكل بساطة',
+  search_ph:'ابحث عن أداة (دمج، طباعة، قص…)',cat_all:'الكل',cat_pdf:'PDF',cat_id:'الصور والهوية',cat_sec:'الخصوصية',cat_biz:'الفواتير',
+  qdrop_title:'إفلات وتشغيل سريع',qdrop_badge:'محلي وفوري',qdrop_cta:'أفلت ملف PDF أو صورة هنا',qdrop_sub:'اسحب وأفلت أو الصق (Ctrl+V) أو انقر للفتح في أي أداة',qdrop_chg:'تغيير',qdrop_foot:'تبقى ملفاتك داخل ذاكرة المتصفح ولا تُرفع لأي خادم.',
+  sec_pinned:'الاختصارات المثبتة',sec_tools:'أدوات المستندات و PDF',open_tool:'فتح الأداة ←',tool_empty:'لم يتم العثور على أدوات مطابقة.',
+  doc_how:'كيفية استخدام هذه الأداة',doc_what:'ماذا تفعل',doc_steps:'3 خطوات سريعة',doc_fmt:'الصيغ المدعومة',
+  t_ms:'دمج وتقسيم',t_ms_full:'دمج وتقسيم PDF',t_comp:'تغيير الحجم',t_conv:'محول الملفات',t_pf:'PrintFit',t_ocr:'ماسح OCR',t_sign:'التوقيع والختم',t_pp:'صور جواز السفر',t_red:'تنقيح وإخفاء',t_lock:'قفل وفتح PDF',t_meta:'حذف البيانات الوصفية',t_qr:'استوديو QR',t_inv:'الفاتورة والإيصال',t_crop:'قص متقدم',t_pdfed:'محرر PDF',t_collage:'مجمّع الصور',t_imgedit:'محرر الصور',t_zip:'ضغط وفك ZIP',t_bgrem:'إزالة الخلفية',
+  set_app:'المظهر',theme_light:'فاتح',theme_dark:'داكن',theme_light_using:'الوضع الفاتح مفعّل.',theme_dark_using:'الوضع الداكن مفعّل.',
+  set_lang_def:'اللغة والإعدادات الافتراضية',set_lang_lbl:'لغة التطبيق',set_lang_sub:'(الواجهة و OCR)',set_rem:'تذكر اختياراتي',set_rem_sub:'يحفظ آخر حجم وورق ونوع ملف اخترته',
+  set_sync:'المزامنة والنسخ الاحتياطي',set_sync_auto:'نسخ احتياطي تلقائي إلى Google Drive',set_sync_sub:'يحفظ المستندات الجديدة تلقائياً ويزامنها عبر أجهزتك',set_sync_now:'مزامنة الآن',set_sync_out:'تسجيل الخروج',
+  set_offline:'نسخ احتياطي محلي',set_offline_sub:'صدّر مستنداتك وسجل QR كملف ZIP محلي أو استعد نسخة احتياطية دون تسجيل دخول.',set_exp:'تصدير (.zip)',set_imp:'استعادة (.zip)',set_del_docs:'حذف المستندات',set_reset:'إعادة ضبط الإعدادات',
+  set_upd:'تحديثات التطبيق',set_upd_btn:'التحقق من التحديثات',set_supp:'الدعم والتطبيق',set_help:'المساعدة والدعم',set_get:'تثبيت التطبيق',
+  v_print:'طباعة',v_dl:'تنزيل',v_share:'مشاركة',v_close:'إغلاق',share_dl_fb:'المشاركة المباشرة محجوبة هنا — جارٍ تنزيل الملف.'
+ }
+};
+document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(k&&I18N.en[k]==null)I18N.en[k]=el.textContent;});
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(k&&I18N.en[k]==null)I18N.en[k]=el.getAttribute('placeholder')||'';});
+const tr=(k,fb)=>{const l=SET.lang||'en';return (I18N[l]&&I18N[l][k])||(I18N.en&&I18N.en[k])||fb||k;};
 const saveSet=()=>store.set('prd_settings',SET);
 let _themeVt=null,_themeTimer=0;
 function applyTheme(animate){
@@ -3650,10 +3806,10 @@ function applyTheme(animate){
   document.querySelectorAll('#themeseg button').forEach(b=>b.className=b.dataset.t===SET.theme?'on':'');
   const tb=$('theme_badge'),th=$('theme_hint'),nti=$('nav_theme_ic'),ntb=$('nav_theme');
   const iconSvg=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-  if(tb)tb.textContent=dark?'Dark':'Light';
+  if(tb)tb.textContent=tr(dark?'theme_dark':'theme_light',dark?'Dark':'Light');
   if(nti)nti.innerHTML=iconSvg;
   if(ntb)ntb.setAttribute('aria-label',dark?'Switch to Light theme':'Switch to Dark theme');
-  if(th)th.textContent=dark?'Using Dark theme.':'Using Light theme.';
+  if(th)th.textContent=tr(dark?'theme_dark_using':'theme_light_using',dark?'Using Dark theme.':'Using Light theme.');
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=dark?'#080d18':'#2563eb';
  };
  if(animate&&prevDark!==dark&&!document.hidden&&!reduce){
@@ -3704,11 +3860,12 @@ const dr=$('drawer'),scr=$('scrim');
 const openD=()=>{dr.classList.add('open');scr.classList.add('show');};
 const closeD=()=>{dr.classList.remove('open');scr.classList.remove('show');};
 $('menu').onclick=openD;$('dclose').onclick=closeD;scr.onclick=closeD;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;}});
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
 const VIEWS={home:'Home',add:'PrintFit',ocr:'OCR Scanner',conv:'File Converter',ms:'Merge & Split PDF',comp:'Resize',sign:'Sign & Stamp PDF',pp:'Passport Photo Sheet',qr:'QR Studio',red:'Redact & Mask PDF',lock:'PDF Lock & Unlock',meta:'Metadata Stripper',inv:'Invoice & Receipt',crop:'Advanced Crop',pdfed:'PDF Editor',collage:'Image Collage',imgedit:'Image Editor',zip:'ZIP Compress & Unzip',bgrem:'Background Remover',done:'Document Ready',docs:'My Documents',profile:'Profile & Sync',settings:'Settings',help:'Help & Support',get:'Install & Downloads'};
+const BASE_VIEWS=Object.assign({},VIEWS);
 const VIEW_SUBS={
  home:'',
  add:'Straighten ID cards, certificates, and documents to exact millimeter dimensions on A4, Letter, or photo paper.',
@@ -3736,6 +3893,33 @@ const VIEW_SUBS={
  help:'Guides for real-size printing, double-sided cards, and local browser storage.',
  get:'Install PocketDocs as an offline app or view available platform packages.'
 };
+const BASE_VIEW_SUBS=Object.assign({},VIEW_SUBS);
+const VIEW_I18N_MAP={home:'nav_home',add:'t_pf',ocr:'t_ocr',conv:'t_conv',ms:'t_ms_full',comp:'t_comp',sign:'t_sign',pp:'t_pp',qr:'t_qr',red:'t_red',lock:'t_lock',meta:'t_meta',inv:'t_inv',crop:'t_crop',pdfed:'t_pdfed',collage:'t_collage',imgedit:'t_imgedit',zip:'t_zip',bgrem:'t_bgrem',docs:'nav_docs_full',profile:'nav_profile',settings:'nav_set',help:'nav_help',get:'set_get'};
+let _curView='';
+function applyLang(syncOcr,skipLate){
+ if(!LANG_META[SET.lang])SET.lang='en';
+ document.documentElement.lang=SET.lang;
+ if($('s_lang'))$('s_lang').value=SET.lang;
+ if($('lang_badge'))$('lang_badge').textContent=LANG_META[SET.lang].name;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(k)el.textContent=tr(k,el.textContent);});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(k)el.setAttribute('placeholder',tr(k,el.getAttribute('placeholder')||''));});
+ document.querySelectorAll('.tool-rst').forEach(el=>{el.textContent=tr('tool_rst','Start over');});
+ Object.keys(BASE_VIEWS).forEach(k=>{
+  const mk=VIEW_I18N_MAP[k];
+  VIEWS[k]=SET.lang==='en'?BASE_VIEWS[k]:(mk?tr(mk,BASE_VIEWS[k]):BASE_VIEWS[k]);
+  VIEW_SUBS[k]=BASE_VIEW_SUBS[k];
+ });
+ if(syncOcr&&$('ocr_lang')){const oc=LANG_META[SET.lang].ocr;if([...$('ocr_lang').options].some(o=>o.value===oc))$('ocr_lang').value=oc;}
+ applyTheme();
+ if(!skipLate){
+  if(typeof showProfile==='function')showProfile();
+  if(window._refreshFavs)window._refreshFavs();
+  if(_curView&&$('vtitle'))$('vtitle').textContent=VIEWS[_curView]||BASE_VIEWS[_curView];
+ }
+}
+I18N.en.tool_rst='Start over';
+applyLang(true,true);
+if($('s_lang'))$('s_lang').onchange=()=>{SET.lang=LANG_META[$('s_lang').value]?$('s_lang').value:'en';saveSet();applyLang(true);};
 const TOOL_DOCS={
  add:{
   hint:'Real-size IDs & certificates',
@@ -3856,7 +4040,6 @@ const updLand=()=>{
 };
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',updLand);
 window.addEventListener('resize',()=>{placeTab();updLand();if(window._fitGrid)window._fitGrid();});updLand();
-let _curView='';
 function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
  if(v!=='qr'&&window._stopQrCam)window._stopQrCam();
  const prev=_curView;_curView=v;
@@ -4169,6 +4352,7 @@ if(_fGrid&&'MutationObserver'in window)new MutationObserver(renderSiteFoot).obse
   fs.hidden=!f.length;$('fav_empty').hidden=true;fg.style.display=f.length?'flex':'none';$('fav_cnt').textContent=f.length+' pinned';
  }
  renderFavs();
+ window._refreshFavs=renderFavs;
  $('tool_q').addEventListener('input',()=>{$('fav_sec').hidden=!!($('tool_q').value||'').trim()||!getFavs().length;});
 })();
 if($('home_docs'))$('home_docs').onclick=()=>go('docs');
@@ -4330,12 +4514,12 @@ $('go_get').onclick=()=>go('get');
 })();
 window.addEventListener('hashchange',()=>go((location.hash||'#home').slice(1)));
 document.querySelectorAll('#drawer .nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-const initials=n=>{const p=(n||'').trim().split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'?';};
+function initials(n){const p=(n||'').trim().split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'?';}
 function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(),pv=p.provider||'';
  $('av').textContent=$('av2').textContent=$('bar_av').textContent=initials(n);$('mename').textContent=n||'Guest';
  $('mesub').textContent=n?(p.org||p.mail||p.phone||'Tap to edit profile'):'Tap to set up your profile';
- $('pname2').textContent=n||'Your profile';$('hello').textContent=n?('Welcome back, '+n.split(/\s+/)[0]):'Your daily document helper';
- if($('nav_prof_lbl'))$('nav_prof_lbl').textContent=n?n.split(/\s+/)[0]:'Profile';
+ $('pname2').textContent=n||'Your profile';$('hello').textContent=n?(tr('welcome_back','Welcome back, ')+n.split(/\s+/)[0]):tr('hero_helper','Your daily document helper');
+ if($('nav_prof_lbl'))$('nav_prof_lbl').textContent=n?n.split(/\s+/)[0]:tr('nav_profile','Profile');
  $('p_name').value=p.name||'';$('p_phone').value=p.phone||'';$('p_mail').value=p.mail||'';$('p_org').value=p.org||'';
  $('p_provider').hidden=!pv;$('p_provider').textContent=pv?'Connected via '+pv:'';
  $('auth_out').hidden=!!pv;$('auth_in').hidden=!pv;
@@ -5114,7 +5298,7 @@ $('s_clrdocs').onclick=async()=>{
 $('s_reset').onclick=async()=>{
  const ok=await askConfirm({title:'Reset all settings?',body:'Restores appearance, defaults, and Cloud Sync preference to their default settings.',okLabel:'Reset settings'});
  if(!ok)return;
- Object.assign(SET,DEF);saveSet();store.del('prd_choices');applyTheme(true);
+ Object.assign(SET,DEF);saveSet();store.del('prd_choices');applyTheme(true);applyLang(true);
  ['remember','drive_sync'].forEach(k=>{const el=$('s_'+k);if(el)el.checked=!!SET[k==='drive_sync'?'driveSync':k];});
  updSyncUI();if(slots.length)render();$('s_msg').textContent='Settings reset.';
 };
@@ -5178,7 +5362,7 @@ $('go').onclick=async()=>{
   const fname='print-ready-docs.'+ext,url=URL.createObjectURL(blob),file=new File([blob],fname,{type:blob.type});
   const o=$('out');
   const a=document.createElement('a');a.href=url;a.download=fname;a.className='pick alt';a.textContent='Download '+ext.toUpperCase();o.appendChild(a);
-  if(navigator.canShare&&navigator.canShare({files:[file]})){const b=document.createElement('button');b.textContent='Share / Save to phone';b.style.marginTop='8px';b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});o.appendChild(b);}
+  if(canTriggerShare(blob,fname,ext)){const b=document.createElement('button');b.textContent='Share / Save to phone';b.style.marginTop='8px';b.onclick=()=>shareDocBlob(blob,fname,ext);o.appendChild(b);}
   const nb=document.createElement('button');nb.type='button';nb.className='g';nb.textContent='Start over';nb.style.marginTop='8px';nb.onclick=()=>{resetAddTool();window.scrollTo({top:0,behavior:'smooth'});};o.appendChild(nb);
   st('Document ready.');
   const rec=await saveDoc(pages,blob,slots.length,ext,'PrintFit').catch(()=>null);
@@ -5514,24 +5698,82 @@ async function renderHist(){
 if($('docs_q')){let dqTimer=0;$('docs_q').addEventListener('input',()=>{clearTimeout(dqTimer);dqTimer=setTimeout(()=>renderHist(),75);});}
 if($('docs_flt'))$('docs_flt').addEventListener('change',renderHist);
 let urls=[];
+const guessDocMime=ext=>{
+ const e=String(ext||'pdf').toLowerCase();
+ if(e==='pdf')return 'application/pdf';
+ if(e==='jpg'||e==='jpeg')return 'image/jpeg';
+ if(e==='png')return 'image/png';
+ if(e==='webp')return 'image/webp';
+ if(e==='bmp')return 'image/bmp';
+ if(e==='zip')return 'application/zip';
+ if(e==='docx')return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+ if(e==='txt')return 'text/plain';
+ return 'application/octet-stream';
+};
+function triggerBlobDownload(blob,fname){
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function canTriggerShare(blob,fname,ext){
+ if(typeof navigator.share!=='function')return false;
+ const mime=(blob&&blob.type)||guessDocMime(ext);
+ const f=new File([blob],fname,{type:mime,lastModified:Date.now()});
+ try{
+  if(!navigator.canShare)return true;
+  if(navigator.canShare({files:[f]}))return true;
+ }catch(e){}
+ return !!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
+}
+function shareDocBlob(blob,fname,ext){
+ const mime=(blob&&blob.type)||guessDocMime(ext);
+ const file=new File([blob],fname,{type:mime,lastModified:Date.now()});
+ if(typeof navigator.share==='function'){
+  let p;
+  try{p=navigator.share({files:[file]});}
+  catch(syncErr){p=Promise.reject(syncErr);}
+  p.catch(async err=>{
+   if(err&&err.name==='AbortError')return;
+   try{
+    const ab=await blob.arrayBuffer();
+    const f2=new File([ab],fname,{type:mime,lastModified:Date.now()});
+    await navigator.share({files:[f2]});
+    return;
+   }catch(err2){
+    if(err2&&err2.name==='AbortError')return;
+   }
+   triggerBlobDownload(blob,fname);
+   if(typeof showToast==='function')showToast(tr('share_dl_fb','Native sharing is blocked here — downloaded file instead.'),'info',3800);
+  });
+  return;
+ }
+ triggerBlobDownload(blob,fname);
+}
 function openDoc(r){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
  const box=$('pages');box.innerHTML='';const names={};let css='';
  if(r.text!=null){const pre=document.createElement('div');pre.className='pg-txt';pre.textContent=r.text;box.appendChild(pre);}
  else if(!r.pages||!r.pages.length){const pre=document.createElement('div');pre.className='pg-txt';pre.textContent=(r.tool||'Document')+' · '+(r.ext||'file').toUpperCase()+'\n\nTap Download above to open or save this file.';box.appendChild(pre);}
+ const pgCount=(r.pages||[]).length;
  (r.pages||[]).forEach(p=>{const key=p.w+'x'+p.h;
   if(!names[key]){names[key]='s'+Object.keys(names).length;css+='@page '+names[key]+'{size:'+p.w+'mm '+p.h+'mm;margin:0}';}
   const d=document.createElement('div');d.className='pg';
-  d.style.cssText='--w:'+p.w+'mm;--h:'+p.h+'mm;aspect-ratio:'+p.w+'/'+p.h+';page:'+names[key];
+  const ar=Math.max(0.25,Math.min(4,(p.w||210)/(p.h||297)));
+  d.style.cssText='--w:'+p.w+'mm;--h:'+p.h+'mm;--ar:'+ar.toFixed(4)+';aspect-ratio:'+p.w+'/'+p.h+';page:'+names[key];
   p.items.forEach(it=>{const im=document.createElement('img'),u=URL.createObjectURL(it.blob);urls.push(u);im.src=u;
    im.style.cssText='left:'+it.x/p.w*100+'%;top:'+it.y/p.h*100+'%;width:'+it.w/p.w*100+'%;height:'+it.h/p.h*100+'%'+(it.line?';outline:.3mm solid #999;outline-offset:-.3mm':'');
    d.appendChild(im);});
   box.appendChild(d);});
  $('pst').textContent=css;
- const pu=URL.createObjectURL(r.pdf);urls.push(pu);$('vd').href=pu;$('vd').download='print-ready-docs.'+(r.ext||'pdf');
- const file=new File([r.pdf],'print-ready-docs.'+(r.ext||'pdf'),{type:r.pdf.type});
- const can=navigator.canShare&&navigator.canShare({files:[file]});
- $('vs').style.display=can?'':'none';$('vs').onclick=()=>navigator.share({files:[file]}).catch(()=>{});
+ const ext=String(r.ext||'pdf').replace(/[^a-z0-9]/gi,'').toLowerCase()||'pdf';
+ const rawBase=String(r.title||r.tool||'print-ready-docs').trim().replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'-')||'print-ready-docs';
+ const fname=rawBase+'.'+ext;
+ if($('vdoc_title'))$('vdoc_title').textContent=r.title||r.tool||'Document Preview';
+ if($('vdoc_meta'))$('vdoc_meta').textContent=(pgCount?(pgCount+' '+(pgCount===1?'page':'pages')+' · '):'')+ext.toUpperCase()+(r.paper?' · '+r.paper:'');
+ const pu=URL.createObjectURL(r.pdf);urls.push(pu);$('vd').href=pu;$('vd').download=fname;
+ const can=canTriggerShare(r.pdf,fname,ext);
+ $('vs').hidden=!can;$('vs').style.display=can?'':'none';
+ $('vs').onclick=()=>shareDocBlob(r.pdf,fname,ext);
  $('viewer').hidden=false;$('viewer').scrollTop=0;
 }
 $('vp').onclick=()=>window.print();
@@ -5588,8 +5830,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   const full=getCurName();
   $('done_dl').download=full;
   $('done_dl_lbl').textContent='Download '+full;
-  const file=new File([curRes.blob],full,{type:curRes.blob.type||mimeForExt(curRes.ext)});
-  const canSh=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const canSh=canTriggerShare(curRes.blob,full,curRes.ext);
   $('done_share').hidden=!canSh;
  };
  const getNextTargets=res=>{
@@ -5701,8 +5942,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
  };
  $('done_share').onclick=()=>{
   if(!curRes)return;
-  const f=new File([curRes.blob],getCurName(),{type:curRes.blob.type||mimeForExt(curRes.ext)});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
+  shareDocBlob(curRes.blob,getCurName(),curRes.ext);
  };
  $('done_save').onclick=async()=>{
   if(!curRes||saving)return;
