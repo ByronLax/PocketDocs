@@ -1079,6 +1079,28 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .bg-ai-badge[hidden]{display:none!important}
 .bg-ai-dot{width:7px;height:7px;border-radius:999px;background:#60a5fa;animation:bgPulseDot 1.1s ease-in-out infinite}
 @keyframes bgPulseDot{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
+.pp-people-box{padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--bd);margin-bottom:14px}
+.pp-people-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pp-people-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp-people-meta b{font-size:13.5px;font-weight:700;color:var(--fg)}
+.pp-people-meta small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pp-people-list{display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;align-items:stretch}
+.pp-person{position:relative;flex:0 0 auto;min-width:206px;max-width:246px;display:flex;align-items:center;gap:10px;padding:8px 28px 8px 8px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pp-person.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}
+.pp-p-thumb{width:42px;height:54px;border-radius:7px;background:#fff;border:1px solid var(--bd);flex:none;display:block}
+.pp-p-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.pp-p-name{font-size:12.5px;font-weight:650;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pp-step{display:inline-flex;align-items:center;gap:4px}
+.pp-step-btn{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:8px!important;background:var(--soft)!important;color:var(--fg)!important;border:1px solid var(--bd)!important;font-size:15px!important;font-weight:700!important;line-height:1!important;display:grid;place-items:center;flex:none}
+.pp-step-btn:hover{border-color:var(--acc)!important;color:var(--acc-txt)!important}
+.pp-step-val{width:46px!important;min-height:34px!important;height:34px!important;padding:0 4px!important;margin:0!important;text-align:center;font-size:13px!important;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px!important;background:var(--card)!important;border:1px solid var(--bd)!important;-moz-appearance:textfield}
+.pp-step-val::-webkit-outer-spin-button,.pp-step-val::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pp-p-rm{position:absolute;top:5px;right:5px;width:24px!important;min-width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;border-radius:7px!important;background:transparent!important;color:var(--mut)!important;font-size:14px!important;line-height:1!important;display:grid;place-items:center}
+.pp-p-rm:hover{background:rgba(225,29,72,.12)!important;color:#e11d48!important}
+.pp-pv-nav{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 8px}
+.pp-pv-nav[hidden]{display:none!important}
+.pp-pv-nav button{width:auto!important;min-height:34px!important;padding:4px 11px!important;font-size:12px!important;border-radius:8px!important}
+.pp-pv-nav span{font-size:12.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
 </style></head><body>
 
 <header class="site-nav" id="site_nav">
@@ -1173,7 +1195,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <button type="button" class="tcard" id="open_prd" data-cat="id" data-kw="aadhaar pan voter id card driving licence certificate passbook print size mm cm inches crop straighten"><div class="tcard-hd"><span class="tic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><b>PrintFit</b></div><small>Straighten ID cards, certificates, and photos to exact millimeter print sizes on A4.</small><span class="tcta">Open tool →</span></button>
    <button type="button" class="tcard" id="open_ocr" data-cat="pdf" data-kw="ocr text extract searchable pdf scan image read words copy hindi tamil"><div class="tcard-hd"><span class="tic" style="background:#4f46e5"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><b>OCR Scanner</b></div><small>Extract editable text from scanned PDFs and photos, or build searchable PDFs.</small><span class="tcta">Open tool →</span></button>
    <button type="button" class="tcard" id="open_sign" data-cat="pdf" data-kw="sign signature stamp draw pdf image document multiple"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Sign &amp; Stamp</b></div><small>Draw signatures in custom ink colors and place them anywhere on your PDF pages.</small><span class="tcta">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_pp" data-cat="id" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Passport Photo</b></div><small>Tile 35×45 mm or 2×2 in photos onto 4×6, 5×7, or A4 sheets with precision crop.</small><span class="tcta">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_pp" data-cat="id" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi multiple people copies"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Passport Photo</b></div><small>Tile 1 or multiple people onto 4×6, 5×7, or A4 sheets with per-person copy counts and precision crop.</small><span class="tcta">Open tool →</span></button>
    <button type="button" class="tcard" id="open_red" data-cat="sec pdf" data-kw="redact mask hide blur pixelate checkered black out sensitive private"><div class="tcard-hd"><span class="tic" style="background:#e11d48"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><b>Redact &amp; Mask</b></div><small>Permanently black out, blur, or pixelate sensitive numbers across PDF pages.</small><span class="tcta">Open tool →</span></button>
    <button type="button" class="tcard" id="open_lock" data-cat="sec pdf" data-kw="pdf lock unlock password protect encrypt decrypt security"><div class="tcard-hd"><span class="tic" style="background:#0f766e"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>PDF Lock &amp; Unlock</b></div><small>Encrypt PDFs with password protection or remove passwords from PDFs you own.</small><span class="tcta">Open tool →</span></button>
    <button type="button" class="tcard" id="open_meta" data-cat="sec" data-kw="metadata exif gps strip edit author title remove privacy clean photo pdf"><div class="tcard-hd"><span class="tic" style="background:#334155"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Metadata Stripper</b></div><small>Inspect, edit PDF tags, or strip hidden EXIF GPS coordinates and camera info.</small><span class="tcta">Open tool →</span></button>
@@ -1512,11 +1534,12 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="tool-split">
 <div class="tool-col">
 <div class="dz-col">
-<button type="button" class="pick big" id="pp_dz"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><b>Choose portrait photo</b><small id="pp_info">Drag &amp; drop, paste (Ctrl+V), or select a photo</small></button>
-<input id="pp_f" type="file" accept="image/*" hidden>
+<button type="button" class="pick big" id="pp_dz"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><b>Choose portrait photo(s)</b><small id="pp_info">Drag &amp; drop, paste (Ctrl+V), or select 1 or more photos</small></button>
+<input id="pp_f" type="file" accept="image/*" multiple hidden>
+<input id="pp_add_f" type="file" accept="image/*" multiple hidden>
 </div>
 <div class="dz-tips">
-<div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Auto-tiles 35×45 mm, 2×2 in US/Visa, or custom photo sizes onto 4×6, 5×7 or A4.</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Add one or multiple people, crop each separately, and set individual copy counts on 4×6, 5×7, or A4.</span></div>
 </div>
 </div>
 <div class="tool-col">
@@ -1528,20 +1551,29 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="three" id="pp_cbox" style="display:none"><div class="field"><label for="pp_w">Width</label><input id="pp_w" type="number" min="1" max="4000" step="0.1" value="35"></div><div class="field"><label for="pp_h">Height</label><input id="pp_h" type="number" min="1" max="4000" step="0.1" value="45"></div><div class="field"><label for="pp_unit">Unit</label><select id="pp_unit"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="in">inches</option><option value="px">px</option></select></div></div>
 <div id="pp_cbox_save" style="display:none;gap:8px;align-items:center;margin-bottom:10px"><input id="pp_cname" type="text" placeholder="Save preset name (e.g. Visa 40×50)" style="margin:0;flex:1"><button type="button" class="sm" id="pp_csave" style="width:auto;flex:none">Save size</button></div><div id="pp_cdel_row" style="display:none;margin-bottom:10px"><button type="button" class="g sm" id="pp_cdel" style="width:100%">Delete saved size preset</button></div>
 <div class="two">
-<div class="field"><label for="pp_cnt">Copies</label><select id="pp_cnt"><option value="4">4 photos</option><option value="6" selected>6 photos</option><option value="8">8 photos</option><option value="12">12 photos</option><option value="custom">Custom number</option></select></div>
+<div class="field"><label for="pp_cnt" id="pp_cnt_lbl">Copies</label><select id="pp_cnt"><option value="4">4 photos</option><option value="6" selected>6 photos</option><option value="8">8 photos</option><option value="12">12 photos</option><option value="custom">Custom number</option></select></div>
 <div class="field"><label for="pp_dpi">Resolution</label><select id="pp_dpi"><option value="150">150 DPI (Fast)</option><option value="300" selected>300 DPI (Standard print)</option><option value="600">600 DPI (Ultra sharp)</option></select></div>
 </div>
 <div class="two">
-<div class="field" id="pp_cnt_box" style="display:none"><label for="pp_cnt_custom">Number of photos</label><input id="pp_cnt_custom" type="number" min="1" max="100" value="10"></div>
+<div class="field" id="pp_cnt_box" style="display:none"><label for="pp_cnt_custom">Number of photos</label><input id="pp_cnt_custom" type="number" min="0" max="100" value="10"></div>
 <div class="field"><label for="pp_cols">Photos per row (0 = Auto)</label><input id="pp_cols" type="number" min="0" max="20" value="0"></div>
 </div>
 </div></details>
 </div>
 </div>
 <div id="pp_workspace" style="display:none;margin-top:12px">
+<div class="pp-people-box" id="pp_people_box">
+ <div class="pp-people-hd">
+  <div class="pp-people-meta"><b>People &amp; Copies</b><small id="pp_people_sum">1 person · 6 photos · 1 sheet</small></div>
+  <button type="button" class="g sm" id="pp_add_btn" style="width:auto;min-height:36px;padding:6px 12px">+ Add person</button>
+ </div>
+ <div class="pp-people-list" id="pp_people_list"></div>
+</div>
 <div class="two" style="align-items:start">
-<div class="field"><label>Manual crop (drag box, corners, or top rotate handle)</label><canvas id="pp_crop_cv" style="max-width:clamp(240px,24vw,380px);margin:0 auto 8px;border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><button type="button" class="g sm" id="pp_creset" style="width:100%">Reset crop &amp; tilt</button></div>
-<div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label id="pp_pvlab" style="margin:0">Sheet preview</label><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div><canvas id="pp_pv_cv" style="max-width:clamp(240px,22vw,360px);margin:0 auto 10px;border:1px solid var(--bd);border-radius:10px;background:#fff"></canvas><details class="typ" style="margin-top:8px"><summary>Position &amp; spacing sliders</summary><div id="pp_layout_sl" style="background:var(--soft);padding:12px 14px 6px;border-radius:14px;margin-top:8px">
+<div class="field"><label id="pp_crop_who">Manual crop (drag box, corners, or top rotate handle)</label><canvas id="pp_crop_cv" style="max-width:clamp(240px,24vw,380px);margin:0 auto 8px;border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><button type="button" class="g sm" id="pp_creset" style="width:100%">Reset crop &amp; tilt</button></div>
+<div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label id="pp_pvlab" style="margin:0">Sheet preview</label><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div><canvas id="pp_pv_cv" style="max-width:clamp(240px,22vw,360px);margin:0 auto 10px;border:1px solid var(--bd);border-radius:10px;background:#fff"></canvas>
+<div class="pp-pv-nav" id="pp_pv_nav" hidden><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
+<details class="typ" style="margin-top:8px"><summary>Position &amp; spacing sliders</summary><div id="pp_layout_sl" style="background:var(--soft);padding:12px 14px 6px;border-radius:14px;margin-top:8px">
 <div class="two">
 <div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Horizontal pos <b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
 <div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Vertical pos <b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
@@ -3584,7 +3616,7 @@ const VIEW_SUBS={
  ms:'Combine multiple PDFs or images into one file, or inspect pages and split them into separate PDFs.',
  comp:'Resize PDF and image pixel dimensions or adjust file size to meet exact KB/MB upload limits.',
  sign:'Draw custom signatures in any ink color and place them onto any page of a PDF or image.',
- pp:'Crop portrait photos and tile 35×45 mm or 2×2 in prints onto 4×6, 5×7, or A4 sheets.',
+ pp:'Crop photos for 1 or multiple people, set copy counts per person, and tile prints onto 4×6, 5×7, or A4 sheets.',
  qr:'Generate crisp QR codes for URLs, Wi-Fi networks, and UPI payments, or scan codes from images and PDFs.',
  red:'Permanently black out, blur, pixelate, or stamp sensitive details across every PDF page.',
  lock:'Encrypt PDFs with password protection or unlock PDFs you already own—completely offline.',
@@ -3641,10 +3673,10 @@ const TOOL_DOCS={
   fmt:'Input: PDF, JPG, PNG, WebP · Output: Signed PDF (re-editable from My Documents)'
  },
  pp:{
-  hint:'35×45 mm & 2×2 in print sheets',
-  what:'Crops and tilts a portrait photo cleanly, then tiles it onto printable 4×6, 5×7, or A4 sheets with cut guides.',
-  steps:['Choose your portrait photo and select your country or custom photo size.','Drag corners or tilt slider on the manual crop box while watching the live Sheet preview.','Generate or Print the sheet PDF directly at 150–600 DPI.'],
-  fmt:'Input: JPG, PNG, WebP · Output: 300/600 DPI Print Sheet PDF'
+  hint:'Multi-person & custom copies',
+  what:'Crops and tilts portrait photos for one or multiple people separately, lets you choose custom copies per person, and packs them onto printable 4×6, 5×7, or A4 sheets.',
+  steps:['Add one or more portrait photos (or click + Add person anytime) and pick your photo size.','Select each person in People & Copies to crop/tilt them and set how many copies to print.','Preview every sheet page, then generate or print the combined PDF at 150–600 DPI.'],
+  fmt:'Input: JPG, PNG, WebP · Output: 300/600 DPI Multi-Page Print Sheet PDF'
  },
  qr:{
   hint:'Generate or decode QR codes',
@@ -7377,10 +7409,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 })();
 
 (function(){
- // 3. Passport Photo Sheet (custom saved sizes + rotatable crop box)
- let pImg=null,pBlob=null,pPages=null,crop={x:0,y:0,w:100,h:100,ang:0},view={z:1,x:0,y:0},ptMap=new Map(),pinch=null,mode=-1,lx=0,ly=0;
+ // 3. Passport Photo Sheet (multi-person queue, per-person crop/tilt/copies, custom saved sizes)
+ let people=[],activeId=null,nextPid=1,pvPageIdx=0;
+ let pBlob=null,pPages=null,ptMap=new Map(),pinch=null,mode=-1,lx=0,ly=0;
  const cCv=$('pp_crop_cv'),cCtx=cCv.getContext('2d'),pCv=$('pp_pv_cv'),pCtx=pCv.getContext('2d');
  const PP_KEY='pp_presets';
+ const clampInt=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
+ const activePerson=()=>people.find(p=>p.id===activeId)||people[0]||null;
  const loadPresets=()=>{
   const saved=store.get(PP_KEY)||[];
   const sel=$('pp_sz'),curVal=sel.value;
@@ -7408,49 +7443,195 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  const normAng=a=>{while(a>180)a-=360;while(a<-180)a+=360;return Math.round(a*10)/10;};
  const updRotUI=()=>{
-  const a=normAng(crop.ang||0);
+  const per=activePerson();
+  const a=normAng((per&&per.crop.ang)||0);
   $('pp_rotlab').textContent=a+'°';
   if(Math.abs(a)<=45)$('pp_rot').value=a;
  };
- const resetCrop=()=>{
-  if(!pImg)return;
+ const initCropFor=per=>{
+  if(!per||!per.img)return;
   const[pw,ph]=getDims(),ar=pw/ph;
-  let w=pImg.width*0.78,h=w/ar;
-  if(h>pImg.height*0.82){h=pImg.height*0.82;w=h*ar;}
-  crop={x:(pImg.width-w)/2,y:(pImg.height-h)/2,w,h,ang:0};view={z:1,x:0,y:0};
-  updRotUI();
+  let w=per.img.width*0.78,h=w/ar;
+  if(h>per.img.height*0.82){h=per.img.height*0.82;w=h*ar;}
+  per.crop={x:(per.img.width-w)/2,y:(per.img.height-h)/2,w,h,ang:0};
+  per.view={z:1,x:0,y:0};
  };
- const clampCrop=()=>{
-  if(!pImg)return;
-  const[pw,ph]=getDims(),ar=pw/ph;
-  crop.w=Math.max(40,Math.min(pImg.width*1.4,crop.w));
-  crop.h=crop.w/ar;
-  if(crop.h>pImg.height*1.4){crop.h=pImg.height*1.4;crop.w=crop.h*ar;}
-  const cx=crop.x+crop.w/2,cy=crop.y+crop.h/2;
-  const ncx=Math.max(0,Math.min(pImg.width,cx)),ncy=Math.max(0,Math.min(pImg.height,cy));
-  crop.x=ncx-crop.w/2;crop.y=ncy-crop.h/2;
+ const clampCropFor=per=>{
+  if(!per||!per.img)return;
+  const[pw,ph]=getDims(),ar=pw/ph,c=per.crop;
+  c.w=Math.max(40,Math.min(per.img.width*1.4,c.w));
+  c.h=c.w/ar;
+  if(c.h>per.img.height*1.4){c.h=per.img.height*1.4;c.w=c.h*ar;}
+  const cx=c.x+c.w/2,cy=c.y+c.h/2;
+  const ncx=Math.max(0,Math.min(per.img.width,cx)),ncy=Math.max(0,Math.min(per.img.height,cy));
+  c.x=ncx-c.w/2;c.y=ncy-c.h/2;
  };
- const drawCropped=(ctx,dx,dy,dw,dh)=>{
-  const cx=crop.x+crop.w/2,cy=crop.y+crop.h/2,rad=(crop.ang||0)*Math.PI/180;
+ const drawCroppedPerson=(per,ctx,dx,dy,dw,dh)=>{
+  const c=per.crop,cx=c.x+c.w/2,cy=c.y+c.h/2,rad=(c.ang||0)*Math.PI/180;
   ctx.save();
   ctx.beginPath();ctx.rect(dx,dy,dw,dh);ctx.clip();
   ctx.translate(dx+dw/2,dy+dh/2);
-  ctx.scale(dw/crop.w,dh/crop.h);
+  ctx.scale(dw/c.w,dh/c.h);
   ctx.rotate(-rad);
-  ctx.drawImage(pImg,-cx,-cy);
+  ctx.drawImage(per.img,-cx,-cy);
   ctx.restore();
  };
- const getBoxPts=sc=>{
-  const cx=(crop.x+crop.w/2)*sc,cy=(crop.y+crop.h/2)*sc,hw=crop.w*sc/2,hh=crop.h*sc/2;
-  const rad=(crop.ang||0)*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
+ const getBoxPts=(per,sc)=>{
+  const c=per.crop,cx=(c.x+c.w/2)*sc,cy=(c.y+c.h/2)*sc,hw=c.w*sc/2,hh=c.h*sc/2;
+  const rad=(c.ang||0)*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
   const tr=(dx,dy)=>[cx+dx*co-dy*si,cy+dx*si+dy*co];
   return{cx,cy,pts:[tr(-hw,-hh),tr(hw,-hh),tr(hw,hh),tr(-hw,hh)],rotPt:tr(0,-hh-24),topMid:tr(0,-hh)};
  };
+ const thumbMap=new Map();
+ const drawPersonThumb=per=>{
+  const cv=thumbMap.get(per.id);
+  if(!cv)return;
+  const g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+  clampCropFor(per);
+  drawCroppedPerson(per,g,0,0,cv.width,cv.height);
+ };
+ const syncActiveControls=()=>{
+  const per=activePerson();
+  updRotUI();
+  $('pp_cnt_lbl').textContent=people.length>1?'Copies (selected person)':'Copies';
+  $('pp_crop_who').textContent=per?'Manual crop · '+per.name:'Manual crop (drag box, corners, or top rotate handle)';
+  if(per){
+   const k=String(per.copies);
+   if(['4','6','8','12'].includes(k)){
+    $('pp_cnt').value=k;$('pp_cnt_box').style.display='none';
+   }else{
+    $('pp_cnt').value='custom';$('pp_cnt_box').style.display='block';$('pp_cnt_custom').value=k;
+   }
+  }
+  const totalCopies=people.reduce((s,p)=>s+p.copies,0);
+  $('pp_go').disabled=!people.length||totalCopies===0;
+  if(people.length===1&&per)$('pp_info').textContent=per.name+' ('+per.img.width+'×'+per.img.height+')';
+  else if(people.length>1)$('pp_info').textContent=people.length+' people loaded · '+totalCopies+' total photos';
+  else $('pp_info').textContent='Drag & drop, paste (Ctrl+V), or select 1 or more photos';
+ };
+ const computeSheetPages=()=>{
+  const[pw,ph]=getDims(),[sw,sh]=$('pp_paper').value.split(',').map(Number);
+  const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value,mg=4;
+  const autoCols=Math.max(1,Math.floor((sw-2*mg+gx)/(pw+gx)));
+  const reqCols=Math.max(0,+$('pp_cols').value||0);
+  const cols=reqCols>0?Math.min(reqCols,Math.max(1,autoCols)):autoCols;
+  const maxRows=Math.max(1,Math.floor((sh-2*mg+gy)/(ph+gy)));
+  const perPage=Math.max(1,cols*maxRows);
+  const fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100;
+  const slots=[];
+  people.forEach(p=>{for(let k=0;k<p.copies;k++)slots.push(p);});
+  const pages=[];
+  if(!slots.length){
+   pages.push([]);
+  }else{
+   for(let start=0;start<slots.length;start+=perPage){
+    const slice=slots.slice(start,start+perPage),n=slice.length;
+    const useCols=Math.min(n,cols),rows=Math.ceil(n/cols);
+    const blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy;
+    const ox=mg+Math.max(0,sw-2*mg-blockW)*fx,oy=mg+Math.max(0,sh-2*mg-blockH)*fy;
+    const placed=[];
+    for(let i=0;i<n;i++){
+     const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);
+     if(x+pw<=sw+0.5&&y+ph<=sh+0.5)placed.push({per:slice[i],x,y});
+    }
+    pages.push(placed);
+   }
+  }
+  return{pw,ph,sw,sh,perPage,totalPhotos:slots.length,pages};
+ };
+ const updateSheetSummary=sheet=>{
+  const pCount=people.length,shCount=sheet.pages.length;
+  $('pp_people_sum').textContent=pCount+' '+(pCount===1?'person':'people')+' · '+sheet.totalPhotos+' total '+(sheet.totalPhotos===1?'photo':'photos')+' · '+shCount+' '+(shCount===1?'sheet':'sheets');
+  $('pp_pvlab').textContent='Sheet preview ('+sheet.totalPhotos+' photo'+(sheet.totalPhotos===1?'':'s')+(shCount>1?' · '+shCount+' sheets':'')+' · '+sheet.pw+'×'+sheet.ph+' mm)';
+  $('pp_go').disabled=!people.length||sheet.totalPhotos===0;
+  $('pp_pv_print').disabled=!people.length||sheet.totalPhotos===0;
+  $('pp_pv_nav').hidden=shCount<=1;
+  if(shCount>1){
+   $('pp_pv_pg').textContent='Sheet '+(pvPageIdx+1)+' of '+shCount;
+   $('pp_pv_prev').disabled=pvPageIdx<=0;
+   $('pp_pv_next').disabled=pvPageIdx>=shCount-1;
+  }
+ };
+ const setPersonCopies=(per,val)=>{
+  per.copies=clampInt(val,0,100);
+  pBlob=null;$('pp_out').style.display='none';
+  if(per.id===activeId)syncActiveControls();
+  else{
+   const totalCopies=people.reduce((s,p)=>s+p.copies,0);
+   if(people.length>1)$('pp_info').textContent=people.length+' people loaded · '+totalCopies+' total photos';
+  }
+  renderSheetOnly();
+ };
+ const renderPeopleList=()=>{
+  const list=$('pp_people_list');
+  list.innerHTML='';thumbMap.clear();
+  people.forEach(per=>{
+   const card=document.createElement('div');
+   card.className='pp-person'+(per.id===activeId?' on':'');
+   card.tabIndex=0;
+   card.setAttribute('role','button');
+   card.setAttribute('aria-label','Select '+per.name+' for cropping');
+   const th=document.createElement('canvas');
+   th.className='pp-p-thumb';th.width=84;th.height=108;
+   thumbMap.set(per.id,th);
+   drawPersonThumb(per);
+   const body=document.createElement('div');body.className='pp-p-body';
+   const nm=document.createElement('span');nm.className='pp-p-name';nm.textContent=per.name;
+   const step=document.createElement('div');step.className='pp-step';
+   const dec=document.createElement('button');dec.type='button';dec.className='pp-step-btn';dec.textContent='−';dec.setAttribute('aria-label','Decrease copies for '+per.name);
+   const inp=document.createElement('input');inp.type='number';inp.className='pp-step-val';inp.min='0';inp.max='100';inp.value=String(per.copies);inp.setAttribute('aria-label','Copies for '+per.name);
+   const inc=document.createElement('button');inc.type='button';inc.className='pp-step-btn';inc.textContent='+';inc.setAttribute('aria-label','Increase copies for '+per.name);
+   dec.onclick=e=>{e.stopPropagation();const nv=clampInt(per.copies-1,0,100);inp.value=String(nv);setPersonCopies(per,nv);};
+   inc.onclick=e=>{e.stopPropagation();const nv=clampInt(per.copies+1,0,100);inp.value=String(nv);setPersonCopies(per,nv);};
+   inp.onclick=e=>e.stopPropagation();
+   inp.oninput=e=>{e.stopPropagation();setPersonCopies(per,inp.value);};
+   inp.onchange=e=>{e.stopPropagation();const nv=clampInt(inp.value,0,100);inp.value=String(nv);setPersonCopies(per,nv);};
+   step.append(dec,inp,inc);
+   body.append(nm,step);
+   const rm=document.createElement('button');rm.type='button';rm.className='pp-p-rm';rm.textContent='×';rm.setAttribute('aria-label','Remove '+per.name);
+   rm.onclick=e=>{
+    e.stopPropagation();
+    const idx=people.findIndex(x=>x.id===per.id);
+    people=people.filter(x=>x.id!==per.id);
+    if(!people.length){resetPp();return;}
+    if(activeId===per.id)activeId=people[Math.min(idx,people.length-1)].id;
+    pBlob=null;$('pp_out').style.display='none';
+    renderPeopleList();syncActiveControls();renderPreview();
+   };
+   const selectPer=()=>{
+    if(activeId===per.id)return;
+    activeId=per.id;ptMap.clear();pinch=null;mode=-1;
+    renderPeopleList();syncActiveControls();renderPreview();
+   };
+   card.onclick=selectPer;
+   card.onkeydown=e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectPer();}};
+   card.append(th,body,rm);
+   list.appendChild(card);
+  });
+ };
+ const renderSheetOnly=()=>{
+  if(!people.length)return;
+  const sheet=computeSheetPages();
+  if(pvPageIdx>=sheet.pages.length)pvPageIdx=Math.max(0,sheet.pages.length-1);
+  const pvScale=2.2,pw=sheet.pw,ph=sheet.ph,sw=sheet.sw,sh=sheet.sh;
+  pCv.width=Math.round(sw*pvScale);pCv.height=Math.round(sh*pvScale);
+  pCtx.fillStyle='#fff';pCtx.fillRect(0,0,pCv.width,pCv.height);
+  const curSlots=sheet.pages[pvPageIdx]||[];
+  curSlots.forEach(slot=>{
+   clampCropFor(slot.per);
+   const x=slot.x*pvScale,y=slot.y*pvScale,w=pw*pvScale,h=ph*pvScale;
+   drawCroppedPerson(slot.per,pCtx,x,y,w,h);
+   pCtx.strokeStyle='#94a3b8';pCtx.lineWidth=1;pCtx.strokeRect(x,y,w,h);
+  });
+  updateSheetSummary(sheet);
+ };
  const renderPreview=()=>{
-  if(!pImg)return;
-  clampCrop();
-  const getCnt=()=>$('pp_cnt').value==='custom'?Math.max(1,Math.min(100,+$('pp_cnt_custom').value||1)):(+$('pp_cnt').value||6);
-  const[pw,ph]=getDims(),[sw,sh]=$('pp_paper').value.split(',').map(Number),cnt=getCnt();
+  const per=activePerson();
+  if(!per)return;
+  clampCropFor(per);
+  drawPersonThumb(per);
+  const pImg=per.img,crop=per.crop,view=per.view;
   const sc=Math.min(1,280/pImg.width);
   cCv.width=Math.round(pImg.width*sc);cCv.height=Math.round(pImg.height*sc);
   const clampView=()=>{view.z=Math.max(1,Math.min(5,view.z));view.x=Math.min(0,Math.max(cCv.width*(1-view.z),view.x));view.y=Math.min(0,Math.max(cCv.height*(1-view.z),view.y));};
@@ -7459,7 +7640,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   cCtx.clearRect(0,0,cCv.width,cCv.height);
   cCtx.translate(view.x,view.y);cCtx.scale(view.z,view.z);
   cCtx.drawImage(pImg,0,0,cCv.width,cCv.height);
-  const{pts,rotPt,topMid}=getBoxPts(sc);
+  const{pts,rotPt,topMid}=getBoxPts(per,sc);
   cCtx.save();
   cCtx.beginPath();
   cCtx.rect(0,0,cCv.width,cCv.height);
@@ -7476,36 +7657,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    cCtx.beginPath();cCtx.arc(hx,hy,7.5*iz,0,7);cCtx.fillStyle='#fff';cCtx.fill();cCtx.lineWidth=2.5*iz;cCtx.strokeStyle='#2563eb';cCtx.stroke();
   });
   cCtx.restore();
-  const computePositions=()=>{
-   const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value,mg=4;
-   const autoCols=Math.max(1,Math.floor((sw-2*mg+gx)/(pw+gx)));
-   const reqCols=Math.max(0,+$('pp_cols').value||0);
-   const cols=reqCols>0?Math.min(reqCols,Math.max(1,autoCols)):autoCols;
-   const useCols=Math.min(cnt,cols),rows=Math.ceil(cnt/cols);
-   const blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy;
-   const fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100;
-   const ox=mg+Math.max(0,sw-2*mg-blockW)*fx,oy=mg+Math.max(0,sh-2*mg-blockH)*fy;
-   const out=[];
-   for(let i=0;i<cnt;i++){
-    const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);
-    if(x+pw<=sw+0.5&&y+ph<=sh+0.5)out.push([x,y]);
-   }
-   return out;
-  };
-  const pvScale=2.2;pCv.width=Math.round(sw*pvScale);pCv.height=Math.round(sh*pvScale);
-  pCtx.fillStyle='#fff';pCtx.fillRect(0,0,pCv.width,pCv.height);
-  const posList=computePositions();
-  posList.forEach(([xmm,ymm])=>{
-   const x=xmm*pvScale,y=ymm*pvScale,w=pw*pvScale,h=ph*pvScale;
-   drawCropped(pCtx,x,y,w,h);
-   pCtx.strokeStyle='#94a3b8';pCtx.lineWidth=1;pCtx.strokeRect(x,y,w,h);
-  });
-  $('pp_pvlab').textContent='Sheet preview ('+posList.length+' photos · '+pw+'×'+ph+' mm)';
+  renderSheetOnly();
  };
  const cvPt=e=>{const r=cCv.getBoundingClientRect();return[(e.clientX-r.left)*(cCv.width/r.width),(e.clientY-r.top)*(cCv.height/r.height)];};
- const imgPt=e=>{const[cx,cy]=cvPt(e),sc=cCv.width/pImg.width;return[(cx-view.x)/(sc*view.z),(cy-view.y)/(sc*view.z)];};
+ const imgPt=(per,e)=>{const[cx,cy]=cvPt(e),sc=cCv.width/per.img.width;return[(cx-per.view.x)/(sc*per.view.z),(cy-per.view.y)/(sc*per.view.z)];};
  const pinchInfo=()=>{const[a,b]=[...ptMap.values()];return{d:Math.hypot(b[0]-a[0],b[1]-a[1])||1,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};};
- const zoomAt=(nz,mx,my)=>{
+ const zoomAt=(per,nz,mx,my)=>{
+  const view=per.view;
   nz=Math.max(1,Math.min(5,nz));
   const f=nz/view.z;
   view.x=mx-(mx-view.x)*f;view.y=my-(my-view.y)*f;view.z=nz;
@@ -7513,11 +7671,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   view.y=Math.min(0,Math.max(cCv.height*(1-view.z),view.y));
  };
  cCv.onpointerdown=e=>{
-  if(!pImg)return;
+  const per=activePerson();if(!per)return;
   ptMap.set(e.pointerId,cvPt(e));cCv.setPointerCapture(e.pointerId);
   if(ptMap.size>=2){mode=-1;pinch=pinchInfo();return;}
-  const[px,py]=imgPt(e),sc=cCv.width/pImg.width,tol=22/(sc*view.z);
-  const{pts,rotPt}=getBoxPts(sc);
+  const[px,py]=imgPt(per,e),sc=cCv.width/per.img.width,tol=22/(sc*per.view.z);
+  const{pts,rotPt}=getBoxPts(per,sc),crop=per.crop;
   mode=-1;
   if(Math.hypot(px-rotPt[0]/sc,py-rotPt[1]/sc)<tol)mode=5;
   if(mode<0)pts.forEach(([hx,hy],i)=>{if(Math.hypot(px-hx/sc,py-hy/sc)<tol)mode=i;});
@@ -7525,26 +7683,26 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    const cx=crop.x+crop.w/2,cy=crop.y+crop.h/2,rad=-(crop.ang||0)*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
    const dx=px-cx,dy=py-cy,ux=dx*co-dy*si,uy=dx*si+dy*co;
    if(Math.abs(ux)<=crop.w/2&&Math.abs(uy)<=crop.h/2)mode=4;
-   else if(view.z>1.02)mode=6;
+   else if(per.view.z>1.02)mode=6;
   }
   if(mode===6){const[cx,cy]=cvPt(e);lx=cx;ly=cy;}
   else if(mode>=0){lx=px;ly=py;}
  };
  cCv.onpointermove=e=>{
-  if(!pImg||!ptMap.has(e.pointerId))return;
+  const per=activePerson();if(!per||!ptMap.has(e.pointerId))return;
   ptMap.set(e.pointerId,cvPt(e));
   if(ptMap.size>=2){
    const cur=pinchInfo();
    if(pinch){
     const dx=cur.mx-pinch.mx,dy=cur.my-pinch.my;
-    view.x+=dx;view.y+=dy;
-    zoomAt(view.z*(cur.d/pinch.d),cur.mx,cur.my);
+    per.view.x+=dx;per.view.y+=dy;
+    zoomAt(per,per.view.z*(cur.d/pinch.d),cur.mx,cur.my);
    }
    pinch=cur;renderPreview();return;
   }
   if(mode<0)return;
-  if(mode===6){const[cx,cy]=cvPt(e);view.x+=cx-lx;view.y+=cy-ly;lx=cx;ly=cy;renderPreview();return;}
-  const[px,py]=imgPt(e),[pw,ph]=getDims(),ar=pw/ph;
+  if(mode===6){const[cx,cy]=cvPt(e);per.view.x+=cx-lx;per.view.y+=cy-ly;lx=cx;ly=cy;renderPreview();return;}
+  const[px,py]=imgPt(per,e),[pw,ph]=getDims(),ar=pw/ph,crop=per.crop;
   if(mode===5){
    const cx=crop.x+crop.w/2,cy=crop.y+crop.h/2;
    crop.ang=normAng(Math.atan2(py-cy,px-cx)*180/Math.PI+90);
@@ -7553,7 +7711,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    crop.x+=px-lx;crop.y+=py-ly;
   }else{
    const rad=-(crop.ang||0)*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
-   const vx=px-lx,vy=py-ly,dx=vx*co-vy*si,dy=vx*si+vy*co;
+   const vx=px-lx,vy=py-ly,dx=vx*co-vy*si;
    const cx=crop.x+crop.w/2,cy=crop.y+crop.h/2;
    let nw=crop.w;
    if(mode===0||mode===3)nw=Math.max(40,crop.w-dx*2);
@@ -7564,11 +7722,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   lx=px;ly=py;renderPreview();
  };
  cCv.onpointerup=cCv.onpointercancel=e=>{ptMap.delete(e.pointerId);if(ptMap.size<2)pinch=null;if(ptMap.size===0)mode=-1;};
- cCv.addEventListener('wheel',e=>{if(!pImg)return;e.preventDefault();const[mx,my]=cvPt(e);zoomAt(view.z*(e.deltaY<0?1.12:0.89),mx,my);renderPreview();},{passive:false});
- $('pp_rot').oninput=()=>{crop.ang=+$('pp_rot').value||0;updRotUI();renderPreview();};
- $('pp_rot90').onclick=()=>{crop.ang=normAng((crop.ang||0)+90);updRotUI();renderPreview();};
- $('pp_creset').onclick=()=>{resetCrop();renderPreview();};
- $('pp_sz').onchange=()=>{updPresetUI();resetCrop();renderPreview();};
+ cCv.addEventListener('wheel',e=>{const per=activePerson();if(!per)return;e.preventDefault();const[mx,my]=cvPt(e);zoomAt(per,per.view.z*(e.deltaY<0?1.12:0.89),mx,my);renderPreview();},{passive:false});
+ $('pp_rot').oninput=()=>{const per=activePerson();if(!per)return;per.crop.ang=+$('pp_rot').value||0;updRotUI();renderPreview();};
+ $('pp_rot90').onclick=()=>{const per=activePerson();if(!per)return;per.crop.ang=normAng((per.crop.ang||0)+90);updRotUI();renderPreview();};
+ $('pp_creset').onclick=()=>{const per=activePerson();if(!per)return;initCropFor(per);updRotUI();renderPreview();};
+ $('pp_sz').onchange=()=>{updPresetUI();people.forEach(initCropFor);renderPeopleList();renderPreview();};
  $('pp_csave').onclick=()=>{
   const[w,h]=getDims(),nm=($('pp_cname').value||'').trim()||('Custom '+w+'×'+h);
   const saved=store.get(PP_KEY)||[];
@@ -7577,7 +7735,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('pp_cname').value='';
   loadPresets();
   $('pp_sz').value=w+','+h;
-  updPresetUI();resetCrop();renderPreview();
+  updPresetUI();people.forEach(initCropFor);renderPeopleList();renderPreview();
   $('pp_st').textContent='Saved custom size "'+nm+'" ('+w+' × '+h+' mm).';
  };
  $('pp_cdel').onclick=()=>{
@@ -7585,81 +7743,142 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(!pid)return;
   const saved=(store.get(PP_KEY)||[]).filter(x=>x.id!==pid);
   store.set(PP_KEY,saved);
-  sel.selectedIndex=0;loadPresets();resetCrop();renderPreview();
+  sel.selectedIndex=0;loadPresets();people.forEach(initCropFor);renderPeopleList();renderPreview();
   $('pp_st').textContent='Deleted saved size preset.';
  };
  loadPresets();
  let prevPU='mm';
- $('pp_unit').onchange=()=>{const nu=$('pp_unit').value,dpi=+$('pp_dpi').value||300,m=u=>u==='cm'?10:u==='in'?25.4:u==='px'?25.4/dpi:1,r=m(prevPU)/m(nu);$('pp_w').value=Math.round((+$('pp_w').value||35)*r*100)/100;$('pp_h').value=Math.round((+$('pp_h').value||45)*r*100)/100;prevPU=nu;resetCrop();renderPreview();};
- $('pp_cnt').addEventListener('change',()=>{$('pp_cnt_box').style.display=$('pp_cnt').value==='custom'?'block':'none';renderPreview();});
+ $('pp_unit').onchange=()=>{const nu=$('pp_unit').value,dpi=+$('pp_dpi').value||300,m=u=>u==='cm'?10:u==='in'?25.4:u==='px'?25.4/dpi:1,r=m(prevPU)/m(nu);$('pp_w').value=Math.round((+$('pp_w').value||35)*r*100)/100;$('pp_h').value=Math.round((+$('pp_h').value||45)*r*100)/100;prevPU=nu;people.forEach(initCropFor);renderPeopleList();renderPreview();};
+ const applySelCopies=cnt=>{
+  const per=activePerson();if(!per)return;
+  per.copies=clampInt(cnt,0,100);
+  renderPeopleList();syncActiveControls();renderSheetOnly();
+ };
+ $('pp_cnt').addEventListener('change',()=>{
+  const isCust=$('pp_cnt').value==='custom';
+  $('pp_cnt_box').style.display=isCust?'block':'none';
+  const cnt=isCust?clampInt($('pp_cnt_custom').value||0,0,100):(+$('pp_cnt').value||6);
+  applySelCopies(cnt);
+ });
+ $('pp_cnt_custom').addEventListener('input',()=>{if($('pp_cnt').value==='custom')applySelCopies($('pp_cnt_custom').value);});
+ $('pp_cnt_custom').addEventListener('change',()=>{if($('pp_cnt').value==='custom')applySelCopies($('pp_cnt_custom').value);});
+ $('pp_pv_prev').onclick=()=>{if(pvPageIdx>0){pvPageIdx--;renderSheetOnly();}};
+ $('pp_pv_next').onclick=()=>{pvPageIdx++;renderSheetOnly();};
  const updPP=()=>{const x=+$('pp_posx').value,y=+$('pp_posy').value;$('pp_vpx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'%';$('pp_vpy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'%';$('pp_vgx').textContent=$('pp_gapx').value+' mm';$('pp_vgy').textContent=$('pp_gapy').value+' mm';};
  $('pp_lreset').onclick=()=>{$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;updPP();renderPreview();};
- ['pp_w','pp_h','pp_paper','pp_dpi','pp_cnt_custom','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy'].forEach(id=>{const fn=()=>{updPP();renderPreview();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
- const handlePpFile=async f=>{
-  if(!f)return;
-  collapseDz('pp_dz',f.name,f);
-  pBlob=null;$('pp_out').style.display='none';
+ ['pp_w','pp_h','pp_paper','pp_dpi','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy'].forEach(id=>{const fn=()=>{updPP();renderPeopleList();renderPreview();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
+ const handlePpFiles=async(fileList,append)=>{
+  const imgs=[...(fileList||[])].filter(Boolean).filter(f=>isImgFile(f));
+  if(!imgs.length)return;
+  pBlob=null;$('pp_out').style.display='none';$('pp_st').textContent='';
   try{
-   pImg=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f);});
-   resetCrop();
-   $('pp_info').textContent=f.name+' ('+pImg.width+'×'+pImg.height+')';
-   $('pp_workspace').style.display='block';$('pp_go').disabled=false;$('pp_st').textContent='';
-   renderPreview();
-  }catch(err){$('pp_st').textContent='Could not load photo.';}
+   const loaded=[];
+   for(const f of imgs){
+    const u=URL.createObjectURL(f);
+    try{
+     const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
+     loaded.push({f,img});
+    }finally{URL.revokeObjectURL(u);}
+   }
+   if(!loaded.length)return;
+   if(!append){people=[];nextPid=1;pvPageIdx=0;}
+   const isFirstSingle=!append&&people.length===0&&loaded.length===1;
+   const initCopies=isFirstSingle?($('pp_cnt').value==='custom'?clampInt($('pp_cnt_custom').value||6,0,100):(+$('pp_cnt').value||6)):4;
+   let firstAddedId=null;
+   loaded.forEach(({f,img})=>{
+    const clean=(f.name||'').replace(/\.[^.]+$/,'').trim()||('Person '+nextPid);
+    const per={id:'p'+nextPid++,name:clean,img,crop:{x:0,y:0,w:100,h:100,ang:0},view:{z:1,x:0,y:0},copies:initCopies};
+    initCropFor(per);
+    people.push(per);
+    if(!firstAddedId)firstAddedId=per.id;
+   });
+   if(firstAddedId)activeId=firstAddedId;
+   collapseDz('pp_dz',people.length===1?people[0].name:(people.length+' people loaded'),imgs[0]);
+   $('pp_workspace').style.display='block';
+   renderPeopleList();syncActiveControls();renderPreview();
+  }catch(err){$('pp_st').textContent='Could not load one or more photos.';}
  };
- window._toolOpeners.pp=handlePpFile;
+ window._toolOpeners.pp=f=>handlePpFiles([f],false);
  $('pp_dz').onclick=()=>$('pp_f').click();
- $('pp_f').onchange=e=>{const f=e.target.files[0];e.target.value='';handlePpFile(f);};
- wireDropZone($('v-pp'),fs=>handlePpFile(fs[0]),isImgFile,'pp_dz',()=>{$('pp_st').textContent='Drop an image file for the portrait photo.';});
+ $('pp_f').onchange=e=>{const fs=[...e.target.files];e.target.value='';handlePpFiles(fs,false);};
+ $('pp_add_btn').onclick=()=>$('pp_add_f').click();
+ $('pp_add_f').onchange=e=>{const fs=[...e.target.files];e.target.value='';handlePpFiles(fs,true);};
+ wireDropZone($('v-pp'),fs=>handlePpFiles(fs,people.length>0),isImgFile,'pp_dz',()=>{$('pp_st').textContent='Drop image file(s) for the portrait photo(s).';});
+ const buildMultiPersonPages=async()=>{
+  const sheet=computeSheetPages();
+  if(!people.length||sheet.totalPhotos===0)return null;
+  const dpi=+$('pp_dpi').value||300,pw=sheet.pw,ph=sheet.ph,sw=sheet.sw,sh=sheet.sh;
+  const px=v=>Math.round(v/25.4*dpi),cw=px(pw),ch=px(ph);
+  const bytesById=new Map();
+  for(const per of people){
+   if(per.copies<=0)continue;
+   clampCropFor(per);
+   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+   const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);
+   drawCroppedPerson(per,cx,0,0,cw,ch);
+   const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.94))).arrayBuffer());
+   bytesById.set(per.id,bytes);
+  }
+  const builtPages=sheet.pages.map(pg=>({
+   w:sw,h:sh,
+   items:pg.map(slot=>({w:pw,h:ph,pw:cw,ph:ch,x:slot.x,y:slot.y,line:true,bytes:bytesById.get(slot.per.id)}))
+  }));
+  return{pages:builtPages,totalPhotos:sheet.totalPhotos,dpi};
+ };
  $('pp_go').onclick=async()=>{
-  if(!pImg)return;
+  if(!people.length)return;
   $('pp_go').disabled=true;$('pp_st').textContent='Building print sheet…';
   try{
-   const[pw,ph]=getDims(),[sw,sh]=$('pp_paper').value.split(',').map(Number),cnt=$('pp_cnt').value==='custom'?Math.max(1,Math.min(100,+$('pp_cnt_custom').value||1)):(+$('pp_cnt').value||6),dpi=+$('pp_dpi').value||300;
-   const px=v=>Math.round(v/25.4*dpi),cw=px(pw),ch=px(ph),cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
-   const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);
-   drawCropped(cx,0,0,cw,ch);
-   const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.94))).arrayBuffer());
-   const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value,mg=4,autoCols=Math.max(1,Math.floor((sw-2*mg+gx)/(pw+gx))),reqCols=Math.max(0,+$('pp_cols').value||0),cols=reqCols>0?Math.min(reqCols,Math.max(1,autoCols)):autoCols,useCols=Math.min(cnt,cols),rows=Math.ceil(cnt/cols),blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy,fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100,ox=mg+Math.max(0,sw-2*mg-blockW)*fx,oy=mg+Math.max(0,sh-2*mg-blockH)*fy,items=[];
-   for(let i=0;i<cnt;i++){const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);if(x+pw<=sw+0.5&&y+ph<=sh+0.5)items.push({w:pw,h:ph,pw:cw,ph:ch,x,y,line:true,bytes});}
-   pPages=[{w:sw,h:sh,items}];pBlob=pdfBuild(pPages);
-   $('pp_dl').href=URL.createObjectURL(pBlob);$('pp_out').style.display='block';$('pp_st').textContent='Print sheet ready ('+items.length+' photos at '+dpi+' DPI).';
+   const res=await buildMultiPersonPages();
+   if(!res){$('pp_st').textContent='Set at least 1 copy to generate the sheet.';$('pp_go').disabled=false;return;}
+   pPages=res.pages;pBlob=pdfBuild(pPages);
+   $('pp_dl').href=URL.createObjectURL(pBlob);$('pp_out').style.display='block';
+   $('pp_st').textContent='Print sheet ready ('+res.totalPhotos+' photos across '+pPages.length+' sheet'+(pPages.length===1?'':'s')+' at '+res.dpi+' DPI).';
    const ppRecPages=pPages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}));
    showToolResult({
     toolId:'pp',toolName:'Passport Photo Sheet',blob:pBlob,filename:'passport-photos.pdf',ext:'pdf',
     headline:'Your passport photo sheet is ready',
-    summary:items.length+' photos · '+dpi+' DPI',
+    summary:res.totalPhotos+' photos · '+people.length+' '+(people.length===1?'person':'people')+' · '+res.dpi+' DPI',
     pages:ppRecPages,
     onSave:async title=>{
-     const rec={id:Date.now(),ts:Date.now(),n:1,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',title,pdf:pBlob,text:null,pages:ppRecPages};
+     const rec={id:Date.now(),ts:Date.now(),n:pPages.length,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',title,pdf:pBlob,text:null,pages:ppRecPages};
      await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();return rec;
     }
    });
   }catch(err){$('pp_st').textContent='Failed: '+(err.message||err);}
   $('pp_go').disabled=false;
  };
- const buildAndPrint=async(btn)=>{
-  if(!pImg)return;
+ const buildAndPrint=async btn=>{
+  if(!people.length)return;
   const orig=btn.innerHTML;btn.disabled=true;btn.textContent='Preparing…';
   try{
-   const[pw,ph]=getDims(),[sw,sh]=$('pp_paper').value.split(',').map(Number),cnt=$('pp_cnt').value==='custom'?Math.max(1,Math.min(100,+$('pp_cnt_custom').value||1)):(+$('pp_cnt').value||6),dpi=+$('pp_dpi').value||300;
-   const px=v=>Math.round(v/25.4*dpi),cw=px(pw),ch=px(ph),cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
-   const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);drawCropped(cx,0,0,cw,ch);
-   const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.94))).arrayBuffer());
-   const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value,mg=4,autoCols=Math.max(1,Math.floor((sw-2*mg+gx)/(pw+gx))),reqCols=Math.max(0,+$('pp_cols').value||0),cols=reqCols>0?Math.min(reqCols,Math.max(1,autoCols)):autoCols,useCols=Math.min(cnt,cols),rows=Math.ceil(cnt/cols),blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy,fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100,ox=mg+Math.max(0,sw-2*mg-blockW)*fx,oy=mg+Math.max(0,sh-2*mg-blockH)*fy,items=[];
-   for(let i=0;i<cnt;i++){const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);if(x+pw<=sw+0.5&&y+ph<=sh+0.5)items.push({w:pw,h:ph,pw:cw,ph:ch,x,y,line:true,bytes});}
-   pPages=[{w:sw,h:sh,items}];pBlob=pdfBuild(pPages);
-   const rec={id:Date.now(),ts:Date.now(),n:1,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',pdf:pBlob,pages:pPages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
+   const res=await buildMultiPersonPages();
+   if(!res){$('pp_st').textContent='Set at least 1 copy to print.';btn.disabled=false;btn.innerHTML=orig;return;}
+   pPages=res.pages;pBlob=pdfBuild(pPages);
+   const rec={id:Date.now(),ts:Date.now(),n:pPages.length,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',pdf:pBlob,pages:pPages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
    openDoc(rec);await new Promise(r=>setTimeout(r,120));window.print();
   }catch(err){$('pp_st').textContent='Print failed: '+(err.message||err);}
   btn.disabled=false;btn.innerHTML=orig;
  };
  $('pp_pv_print').onclick=()=>buildAndPrint($('pp_pv_print'));
  $('pp_print').onclick=()=>buildAndPrint($('pp_print'));
- const resetPp=()=>{pImg=null;pBlob=null;pPages=null;ptMap.clear();pinch=null;mode=-1;crop={x:0,y:0,w:100,h:100,ang:0};view={z:1,x:0,y:0};if($('pp_f'))$('pp_f').value='';$('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;$('pp_cnt').value='6';$('pp_cnt_box').style.display='none';$('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;updPP();$('pp_rot').value=0;$('pp_rotlab').textContent='0°';$('pp_info').textContent='Drag & drop, paste (Ctrl+V), or select a photo';$('pp_workspace').style.display='none';$('pp_out').style.display='none';$('pp_go').disabled=true;$('pp_st').textContent='';expandDz('pp_dz');};
+ const resetPp=()=>{
+  people=[];activeId=null;nextPid=1;pvPageIdx=0;pBlob=null;pPages=null;ptMap.clear();pinch=null;mode=-1;thumbMap.clear();
+  if($('pp_f'))$('pp_f').value='';if($('pp_add_f'))$('pp_add_f').value='';
+  if($('pp_people_list'))$('pp_people_list').innerHTML='';
+  $('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;
+  $('pp_cnt').value='6';$('pp_cnt_box').style.display='none';$('pp_cnt_custom').value='10';
+  $('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;updPP();
+  $('pp_rot').value=0;$('pp_rotlab').textContent='0°';
+  $('pp_cnt_lbl').textContent='Copies';$('pp_crop_who').textContent='Manual crop (drag box, corners, or top rotate handle)';
+  $('pp_pv_nav').hidden=true;
+  $('pp_info').textContent='Drag & drop, paste (Ctrl+V), or select 1 or more photos';
+  $('pp_workspace').style.display='none';$('pp_out').style.display='none';$('pp_go').disabled=true;$('pp_st').textContent='';
+  expandDz('pp_dz');
+ };
  window._toolResets.pp=resetPp;
  $('pp_new').onclick=()=>{resetPp();window.scrollTo({top:0,behavior:'smooth'});};
- $('pp_save').onclick=async()=>{if(!pBlob)return;const rec={id:Date.now(),ts:Date.now(),n:1,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',pdf:pBlob,text:null,pages:[]};try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();$('pp_st').textContent='Saved to My documents.';}catch(e){}};
+ $('pp_save').onclick=async()=>{if(!pBlob||!pPages)return;const rec={id:Date.now(),ts:Date.now(),n:pPages.length,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',pdf:pBlob,text:null,pages:[]};try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();$('pp_st').textContent='Saved to My documents.';}catch(e){}};
 })();
 
 (function(){
