@@ -402,17 +402,16 @@ canvas{width:100%;display:block;border-radius:10px;touch-action:none;background:
 #go:hover{background:var(--acc-h)}
 #st{font-size:13px;color:var(--mut);padding:0 4px;min-height:0}#st:not(:empty){margin-bottom:8px}
 #out:not(:empty){margin-bottom:8px}#out .pick{margin-top:6px}
-#pvbox{background-color:var(--soft);background-image:radial-gradient(color-mix(in srgb,var(--mut) 20%,transparent) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--bd);padding:14px 12px 6px;border-radius:14px}
-#pvinfo{display:block;font-size:13px;color:var(--mut);margin-bottom:10px;font-weight:600}
-#pvsl{background:var(--soft);border:1px solid var(--bd);padding:12px 14px 6px;border-radius:12px;margin-bottom:12px}
-#pvsl label{display:flex;justify-content:space-between;margin:0 0 2px}#pvsl label b{color:var(--fg)}
+#pvbox{background-color:var(--soft);background-image:radial-gradient(color-mix(in srgb,var(--mut) 20%,transparent) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--bd);padding:12px 10px 4px;border-radius:14px}
+#pvbox canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(210px,42dvh,380px)!important}
+#pvinfo{display:block;font-size:13px;color:var(--mut);margin-bottom:8px;font-weight:600}
+#pvsl{margin:0 0 10px}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:26px;margin:2px 0 8px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--bd) 85%,var(--soft));border:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
 input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#ffffff;border:2.5px solid var(--acc);box-shadow:0 2px 6px rgba(15,23,42,.28);margin-top:-7px;transition:transform .12s ease,box-shadow .12s ease}
 input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent),0 2px 6px rgba(15,23,42,.28)}
 input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--bd) 85%,var(--soft));border:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ffffff;border:2.5px solid var(--acc);box-shadow:0 2px 6px rgba(15,23,42,.28);transition:transform .12s ease,box-shadow .12s ease}
-#posr{margin:2px 0 10px}
 
 .hi{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}.hi:first-child{border-top:0;padding-top:0}
 .hi img{width:44px;height:56px;object-fit:cover;border-radius:7px;border:1px solid var(--bd);background:#fff;flex:none}
@@ -1115,17 +1114,31 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 #pp_pv_cv{width:auto;max-width:100%;max-height:clamp(190px,35dvh,275px);height:auto;margin:0;border:1px solid var(--bd);border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.08);touch-action:none;cursor:grab}
 #pp_pv_cv:active{cursor:grabbing}
 .pp-pv-tip{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.3}
-#pp_layout_sl{background:var(--card);border:1px solid var(--bd);padding:10px 12px;border-radius:12px;min-width:0}
-.pp-sl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.pp-sl-hd b{font-size:12.5px;font-weight:700;color:var(--fg)}
-.pp-sl-hd button{width:auto!important;min-height:28px!important;padding:3px 9px!important;font-size:11.5px!important;border-radius:7px!important}
-.pp-sl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
-.pp-sl-item{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pp-sl-item label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11.5px;margin:0}
+#pp_layout_sl{background:var(--card);border:1px solid var(--bd);padding:9px 10px;border-radius:12px;min-width:0}
+.pp-sl-tabs{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--soft);border:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+.pp-sl-tabs::-webkit-scrollbar{display:none}
+.pp-sl-tabs button{flex:1 0 auto;width:auto!important;min-width:0;min-height:32px!important;padding:5px 9px!important;border-radius:7px!important;background:transparent!important;color:var(--mut)!important;font-size:12px!important;font-weight:600!important;white-space:nowrap}
+.pp-sl-tabs button:hover{color:var(--fg)!important}
+.pp-sl-tabs button.on{background:var(--card)!important;color:var(--fg)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.pp-sl-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pp-sl-item[hidden]{display:none!important}
+.pp-sl-item label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin:0}
 .pp-sl-item label b{color:var(--acc-txt);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pp-sl-item input[type=range]{margin:0;width:100%}
 .pp-align-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
 .pp-align-row button{flex:1 1 0;min-width:0;min-height:30px!important;padding:4px 6px!important;font-size:11.5px!important;border-radius:7px!important;white-space:nowrap}
+.sl-box{background:var(--soft);border:1px solid var(--bd);padding:8px 10px;border-radius:12px;min-width:0}
+.sl-tabs{display:flex;gap:3px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+.sl-tabs::-webkit-scrollbar{display:none}
+.sl-tabs button{flex:1 0 auto;width:auto!important;min-width:0;min-height:32px!important;padding:5px 9px!important;border-radius:7px!important;background:transparent!important;color:var(--mut)!important;font-size:12px!important;font-weight:600!important;white-space:nowrap}
+.sl-tabs button:hover{color:var(--fg)!important}
+.sl-tabs button.on{background:var(--card)!important;color:var(--fg)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.sl-tabs button[hidden]{display:none!important}
+.sl-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sl-item[hidden]{display:none!important}
+.sl-item label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin:0}
+.sl-item label b{color:var(--acc-txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl-item input[type=range]{margin:0;width:100%}
 @media (min-width:560px) and (max-width:919.98px),(min-width:1080px){
  #pp_pv_cv{max-height:clamp(220px,38dvh,320px)}
 }
@@ -1378,9 +1391,20 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 <div class="mcol">
 <section class="card" id="pvcard" style="display:none"><div class="hd"><span class="step">3</span><h2>Preview</h2><button type="button" class="sm" id="pv_print" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div>
-<details class="typ" style="margin:0 0 12px"><summary>Position sliders</summary><div id="pvsl" style="margin-top:8px;margin-bottom:0"><label>Vertical position <b id="vy">Top</b></label><input type="range" id="posy" min="0" max="100" value="0">
-<label>Horizontal position <b id="vx">Centre</b></label><input type="range" id="posx" min="0" max="100" value="50">
-<button class="g sm" id="posr">Reset position</button></div></details>
+<div id="pvsl" class="sl-box">
+<div class="sl-tabs" role="tablist" aria-label="Position sliders">
+<button type="button" role="tab" class="on" data-sltab="x" aria-selected="true">Horizontal</button>
+<button type="button" role="tab" data-sltab="y" aria-selected="false">Vertical</button>
+</div>
+<div class="sl-item" data-slpan="x"><label for="posx"><span>Horizontal position</span><b id="vx">Centre</b></label><input type="range" id="posx" min="0" max="100" value="50"></div>
+<div class="sl-item" data-slpan="y" hidden><label for="posy"><span>Vertical position</span><b id="vy">Top</b></label><input type="range" id="posy" min="0" max="100" value="0"></div>
+<div class="pp-align-row">
+<button type="button" class="g sm" id="pf_al_tl">Top-left</button>
+<button type="button" class="g sm" id="pf_al_tc">Top-centre</button>
+<button type="button" class="g sm" id="pf_al_mid">Centre</button>
+<button type="button" class="g sm" id="posr">Reset</button>
+</div>
+</div>
 <div id="pvinfo"></div><div id="pvbox"></div></section>
 
 </div>
@@ -1608,17 +1632,21 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="pp-pv-nav" id="pp_pv_nav" hidden style="margin:2px 0 0"><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
 </div>
 <div id="pp_layout_sl">
-<div class="pp-sl-hd"><b>Position &amp; spacing</b><button type="button" class="g sm" id="pp_lreset">Reset</button></div>
-<div class="pp-sl-grid">
-<div class="pp-sl-item"><label for="pp_posx"><span>Horizontal</span><b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
-<div class="pp-sl-item"><label for="pp_posy"><span>Vertical</span><b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
-<div class="pp-sl-item"><label for="pp_gapx"><span>Col gap</span><b id="pp_vgx">4 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="4"></div>
-<div class="pp-sl-item"><label for="pp_gapy"><span>Row gap</span><b id="pp_vgy">4 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="4"></div>
+<div class="pp-sl-tabs" id="pp_sl_tabs" role="tablist" aria-label="Sheet layout sliders">
+<button type="button" role="tab" class="on" data-ppsl="x" aria-selected="true">Horizontal</button>
+<button type="button" role="tab" data-ppsl="y" aria-selected="false">Vertical</button>
+<button type="button" role="tab" data-ppsl="gx" aria-selected="false">Col gap</button>
+<button type="button" role="tab" data-ppsl="gy" aria-selected="false">Row gap</button>
 </div>
+<div class="pp-sl-item" data-pppanel="x"><label for="pp_posx"><span>Horizontal position</span><b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
+<div class="pp-sl-item" data-pppanel="y" hidden><label for="pp_posy"><span>Vertical position</span><b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
+<div class="pp-sl-item" data-pppanel="gx" hidden><label for="pp_gapx"><span>Column gap</span><b id="pp_vgx">4 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="4"></div>
+<div class="pp-sl-item" data-pppanel="gy" hidden><label for="pp_gapy"><span>Row gap</span><b id="pp_vgy">4 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="4"></div>
 <div class="pp-align-row">
 <button type="button" class="g sm" id="pp_al_tl">Top-left</button>
 <button type="button" class="g sm" id="pp_al_tc">Top-centre</button>
 <button type="button" class="g sm" id="pp_al_mid">Centre</button>
+<button type="button" class="g sm" id="pp_lreset">Reset</button>
 </div>
 </div>
 </div>
@@ -2062,12 +2090,19 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    </div>
   </div>
   <div class="studio-panel" id="cg_pan_border" hidden>
-   <div class="three" style="gap:10px">
-    <div class="ed-sl" style="margin:0"><label for="cg_gap">Gap <b id="cg_gap_val">16px</b></label><input id="cg_gap" type="range" min="0" max="48" value="16"></div>
-    <div class="ed-sl" style="margin:0"><label for="cg_pad">Border <b id="cg_pad_val">20px</b></label><input id="cg_pad" type="range" min="0" max="64" value="20"></div>
-    <div class="ed-sl" style="margin:0"><label for="cg_rad">Corners <b id="cg_rad_val">12px</b></label><input id="cg_rad" type="range" min="0" max="40" value="12"></div>
+   <div class="sl-box" id="cg_sl_box" style="margin-bottom:8px">
+    <div class="sl-tabs" role="tablist" aria-label="Border and spacing sliders">
+     <button type="button" role="tab" class="on" data-sltab="gap" aria-selected="true">Gap</button>
+     <button type="button" role="tab" data-sltab="pad" aria-selected="false">Border</button>
+     <button type="button" role="tab" data-sltab="rad" aria-selected="false">Corners</button>
+     <button type="button" role="tab" id="cg_q_row" data-sltab="q" aria-selected="false" hidden>Quality</button>
+    </div>
+    <div class="sl-item" data-slpan="gap"><label for="cg_gap"><span>Gap</span><b id="cg_gap_val">16px</b></label><input id="cg_gap" type="range" min="0" max="48" value="16"></div>
+    <div class="sl-item" data-slpan="pad" hidden><label for="cg_pad"><span>Border</span><b id="cg_pad_val">20px</b></label><input id="cg_pad" type="range" min="0" max="64" value="20"></div>
+    <div class="sl-item" data-slpan="rad" hidden><label for="cg_rad"><span>Corners</span><b id="cg_rad_val">12px</b></label><input id="cg_rad" type="range" min="0" max="40" value="12"></div>
+    <div class="sl-item" data-slpan="q" hidden><label for="cg_q"><span>JPG Quality</span><b id="cg_q_val">92%</b></label><input id="cg_q" type="range" min="55" max="100" step="2" value="92"></div>
    </div>
-   <div class="two" style="margin-top:8px;align-items:center">
+   <div class="two" style="align-items:center">
     <div class="ed-sw-row" id="cg_bg_sw">
      <button type="button" class="ed-sw on" data-c="#ffffff" style="background:#ffffff" title="White"></button>
      <button type="button" class="ed-sw" data-c="#f8fafc" style="background:#f8fafc" title="Soft Gray"></button>
@@ -2079,7 +2114,6 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     </div>
     <input id="cg_cap" type="text" maxlength="60" placeholder="Optional caption text…" style="margin:0;padding:7px 10px;font-size:13px">
    </div>
-   <div id="cg_q_row" hidden style="margin-top:8px"><div class="ed-sl" style="margin:0"><label for="cg_q">JPG Quality <b id="cg_q_val">92%</b></label><input id="cg_q" type="range" min="55" max="100" step="2" value="92"></div></div>
   </div>
   <div class="studio-panel" id="cg_pan_photos" hidden>
    <div class="col-thumbs" id="cg_thumbs" style="margin-bottom:0"></div>
@@ -2277,9 +2311,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <button type="button" data-m="paper">Signature / Paper</button>
     <button type="button" data-m="color">Color Key</button>
    </div>
-   <div class="two" style="gap:10px;margin-bottom:8px">
-    <div class="ed-sl" style="margin:0"><label for="bg_tol">Tolerance <b id="bg_tol_v">34</b></label><input id="bg_tol" type="range" min="5" max="100" step="1" value="34"></div>
-    <div class="ed-sl" style="margin:0"><label for="bg_sm">Edge smooth <b id="bg_sm_v">2 px</b></label><input id="bg_sm" type="range" min="0" max="8" step="1" value="2"></div>
+   <div class="sl-box" id="bg_auto_sl" style="margin-bottom:8px">
+    <div class="sl-tabs" role="tablist" aria-label="Cutout edge sliders">
+     <button type="button" role="tab" class="on" data-sltab="tol" aria-selected="true">Tolerance</button>
+     <button type="button" role="tab" data-sltab="sm" aria-selected="false">Edge smooth</button>
+    </div>
+    <div class="sl-item" data-slpan="tol"><label for="bg_tol"><span>Tolerance</span><b id="bg_tol_v">34</b></label><input id="bg_tol" type="range" min="5" max="100" step="1" value="34"></div>
+    <div class="sl-item" data-slpan="sm" hidden><label for="bg_sm"><span>Edge smooth</span><b id="bg_sm_v">2 px</b></label><input id="bg_sm" type="range" min="0" max="8" step="1" value="2"></div>
    </div>
    <div class="hstrip">
     <button type="button" class="studio-chip on" id="bg_tap_lift" data-tap="lift">Lift Object</button>
@@ -2297,9 +2335,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <button type="button" data-b="restore">Restore FG</button>
     <button type="button" data-b="pan">Pan / View</button>
    </div>
-   <div class="two" style="gap:10px;margin-bottom:8px">
-    <div class="ed-sl" style="margin:0"><label for="bg_br_sz">Brush size <b id="bg_br_sz_v">28 px</b></label><input id="bg_br_sz" type="range" min="6" max="110" step="2" value="28"></div>
-    <div class="ed-sl" style="margin:0"><label for="bg_br_soft">Softness <b id="bg_br_soft_v">45%</b></label><input id="bg_br_soft" type="range" min="0" max="100" step="5" value="45"></div>
+   <div class="sl-box" id="bg_br_sl" style="margin-bottom:8px">
+    <div class="sl-tabs" role="tablist" aria-label="Brush sliders">
+     <button type="button" role="tab" class="on" data-sltab="bsz" aria-selected="true">Brush size</button>
+     <button type="button" role="tab" data-sltab="soft" aria-selected="false">Softness</button>
+    </div>
+    <div class="sl-item" data-slpan="bsz"><label for="bg_br_sz"><span>Brush size</span><b id="bg_br_sz_v">28 px</b></label><input id="bg_br_sz" type="range" min="6" max="110" step="2" value="28"></div>
+    <div class="sl-item" data-slpan="soft" hidden><label for="bg_br_soft"><span>Softness</span><b id="bg_br_soft_v">45%</b></label><input id="bg_br_soft" type="range" min="0" max="100" step="5" value="45"></div>
    </div>
    <div class="hstrip">
     <button type="button" class="studio-chip" id="bg_br_undo">Undo stroke</button>
@@ -2339,9 +2381,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <button type="button" class="studio-chip" id="bg_trim">Auto-trim empty margin</button>
     <button type="button" class="studio-chip" id="bg_shadow">Drop shadow</button>
    </div>
-   <div class="two" style="gap:10px">
-    <div class="ed-sl" style="margin:0"><label for="bg_pad">Trim padding <b id="bg_pad_v">16 px</b></label><input id="bg_pad" type="range" min="0" max="80" step="4" value="16"></div>
-    <div class="ed-sl" id="bg_q_row" hidden style="margin:0"><label for="bg_q">Export quality <b id="bg_q_v">92%</b></label><input id="bg_q" type="range" min="55" max="100" step="2" value="92"></div>
+   <div class="sl-box" id="bg_out_sl">
+    <div class="sl-tabs" role="tablist" aria-label="Export sliders">
+     <button type="button" role="tab" class="on" data-sltab="pad" aria-selected="true">Trim padding</button>
+     <button type="button" role="tab" id="bg_q_row" data-sltab="q" aria-selected="false" hidden>Quality</button>
+    </div>
+    <div class="sl-item" data-slpan="pad"><label for="bg_pad"><span>Trim padding</span><b id="bg_pad_v">16 px</b></label><input id="bg_pad" type="range" min="0" max="80" step="4" value="16"></div>
+    <div class="sl-item" data-slpan="q" hidden><label for="bg_q"><span>Export quality</span><b id="bg_q_v">92%</b></label><input id="bg_q" type="range" min="55" max="100" step="2" value="92"></div>
    </div>
   </div>
   <div class="studio-tabs" id="bg_tabs">
@@ -2619,6 +2665,19 @@ document.addEventListener('paste',async e=>{
  if(matched.length){e.preventDefault();await active.onFiles(matched);}
  else if(active.onReject)active.onReject();
 });
+const setSlTabGroup=(boxId,key)=>{
+ const box=$(boxId);if(!box)return;
+ box.querySelectorAll('.sl-tabs [data-sltab]').forEach(b=>{
+  const on=b.dataset.sltab===key&&!b.hidden;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-selected',on?'true':'false');
+ });
+ box.querySelectorAll('[data-slpan]').forEach(p=>{p.hidden=p.dataset.slpan!==key;});
+};
+const wireSlTabs=boxId=>{
+ const box=$(boxId);if(!box)return;
+ box.querySelectorAll('.sl-tabs [data-sltab]').forEach(b=>{b.onclick=()=>setSlTabGroup(boxId,b.dataset.sltab);});
+};
 const setRing=(av,pct)=>{
  const c=av&&av.querySelector('.prg');
  if(c)c.style.strokeDashoffset=String(119.38*(1-Math.max(0,Math.min(100,pct))/100));
@@ -3259,7 +3318,7 @@ const cur=s=>s.side==='back'&&s.back?s.back:s;
 const IOS=[];
 let dzOpen=false;
 $('dz_more').onclick=()=>{dzOpen=!dzOpen;$('dz_box').hidden=!dzOpen;$('dz_more').textContent=dzOpen?'Hide upload box':'+ Add more';};
-const resetAddTool=()=>{slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;posLab();if($('viewer'))$('viewer').hidden=true;render();schedulePreview();};
+const resetAddTool=()=>{slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
 function render(){
@@ -5060,6 +5119,11 @@ $('dfoot').textContent=(CFG.appName||'PocketDocs')+' · v'+(CFG.version||'1.0')+
 
 
 const posLab=()=>{const y=+$('posy').value,x=+$('posx').value;$('vy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'% down';$('vx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'% across';};
+wireSlTabs('pvsl');
+const setPfAlign=(px,py)=>{$('posx').value=px;$('posy').value=py;posLab();redraw();};
+$('pf_al_tl').onclick=()=>setPfAlign(0,0);
+$('pf_al_tc').onclick=()=>setPfAlign(50,0);
+$('pf_al_mid').onclick=()=>setPfAlign(50,50);
 ['posy','posx'].forEach(id=>$(id).addEventListener('input',()=>{posLab();redraw();}));
 $('posr').onclick=()=>{$('posy').value=0;$('posx').value=50;posLab();redraw();};
 $('pv_print').onclick=async()=>{
@@ -7806,6 +7870,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_pv_prev').onclick=()=>{if(pvPageIdx>0){pvPageIdx--;renderSheetOnly();}};
  $('pp_pv_next').onclick=()=>{pvPageIdx++;renderSheetOnly();};
  const updPP=()=>{const x=+$('pp_posx').value,y=+$('pp_posy').value;$('pp_vpx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'%';$('pp_vpy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'%';$('pp_vgx').textContent=$('pp_gapx').value+' mm';$('pp_vgy').textContent=$('pp_gapy').value+' mm';};
+ const setSlTab=k=>{
+  $('pp_sl_tabs').querySelectorAll('[data-ppsl]').forEach(b=>{const on=b.dataset.ppsl===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  $('pp_layout_sl').querySelectorAll('[data-pppanel]').forEach(p=>{p.hidden=p.dataset.pppanel!==k;});
+ };
+ $('pp_sl_tabs').querySelectorAll('[data-ppsl]').forEach(b=>{b.onclick=()=>setSlTab(b.dataset.ppsl);});
  const setSheetAlign=(px,py)=>{$('pp_posx').value=px;$('pp_posy').value=py;pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};
  $('pp_al_tl').onclick=()=>setSheetAlign(0,0);
  $('pp_al_tc').onclick=()=>setSheetAlign(50,5);
@@ -7941,7 +8010,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if($('pp_people_list'))$('pp_people_list').innerHTML='';
   $('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;
   $('pp_cnt').value='6';$('pp_cnt_box').style.display='none';$('pp_cnt_custom').value='10';
-  $('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;updPP();
+  $('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;setSlTab('x');updPP();
   $('pp_rot').value=0;$('pp_rotlab').textContent='0°';
   $('pp_cnt_lbl').textContent='Copies';$('pp_crop_who').textContent='Manual crop (drag box, corners, or top rotate handle)';
   $('pp_pv_nav').hidden=true;
@@ -10370,7 +10439,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   b.classList.add('on');$('cg_bg').value=b.dataset.c;renderCollage(false);
  });
  $('cg_bg').oninput=()=>{document.querySelectorAll('#cg_bg_sw .ed-sw').forEach(x=>x.classList.remove('on'));renderCollage(false);};
- $('cg_fmt').onchange=()=>{$('cg_q_row').hidden=$('cg_fmt').value!=='jpg';};
+ wireSlTabs('cg_sl_box');
+ $('cg_fmt').onchange=()=>{const hide=$('cg_fmt').value!=='jpg';$('cg_q_row').hidden=hide;if(hide&&$('cg_sl_box').querySelector('[data-slpan="q"]:not([hidden])'))setSlTabGroup('cg_sl_box','gap');};
  $('cg_q').oninput=()=>{$('cg_q_val').textContent=$('cg_q').value+'%';};
 
  $('cg_go').onclick=async()=>{
@@ -10418,7 +10488,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('cg_rad').value='12';$('cg_rad_val').textContent='12px';
   $('cg_bg').value='#ffffff';
   document.querySelectorAll('#cg_bg_sw .ed-sw').forEach(x=>x.classList.toggle('on',x.dataset.c==='#ffffff'));
-  $('cg_fmt').value='png';$('cg_q_row').hidden=true;
+  $('cg_fmt').value='png';$('cg_q_row').hidden=true;setSlTabGroup('cg_sl_box','gap');
   $('cg_ws').style.display='none';$('cg_out').style.display='none';$('cg_st').textContent='';
   if($('cg_out_pv')){$('cg_out_pv').hidden=true;$('cg_out_pv').innerHTML='';}
   setCgTab('layout');syncArChips();buildLayoutBtns();syncSlotBar();expandDz('cg_dz');
@@ -11895,9 +11965,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('bg_trim').onclick=()=>{bgTrim=!bgTrim;$('bg_trim').classList.toggle('on',bgTrim);};
  $('bg_shadow').onclick=()=>{bgShadow=!bgShadow;$('bg_shadow').classList.toggle('on',bgShadow);schedRender();};
  $('bg_pad').oninput=()=>{bgPad=+$('bg_pad').value||0;$('bg_pad_v').textContent=bgPad+' px';};
+ wireSlTabs('bg_auto_sl');wireSlTabs('bg_br_sl');wireSlTabs('bg_out_sl');
  $('bg_fmt').onchange=()=>{
-  const fmt=$('bg_fmt').value;
-  $('bg_q_row').hidden=fmt==='png';
+  const fmt=$('bg_fmt').value,hide=fmt==='png';
+  $('bg_q_row').hidden=hide;
+  if(hide&&$('bg_out_sl').querySelector('[data-slpan="q"]:not([hidden])'))setSlTabGroup('bg_out_sl','pad');
   if(fmt==='jpg'&&bgType==='transparent')$('bg_st').textContent='JPG uses a white fill when Transparent backdrop is selected (pick PNG/WebP for alpha).';
   else if($('bg_st').textContent.startsWith('JPG uses'))$('bg_st').textContent='';
  };
@@ -12137,6 +12209,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   document.querySelectorAll('#bg_mode_seg button').forEach(x=>x.classList.toggle('on',x.dataset.m==='smart'));
   document.querySelectorAll('#bg_br_seg button').forEach(x=>x.classList.toggle('on',x.dataset.b==='erase'));
   $('bg_fmt').value='png';$('bg_q_row').hidden=true;
+  setSlTabGroup('bg_auto_sl','tol');setSlTabGroup('bg_br_sl','bsz');setSlTabGroup('bg_out_sl','pad');
   updateModeHint();syncUndoBtn();syncBgUI();setBgTab('auto');expandDz('bg_dz');
  };
  window._toolResets.bgrem=resetBg;
