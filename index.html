@@ -1101,6 +1101,34 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .pp-pv-nav[hidden]{display:none!important}
 .pp-pv-nav button{width:auto!important;min-height:34px!important;padding:4px 11px!important;font-size:12px!important;border-radius:8px!important}
 .pp-pv-nav span{font-size:12.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.pp-editors{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:920px){.pp-editors{grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);gap:18px}}
+.pp-panel{background:var(--soft);border:1px solid var(--bd);border-radius:14px;padding:12px;min-width:0}
+.pp-panel-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pp-panel-hd label{margin:0}
+.pp-sheet-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+@media (min-width:560px) and (max-width:919.98px),(min-width:1080px){
+ .pp-sheet-body{grid-template-columns:minmax(190px,auto) minmax(220px,1fr);gap:14px;align-items:start}
+}
+.pp-pv-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pp-pv-frame{width:100%;display:flex;justify-content:center;align-items:center;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--card) 70%,var(--soft));border:1px solid var(--bd)}
+#pp_pv_cv{width:auto;max-width:100%;max-height:clamp(190px,35dvh,275px);height:auto;margin:0;border:1px solid var(--bd);border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.08);touch-action:none;cursor:grab}
+#pp_pv_cv:active{cursor:grabbing}
+.pp-pv-tip{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.3}
+#pp_layout_sl{background:var(--card);border:1px solid var(--bd);padding:10px 12px;border-radius:12px;min-width:0}
+.pp-sl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pp-sl-hd b{font-size:12.5px;font-weight:700;color:var(--fg)}
+.pp-sl-hd button{width:auto!important;min-height:28px!important;padding:3px 9px!important;font-size:11.5px!important;border-radius:7px!important}
+.pp-sl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.pp-sl-item{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp-sl-item label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11.5px;margin:0}
+.pp-sl-item label b{color:var(--acc-txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-sl-item input[type=range]{margin:0;width:100%}
+.pp-align-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+.pp-align-row button{flex:1 1 0;min-width:0;min-height:30px!important;padding:4px 6px!important;font-size:11.5px!important;border-radius:7px!important;white-space:nowrap}
+@media (min-width:560px) and (max-width:919.98px),(min-width:1080px){
+ #pp_pv_cv{max-height:clamp(220px,38dvh,320px)}
+}
 </style></head><body>
 
 <header class="site-nav" id="site_nav">
@@ -1569,21 +1597,31 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  </div>
  <div class="pp-people-list" id="pp_people_list"></div>
 </div>
-<div class="two" style="align-items:start">
-<div class="field"><label id="pp_crop_who">Manual crop (drag box, corners, or top rotate handle)</label><canvas id="pp_crop_cv" style="max-width:clamp(240px,24vw,380px);margin:0 auto 8px;border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><button type="button" class="g sm" id="pp_creset" style="width:100%">Reset crop &amp; tilt</button></div>
-<div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label id="pp_pvlab" style="margin:0">Sheet preview</label><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div><canvas id="pp_pv_cv" style="max-width:clamp(240px,22vw,360px);margin:0 auto 10px;border:1px solid var(--bd);border-radius:10px;background:#fff"></canvas>
-<div class="pp-pv-nav" id="pp_pv_nav" hidden><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
-<details class="typ" style="margin-top:8px"><summary>Position &amp; spacing sliders</summary><div id="pp_layout_sl" style="background:var(--soft);padding:12px 14px 6px;border-radius:14px;margin-top:8px">
-<div class="two">
-<div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Horizontal pos <b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
-<div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Vertical pos <b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
+<div class="pp-editors">
+<div class="pp-panel"><label id="pp_crop_who">Manual crop (drag box, corners, or top rotate handle)</label><canvas id="pp_crop_cv" style="max-width:clamp(220px,24vw,360px);margin:0 auto 8px;border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><button type="button" class="g sm" id="pp_creset" style="width:100%">Reset crop &amp; tilt</button></div>
+<div class="pp-panel">
+<div class="pp-panel-hd"><label id="pp_pvlab">Sheet preview</label><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px;width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div>
+<div class="pp-sheet-body">
+<div class="pp-pv-col">
+<div class="pp-pv-frame"><canvas id="pp_pv_cv"></canvas></div>
+<div class="pp-pv-tip">Drag directly on sheet or use sliders</div>
+<div class="pp-pv-nav" id="pp_pv_nav" hidden style="margin:2px 0 0"><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
 </div>
-<div class="two">
-<div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Horizontal gap <b id="pp_vgx">4 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="4"></div>
-<div class="field" style="margin:0"><label style="display:flex;justify-content:space-between">Vertical gap <b id="pp_vgy">4 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="4"></div>
+<div id="pp_layout_sl">
+<div class="pp-sl-hd"><b>Position &amp; spacing</b><button type="button" class="g sm" id="pp_lreset">Reset</button></div>
+<div class="pp-sl-grid">
+<div class="pp-sl-item"><label for="pp_posx"><span>Horizontal</span><b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
+<div class="pp-sl-item"><label for="pp_posy"><span>Vertical</span><b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
+<div class="pp-sl-item"><label for="pp_gapx"><span>Col gap</span><b id="pp_vgx">4 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="4"></div>
+<div class="pp-sl-item"><label for="pp_gapy"><span>Row gap</span><b id="pp_vgy">4 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="4"></div>
 </div>
-<button type="button" class="g sm" id="pp_lreset" style="margin:2px 0 6px">Reset layout</button>
-</div></details>
+<div class="pp-align-row">
+<button type="button" class="g sm" id="pp_al_tl">Top-left</button>
+<button type="button" class="g sm" id="pp_al_tc">Top-centre</button>
+<button type="button" class="g sm" id="pp_al_mid">Centre</button>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -7521,24 +7559,27 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100;
   const slots=[];
   people.forEach(p=>{for(let k=0;k<p.copies;k++)slots.push(p);});
-  const pages=[];
+  const pages=[],pageMeta=[];
   if(!slots.length){
    pages.push([]);
+   pageMeta.push({ox:mg,oy:mg,availX:Math.max(0,sw-2*mg-pw),availY:Math.max(0,sh-2*mg-ph)});
   }else{
    for(let start=0;start<slots.length;start+=perPage){
     const slice=slots.slice(start,start+perPage),n=slice.length;
     const useCols=Math.min(n,cols),rows=Math.ceil(n/cols);
     const blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy;
-    const ox=mg+Math.max(0,sw-2*mg-blockW)*fx,oy=mg+Math.max(0,sh-2*mg-blockH)*fy;
+    const availX=Math.max(0,sw-2*mg-blockW),availY=Math.max(0,sh-2*mg-blockH);
+    const ox=mg+availX*fx,oy=mg+availY*fy;
     const placed=[];
     for(let i=0;i<n;i++){
      const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);
      if(x+pw<=sw+0.5&&y+ph<=sh+0.5)placed.push({per:slice[i],x,y});
     }
     pages.push(placed);
+    pageMeta.push({ox,oy,availX,availY});
    }
   }
-  return{pw,ph,sw,sh,perPage,totalPhotos:slots.length,pages};
+  return{pw,ph,sw,sh,mg,perPage,totalPhotos:slots.length,pages,pageMeta};
  };
  const updateSheetSummary=sheet=>{
   const pCount=people.length,shCount=sheet.pages.length;
@@ -7765,8 +7806,40 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_pv_prev').onclick=()=>{if(pvPageIdx>0){pvPageIdx--;renderSheetOnly();}};
  $('pp_pv_next').onclick=()=>{pvPageIdx++;renderSheetOnly();};
  const updPP=()=>{const x=+$('pp_posx').value,y=+$('pp_posy').value;$('pp_vpx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'%';$('pp_vpy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'%';$('pp_vgx').textContent=$('pp_gapx').value+' mm';$('pp_vgy').textContent=$('pp_gapy').value+' mm';};
- $('pp_lreset').onclick=()=>{$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;updPP();renderPreview();};
- ['pp_w','pp_h','pp_paper','pp_dpi','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy'].forEach(id=>{const fn=()=>{updPP();renderPeopleList();renderPreview();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
+ const setSheetAlign=(px,py)=>{$('pp_posx').value=px;$('pp_posy').value=py;pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};
+ $('pp_al_tl').onclick=()=>setSheetAlign(0,0);
+ $('pp_al_tc').onclick=()=>setSheetAlign(50,5);
+ $('pp_al_mid').onclick=()=>setSheetAlign(50,50);
+ $('pp_lreset').onclick=()=>{$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};
+ ['pp_w','pp_h'].forEach(id=>{const fn=()=>{pBlob=null;$('pp_out').style.display='none';updPP();renderPeopleList();renderPreview();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
+ ['pp_paper','pp_dpi','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy'].forEach(id=>{const fn=()=>{pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
+ let pvDrag=null;
+ pCv.onpointerdown=e=>{
+  if(!people.length)return;
+  const sheet=computeSheetPages();
+  if(sheet.totalPhotos===0)return;
+  const meta=sheet.pageMeta[pvPageIdx]||sheet.pageMeta[0];
+  if(!meta)return;
+  pCv.setPointerCapture(e.pointerId);
+  pvDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:meta.ox,oy:meta.oy,availX:meta.availX,availY:meta.availY,mg:sheet.mg,sw:sheet.sw,sh:sheet.sh};
+ };
+ pCv.onpointermove=e=>{
+  if(!pvDrag||pvDrag.id!==e.pointerId)return;
+  const r=pCv.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const dxMm=(e.clientX-pvDrag.sx)*(pvDrag.sw/r.width),dyMm=(e.clientY-pvDrag.sy)*(pvDrag.sh/r.height);
+  if(pvDrag.availX>0.5){
+   const fx=Math.max(0,Math.min(1,(pvDrag.ox+dxMm-pvDrag.mg)/pvDrag.availX));
+   $('pp_posx').value=Math.round(fx*100);
+  }
+  if(pvDrag.availY>0.5){
+   const fy=Math.max(0,Math.min(1,(pvDrag.oy+dyMm-pvDrag.mg)/pvDrag.availY));
+   $('pp_posy').value=Math.round(fy*100);
+  }
+  pBlob=null;$('pp_out').style.display='none';
+  updPP();renderSheetOnly();
+ };
+ pCv.onpointerup=pCv.onpointercancel=e=>{if(pvDrag&&pvDrag.id===e.pointerId)pvDrag=null;};
  const handlePpFiles=async(fileList,append)=>{
   const imgs=[...(fileList||[])].filter(Boolean).filter(f=>isImgFile(f));
   if(!imgs.length)return;
@@ -7863,7 +7936,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_pv_print').onclick=()=>buildAndPrint($('pp_pv_print'));
  $('pp_print').onclick=()=>buildAndPrint($('pp_print'));
  const resetPp=()=>{
-  people=[];activeId=null;nextPid=1;pvPageIdx=0;pBlob=null;pPages=null;ptMap.clear();pinch=null;mode=-1;thumbMap.clear();
+  people=[];activeId=null;nextPid=1;pvPageIdx=0;pBlob=null;pPages=null;ptMap.clear();pinch=null;mode=-1;pvDrag=null;thumbMap.clear();
   if($('pp_f'))$('pp_f').value='';if($('pp_add_f'))$('pp_add_f').value='';
   if($('pp_people_list'))$('pp_people_list').innerHTML='';
   $('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;
