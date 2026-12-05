@@ -614,12 +614,297 @@ select,input[type=number]{min-width:0;max-width:100%}
 .tool-grid,.tool-split,.dz-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:959.98px){.pv-empty-box{display:none!important}}
 @media (min-width:960px){
- .tool-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,2vw,26px);align-items:start}
+ .view:not(#v-home),.page-head{max-width:min(1380px,100%)}
+ #tab_stage:has(#page_head:not([hidden])){padding:8px clamp(16px,2.4vw,32px) 10px}
+ #page_head:not([hidden]){
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
+  margin:0 auto 6px;
+ }
+ #page_head .page-crumb{margin:0;flex:none;padding:6px 12px;font-size:12.5px;min-height:0}
+ #page_head h1{font-size:clamp(18px,1.75vw,22px);margin:0;flex:none}
+ #page_head .page-sub{display:none}
+ #page_head .tool-doc{margin:0 0 0 auto;max-width:none;flex:0 1 auto}
+ #page_head .tool-doc[open]{flex:1 0 100%;margin-top:4px}
+ #page_head .tool-doc>summary{padding:5px 11px;font-size:12.5px}
+ #page_head .tool-doc-sum small{display:none}
+
+ /* Hide marketing footer inside interactive tool views on desktop so page doesn't have unused scroll area */
+ body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-about):not(#v-privacy):not(#v-terms):not(#v-cookies):not(#v-get):not(#v-set-app):not(#v-set-sync):not([hidden])) .site-foot{display:none!important}
+
+ .view:not(#v-home) .card{padding:12px 14px}
+ .view:not(#v-home) .hd{padding-bottom:7px;margin-bottom:8px}
+ .view:not(#v-home) .field{margin-bottom:8px}
+ .view:not(#v-home) .dz-tips{margin-top:8px;padding:8px 11px}
+ .view:not(#v-home) .pick.big{min-height:132px;padding:16px}
+ .view:not(#v-home) .dz-bar{padding:6px 10px;gap:10px;margin-bottom:8px;border-radius:10px}
+ .view:not(#v-home) .dz-bar .dz-av{width:34px;height:34px}
+ .view:not(#v-home) .dz-bar .dz-meta b{font-size:13px}
+ .view:not(#v-home) .dz-bar .dz-meta span{font-size:11.5px}
+ .view:not(#v-home) .dz-bar button{min-height:30px!important;padding:5px 10px!important;font-size:12.5px!important}
+
+ /* Compact inline document preview (.pdf-pv) across Meta, OCR, Lock, Convert, Compress */
+ .view:not(#v-home) .pdf-pv{margin-top:6px;padding:8px}
+ .view:not(#v-home) .pdf-pv-hd{margin-bottom:6px;font-size:12px}
+ .view:not(#v-home) .pdf-stage{min-height:88px;padding:6px;margin-bottom:6px}
+ .view:not(#v-home) .pdf-stage img{max-height:clamp(115px,calc(100dvh - 545px),200px)}
+ .view:not(#v-home) .pdf-strip{padding:2px;gap:6px}
+ .view:not(#v-home) .pdf-pg{gap:2px}
+ .view:not(#v-home) .pdf-pg img{height:52px;min-width:36px;max-width:74px}
+ .view:not(#v-home) .pdf-pg span{font-size:10.5px}
+ .view:not(#v-home) .pdf-more{height:52px;min-width:56px;font-size:11px;padding:4px}
+ #v-meta #mt_rep{max-height:92px;overflow-y:auto;padding:8px 10px;margin-top:6px!important}
+ #v-meta #mt_go{margin-top:8px!important;min-height:40px;padding:8px 14px}
+
+ .tool-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(12px,1.6vw,20px);align-items:start}
  .tool-grid>.card{margin-top:0!important}
- .tool-split{grid-template-columns:minmax(320px,clamp(340px,36%,480px)) minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:start}
- .dz-split{grid-template-columns:minmax(320px,clamp(340px,42%,540px)) minmax(0,1fr);gap:clamp(18px,2vw,24px);align-items:center}
+ .tool-split{grid-template-columns:minmax(320px,clamp(340px,36%,480px)) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:start}
+ .dz-split{grid-template-columns:minmax(320px,clamp(340px,42%,540px)) minmax(0,1fr);gap:clamp(12px,1.6vw,20px);align-items:center}
  .tool-split .pick.big,.tool-split .dz-col .dz-bar,.dz-split .pick.big,.dz-split .dz-col .dz-bar,.tool-grid .pick.big,.tool-grid .dz-col .dz-bar{max-width:100%}
- .main{grid-template-columns:minmax(340px,.92fr) minmax(0,1.08fr);gap:clamp(18px,2vw,26px);align-items:start}
+ .main{grid-template-columns:minmax(340px,.92fr) minmax(0,1.08fr);gap:clamp(12px,1.6vw,20px);align-items:start}
+
+ /* Hide redundant tips once preview/results load on desktop */
+ .card:has(.pdf-pv:not([hidden])) .dz-tips{display:none}
+ .card:has(#sig_pvwrap:not([style*="none"])) .dz-tips{display:none}
+ .card:has(#red_wrap:not([style*="none"])) .dz-tips{display:none}
+ .card:has(#pp_workspace:not([style*="none"])) .dz-tips{display:none}
+
+ /* 1. Studio tools (Crop, Collage, Image Editor, BG Remover) 2-column desktop cockpit */
+ .studio-shell:not([style*="none"]){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(320px,31%,390px);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:8px 14px;
+  align-items:start;
+  margin-top:0!important;
+ }
+ .card:has(.studio-shell:not([style*="none"]))>.hd,
+ .card:has(#pe_ws:not([style*="none"]))>.hd,
+ .card:has(#red_wrap:not([style*="none"]))>.hd,
+ .card:has(#pp_workspace:not([style*="none"]))>.hd{padding-bottom:6px;margin-bottom:6px}
+ .studio-top{grid-column:1 / -1;grid-row:1;padding:5px 10px}
+ .studio-canvas-wrap{
+  grid-column:1;grid-row:2;
+  min-height:0;
+  height:clamp(245px,calc(100dvh - 355px),540px);
+  padding:8px;
+ }
+ .studio-shell:has(.cp-straighten) .studio-canvas-wrap,
+ .studio-shell:has(.cg-float-bar) .studio-canvas-wrap{
+  height:clamp(210px,calc(100dvh - 410px),490px);
+ }
+ .studio-canvas-wrap canvas{max-height:calc(100% - 6px)}
+ .cp-straighten,.cg-float-bar{grid-column:1;grid-row:3;margin:0;padding:5px 10px}
+ .studio-dock{
+  grid-column:2;grid-row:2 / span 2;
+  max-height:clamp(260px,calc(100dvh - 295px),560px);
+  overflow-y:auto;
+  justify-content:space-between;
+  padding:10px;
+ }
+ .studio-dock .studio-chips{flex-wrap:wrap;overflow:visible}
+ .studio-dock .ie-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;overflow:visible}
+ .studio-dock .ie-flt{width:100%}
+ .studio-dock .col-layouts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;overflow:visible!important}
+ .studio-dock .col-lay{width:100%}
+ .studio-dock .ie-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+ #cp_st,#cp_out,#cg_st,#cg_out,#ie_st,#ie_out,#bg_st,#bg_out{grid-column:1 / -1}
+
+ /* 2. PrintFit (#v-add) zero-scroll 2-column workbench when photos are loaded */
+ #v-add:has(#list > .card){
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);
+  gap:6px 14px;
+  align-items:start;
+ }
+ #v-add:has(#list > .card)>section.card{grid-column:1 / -1;padding:5px 12px}
+ #v-add:has(#list > .card)>section.card>.hd{display:none}
+ #v-add:has(#list > .card) #dz_done{
+  max-width:none;flex-direction:row;align-items:center;justify-content:space-between;
+  padding:0;border:0;background:transparent;gap:12px;
+ }
+ #v-add:has(#list > .card) #dz_done .dz-av{width:32px;height:32px}
+ #v-add:has(#list > .card) #dz_done .dz-meta b{font-size:13px}
+ #v-add:has(#list > .card) #dz_done .dz-meta span{font-size:11.5px}
+ #v-add:has(#list > .card) #dz_done .dz-acts{width:auto;display:flex;gap:8px;flex:none}
+ #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 11px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #list{
+  grid-column:1;grid-row:2 / span 2;
+  grid-template-columns:1fr;gap:8px;
+  margin:0!important;
+  max-height:calc(100dvh - 175px);
+  overflow-y:auto;
+  padding-right:2px;
+ }
+ #v-add:has(#list > .card) #list .card{padding:10px 12px}
+ #v-add:has(#list > .card) #list .card .hd{padding-bottom:6px;margin-bottom:6px}
+ #v-add:has(#list > .card) #list .card .seg{margin-bottom:6px;padding:3px}
+ #v-add:has(#list > .card) #list .card .seg button{min-height:30px;padding:5px 8px;font-size:12.5px}
+ #v-add:has(#list > .card) #list .card canvas{
+  max-height:clamp(155px,calc(100dvh - 445px),290px);
+  width:auto;max-width:100%;margin-inline:auto;
+ }
+ #v-add:has(#list > .card) .main{
+  grid-column:2;grid-row:2;
+  grid-template-columns:1fr;gap:6px;
+ }
+ #v-add:has(#list > .card) details.card.fold{padding:6px 12px}
+ #v-add:has(#list > .card) details.card.fold>summary{padding:2px 0;min-height:0;font-size:13.5px}
+ #v-add:has(#list > .card) #pvcard{padding:8px 12px}
+ #v-add:has(#list > .card) #pvcard .hd{padding-bottom:4px;margin-bottom:5px}
+ #v-add:has(#list > .card) #pvsl{padding:5px 8px}
+ #v-add:has(#list > .card) #pvsl .sl-tabs{margin-bottom:4px;padding:2px}
+ #v-add:has(#list > .card) #pvsl .sl-tabs button{min-height:25px!important;padding:2px 8px!important;font-size:11.5px!important}
+ #v-add:has(#list > .card) #pvsl .sl-item{gap:2px}
+ #v-add:has(#list > .card) #pvsl .sl-item label{font-size:11.5px}
+ #v-add:has(#list > .card) #pvsl .pp-align-row{margin-top:4px;padding-top:4px;gap:5px}
+ #v-add:has(#list > .card) #pvsl .pp-align-row button{min-height:25px!important;padding:2px 6px!important;font-size:11px!important}
+ #v-add:has(#list > .card) #pvinfo{margin:3px 0!important;font-size:11.5px}
+ #v-add:has(#list > .card) #pvbox{padding:5px}
+ #v-add:has(#list > .card) #pvbox canvas{max-height:clamp(120px,calc(100dvh - 565px),240px)!important}
+ #v-add:has(#list > .card) .dock{
+  grid-column:2;grid-row:3;
+  position:static;margin:0;padding:6px 10px;
+ }
+ #v-add:has(#list > .card) #go{min-height:36px;padding:6px 14px;font-size:14px}
+
+ /* 3. PDF Editor & Redact & Mask & ZIP Unzip 2-column desktop workbenches */
+ .pe-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31%,380px);gap:10px 14px;align-items:start}
+ .pe-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+ .pe-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 235px);overflow-y:auto}
+ .pe-side .ed-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-bottom:0}
+ .pe-side .ed-seg button{width:100%!important;padding:5px 8px;font-size:12px;min-height:30px}
+ .pe-side .ed-bar{margin-bottom:0;padding:8px 10px}
+ #pe_stage{height:clamp(260px,calc(100dvh - 325px),540px);max-height:none;padding:8px}
+ #pe_stage canvas{max-height:100%}
+
+ .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30%,360px);gap:10px 14px;align-items:start}
+ .red-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+ .red-side{min-width:0;display:flex;flex-direction:column;gap:6px}
+ .red-side .typ{margin:0!important}
+ .red-side .red-ctrl{margin:0;padding:7px 10px}
+ .red-stage{height:clamp(260px,calc(100dvh - 340px),540px);max-height:none}
+ .card:has(#red_wrap:not([style*="none"])) .dz-split{grid-template-columns:1fr;margin-bottom:4px}
+ .card:has(#red_wrap:not([style*="none"])) .dz-bar{margin-bottom:4px}
+ .card:has(#red_wrap:not([style*="none"])) .pick.big{flex-direction:row;justify-content:flex-start;min-height:42px;padding:6px 12px;gap:10px}
+ .card:has(#red_wrap:not([style*="none"])) .pick.big svg{width:26px;height:26px;padding:4px;margin:0}
+ .card:has(#red_wrap:not([style*="none"])) .pick.big small{display:none}
+ #red_wrap:not([style*="none"]){margin-top:6px!important}
+
+ .zu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:12px;align-items:start}
+ #zu_list,#zp_list{max-height:calc(100dvh - 340px)}
+ #ms_list,#ms_sp_pv .org-grid{max-height:calc(100dvh - 320px);overflow-y:auto}
+
+ /* 4. Sign & Stamp (#v-sign) */
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"])){
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);
+  gap:8px 14px;
+  align-items:start;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1 / -1;margin-bottom:0}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split{
+  grid-column:2;grid-row:2;grid-template-columns:1fr;gap:8px;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big{
+  flex-direction:row;justify-content:flex-start;min-height:42px;padding:6px 12px;gap:10px;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big svg{width:26px;height:26px;padding:4px;margin:0}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big small{display:none}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pad{max-height:126px;width:100%}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_pvwrap{
+  grid-column:1;grid-row:2 / span 4;margin:0;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pv{
+  max-height:calc(100dvh - 245px);width:auto;max-width:100%;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ,
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go,
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_st,
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_out{
+  grid-column:2;margin-top:0!important;margin-bottom:0!important;
+ }
+
+ /* 5. Passport Photo (#v-pp) */
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .tool-split{
+  grid-template-columns:minmax(220px,.34fr) minmax(0,1fr);gap:10px;align-items:center;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .dz-bar{margin-bottom:0}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pick.big{
+  flex-direction:row;justify-content:flex-start;min-height:46px;padding:7px 12px;gap:10px;text-align:left;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pick.big svg{width:28px;height:28px;padding:5px;margin:0}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pick.big small{display:none}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ{background:var(--soft);border:1px solid var(--bd);border-radius:11px;padding:6px 10px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ>summary{display:none}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ .typ-body{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ .typ-body>.two{display:contents}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ .field{margin:0}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ label{font-size:11px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ select,
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ input{padding:5px 8px;min-height:32px;font-size:12.5px}
+ #v-pp #pp_workspace{margin-top:8px!important}
+ #v-pp .pp-people-box{
+  display:flex;align-items:center;gap:12px;
+  padding:6px 10px;margin-bottom:8px;
+ }
+ #v-pp .pp-people-hd{flex-direction:column;align-items:flex-start;gap:4px;margin:0;flex:none}
+ #v-pp .pp-people-hd #pp_add_btn{min-height:28px!important;padding:3px 10px!important;font-size:12px!important}
+ #v-pp .pp-people-list{flex:1;padding:0;gap:8px}
+ #v-pp .pp-person{min-width:176px;padding:4px 24px 4px 6px;gap:8px}
+ #v-pp .pp-p-thumb{width:32px;height:40px}
+ #v-pp .pp-p-body{gap:3px}
+ #v-pp .pp-step-btn{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;font-size:13px!important}
+ #v-pp .pp-step-val{width:36px!important;height:26px!important;min-height:26px!important;font-size:12px!important}
+ #v-pp .pp-editors{gap:12px}
+ #v-pp .pp-panel{padding:9px 11px}
+ #v-pp .pp-panel>label,#v-pp .pp-panel-hd label{font-size:12px;margin-bottom:5px}
+ #v-pp .pp-panel-hd{margin-bottom:5px}
+ #v-pp #pp_crop_cv{max-height:clamp(135px,calc(100dvh - 535px),255px)!important;width:auto!important;max-width:100%!important;margin-bottom:5px!important}
+ #v-pp #pp_pv_cv{max-height:clamp(135px,calc(100dvh - 535px),255px)!important}
+ #v-pp .pp-pv-frame{padding:5px}
+ #v-pp #pp_layout_sl{padding:6px 9px}
+ #v-pp .pp-sl-tabs{margin-bottom:5px}
+ #v-pp .pp-sl-tabs button{min-height:26px!important;padding:3px 8px!important}
+ #v-pp #pp_creset{min-height:30px;padding:4px 10px;font-size:12.5px}
+ #v-pp #pp_go{margin-top:6px!important;min-height:38px;padding:7px 16px}
+
+ /* 6. QR Studio (#v-qr) & Invoice (#v-inv) & OCR (#v-ocr) */
+ #v-qr:not([hidden]){
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);
+  gap:12px;
+  align-items:stretch;
+ }
+ #v-qr>#qr_hist_card{
+  margin-top:0!important;
+  display:flex;flex-direction:column;
+  max-height:calc(100dvh - 140px);
+ }
+ #v-qr #qr_hist_list{overflow-y:auto;flex:1;min-height:0}
+ #v-qr #qr_cv{max-width:205px!important}
+ #v-qr #qr_res{min-height:105px}
+
+ #v-inv .tool-grid>.tool-col:first-child{max-height:calc(100dvh - 180px);overflow-y:auto;padding-right:2px}
+ #v-inv .seg{margin-bottom:6px!important;padding:3px}
+ #v-inv .seg button{min-height:30px;padding:4px 10px;font-size:12.5px}
+ #v-inv .field{margin-bottom:4px}
+ #v-inv .two{gap:8px}
+ #v-inv .two .field{margin-bottom:4px}
+ #v-inv label{font-size:11.5px;margin-bottom:2px}
+ #v-inv input,#v-inv select,#v-inv .cal-btn{padding:5px 9px;min-height:32px;font-size:12.5px}
+ #v-inv .typ{margin-bottom:5px!important}
+ #v-inv .typ>summary{padding:5px 10px;font-size:12.5px}
+ #v-inv .typ-body{padding:5px 10px 7px}
+ #v-inv #iv_items{max-height:102px;overflow-y:auto;padding-right:2px}
+ #v-inv .inv-row{margin-bottom:4px}
+ #v-inv .inv-row input{padding:4px 8px;min-height:30px}
+ #v-inv .inv-row button{min-height:30px!important}
+ #v-inv .inv-tot{padding:6px 12px;margin:5px 0}
+ #v-inv #iv_go{min-height:38px;padding:7px 16px}
+ #v-inv #iv_live_pv{max-height:calc(100dvh - 205px);overflow-y:auto}
+ #v-ocr .ocr-area{min-height:145px;height:clamp(145px,calc(100dvh - 415px),275px)}
 }
 
 /* Website Footer */
@@ -1792,20 +2077,26 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Includes solid fill, blur, pixelate, stripes, noise &amp; REDACTED stamp across all PDF pages.</span></div>
 </div>
 </div>
-<div id="red_wrap" class="fs-box" style="display:none;margin-top:12px">
-<div class="pdf-nav" id="red_pgnav" hidden style="margin-bottom:8px"><button type="button" class="g sm" id="red_prev">← Prev</button><span class="pdf-pg-ind" id="red_pgind">Page 1 of 1</span><button type="button" class="g sm" id="red_next">Next →</button></div>
-<details class="typ" style="margin-bottom:10px"><summary>Redaction style, color &amp; strength</summary><div class="typ-body three">
+<div id="red_wrap" class="fs-box" style="display:none;margin-top:10px">
+<div class="red-grid">
+<div class="red-main">
+<div class="pdf-nav" id="red_pgnav" hidden style="margin-bottom:4px"><button type="button" class="g sm" id="red_prev">← Prev</button><span class="pdf-pg-ind" id="red_pgind">Page 1 of 1</span><button type="button" class="g sm" id="red_next">Next →</button></div>
+<div class="red-stage" id="red_stage" data-noswipe="1"><canvas id="red_cv" style="touch-action:none;cursor:crosshair"></canvas></div>
+</div>
+<div class="red-side">
+<details class="typ" open style="margin-bottom:8px"><summary>Redaction style, color &amp; strength</summary><div class="typ-body three">
 <div class="field" style="margin:0"><label for="red_style">Style</label><select id="red_style"><option value="solid">Solid color</option><option value="blur">Blur effect</option><option value="pixel">Checkered / Pixelate</option><option value="stripe">Diagonal stripes</option><option value="cross">Crosshatch</option><option value="noise">Scramble / Mosaic</option><option value="stamp">REDACTED stamp</option></select></div>
-<div class="field" style="margin:0"><label for="red_col">Color</label><input id="red_col" type="color" value="#111827" style="width:100%;height:44px;padding:4px;border-radius:12px;border:1px solid var(--bd);background:var(--soft)"></div>
+<div class="field" style="margin:0"><label for="red_col">Color</label><input id="red_col" type="color" value="#111827" style="width:100%;height:40px;padding:4px;border-radius:10px;border:1px solid var(--bd);background:var(--soft)"></div>
 <div class="field" style="margin:0"><label for="red_str">Strength (<b id="red_slab">14</b>)</label><input id="red_str" type="range" min="4" max="32" value="14"></div>
 </div></details>
 <div class="red-ctrl" id="red_ctrl"><label class="red-mode-row" for="red_mode"><input id="red_mode" class="swi" type="checkbox" checked><span class="red-mode-txt"><b>Redact &amp; Mask mode</b><small id="red_mode_st">On · Drag to draw masks</small></span></label><div class="red-zoom" role="group" aria-label="Document zoom"><button type="button" class="g sm" id="red_zout" aria-label="Zoom out">−</button><button type="button" class="g sm" id="red_zreset" title="Reset zoom"><span id="red_zlab">100%</span></button><button type="button" class="g sm" id="red_zin" aria-label="Zoom in">+</button></div></div>
-<div class="red-stage" id="red_stage" data-noswipe="1"><canvas id="red_cv" style="touch-action:none;cursor:crosshair"></canvas></div>
-<div class="three" id="red_tools" style="margin-top:10px"><button type="button" class="g sm" id="red_undo">Undo box</button><button type="button" class="g sm" id="red_clr">Clear all</button><button type="button" class="sm" id="red_full">Full screen</button></div>
+<div class="three" id="red_tools"><button type="button" class="g sm" id="red_undo">Undo box</button><button type="button" class="g sm" id="red_clr">Clear all</button><button type="button" class="sm" id="red_full">Full screen</button></div>
+<button type="button" id="red_go" style="margin-top:4px" disabled>Export Redacted PDF</button>
+<div class="hint" id="red_st" style="margin-top:4px"></div>
+<div id="red_out" style="margin-top:6px;display:none"><div id="red_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:8px" hidden></div><div class="two"><a class="pick" id="red_dl" download="redacted.pdf" href="#">Download PDF</a><button type="button" class="g" id="red_save">Save to My documents</button></div><button type="button" class="g sm" id="red_new" style="margin-top:8px;width:100%">Start over</button></div>
 </div>
-<button type="button" id="red_go" style="margin-top:12px" disabled>Export Redacted PDF</button>
-<div class="hint" id="red_st" style="margin-top:10px"></div>
-<div id="red_out" style="margin-top:12px;display:none"><div id="red_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="two"><a class="pick" id="red_dl" download="redacted.pdf" href="#">Download PDF</a><button type="button" class="g" id="red_save">Save to My documents</button></div><button type="button" class="g sm" id="red_new" style="margin-top:8px;width:100%">Start over</button></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -1878,7 +2169,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="two"><div class="field"><label for="iv_num">Number</label><input id="iv_num" type="text"></div><div class="field"><label for="iv_date_btn">Date</label><div class="cal-wrap" id="iv_date_wrap"><input id="iv_date" type="hidden"><button type="button" class="cal-btn" id="iv_date_btn" aria-haspopup="dialog" aria-expanded="false"><span id="iv_date_lbl"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><div class="cal-pop" id="iv_date_pop" role="dialog" aria-label="Select invoice date" hidden><div class="cal-hd"><button type="button" class="g sm cal-nav" id="iv_cal_prev" aria-label="Previous month">‹</button><div class="cal-ym"><select id="iv_cal_mo" aria-label="Month"></select><select id="iv_cal_yr" aria-label="Year"></select></div><button type="button" class="g sm cal-nav" id="iv_cal_next" aria-label="Next month">›</button></div><div class="cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="cal-grid" id="iv_cal_grid"></div><div class="cal-ft"><button type="button" class="g sm" id="iv_cal_today">Today</button><button type="button" class="g sm" id="iv_cal_close">Close</button></div></div></div></div></div>
 <div class="two"><div class="field"><label for="iv_cur">Currency</label><select id="iv_cur"><option value="INR">INR (Rs.)</option><option value="USD">USD ($)</option><option value="EUR">EUR (EUR)</option><option value="GBP">GBP (GBP)</option></select></div><div class="field"><label for="iv_due">Due / Payment mode</label><input id="iv_due" type="text" placeholder="e.g. UPI / Paid / Net 7"></div></div>
 <details class="typ" style="margin-top:0;margin-bottom:10px"><summary>From (Your business / details)</summary><div class="typ-body"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="g sm" id="iv_fill_prof" style="width:auto">Fill from Profile</button></div><div class="field"><label for="iv_fn">Name / Business</label><input id="iv_fn" type="text" placeholder="Your name or company"></div><div class="field" style="margin:0"><label for="iv_fc">Phone / Email / Address</label><input id="iv_fc" type="text" placeholder="Phone, email, or city"></div></div></details>
-<details class="typ" open style="margin-top:0;margin-bottom:10px"><summary>Bill to (Client / Recipient)</summary><div class="typ-body"><div class="field"><label for="iv_tn">Client name</label><input id="iv_tn" type="text" placeholder="Client or customer name"></div><div class="field" style="margin:0"><label for="iv_tc">Client contact / address</label><input id="iv_tc" type="text" placeholder="Optional phone, email, or address"></div></div></details>
+<details class="typ" open style="margin-top:0;margin-bottom:10px"><summary>Bill to (Client / Recipient)</summary><div class="typ-body two"><div class="field" style="margin:0"><label for="iv_tn">Client name</label><input id="iv_tn" type="text" placeholder="Client or customer name"></div><div class="field" style="margin:0"><label for="iv_tc">Client contact / address</label><input id="iv_tc" type="text" placeholder="Optional phone, email, or address"></div></div></details>
 <div class="field"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><label style="margin:0">Items</label><button type="button" class="g sm" id="iv_add" style="width:auto">+ Add item</button></div><div id="iv_items"></div></div>
 <details class="typ" style="margin-top:0;margin-bottom:10px"><summary>Tax, discount &amp; notes</summary><div class="typ-body"><div class="two"><div class="field"><label for="iv_tax">Tax / GST (%)</label><input id="iv_tax" type="number" min="0" max="100" step="0.5" value="0"></div><div class="field"><label for="iv_disc">Discount</label><input id="iv_disc" type="number" min="0" step="0.01" value="0"></div></div><div class="field" style="margin:0"><label for="iv_note">Notes / Terms</label><input id="iv_note" type="text" placeholder="Thank you for your business!"></div></div></details>
 <details class="typ" style="margin-top:0;margin-bottom:10px"><summary>Signature (optional)</summary><div class="typ-body"><label class="lock" style="margin:0 0 8px"><input id="iv_usesig" type="checkbox"><span>Include signature on PDF</span></label><canvas id="iv_sig" width="420" height="120" style="max-width:420px;border:1px solid var(--bd);background:#fff;border-radius:12px;touch-action:none"></canvas><button type="button" class="g sm" id="iv_sigclr" style="margin-top:6px">Clear signature</button></div></details>
@@ -1994,101 +2285,105 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <input id="pe_add_f" type="file" accept=".pdf,application/pdf,image/*" hidden>
 <input id="pe_stamp_f" type="file" accept="image/*" hidden>
 <button type="button" class="pick big" id="pe_dz"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg><b>Drop or select a PDF or image to edit</b><small>Modify existing PDF text, add new text, whiteouts, highlights, shapes, stamps, or reorder pages</small></button>
-<div id="pe_ws" style="display:none;margin-top:14px">
- <div class="ed-seg" id="pe_tools">
-  <button type="button" class="on" data-t="select">Select / Move</button>
-  <button type="button" data-t="edittext">Edit PDF Text</button>
-  <button type="button" data-t="text">Add Text</button>
-  <button type="button" data-t="draw">Freehand</button>
-  <button type="button" data-t="hi">Highlighter</button>
-  <button type="button" data-t="shape">Shapes / Whiteout</button>
-  <button type="button" data-t="stamp">Stamp / Image</button>
- </div>
- <div class="ed-bar" id="pe_sub_edittext" hidden>
-  <input id="pe_et_val" type="text" placeholder="Tap any text on the PDF page to modify it…" style="flex:1 1 200px;padding:7px 10px;font-size:13.5px">
-  <select id="pe_et_font" aria-label="Replacement font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
-  <input id="pe_et_sz" type="number" min="6" max="72" value="12" title="Font size (pt)" style="width:64px;padding:7px 8px;font-size:13px">
-  <button type="button" class="g sm" id="pe_et_bold" title="Bold"><b>B</b></button>
-  <input id="pe_et_col" type="color" value="#111827" title="Text ink color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
-  <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
-  <button type="button" class="g sm" id="pe_et_erase">Erase text</button>
-  <button type="button" class="g sm" id="pe_et_rst">Restore</button>
-  <span id="pe_et_hint" style="font-size:12px;color:var(--mut);flex-basis:100%"></span>
- </div>
- <div class="ed-bar" id="pe_sub_text" hidden>
-  <input id="pe_txt_val" type="text" placeholder="Type text, then tap page…" value="Approved" style="flex:1 1 170px;padding:7px 10px;font-size:13.5px">
-  <select id="pe_txt_font" aria-label="Font"><option value="sans">Sans (Helvetica)</option><option value="serif">Serif (Times)</option><option value="mono">Mono (Courier)</option></select>
-  <input id="pe_txt_sz" type="number" min="8" max="72" value="18" title="Font size" style="width:68px;padding:7px 8px;font-size:13px">
-  <button type="button" class="g sm" id="pe_txt_bold"><b>B</b></button>
-  <label class="lock" style="margin:0;padding:4px 8px;font-size:12px"><input id="pe_txt_bg" type="checkbox"><span>White box behind</span></label>
- </div>
- <div class="ed-bar" id="pe_sub_shape" hidden>
-  <select id="pe_shape_kind" aria-label="Shape type">
-   <option value="whiteout">Whiteout Cover-Up Box</option>
-   <option value="rect">Rectangle Outline</option>
-   <option value="fillrect">Filled Rectangle</option>
-   <option value="ellipse">Circle / Ellipse</option>
-   <option value="line">Straight Line</option>
-   <option value="arrow">Arrow</option>
-  </select>
-  <span style="font-size:12.5px;color:var(--mut)">Drag on the page to draw the selected shape.</span>
- </div>
- <div class="ed-bar" id="pe_sub_stamp" hidden>
-  <select id="pe_stamp_kind" aria-label="Stamp preset">
-   <option value="APPROVED">APPROVED</option>
-   <option value="CONFIDENTIAL">CONFIDENTIAL</option>
-   <option value="PAID">PAID</option>
-   <option value="DRAFT">DRAFT</option>
-   <option value="VERIFIED">VERIFIED</option>
-   <option value="COPY">COPY</option>
-  </select>
-  <button type="button" class="g sm" id="pe_stamp_img_btn">Insert image / logo…</button>
-  <span style="font-size:12.5px;color:var(--mut)">Tap page to place stamp.</span>
- </div>
- <div class="ed-bar" style="justify-content:space-between">
-  <div class="ed-sw-row" id="pe_col_sw">
-   <button type="button" class="ed-sw on" data-c="#111827" style="background:#111827" title="Ink Black"></button>
-   <button type="button" class="ed-sw" data-c="#2563eb" style="background:#2563eb" title="Blue"></button>
-   <button type="button" class="ed-sw" data-c="#dc2626" style="background:#dc2626" title="Red"></button>
-   <button type="button" class="ed-sw" data-c="#059669" style="background:#059669" title="Green"></button>
-   <button type="button" class="ed-sw" data-c="#facc15" style="background:#facc15" title="Yellow"></button>
-   <input id="pe_col" type="color" value="#111827" title="Custom color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card)">
+<div id="pe_ws" style="display:none;margin-top:10px">
+ <div class="pe-grid">
+ <div class="pe-main">
+  <div class="ed-bar" style="justify-content:space-between;margin-bottom:0">
+   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+    <button type="button" class="g sm" id="pe_pg_prev">← Prev</button>
+    <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:86px">Page 1 of 1</span>
+    <button type="button" class="g sm" id="pe_pg_next">Next →</button>
+   </div>
+   <div class="hstrip" style="flex:1 1 220px">
+    <button type="button" class="g sm" id="pe_pg_rot" title="Rotate current page 90°">↻ Rotate</button>
+    <button type="button" class="g sm" id="pe_pg_left" title="Move page earlier">Move ◀</button>
+    <button type="button" class="g sm" id="pe_pg_right" title="Move page later">Move ▶</button>
+    <button type="button" class="g sm" id="pe_pg_dup" title="Duplicate page">Duplicate</button>
+    <button type="button" class="g sm" id="pe_pg_blank" title="Insert blank page">+ Blank</button>
+    <button type="button" class="g sm" id="pe_pg_ins" title="Append PDF or image">+ File</button>
+    <button type="button" class="g sm" id="pe_pg_del" title="Remove current page" style="color:#dc2626">Delete</button>
+   </div>
+   <div style="display:flex;align-items:center;gap:4px">
+    <button type="button" class="g sm" id="pe_zm_out">−</button>
+    <span id="pe_zm_val" style="font-size:12.5px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
+    <button type="button" class="g sm" id="pe_zm_in">+</button>
+   </div>
   </div>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-   <label style="margin:0;font-size:12px">Size <b id="pe_lw_val">3px</b></label>
-   <input id="pe_lw" type="range" min="1" max="32" value="3" style="width:92px;margin:0">
-   <button type="button" class="g sm" id="pe_undo">Undo</button>
-   <button type="button" class="g sm" id="pe_del" disabled>Delete selected</button>
-   <button type="button" class="g sm" id="pe_clr_pg">Clear page edits</button>
-  </div>
+  <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
  </div>
- <div class="ed-bar" style="justify-content:space-between">
-  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-   <button type="button" class="g sm" id="pe_pg_prev">← Prev</button>
-   <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:96px">Page 1 of 1</span>
-   <button type="button" class="g sm" id="pe_pg_next">Next →</button>
+ <div class="pe-side">
+  <div class="ed-seg" id="pe_tools">
+   <button type="button" class="on" data-t="select">Select / Move</button>
+   <button type="button" data-t="edittext">Edit PDF Text</button>
+   <button type="button" data-t="text">Add Text</button>
+   <button type="button" data-t="draw">Freehand</button>
+   <button type="button" data-t="hi">Highlighter</button>
+   <button type="button" data-t="shape">Shapes / Whiteout</button>
+   <button type="button" data-t="stamp">Stamp / Image</button>
   </div>
-  <div class="hstrip" style="flex:1 1 260px">
-   <button type="button" class="g sm" id="pe_pg_rot" title="Rotate current page 90°">↻ Rotate</button>
-   <button type="button" class="g sm" id="pe_pg_left" title="Move page earlier">Move ◀</button>
-   <button type="button" class="g sm" id="pe_pg_right" title="Move page later">Move ▶</button>
-   <button type="button" class="g sm" id="pe_pg_dup" title="Duplicate page">Duplicate</button>
-   <button type="button" class="g sm" id="pe_pg_blank" title="Insert blank page">+ Blank</button>
-   <button type="button" class="g sm" id="pe_pg_ins" title="Append PDF or image">+ File</button>
-   <button type="button" class="g sm" id="pe_pg_del" title="Remove current page" style="color:#dc2626">Delete</button>
+  <div class="ed-bar" id="pe_sub_edittext" hidden>
+   <input id="pe_et_val" type="text" placeholder="Tap any text on the PDF page to modify it…" style="flex:1 1 200px;padding:7px 10px;font-size:13.5px">
+   <select id="pe_et_font" aria-label="Replacement font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
+   <input id="pe_et_sz" type="number" min="6" max="72" value="12" title="Font size (pt)" style="width:64px;padding:7px 8px;font-size:13px">
+   <button type="button" class="g sm" id="pe_et_bold" title="Bold"><b>B</b></button>
+   <input id="pe_et_col" type="color" value="#111827" title="Text ink color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
+   <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
+   <button type="button" class="g sm" id="pe_et_erase">Erase text</button>
+   <button type="button" class="g sm" id="pe_et_rst">Restore</button>
+   <span id="pe_et_hint" style="font-size:12px;color:var(--mut);flex-basis:100%"></span>
   </div>
-  <div style="display:flex;align-items:center;gap:4px">
-   <button type="button" class="g sm" id="pe_zm_out">−</button>
-   <span id="pe_zm_val" style="font-size:12.5px;font-weight:700;min-width:44px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
-   <button type="button" class="g sm" id="pe_zm_in">+</button>
+  <div class="ed-bar" id="pe_sub_text" hidden>
+   <input id="pe_txt_val" type="text" placeholder="Type text, then tap page…" value="Approved" style="flex:1 1 170px;padding:7px 10px;font-size:13.5px">
+   <select id="pe_txt_font" aria-label="Font"><option value="sans">Sans (Helvetica)</option><option value="serif">Serif (Times)</option><option value="mono">Mono (Courier)</option></select>
+   <input id="pe_txt_sz" type="number" min="8" max="72" value="18" title="Font size" style="width:68px;padding:7px 8px;font-size:13px">
+   <button type="button" class="g sm" id="pe_txt_bold"><b>B</b></button>
+   <label class="lock" style="margin:0;padding:4px 8px;font-size:12px"><input id="pe_txt_bg" type="checkbox"><span>White box behind</span></label>
   </div>
- </div>
- <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
- <div class="two" style="margin-top:12px;align-items:center">
+  <div class="ed-bar" id="pe_sub_shape" hidden>
+   <select id="pe_shape_kind" aria-label="Shape type">
+    <option value="whiteout">Whiteout Cover-Up Box</option>
+    <option value="rect">Rectangle Outline</option>
+    <option value="fillrect">Filled Rectangle</option>
+    <option value="ellipse">Circle / Ellipse</option>
+    <option value="line">Straight Line</option>
+    <option value="arrow">Arrow</option>
+   </select>
+   <span style="font-size:12.5px;color:var(--mut)">Drag on the page to draw the selected shape.</span>
+  </div>
+  <div class="ed-bar" id="pe_sub_stamp" hidden>
+   <select id="pe_stamp_kind" aria-label="Stamp preset">
+    <option value="APPROVED">APPROVED</option>
+    <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+    <option value="PAID">PAID</option>
+    <option value="DRAFT">DRAFT</option>
+    <option value="VERIFIED">VERIFIED</option>
+    <option value="COPY">COPY</option>
+   </select>
+   <button type="button" class="g sm" id="pe_stamp_img_btn">Insert image / logo…</button>
+   <span style="font-size:12.5px;color:var(--mut)">Tap page to place stamp.</span>
+  </div>
+  <div class="ed-bar" style="justify-content:space-between">
+   <div class="ed-sw-row" id="pe_col_sw">
+    <button type="button" class="ed-sw on" data-c="#111827" style="background:#111827" title="Ink Black"></button>
+    <button type="button" class="ed-sw" data-c="#2563eb" style="background:#2563eb" title="Blue"></button>
+    <button type="button" class="ed-sw" data-c="#dc2626" style="background:#dc2626" title="Red"></button>
+    <button type="button" class="ed-sw" data-c="#059669" style="background:#059669" title="Green"></button>
+    <button type="button" class="ed-sw" data-c="#facc15" style="background:#facc15" title="Yellow"></button>
+    <input id="pe_col" type="color" value="#111827" title="Custom color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card)">
+   </div>
+   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <label style="margin:0;font-size:12px">Size <b id="pe_lw_val">3px</b></label>
+    <input id="pe_lw" type="range" min="1" max="32" value="3" style="width:92px;margin:0">
+    <button type="button" class="g sm" id="pe_undo">Undo</button>
+    <button type="button" class="g sm" id="pe_del" disabled>Delete selected</button>
+    <button type="button" class="g sm" id="pe_clr_pg">Clear page edits</button>
+   </div>
+  </div>
   <button type="button" id="pe_go">Export Edited PDF</button>
   <div class="hint" id="pe_st" style="margin:0"></div>
+  <div id="pe_out" style="display:none;margin-top:4px"><div id="pe_out_pv" class="pdf-pv" style="margin:0 0 8px" hidden></div><a class="pick" id="pe_dl" download="edited.pdf" href="#">Download Edited PDF</a></div>
  </div>
- <div id="pe_out" style="display:none;margin-top:12px"><div id="pe_out_pv" class="pdf-pv" style="margin:0 0 10px" hidden></div><a class="pick" id="pe_dl" download="edited.pdf" href="#">Download Edited PDF</a></div>
+ </div>
 </div>
 </section>
 </section>
@@ -2316,10 +2611,14 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    </div>
   </div>
   <div class="zip-bar" id="zu_prog" hidden><div class="zip-bar-fill" id="zu_prog_fill"></div></div>
-  <div class="field"><input id="zu_q" type="text" placeholder="Filter files inside archive…"></div>
-  <div class="zip-list" id="zu_list" style="max-height:400px"></div>
-  <div id="zu_pv" class="pdf-pv" hidden></div>
-  <div class="hint" id="zu_st" style="margin-top:8px"></div>
+  <div class="zu-grid">
+   <div>
+    <div class="field"><input id="zu_q" type="text" placeholder="Filter files inside archive…"></div>
+    <div class="zip-list" id="zu_list" style="max-height:400px"></div>
+    <div class="hint" id="zu_st" style="margin-top:8px"></div>
+   </div>
+   <div id="zu_pv" class="pdf-pv" style="margin-top:0" hidden></div>
+  </div>
  </div>
 </div>
 </section>
