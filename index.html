@@ -592,10 +592,24 @@ select,input[type=number]{min-width:0;max-width:100%}
  #v-get{max-width:860px;margin-inline:auto}
  #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;align-items:start}
 }
+#hist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+#hist>p.s{grid-column:1 / -1}
+#hist .hi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 12px;align-items:start;border:1px solid var(--bd);border-radius:13px;padding:12px;background:var(--soft);margin:0}
+#hist .hi.no-th{grid-template-columns:minmax(0,1fr)}
+#hist .hi>img,#hist .hi>.th{width:52px;height:68px;border-radius:8px;border:1px solid var(--bd);background:#fff;object-fit:cover;grid-column:1;grid-row:1;cursor:pointer}
+#hist .hi>.th{background:var(--card);font-size:11px}
+#hist .hi>.m{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#hist .hi.no-th>.m{grid-column:1}
+#hist .hi>.m b{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;font-size:14.5px;overflow-wrap:anywhere}
+#hist .hi>.m span{font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+#hist .hi .tbadge{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-top:2px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:11.5px;font-weight:650;color:var(--acc-txt)!important}
+#hist .hi>.ab{grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);width:100%}
+#hist .hi>.ab button{flex:1 1 0;min-width:70px;min-height:38px;padding:7px 10px;font-size:13px;border-radius:9px}
+#hist .hi>.ab button.hi-del{color:#dc2626;border-color:color-mix(in srgb,#dc2626 30%,var(--bd))}
+#hist .hi>.ab button.hi-del:hover{background:color-mix(in srgb,#dc2626 10%,transparent);border-color:color-mix(in srgb,#dc2626 55%,var(--bd))}
+:root[data-theme="dark"] #hist .hi>.ab button.hi-del{color:#f87171}
 @media (min-width:740px){
- #hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:stretch}
- #hist>p.s{grid-column:1 / -1}
- #hist .hi{border:1px solid var(--bd);border-radius:12px;padding:12px!important;background:var(--soft);margin:0}
+ #hist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 }
 .tool-grid,.tool-split,.dz-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:959.98px){.pv-empty-box{display:none!important}}
@@ -742,8 +756,9 @@ select,input[type=number]{min-width:0;max-width:100%}
 .qr-cam-acts{display:flex;gap:8px;flex-wrap:wrap}
 .qr-cam-acts button{width:auto;flex:1 1 110px}
 .docs-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.docs-bar input{flex:1 1 200px;margin:0;min-height:38px;padding:7px 12px}
-.docs-bar select{flex:0 1 160px;margin:0;min-height:38px;padding:7px 10px}
+.docs-bar input{flex:1 1 200px;margin:0;min-height:40px;padding:8px 12px}
+.docs-bar select{flex:0 1 160px;margin:0;min-height:40px;padding:8px 10px}
+@media (max-width:560px){.docs-bar input,.docs-bar select{flex:1 1 100%}}
 .docs-idx-st{font-size:12px;color:var(--mut);margin:-4px 0 10px;min-height:0}
 .docs-idx-st[hidden]{display:none}
 .hd button.docs-clr{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;color:#dc2626;border-color:color-mix(in srgb,#dc2626 36%,var(--bd))}
@@ -2479,7 +2494,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <section class="view" id="v-docs" hidden>
 <div class="card"><div class="hd"><h2>Saved on this device</h2><button type="button" class="g sm docs-clr" id="clr" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg><span>Clear all</span></button></div>
 <div class="docs-bar">
-<input id="docs_q" type="search" placeholder="Search names, types, or text inside PDFs &amp; docs…" aria-label="Search saved documents">
+<input id="docs_q" type="search" placeholder="Search names, types, or document text…" aria-label="Search saved documents">
 <select id="docs_flt" aria-label="Filter saved documents"><option value="all">All types</option><option value="pdf">PDF files</option><option value="img">Images</option><option value="other">Word / Text / ZIP</option></select>
 </div>
 <div class="docs-idx-st" id="docs_idx_st" hidden></div>
@@ -5665,7 +5680,8 @@ async function renderHist(){
   const dateStr=new Date(r.ts).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
   const meta=[r.title?dateStr:null,r.n?(r.n+' document'+(r.n>1?'s':'')):null,r.paper?String(r.paper):null,String(r.ext||'pdf').toUpperCase()].filter(Boolean).join(' · ');
   const canEdit=!!r.signState;
-  if(u){const im=document.createElement('img');im.src=u;im.alt='';d.appendChild(im);}
+  if(u){const im=document.createElement('img');im.src=u;im.alt='';im.onclick=()=>openDoc(r);d.appendChild(im);}
+  else{const th=document.createElement('div');th.className='th clk';th.textContent=String(r.ext||'file').replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,5)||'FILE';th.onclick=()=>openDoc(r);d.appendChild(th);}
   const m=document.createElement('div');m.className='m';
   const b=document.createElement('b');b.textContent=r.title?String(r.title):dateStr;
   const sp=document.createElement('span');sp.textContent=meta;
@@ -5699,7 +5715,7 @@ async function renderHist(){
   };
   ab.appendChild(rb);
   if(canEdit){const eb=document.createElement('button');eb.className='g sm';eb.textContent='Edit';eb.onclick=()=>{if(window.editSignedDoc)window.editSignedDoc(r);};ab.appendChild(eb);}
-  const db=document.createElement('button');db.className='g sm';db.textContent='Delete';db.onclick=()=>rmDoc(r);ab.appendChild(db);
+  const db=document.createElement('button');db.className='g sm hi-del';db.textContent='Delete';db.onclick=()=>rmDoc(r);ab.appendChild(db);
   d.append(m,ab);
   h.appendChild(d);});
 }
