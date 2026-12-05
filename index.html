@@ -654,17 +654,18 @@ select,input[type=number]{min-width:0;max-width:100%}
  .view:not(#v-home) .dz-bar button{min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
 
  /* Enlarged document preview (.pdf-pv) across Conv, Comp, Lock, Meta, OCR once loaded */
- .view:not(#v-home) .pdf-pv{margin-top:4px;padding:8px}
- .view:not(#v-home) .pdf-pv-hd{margin-bottom:6px;font-size:12px}
- .view:not(#v-home) .pdf-stage{min-height:155px;padding:6px;margin-bottom:4px}
- .view:not(#v-home) .pdf-stage img{max-height:clamp(200px,calc(100dvh - 415px),495px)}
+ .card:has(.pdf-pv:not([hidden]))>.hd{padding-bottom:4px;margin-bottom:5px}
+ .view:not(#v-home) .pdf-pv{margin-top:4px;padding:7px}
+ .view:not(#v-home) .pdf-pv-hd{margin-bottom:4px;font-size:12px}
+ .view:not(#v-home) .pdf-stage{min-height:150px;padding:6px;margin-bottom:4px}
+ .view:not(#v-home) .pdf-stage img{max-height:clamp(220px,calc(100dvh - 375px),520px)}
  #tab_stage #v-ocr .pdf-stage{min-height:130px}
  #tab_stage #v-ocr .pdf-stage img{max-height:clamp(170px,calc(100dvh - 485px),410px)}
  .view:not(#v-home) .pdf-strip{padding:2px;gap:6px}
  .view:not(#v-home) .pdf-pg{gap:2px}
- .view:not(#v-home) .pdf-pg img{height:50px;min-width:36px;max-width:72px}
- .view:not(#v-home) .pdf-pg span{font-size:10.5px}
- .view:not(#v-home) .pdf-more{height:50px;min-width:54px;font-size:11px;padding:4px}
+ .view:not(#v-home) .pdf-pg img{height:42px;min-width:32px;max-width:68px}
+ .view:not(#v-home) .pdf-pg span{font-size:10px}
+ .view:not(#v-home) .pdf-more{height:42px;min-width:50px;font-size:10.5px;padding:3px}
 
  /* Put Metadata preview comfortably in Col 1 while inspection/editor & Strip button sit in Col 2 */
  #v-meta .card:has(#mt_pv:not([hidden])) .tool-split{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:start}
@@ -718,7 +719,7 @@ select,input[type=number]{min-width:0;max-width:100%}
  /* 1. Studio tools (Crop, Collage, Image Editor, BG Remover) spacious 2-column desktop cockpit */
  .studio-shell:not([style*="none"]){
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) clamp(320px,30%,390px);
+  grid-template-columns:minmax(0,1fr) clamp(350px,33%,440px);
   grid-template-rows:auto minmax(0,1fr) auto;
   gap:8px 14px;
   align-items:start;
@@ -796,37 +797,42 @@ select,input[type=number]{min-width:0;max-width:100%}
   grid-column:2;grid-row:3;position:static;margin:0;padding:10px 12px;
  }
 
- /* PrintFit Step 2 ("preview"): dedicated page with large paper preview on left & preview-only controls on right */
+ /* PrintFit Step 2 ("preview"): 3-column layout — tight tall sheet preview on left + Output options + Position & Export on right */
+ #v-add[data-pf-step="preview"]:has(#list > .card){
+  grid-template-columns:clamp(320px,34%,455px) minmax(0,1fr) minmax(0,1fr);
+  gap:8px 12px;
+  align-items:start;
+ }
  #v-add[data-pf-step="preview"]:has(#list > .card) #list{display:none!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pf_to_preview{display:none!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .main,
  #v-add[data-pf-step="preview"]:has(#list > .card) .mcol,
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{display:contents!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
-  display:flex;flex-direction:column;gap:6px;
-  grid-column:1;grid-row:2 / span 4;
-  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);min-width:0;
+  display:flex;flex-direction:column;gap:5px;
+  grid-column:1;grid-row:2 / span 4;align-self:start;
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;box-shadow:var(--sh);min-width:0;
  }
- #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:6px;margin-bottom:0}
- #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12.5px}
- #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{padding:8px;flex:1;display:flex;align-items:center;justify-content:center}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:5px;margin-bottom:0}
+ #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12px}
+ #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{padding:4px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
-  max-height:clamp(320px,calc(100dvh - 275px),610px)!important;width:auto!important;height:auto!important;max-width:100%!important;
- }
- #v-add[data-pf-step="preview"]:has(#list > .card) #pf_back_crop{grid-column:2;grid-row:2}
- #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{
-  grid-column:2;grid-row:3;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;
+  max-height:clamp(300px,calc(100dvh - 245px),630px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold{
-  grid-column:2;grid-row:4;padding:8px 12px;
+  grid-column:2;grid-row:2 / span 3;padding:10px 12px;align-self:start;
  }
- #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold>summary{padding:2px 0;min-height:0;font-size:13.5px}
+ #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold>summary{padding:2px 0 6px;min-height:0;font-size:13.5px}
+ #v-add[data-pf-step="preview"]:has(#list > .card) #pf_back_crop{grid-column:3;grid-row:2}
+ #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{
+  grid-column:3;grid-row:3;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;margin:0;
+ }
  #v-add[data-pf-step="preview"]:has(#list > .card) .dock{
-  grid-column:2;grid-row:5;position:static;margin:0;padding:10px 12px;
+  grid-column:3;grid-row:4;position:static;margin:0;padding:10px 12px;
  }
 
  /* 3. PDF Editor & Redact & Mask & ZIP Unzip 2-column desktop workbenches */
- .pe-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30%,390px);gap:10px 14px;align-items:start}
+ .pe-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,31%,425px);gap:10px 14px;align-items:start}
  .pe-main{min-width:0;display:flex;flex-direction:column;gap:6px}
  .pe-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
  .pe-side .ed-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-bottom:0}
@@ -847,7 +853,7 @@ select,input[type=number]{min-width:0;max-width:100%}
  .card:has(#red_wrap:not([style*="none"])) .pick.big svg{width:24px;height:24px;padding:4px;margin:0}
  .card:has(#red_wrap:not([style*="none"])) .pick.big small{display:none}
  #red_wrap:not([style*="none"]){grid-column:1 / -1;grid-row:2;margin-top:0!important}
- .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30%,370px);gap:10px 14px;align-items:start}
+ .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,31%,420px);gap:10px 14px;align-items:start}
  .red-main{min-width:0;display:flex;flex-direction:column;gap:6px}
  .red-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
  .red-side .typ{margin:0!important}
@@ -862,7 +868,7 @@ select,input[type=number]{min-width:0;max-width:100%}
  /* 4. Sign & Stamp (#v-sign) */
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])){
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+  grid-template-columns:minmax(340px,.92fr) minmax(380px,1.08fr);
   gap:8px 14px;
   align-items:start;
  }
@@ -880,7 +886,7 @@ select,input[type=number]{min-width:0;max-width:100%}
   grid-column:1;grid-row:2 / span 4;margin:0;
  }
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pv{
-  max-height:clamp(310px,calc(100dvh - 220px),630px);width:auto;max-width:100%;
+  max-height:clamp(300px,calc(100dvh - 215px),635px);width:auto;max-width:100%;
  }
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ,
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go,
@@ -889,10 +895,10 @@ select,input[type=number]{min-width:0;max-width:100%}
   grid-column:2;margin-top:0!important;margin-bottom:0!important;
  }
 
- /* 5. Passport Photo (#v-pp) 2-page desktop workflow (Face Crop vs Dedicated Sheet Preview) */
+ /* 5. Passport Photo (#v-pp) 2-page desktop workflow (Face Crop vs 3-col Sheet Preview) */
  #v-pp .card:has(#pp_workspace:not([style*="none"])){
   display:grid;
-  grid-template-columns:minmax(0,1.22fr) clamp(335px,32%,415px);
+  grid-template-columns:minmax(0,1.08fr) minmax(370px,.92fr);
   gap:8px 14px;
   align-items:start;
  }
@@ -906,14 +912,20 @@ select,input[type=number]{min-width:0;max-width:100%}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-editors,
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-panel:nth-child(2),
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-sheet-body{display:contents!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:6px 10px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:7px 10px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ>summary{padding:2px 0;font-size:13px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ .field{margin-bottom:6px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ label{font-size:11.5px;margin-bottom:2px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ select,
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .typ input{padding:5px 8px;min-height:32px;font-size:12.5px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-hd{margin-bottom:6px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;overflow-x:visible;overflow-y:auto;padding:2px 0;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-person{min-width:0;max-width:none;width:100%;padding:6px 24px 6px 6px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-p-thumb{width:36px;height:46px}
 
- /* Passport Step 1 ("crop"): massive face crop editor on left; people cards + size + Next CTA on right */
+ /* Passport Step 1 ("crop"): large face crop editor on left; people cards + size + Next CTA on right */
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel-hd,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-pv-col,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_layout_sl,
@@ -925,40 +937,56 @@ select,input[type=number]{min-width:0;max-width:100%}
   display:flex;flex-direction:column;align-items:stretch;padding:10px 14px;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_crop_cv{
-  max-height:clamp(330px,calc(100dvh - 285px),580px)!important;
+  max-height:clamp(280px,calc(100dvh - 305px),565px)!important;
   max-width:100%!important;width:auto!important;height:auto!important;margin:0 auto 8px!important;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-col{grid-column:2;grid-row:2}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-bar{margin-bottom:0}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_people_box{
-  grid-column:2;grid-row:3;margin:0;padding:8px 10px;max-height:205px;overflow-y:auto;
+  grid-column:2;grid-row:3;margin:0;padding:8px 10px;
  }
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-people-hd{margin-bottom:6px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-people-list{
+  max-height:clamp(76px,calc(100dvh - 535px),170px);
+ }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] details.typ{grid-column:2;grid-row:4}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{grid-column:2;grid-row:5;min-height:42px}
 
- /* Passport Step 2 ("preview"): massive Sheet Preview on left; sheet options, sliders & Create button on right */
+ /* Passport Step 2 ("preview"): 3-column studio — tight full-height sheet preview (Col 1) + Size/People (Col 2) + Layout/Export (Col 3) */
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"]{
+  grid-template-columns:clamp(320px,34%,450px) minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto auto;
+  gap:8px 12px;
+ }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel:first-child,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .dz-col,
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_to_preview{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{
   grid-column:1;grid-row:2;background:var(--soft);border:1px solid var(--bd);border-radius:12px 12px 0 0;
-  border-bottom:0;padding:8px 12px 4px;margin:0;
+  border-bottom:0;padding:6px 12px 4px;margin:0;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-col{
-  grid-column:1;grid-row:3 / span 4;background:var(--soft);border:1px solid var(--bd);border-top:0;
-  border-radius:0 0 12px 12px;padding:4px 12px 10px;
+  grid-column:1;grid-row:3 / span 4;align-self:start;background:var(--soft);border:1px solid var(--bd);border-top:0;
+  border-radius:0 0 12px 12px;padding:2px 8px 6px;gap:4px;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-frame{
+  padding:2px;border:0;background:transparent;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_pv_cv{
-  max-height:clamp(320px,calc(100dvh - 280px),610px)!important;width:auto!important;height:auto!important;max-width:100%!important;
+  max-height:clamp(280px,calc(100dvh - 290px),615px)!important;width:auto!important;height:auto!important;max-width:100%!important;
  }
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_back_crop{grid-column:2;grid-row:2}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{grid-column:2;grid-row:3}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_layout_sl{grid-column:2;grid-row:4}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_go{grid-column:2;grid-row:5;margin-top:0!important;min-height:42px}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_st{grid-column:2;grid-row:6;margin-top:0!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_out{grid-column:2;grid-row:7;margin-top:0!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{
+  grid-column:2;grid-row:2 / span 2;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{
+  grid-column:2;grid-row:4 / span 2;margin:0;padding:8px 10px;
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-people-list{
+  max-height:clamp(76px,calc(100dvh - 510px),175px);
+ }
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_layout_sl{grid-column:3;grid-row:2 / span 2}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_go{grid-column:3;grid-row:4;margin-top:0!important;min-height:44px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_st{grid-column:3;grid-row:5;margin-top:0!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_out{grid-column:3;grid-row:6;margin-top:0!important}
 
  /* 6. QR Studio (#v-qr) & Invoice (#v-inv) & OCR (#v-ocr) */
  #v-qr:not([hidden]){
@@ -3785,7 +3813,7 @@ const setPfStep=step=>{
  document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{
   const on=b.dataset.pfstep===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');
  });
- if(s==='preview'){updatePreview();}
+ if(s==='preview'){const fold=document.querySelector('#v-add details.card.fold');if(fold&&window.innerWidth>=960)fold.open=true;updatePreview();}
 };
 document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{b.onclick=()=>setPfStep(b.dataset.pfstep);});
 if($('pf_to_preview'))$('pf_to_preview').onclick=()=>setPfStep('preview');
@@ -4078,14 +4106,14 @@ function layout(items){
 
 let pvT=null,pvTok=0,lastItems=[];
 function redraw(){
- const box=$('pvbox'),px=v=>Math.max(1,Math.round(v/25.4*80));
+ const dpi=window.innerWidth>=960?110:80,box=$('pvbox'),px=v=>Math.max(1,Math.round(v/25.4*dpi));
  if(!lastItems.length)return;
  const pages=layout(lastItems.map(o=>({...o})));box.innerHTML='';
  pages.forEach((p,i)=>{
   const c=document.createElement('canvas');c.width=px(p.w);c.height=px(p.h);
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   p.items.forEach(it=>{x.drawImage(it.cv,px(it.x),px(it.y),px(it.w),px(it.h));if(it.line){x.strokeStyle='#999';x.lineWidth=1;x.strokeRect(px(it.x),px(it.y),px(it.w),px(it.h));}});
-  c.style.cssText='display:block;width:100%;max-width:'+Math.round(p.w*1.5)+'px;margin:0 auto 10px;border:1px solid var(--bd);box-shadow:0 1px 6px #0003;background:#fff';
+  c.style.cssText='display:block;width:100%;max-width:'+Math.round(p.w*1.5)+'px;margin:0 auto;border:1px solid var(--bd);box-shadow:0 1px 6px #0003;background:#fff';
   box.appendChild(c);});
  const fm=$('fmt').selectedOptions[0].text.split(' (')[0],pp=$('paper').selectedOptions[0].text.split(' (')[0];
  $('pvinfo').textContent=pages.length+' page'+(pages.length>1?'s':'')+' · '+pp+' paper · '+fm+' · shown at real proportions';
@@ -4096,7 +4124,7 @@ async function updatePreview(){
  const card=$('pvcard'),box=$('pvbox'),tok=++pvTok;
  if(!slots.length){card.style.display='none';box.innerHTML='';return;}
  card.style.display='block';$('pvinfo').textContent='Updating preview…';
- const px=v=>Math.max(1,Math.round(v/25.4*80)),items=[];
+ const dpi=window.innerWidth>=960?110:80,px=v=>Math.max(1,Math.round(v/25.4*dpi)),items=[];
  for(const sl of slots){
   const[w,h,full]=dims(sl);
   for(const sd of (sl.back?[sl,sl.back]:[sl])){
@@ -8443,7 +8471,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(!people.length)return;
   const sheet=computeSheetPages();
   if(pvPageIdx>=sheet.pages.length)pvPageIdx=Math.max(0,sheet.pages.length-1);
-  const pvScale=window.innerWidth>=960?4.5:2.2,pw=sheet.pw,ph=sheet.ph,sw=sheet.sw,sh=sheet.sh;
+  const pvScale=window.innerWidth>=960?5.2:2.2,pw=sheet.pw,ph=sheet.ph,sw=sheet.sw,sh=sheet.sh;
   pCv.width=Math.round(sw*pvScale);pCv.height=Math.round(sh*pvScale);
   pCtx.fillStyle='#fff';pCtx.fillRect(0,0,pCv.width,pCv.height);
   const curSlots=sheet.pages[pvPageIdx]||[];
@@ -8461,8 +8489,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   clampCropFor(per);
   drawPersonThumb(per);
   const pImg=per.img,crop=per.crop,view=per.view;
-  const targetCropW=window.innerWidth>=960?580:280;
-  const sc=Math.min(2.2,targetCropW/pImg.width);
+  const targetCropW=window.innerWidth>=960?680:280;
+  const sc=Math.min(2.4,targetCropW/pImg.width);
   cCv.width=Math.round(pImg.width*sc);cCv.height=Math.round(pImg.height*sc);
   const clampView=()=>{view.z=Math.max(1,Math.min(5,view.z));view.x=Math.min(0,Math.max(cCv.width*(1-view.z),view.x));view.y=Math.min(0,Math.max(cCv.height*(1-view.z),view.y));};
   clampView();
