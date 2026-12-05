@@ -688,7 +688,10 @@ select,input[type=number]{min-width:0;max-width:100%}
 .conf-detail{padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--bd);font-size:12.5px;line-height:1.45;color:var(--fg);word-break:break-word}
 .conf-detail[hidden]{display:none}
 .conf-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
-.conf-acts button{width:auto;min-height:40px;padding:8px 14px}
+.conf-acts button,.conf-acts a.conf-link{width:auto;min-height:40px;padding:8px 14px}
+.conf-acts a.conf-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:none}
+.conf-acts a.conf-link:hover{background:var(--acc-h)}
+.conf-acts a.conf-link[hidden]{display:none}
 .conf-acts button.conf-danger{background:#dc2626;color:#fff}
 .conf-acts button.conf-danger:hover{background:#b91c1c}
 #app_toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;width:min(420px,calc(100% - 28px));padding:11px 12px 11px 15px;border-radius:14px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-left:4px solid var(--acc);box-shadow:0 14px 32px -8px rgba(15,23,42,.34);font-size:13.5px;font-weight:500;line-height:1.4}
@@ -2637,7 +2640,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </nav>
 <div id="upd" hidden><span>A new version is ready</span><button class="g2" id="upd_later">Later</button><button id="upd_now">Update</button></div>
 <div id="pick_modal" hidden><div class="psheet" role="dialog" aria-label="Choose source"><h3>Choose where to add from</h3><div class="psheet-opts"><button type="button" class="popt" id="pm_photos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg><span>Photos<small>Google Photos or device gallery</small></span></button><button type="button" class="popt" id="pm_files"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span>Files<small>Device files and documents</small></span></button><button type="button" class="popt" id="pm_cam"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h5L14.5 6H16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" transform="translate(1 0)"/><circle cx="12" cy="12.5" r="3"/></svg><span>Camera<small>Take a new photo</small></span></button></div><button type="button" class="g sm" id="pm_cancel" style="margin-top:4px;width:100%">Cancel</button></div></div>
-<div id="conf_modal" hidden><div class="conf-card" role="dialog" aria-modal="true" aria-labelledby="conf_title"><div class="conf-hd"><span class="conf-ico" id="conf_ico" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg></span><h3 id="conf_title">Confirm action</h3></div><p id="conf_body"></p><div class="conf-detail" id="conf_detail" hidden></div><div class="conf-acts"><button type="button" class="g sm" id="conf_cancel">Cancel</button><button type="button" class="sm" id="conf_ok">Confirm</button></div></div></div>
+<div id="conf_modal" hidden><div class="conf-card" role="dialog" aria-modal="true" aria-labelledby="conf_title"><div class="conf-hd"><span class="conf-ico" id="conf_ico" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg></span><h3 id="conf_title">Confirm action</h3></div><p id="conf_body"></p><div class="conf-detail" id="conf_detail" hidden></div><div class="conf-acts"><a class="conf-link" id="conf_open" hidden target="_blank" rel="noopener noreferrer">Open in browser tab</a><button type="button" class="g sm" id="conf_cancel">Cancel</button><button type="button" class="sm" id="conf_ok">Confirm</button></div></div></div>
 <div id="app_toast" hidden role="status" aria-live="polite"><span id="app_toast_msg"></span><button type="button" id="app_toast_x" aria-label="Dismiss notification">×</button></div>
 <div id="viewer" hidden>
  <div class="bar">
@@ -4671,12 +4674,16 @@ const showToast=(msg,tone='info',ms=4800)=>{
  if(ms>0)toastTimer=setTimeout(()=>{el.hidden=true;},ms);
 };
 if($('app_toast_x'))$('app_toast_x').onclick=()=>{clearTimeout(toastTimer);if($('app_toast'))$('app_toast').hidden=true;};
-const askConfirm=({title='Confirm',body='',detail='',okLabel='Confirm',cancelLabel='Cancel',alertOnly=false,danger=false,tone='info'}={})=>new Promise(res=>{
- const m=$('conf_modal'),t=$('conf_title'),b=$('conf_body'),d=$('conf_detail'),ic=$('conf_ico'),ok=$('conf_ok'),ca=$('conf_cancel');
+const askConfirm=({title='Confirm',body='',detail='',okLabel='Confirm',cancelLabel='Cancel',openUrl='',openLabel='Open in browser tab',alertOnly=false,danger=false,tone='info'}={})=>new Promise(res=>{
+ const m=$('conf_modal'),t=$('conf_title'),b=$('conf_body'),d=$('conf_detail'),ic=$('conf_ico'),ok=$('conf_ok'),ca=$('conf_cancel'),op=$('conf_open');
  if(!m){res(false);return;}
  t.textContent=title;b.textContent=body;ok.textContent=okLabel;ca.textContent=cancelLabel;
  ok.classList.toggle('conf-danger',!!danger&&!alertOnly);
  ca.hidden=!!alertOnly;
+ if(op){
+  if(openUrl){op.href=openUrl;op.textContent=openLabel||'Open in browser tab';op.hidden=false;}
+  else{op.hidden=true;op.removeAttribute('href');}
+ }
  if(d){if(detail){d.textContent=detail;d.hidden=false;}else{d.textContent='';d.hidden=true;}}
  if(ic){
   if(alertOnly||danger){
@@ -4688,9 +4695,10 @@ const askConfirm=({title='Confirm',body='',detail='',okLabel='Confirm',cancelLab
   }else{ic.hidden=true;}
  }
  m.hidden=false;
- const done=val=>{m.hidden=true;ok.classList.remove('conf-danger');ok.onclick=null;ca.onclick=null;m.onclick=null;document.removeEventListener('keydown',onKey);res(val);};
+ const done=val=>{m.hidden=true;ok.classList.remove('conf-danger');ok.onclick=null;ca.onclick=null;if(op){op.hidden=true;op.removeAttribute('href');op.onclick=null;}m.onclick=null;document.removeEventListener('keydown',onKey);res(val);};
  const onKey=e=>{if(e.key==='Escape')done(alertOnly?true:false);};
  document.addEventListener('keydown',onKey);
+ if(op)op.onclick=()=>setTimeout(()=>done(false),0);
  ok.onclick=()=>done(true);ca.onclick=()=>done(false);m.onclick=e=>{if(e.target===m)done(alertOnly?true:false);};
 });
 const showNotice=({title='Notice',body='',detail='',okLabel='Got it',tone='err'}={})=>askConfirm({title,body,detail,okLabel,alertOnly:true,tone});
@@ -5704,14 +5712,24 @@ const guessDocMime=ext=>{
  if(e==='jpg'||e==='jpeg')return 'image/jpeg';
  if(e==='png')return 'image/png';
  if(e==='webp')return 'image/webp';
+ if(e==='gif')return 'image/gif';
  if(e==='bmp')return 'image/bmp';
+ if(e==='svg')return 'image/svg+xml';
+ if(e==='avif')return 'image/avif';
+ if(e==='ico')return 'image/x-icon';
  if(e==='zip')return 'application/zip';
  if(e==='docx')return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
- if(e==='txt')return 'text/plain';
+ if(e==='txt'||e==='md')return 'text/plain';
+ if(e==='csv')return 'text/csv';
+ if(e==='html'||e==='htm')return 'text/html';
+ if(e==='json')return 'application/json';
+ if(e==='xml')return 'application/xml';
  return 'application/octet-stream';
 };
 const cleanShareMime=(blob,ext)=>{
  const raw=String((blob&&blob.type)||'').split(';')[0].trim().toLowerCase();
+ if(raw==='image/jpg')return 'image/jpeg';
+ if(raw==='application/x-pdf')return 'application/pdf';
  if(raw&&raw!=='application/octet-stream')return raw;
  return guessDocMime(ext);
 };
@@ -5736,14 +5754,35 @@ function prepareShareFile(blob,fname,ext){
  return{get:()=>ready||new File([blob],safeName,{type:mime,lastModified:Date.now()}),safeName,mime};
 }
 function canTriggerShare(blob,fname,ext){
- if(typeof navigator.share!=='function')return false;
+ const isTouch=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
+ if(typeof navigator.share!=='function')return isTouch;
  const safeName=cleanShareName(fname,ext),mime=cleanShareMime(blob,ext);
  try{
   const f=new File([blob],safeName,{type:mime,lastModified:Date.now()});
   if(!navigator.canShare)return true;
   if(navigator.canShare({files:[f]}))return true;
  }catch(e){}
- return !!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
+ return isTouch;
+}
+async function notifyShareUnavailable(blob,fname,ext,err){
+ const inFrame=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+ const cleanExt=String(ext||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+ const blockedType=/^(ZIP|DOCX|XLSX|PPTX|ODT|RTF|EPUB|JSON|XML|MD)$/i.test(cleanExt);
+ const reason=err&&(err.message||err.name)?String(err.name+(err.message?': '+err.message:'')):'';
+ const msg=inFrame
+  ?'Your phone’s app share sheet (WhatsApp, Gmail, Quick Share, etc.) is blocked inside an embedded preview frame. Open PocketDocs directly in your mobile browser tab to share straight to apps, or download a copy below.'
+  :(blockedType
+   ?'Android and mobile browsers restrict direct app sharing for .'+cleanExt+' files for security (unlike PDF or JPG/PNG images). Download the file below to share it from your device’s Files app.'
+   :(typeof navigator.share!=='function'
+    ?'This browser or connection does not expose the device Share sheet. Open PocketDocs over HTTPS in Chrome, Edge, Samsung Internet, or Safari—or download the file below.'
+    :'This browser could not open the app share sheet directly'+(reason?' ('+reason+')':'')+'. Open in Chrome/Safari over HTTPS or download the file below.'));
+ const openUrl=(inFrame&&/^https?:$/i.test(location.protocol))?location.href:'';
+ if(typeof askConfirm==='function'){
+  const dl=await askConfirm({title:'App share sheet unavailable here',body:msg,okLabel:'Download file',cancelLabel:'Close',openUrl,openLabel:'Open in browser tab',tone:'info'});
+  if(dl)triggerBlobDownload(blob,fname);
+ }else if(typeof showToast==='function'){
+  showToast(msg,'info',5000);
+ }
 }
 function shareDocBlob(blob,fname,ext,preFile){
  const safeName=cleanShareName(fname,ext),mime=cleanShareMime(blob,ext);
@@ -5752,23 +5791,13 @@ function shareDocBlob(blob,fname,ext,preFile){
   let p;
   try{p=navigator.share({files:[file]});}
   catch(syncErr){p=Promise.reject(syncErr);}
-  p.catch(async err=>{
+  p.catch(err=>{
    if(err&&err.name==='AbortError')return;
-   const inFrame=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
-   const reason=err&&(err.message||err.name)?String(err.name+(err.message?': '+err.message:'')):'unsupported';
-   const msg=inFrame
-    ?'Your phone’s app share list (WhatsApp, Gmail, etc.) is blocked inside an embedded preview frame. Open PocketDocs directly in Chrome or Safari to share to apps, or download a copy below.'
-    :'This browser could not open the app share list directly ('+reason+'). Open in Chrome/Safari or download the file to share from your Files app.';
-   if(typeof askConfirm==='function'){
-    const dl=await askConfirm({title:'App share list unavailable here',body:msg,okLabel:'Download file',cancelLabel:'Close',tone:'info'});
-    if(dl)triggerBlobDownload(blob,fname);
-   }else if(typeof showToast==='function'){
-    showToast(msg,'info',5000);
-   }
+   notifyShareUnavailable(blob,fname,ext,err);
   });
   return;
  }
- if(typeof showToast==='function')showToast('Direct sharing is not supported in this browser — use Download instead.','info',4000);
+ notifyShareUnavailable(blob,fname,ext,null);
 }
 function openDoc(r){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];

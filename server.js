@@ -22,7 +22,7 @@ app.use(
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.webmanifest')) {
         res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
-      } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js')) {
+      } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js') || filePath.endsWith('.html')) {
         res.setHeader('Cache-Control', 'no-cache');
       }
     },
@@ -30,6 +30,7 @@ app.use(
 );
 
 app.get('/', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
