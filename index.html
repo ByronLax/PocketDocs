@@ -5362,7 +5362,7 @@ $('go').onclick=async()=>{
   const fname='print-ready-docs.'+ext,url=URL.createObjectURL(blob),file=new File([blob],fname,{type:blob.type});
   const o=$('out');
   const a=document.createElement('a');a.href=url;a.download=fname;a.className='pick alt';a.textContent='Download '+ext.toUpperCase();o.appendChild(a);
-  if(canTriggerShare(blob,fname,ext)){const b=document.createElement('button');b.textContent='Share / Save to phone';b.style.marginTop='8px';b.onclick=()=>shareDocBlob(blob,fname,ext);o.appendChild(b);}
+  if(canTriggerShare(blob,fname,ext)){const b=document.createElement('button');b.textContent='Share / Save to phone';b.style.marginTop='8px';const pre=prepareShareFile(blob,fname,ext);b.onclick=()=>shareDocBlob(blob,fname,ext,pre.get());o.appendChild(b);}
   const nb=document.createElement('button');nb.type='button';nb.className='g';nb.textContent='Start over';nb.style.marginTop='8px';nb.onclick=()=>{resetAddTool();window.scrollTo({top:0,behavior:'smooth'});};o.appendChild(nb);
   st('Document ready.');
   const rec=await saveDoc(pages,blob,slots.length,ext,'PrintFit').catch(()=>null);
@@ -5710,44 +5710,65 @@ const guessDocMime=ext=>{
  if(e==='txt')return 'text/plain';
  return 'application/octet-stream';
 };
+const cleanShareMime=(blob,ext)=>{
+ const raw=String((blob&&blob.type)||'').split(';')[0].trim().toLowerCase();
+ if(raw&&raw!=='application/octet-stream')return raw;
+ return guessDocMime(ext);
+};
+const cleanShareName=(fname,ext)=>{
+ const e=String(ext||'pdf').replace(/[^a-z0-9]/gi,'').toLowerCase()||'pdf';
+ const base=String(fname||'document').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'')||'document';
+ return base+'.'+e;
+};
 function triggerBlobDownload(blob,fname){
  const u=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(u),4000);
 }
+function prepareShareFile(blob,fname,ext){
+ const safeName=cleanShareName(fname,ext),mime=cleanShareMime(blob,ext);
+ let ready=null;
+ if(blob&&typeof blob.arrayBuffer==='function'){
+  blob.arrayBuffer().then(ab=>{
+   try{ready=new File([new Uint8Array(ab)],safeName,{type:mime,lastModified:Date.now()});}catch(e){}
+  }).catch(()=>{});
+ }
+ return{get:()=>ready||new File([blob],safeName,{type:mime,lastModified:Date.now()}),safeName,mime};
+}
 function canTriggerShare(blob,fname,ext){
  if(typeof navigator.share!=='function')return false;
- const mime=(blob&&blob.type)||guessDocMime(ext);
- const f=new File([blob],fname,{type:mime,lastModified:Date.now()});
+ const safeName=cleanShareName(fname,ext),mime=cleanShareMime(blob,ext);
  try{
+  const f=new File([blob],safeName,{type:mime,lastModified:Date.now()});
   if(!navigator.canShare)return true;
   if(navigator.canShare({files:[f]}))return true;
  }catch(e){}
  return !!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);
 }
-function shareDocBlob(blob,fname,ext){
- const mime=(blob&&blob.type)||guessDocMime(ext);
- const file=new File([blob],fname,{type:mime,lastModified:Date.now()});
+function shareDocBlob(blob,fname,ext,preFile){
+ const safeName=cleanShareName(fname,ext),mime=cleanShareMime(blob,ext);
+ const file=preFile||new File([blob],safeName,{type:mime,lastModified:Date.now()});
  if(typeof navigator.share==='function'){
   let p;
   try{p=navigator.share({files:[file]});}
   catch(syncErr){p=Promise.reject(syncErr);}
   p.catch(async err=>{
    if(err&&err.name==='AbortError')return;
-   try{
-    const ab=await blob.arrayBuffer();
-    const f2=new File([ab],fname,{type:mime,lastModified:Date.now()});
-    await navigator.share({files:[f2]});
-    return;
-   }catch(err2){
-    if(err2&&err2.name==='AbortError')return;
+   const inFrame=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+   const reason=err&&(err.message||err.name)?String(err.name+(err.message?': '+err.message:'')):'unsupported';
+   const msg=inFrame
+    ?'Your phone’s app share list (WhatsApp, Gmail, etc.) is blocked inside an embedded preview frame. Open PocketDocs directly in Chrome or Safari to share to apps, or download a copy below.'
+    :'This browser could not open the app share list directly ('+reason+'). Open in Chrome/Safari or download the file to share from your Files app.';
+   if(typeof askConfirm==='function'){
+    const dl=await askConfirm({title:'App share list unavailable here',body:msg,okLabel:'Download file',cancelLabel:'Close',tone:'info'});
+    if(dl)triggerBlobDownload(blob,fname);
+   }else if(typeof showToast==='function'){
+    showToast(msg,'info',5000);
    }
-   triggerBlobDownload(blob,fname);
-   if(typeof showToast==='function')showToast(tr('share_dl_fb','Native sharing is blocked here — downloaded file instead.'),'info',3800);
   });
   return;
  }
- triggerBlobDownload(blob,fname);
+ if(typeof showToast==='function')showToast('Direct sharing is not supported in this browser — use Download instead.','info',4000);
 }
 function openDoc(r){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
@@ -5772,14 +5793,15 @@ function openDoc(r){
  if($('vdoc_meta'))$('vdoc_meta').textContent=(pgCount?(pgCount+' '+(pgCount===1?'page':'pages')+' · '):'')+ext.toUpperCase()+(r.paper?' · '+r.paper:'');
  const pu=URL.createObjectURL(r.pdf);urls.push(pu);$('vd').href=pu;$('vd').download=fname;
  const can=canTriggerShare(r.pdf,fname,ext);
+ const pre=can?prepareShareFile(r.pdf,fname,ext):null;
  $('vs').hidden=!can;$('vs').style.display=can?'':'none';
- $('vs').onclick=()=>shareDocBlob(r.pdf,fname,ext);
+ $('vs').onclick=()=>shareDocBlob(r.pdf,fname,ext,pre&&pre.get());
  $('viewer').hidden=false;$('viewer').scrollTop=0;
 }
 $('vp').onclick=()=>window.print();
 $('vc').onclick=()=>{$('viewer').hidden=true;};
 (function(){
- let doneUrl=null,curRes=null,saving=false;
+ let doneUrl=null,curRes=null,saving=false,preDoneShare=null;
  const NEXT_TOOLS={
   sign:{title:'Sign & Stamp',sub:'Place signature',svg:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'},
   comp:{title:'Resize',sub:'Shrink or scale',svg:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'},
@@ -5831,6 +5853,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   $('done_dl').download=full;
   $('done_dl_lbl').textContent='Download '+full;
   const canSh=canTriggerShare(curRes.blob,full,curRes.ext);
+  preDoneShare=canSh?prepareShareFile(curRes.blob,full,curRes.ext):null;
   $('done_share').hidden=!canSh;
  };
  const getNextTargets=res=>{
@@ -5942,7 +5965,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
  };
  $('done_share').onclick=()=>{
   if(!curRes)return;
-  shareDocBlob(curRes.blob,getCurName(),curRes.ext);
+  shareDocBlob(curRes.blob,getCurName(),curRes.ext,preDoneShare&&preDoneShare.get());
  };
  $('done_save').onclick=async()=>{
   if(!curRes||saving)return;
