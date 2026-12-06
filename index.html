@@ -509,11 +509,18 @@ body>*:not(#viewer){display:none!important}
 .dz-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px;min-width:0}
 .dz-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dz-meta b{font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.25}
-.dz-nm-row{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
-.dz-meta .dz-nm{flex:0 1 auto;min-width:0;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:1.3}
-.dz-x{position:relative;flex:none!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid color-mix(in srgb,var(--bd) 90%,transparent)!important;background:var(--card)!important;color:var(--mut)!important;display:inline-grid!important;place-items:center!important;cursor:pointer;transition:background .14s,color .14s,border-color .14s}
-.dz-x::after{content:"";position:absolute;inset:-7px}
-.dz-x svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.dz-meta .dz-nm{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:1.3}
+.dz-x{
+ position:relative;flex:none!important;margin-left:auto!important;
+ width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+ padding:0!important;margin-top:0!important;margin-bottom:0!important;margin-right:0!important;
+ border-radius:50%!important;border:1px solid var(--bd)!important;
+ background:var(--card)!important;color:var(--mut)!important;
+ display:inline-grid!important;place-items:center!important;
+ cursor:pointer;transition:background .14s,color .14s,border-color .14s;
+}
+.dz-x::after{content:"";position:absolute;inset:-6px}
+.dz-x svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .dz-x:hover{background:color-mix(in srgb,#dc2626 12%,var(--card))!important;color:#dc2626!important;border-color:color-mix(in srgb,#dc2626 42%,var(--bd))!important}
 :root[data-theme="dark"] .dz-x:hover{color:#f87171!important}
 .dz-bar button:not(.dz-x){width:auto!important;flex:none;white-space:nowrap;padding:8px 12px!important;min-height:34px!important}
@@ -567,8 +574,42 @@ select,input[type=number]{min-width:0;max-width:100%}
 .slink{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--soft);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-weight:650;font-size:14.5px;text-align:left;margin-top:8px}
 .slink:first-of-type{margin-top:0}
 .slink:hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
-.fs-box.full{position:fixed;inset:0;z-index:55;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));margin:0!important;overflow:auto;display:flex!important;flex-direction:column;gap:10px}
-.fs-box.full canvas{max-height:calc(100dvh - 150px);width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.view:has(.fs-box.full){transform:none!important;will-change:auto!important;animation:none!important}
+.fs-btn{
+ width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+ padding:0!important;border-radius:9px!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none;
+}
+.fs-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.fs-btn.on{background:color-mix(in srgb,var(--acc) 14%,var(--card))!important;color:var(--acc-txt)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
+#red_tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+#red_tools .fs-btn{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+.fs-box.full{
+ position:fixed;inset:0;z-index:55;background:var(--bg);
+ padding:calc(12px + env(safe-area-inset-top,0px)) clamp(12px,3vw,24px) calc(16px + env(safe-area-inset-bottom,0px));
+ margin:0!important;overflow:auto;display:flex!important;flex-direction:column;align-items:center;gap:12px;
+}
+#sig_pad_box.full::before,#sig_pad_box.full::after{content:"";flex:1 0 0}
+#sig_pad_box.full>div{width:min(880px,100%)!important;margin-inline:auto!important;flex:none}
+#v-sign #sig_pad_box.full #sig_pad{
+ width:min(880px,calc((100dvh - 220px) * 2.8),100%)!important;
+ max-width:100%!important;height:auto!important;aspect-ratio:560 / 200;
+ max-height:clamp(190px,calc(100dvh - 220px),440px)!important;
+ margin:0 auto!important;display:block;flex:none;
+}
+@media (max-width:599.98px){
+ #v-sign #sig_pad_box.full #sig_pad{
+  width:100%!important;aspect-ratio:auto;
+  height:clamp(210px,38dvh,300px)!important;
+ }
+ #v-sign #sig_pad_box .three{gap:6px}
+ #v-sign #sig_pad_box .three button{padding:9px 4px;font-size:11.5px;white-space:nowrap}
+}
+#v-sign #sig_pvwrap.full>div:first-child{width:min(1100px,100%)!important;margin-inline:auto!important;flex:none}
+#v-sign #sig_pvwrap.full #sig_pv{
+ width:auto!important;height:auto!important;max-width:100%!important;
+ max-height:calc(100dvh - 104px)!important;
+ margin:auto!important;display:block!important;object-fit:contain;
+}
 #sig_pv{max-height:min(68dvh,720px);width:auto;max-width:100%;margin-inline:auto}
 .red-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--bd);margin-bottom:10px}
 .red-mode-row{display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;flex:1 1 200px;min-width:0}
@@ -578,10 +619,19 @@ select,input[type=number]{min-width:0;max-width:100%}
 .red-zoom{display:inline-flex;align-items:center;gap:6px;flex:none}
 .red-zoom button{width:auto!important;min-width:36px;min-height:34px!important;padding:5px 10px!important;font-size:13.5px!important;border-radius:8px!important}
 #red_zreset{min-width:58px!important;font-variant-numeric:tabular-nums}
-.red-stage{overflow:auto;max-height:min(68dvh,720px);border:1px solid var(--bd);border-radius:12px;background:var(--soft);position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.fs-box.full .red-stage{flex:1 1 auto;max-height:none;min-height:220px}
-#red_cv{display:block;border:0;border-radius:0;width:100%;max-width:none;max-height:none;height:auto;background:#fff;margin:0}
-.fs-box.full #red_cv{max-height:none;max-width:none;margin:0}
+.red-stage{overflow:auto;max-height:min(68dvh,720px);border:1px solid var(--bd);border-radius:12px;background:var(--soft);position:relative;display:flex;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#red_wrap.full .red-grid{width:min(1380px,100%);margin:auto;height:100%;align-items:center}
+#red_wrap.full .red-main{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+#red_wrap.full .red-stage{flex:1 1 0;height:0!important;max-height:none!important;min-height:220px}
+#red_wrap.full .red-side{max-height:calc(100dvh - 36px)}
+@media (max-width:699.98px){
+ #red_wrap.full .red-grid{height:auto;margin:auto 0}
+ #red_wrap.full .red-main{height:auto}
+ #red_wrap.full .red-stage{height:clamp(240px,54dvh,520px)!important;max-height:none!important;flex:none}
+ #red_wrap.full .red-side{max-height:none}
+}
+#red_cv{display:block;border:0;border-radius:0;width:auto;height:auto;max-width:100%;max-height:100%;background:#fff;margin:auto}
+.red-stage[data-zoom="over"] #red_cv{max-width:none!important;max-height:none!important}
 
 @media (min-width:820px){
  #v-settings{max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -671,6 +721,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .view:not(#v-home) .dz-bar .dz-av{width:34px;height:34px}
  .view:not(#v-home) .dz-bar .dz-meta b{font-size:12.5px}
  .view:not(#v-home) .dz-bar .dz-meta .dz-nm{font-size:11.5px}
+ .view:not(#v-home) .dz-bar .dz-x,.view:not(#v-home) #dz_done .dz-top .dz-x{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
+ .view:not(#v-home) .dz-bar .dz-x svg,.view:not(#v-home) #dz_done .dz-top .dz-x svg{width:13px;height:13px}
  .view:not(#v-home) .dz-bar button:not(.dz-x){min-height:28px!important;padding:4px 9px!important;font-size:11.5px!important}
 
  /* Hide tips once a workspace or file preview opens */
@@ -774,8 +826,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,37%,320px);gap:10px 12px;align-items:start}
  .red-side{display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 185px);overflow-y:auto}
- .red-stage{height:clamp(280px,calc(100dvh - 235px),600px);max-height:none;display:flex;align-items:center;justify-content:center}
- .red-stage canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+ .red-stage{height:clamp(280px,calc(100dvh - 235px),600px);max-height:none;display:flex}
+ .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  /* Tablet Sign */
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px 12px;align-items:start}
@@ -941,8 +993,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #pe_go{min-height:40px;padding:9px 14px;font-size:14.5px}
 
  .red-grid{display:flex;flex-direction:column;gap:7px}
- .red-stage{height:clamp(205px,calc(100dvh - 445px),365px);max-height:none;padding:6px;display:flex;align-items:center;justify-content:center}
- .red-stage canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+ .red-stage{height:clamp(205px,calc(100dvh - 445px),365px);max-height:none;padding:6px;display:flex}
+ .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
  .red-side{display:flex;flex-direction:column;gap:6px}
  .red-side .typ{margin:0!important}
  .red-ctrl{margin:0;padding:6px 8px}
@@ -958,9 +1010,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #pf_ws_tabs button{flex:1 1 0!important}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-acts button{min-height:30px!important;padding:4px 8px!important;font-size:12px!important}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{margin:0!important;gap:8px;max-height:clamp(190px,calc(100dvh - 380px),400px);overflow-y:auto}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{margin:0!important;gap:8px;overflow:visible}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card{padding:8px 10px}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card canvas{max-height:clamp(145px,calc(100dvh - 505px),290px);width:auto;max-width:100%;margin-inline:auto}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card canvas{max-height:clamp(145px,calc(100dvh - 515px),245px);width:auto;max-width:100%;margin-inline:auto}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{gap:6px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:2px 0;min-height:0;font-size:13px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview{min-height:38px;padding:7px 12px;font-size:13.5px;margin-top:0!important}
@@ -975,20 +1027,27 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{margin:6px 0 0;padding:6px 8px}
 
  /* Passport Photo (#v-pp) 2-step on Phones */
- #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd{flex-wrap:wrap;gap:6px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])){display:flex;flex-direction:column;gap:7px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd{order:1;flex-wrap:wrap;gap:6px;margin-bottom:0}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd .step{display:none}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd h2{flex:1 1 auto;font-size:14.5px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_ws_tabs{order:3;width:100%}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_ws_tabs button{flex:1 1 0!important;font-size:12px!important;padding:5px 6px!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .tool-split{display:none!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{display:block!important;margin-top:8px!important;min-height:40px;padding:9px 14px;font-size:14px}
- #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_workspace{margin-top:8px!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .tool-split,
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .tool-col{display:contents!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) .dz-tips{display:none!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-col{order:2}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-bar{margin-bottom:0}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] details.typ{display:none!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_workspace{order:3;margin-top:0!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{order:4;display:block!important;margin-top:0!important;min-height:40px;padding:9px 14px;font-size:14px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{order:2}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-box{padding:6px 8px;margin-bottom:7px;border-radius:11px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-hd{margin-bottom:5px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-person{min-width:170px;padding:5px 22px 5px 5px;gap:7px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-p-thumb{width:34px;height:44px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-panel{padding:8px;border-radius:12px}
- #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_crop_cv{max-height:clamp(185px,calc(100dvh - 465px),330px)!important;width:auto!important;max-width:100%!important;height:auto!important;margin-bottom:6px!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_crop_cv{max-height:clamp(150px,calc(100dvh - 535px),275px)!important;width:auto!important;max-width:100%!important;height:auto!important;margin-bottom:6px!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .dz-col{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_back_crop{display:none!important}
@@ -1309,7 +1368,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .red-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
  .red-side .typ{margin:0!important}
  .red-side .red-ctrl{margin:0;padding:7px 10px}
- .red-stage{height:clamp(310px,calc(100dvh - 235px),820px);max-height:none;display:flex;align-items:center;justify-content:center}
+ .red-stage{height:clamp(310px,calc(100dvh - 235px),820px);max-height:none;display:flex}
  .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  .zu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:12px;align-items:start}
@@ -1797,6 +1856,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 @media (max-width:519.98px){
  .tools{padding:7px;gap:6px}
  .crop-acts,.crop-opts{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-left:0}
+ .crop-opts .crop-chip[data-opt="fitpage"]{grid-column:1 / -1}
  .tools .crop-acts button,.crop-opts .crop-chip{width:100%!important;padding:0 8px!important;font-size:12px!important}
 }
 
@@ -2102,7 +2162,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .pp-sl-item label b{color:var(--acc-txt);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pp-sl-item input[type=range]{margin:0;width:100%}
 .pp-align-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
-.pp-align-row button{flex:1 1 0;min-width:0;min-height:30px!important;padding:4px 6px!important;font-size:11.5px!important;border-radius:7px!important;white-space:nowrap}
+.pp-align-row button{flex:1 1 auto;width:auto!important;min-width:max-content;min-height:30px!important;padding:4px 7px!important;font-size:11.5px!important;border-radius:7px!important;white-space:nowrap}
 .sl-box{background:var(--soft);border:1px solid var(--bd);padding:8px 10px;border-radius:12px;min-width:0}
 .sl-tabs{display:flex;gap:3px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:8px}
 .sl-tabs::-webkit-scrollbar{display:none}
@@ -2291,7 +2351,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <section class="card">
 <div class="hd"><span class="step">1</span><h2>Add your documents</h2><button type="button" class="g sm tool-rst" data-rst="add">Start over</button></div>
 <div id="dz_done" hidden>
-<div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><div class="dz-nm-row"><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span><button type="button" class="dz-x" id="dz_rm_doc" aria-label="Remove uploaded document" title="Remove uploaded document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div></div>
+<div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span></div><button type="button" class="dz-x" id="dz_rm_doc" aria-label="Remove uploaded document" title="Remove uploaded document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <div class="ws-steps desk-ws" id="pf_ws_tabs" role="tablist" aria-label="Workspace step"><button type="button" role="tab" class="on" data-pfstep="crop" aria-selected="true">1. Crop &amp; Options</button><button type="button" role="tab" data-pfstep="preview" aria-selected="false">2. Page Preview &amp; Print</button></div>
 <div class="dz-acts"><button type="button" class="g sm" id="dz_more">+ Add more</button><button type="button" class="g sm rst-btn" id="dz_clr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div>
 </div>
@@ -2323,6 +2383,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="field"><label for="mode">Document size</label>
 <select id="mode">
 <option value="auto" selected>Auto-detect (recommended)</option>
+<option value="fitpage">Fit whole image to selected page size</option>
 <optgroup label="ID cards">
 <option value="aadhaar">Aadhaar card · 85.6 × 54 mm</option>
 <option value="pan">PAN card · 85.6 × 54 mm</option>
@@ -2353,10 +2414,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="field"><label for="paper">Paper</label>
 <select id="paper">
 <option value="210,297">A4</option>
+<option value="148,210">A5</option>
+<option value="297,420">A3</option>
 <option value="215.9,279.4">Letter</option>
 <option value="215.9,355.6">Legal</option>
 <option value="101.6,152.4">Photo 4 × 6 in</option>
 <option value="127,177.8">Photo 5 × 7 in</option>
+<option value="203.2,254">Photo 8 × 10 in</option>
 </select></div>
 <div class="field"><label for="fmt">File type</label>
 <select id="fmt">
@@ -2366,6 +2430,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <option value="docx">Word (.docx)</option>
 </select></div>
 </div>
+<div class="field" style="margin:8px 0 0"><label>Page orientation</label><div class="seg" id="pf_orient" role="group" aria-label="Page orientation" style="margin:0;padding:3px"><button type="button" class="on" data-ori="portrait" aria-pressed="true" style="min-height:32px;padding:5px 8px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>Vertical</button><button type="button" data-ori="landscape" aria-pressed="false" style="min-height:32px;padding:5px 8px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>Horizontal</button></div></div>
+<label class="lock" style="margin:8px 0 0"><input id="pf_fit_paper" type="checkbox"><span>Fit whole document to selected page size</span></label>
 </div></details>
 <button type="button" class="desk-ws" id="pf_to_preview" style="margin-top:4px" hidden>Open Page Preview &amp; Print →</button>
 </div>
@@ -2552,12 +2618,12 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 </div>
 <div class="tool-col">
-<div class="field fs-box" id="sig_pad_box" style="margin:0 0 12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">Draw your signature</label><button type="button" class="g sm" id="sig_pad_full">Full screen</button></div><canvas id="sig_pad" width="560" height="200" style="border:1px solid var(--bd);background:#fff;border-radius:14px;touch-action:none"></canvas><div class="three" style="margin-top:8px"><button type="button" class="g sm" id="sig_clr">Clear pad</button><button type="button" class="sm" id="sig_add">+ Add to page</button><button type="button" class="g sm" id="sig_del" disabled>Remove selected</button></div><div class="two" style="margin-top:6px"><button type="button" class="g sm" id="sig_save_tpl">Save signature</button><button type="button" class="g sm" id="sig_use_tpl" hidden>Use saved signature</button></div></div>
+<div class="field fs-box" id="sig_pad_box" style="margin:0 0 12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">Draw your signature</label><button type="button" class="g fs-btn" id="sig_pad_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div><canvas id="sig_pad" width="560" height="200" style="border:1px solid var(--bd);background:#fff;border-radius:14px;touch-action:none"></canvas><div class="three" style="margin-top:8px"><button type="button" class="g sm" id="sig_clr">Clear pad</button><button type="button" class="sm" id="sig_add">+ Add to page</button><button type="button" class="g sm" id="sig_del" disabled>Remove selected</button></div><div class="two" style="margin-top:6px"><button type="button" class="g sm" id="sig_save_tpl">Save signature</button><button type="button" class="g sm" id="sig_use_tpl" hidden>Use saved signature</button></div></div>
 </div>
 </div>
 <details class="typ" style="margin-bottom:10px"><summary>Signature color, size &amp; PDF page</summary><div class="typ-body"><div class="field" style="margin:0 0 10px"><label>Ink color</label><div class="sig-cols" id="sig_cols"><button type="button" class="sig-sw on" data-col="#111827" title="Black" aria-label="Black" style="background:#111827"></button><button type="button" class="sig-sw" data-col="#1d4ed8" title="Royal Blue" aria-label="Royal Blue" style="background:#1d4ed8"></button><button type="button" class="sig-sw" data-col="#2563eb" title="Cobalt Blue" aria-label="Cobalt Blue" style="background:#2563eb"></button><button type="button" class="sig-sw" data-col="#dc2626" title="Red" aria-label="Red" style="background:#dc2626"></button><button type="button" class="sig-sw" data-col="#15803d" title="Green" aria-label="Green" style="background:#15803d"></button><button type="button" class="sig-sw" data-col="#7c3aed" title="Purple" aria-label="Purple" style="background:#7c3aed"></button><label class="sig-cust" title="Custom color"><input id="sig_col" type="color" value="#111827"><span>Custom</span></label></div></div><div class="two"><div class="field" style="margin:0"><label for="sig_sz">Selected size (<b id="sig_szlab">28%</b>)</label><input id="sig_sz" type="range" min="10" max="70" value="28"></div><div class="field" style="margin:0"><label for="sig_pg">Page (for PDF)</label><input id="sig_pg" type="number" min="1" value="1"></div></div></div></details>
 <details class="typ" id="sig_list_det" style="margin-bottom:10px" hidden><summary>Created signatures (<b id="sig_cnt">0</b>)</summary><div class="typ-body"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="g sm" id="sig_all_pg" style="width:auto;flex:1">Bring all to this page</button><button type="button" class="g sm" id="sig_clr_all" style="width:auto">Delete all</button></div><div class="sig-list" id="sig_list"></div></div></details>
-<div class="field fs-box" id="sig_pvwrap" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px"><label id="sig_pvlab" style="margin:0">Drag signatures anywhere on the page</label><div style="display:flex;align-items:center;gap:6px"><span id="sig_pv_nav" hidden style="display:inline-flex;align-items:center;gap:4px"><button type="button" class="g sm" id="sig_pg_prev">← Prev</button><span id="sig_pg_ind" style="font-size:12.5px;font-weight:700;padding:0 4px;white-space:nowrap">1/1</span><button type="button" class="g sm" id="sig_pg_next">Next →</button></span><button type="button" class="g sm" id="sig_pv_full">Full screen</button></div></div><canvas id="sig_pv" style="border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas></div>
+<div class="field fs-box" id="sig_pvwrap" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px"><label id="sig_pvlab" style="margin:0">Drag signatures anywhere on the page</label><div style="display:flex;align-items:center;gap:6px"><span id="sig_pv_nav" hidden style="display:inline-flex;align-items:center;gap:4px"><button type="button" class="g sm" id="sig_pg_prev">← Prev</button><span id="sig_pg_ind" style="font-size:12.5px;font-weight:700;padding:0 4px;white-space:nowrap">1/1</span><button type="button" class="g sm" id="sig_pg_next">Next →</button></span><button type="button" class="g fs-btn" id="sig_pv_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div></div><canvas id="sig_pv" style="border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas></div>
 <button type="button" id="sign_go" disabled>Apply signature &amp; create PDF</button>
 <div class="hint" id="sign_st" style="margin-top:10px"></div>
 <div id="sign_out" style="margin-top:12px;display:none"><div id="sign_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="two"><a class="pick" id="sign_dl" download="signed-document.pdf" href="#">Download PDF</a><button type="button" class="g" id="sign_save">Save to My documents</button></div><button type="button" class="g sm" id="sign_new" style="margin-top:8px;width:100%">Start over</button></div>
@@ -2747,7 +2813,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="field" style="margin:0"><label for="red_str">Strength (<b id="red_slab">14</b>)</label><input id="red_str" type="range" min="4" max="32" value="14"></div>
 </div></details>
 <div class="red-ctrl" id="red_ctrl"><label class="red-mode-row" for="red_mode"><input id="red_mode" class="swi" type="checkbox" checked><span class="red-mode-txt"><b>Redact &amp; Mask mode</b><small id="red_mode_st">On · Drag to draw masks</small></span></label><div class="red-zoom" role="group" aria-label="Document zoom"><button type="button" class="g sm" id="red_zout" aria-label="Zoom out">−</button><button type="button" class="g sm" id="red_zreset" title="Reset zoom"><span id="red_zlab">100%</span></button><button type="button" class="g sm" id="red_zin" aria-label="Zoom in">+</button></div></div>
-<div class="three" id="red_tools"><button type="button" class="g sm" id="red_undo">Undo box</button><button type="button" class="g sm" id="red_clr">Clear all</button><button type="button" class="sm" id="red_full">Full screen</button></div>
+<div id="red_tools"><button type="button" class="g sm" id="red_undo">Undo box</button><button type="button" class="g sm" id="red_clr">Clear all</button><button type="button" class="g fs-btn" id="red_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
 <button type="button" id="red_go" style="margin-top:4px" disabled>Export Redacted PDF</button>
 <div class="hint" id="red_st" style="margin-top:4px"></div>
 <div id="red_out" style="margin-top:6px;display:none"><div id="red_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:8px" hidden></div><div class="two"><a class="pick" id="red_dl" download="redacted.pdf" href="#">Download PDF</a><button type="button" class="g" id="red_save">Save to My documents</button></div><button type="button" class="g sm" id="red_new" style="margin-top:8px;width:100%">Start over</button></div>
@@ -4043,16 +4109,9 @@ const collapseDz=(dzId,label,file)=>{
  let bar=dz.previousElementSibling;
  if(!bar||!bar.classList.contains('dz-bar')){
   bar=document.createElement('div');bar.className='dz-bar';
-  bar.innerHTML='<div class="dz-av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img alt="" hidden><span class="dz-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b>File selected</b><div class="dz-nm-row"><span class="dz-nm"></span><button type="button" class="dz-x" aria-label="Remove uploaded document" title="Remove document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div><button type="button" class="g sm dz-chg">Change</button>';
+  bar.innerHTML='<div class="dz-av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img alt="" hidden><span class="dz-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b>File selected</b><span class="dz-nm"></span></div><button type="button" class="dz-x" aria-label="Remove uploaded document" title="Remove document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
   dz.parentNode.insertBefore(bar,dz);
  }
- const chgBtn=bar.querySelector('.dz-chg');
- if(chgBtn)chgBtn.onclick=e=>{
-  e.preventDefault();e.stopPropagation();
-  dz.disabled=false;
-  if(typeof dz.onclick==='function')dz.onclick(e);
-  else dz.click();
- };
  const rmBtn=bar.querySelector('.dz-x');
  if(rmBtn)rmBtn.onclick=e=>{
   e.preventDefault();e.stopPropagation();
@@ -4074,7 +4133,45 @@ const expandDz=dzId=>{
  if(bar&&bar.classList.contains('dz-bar')){bar.hidden=true;bar.style.display='';}
 };
 const st=t=>$('st').textContent=t;
-$('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=(v==='cw'||v==='csize')?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';};
+let pfOrient='portrait';
+const getPaperDims=()=>{const[a,b]=($('paper')?$('paper').value:'210,297').split(',').map(Number);const lo=Math.min(a,b),hi=Math.max(a,b);return pfOrient==='landscape'?[hi,lo]:[lo,hi];};
+const shortPaperName=()=>{const o=$('paper')&&$('paper').selectedOptions[0];return o?o.text.split(' (')[0]:'page';};
+const isSlotFitPage=s=>{const k=s&&s.kind&&s.kind!=='default'?s.kind:$('mode').value;return k==='fitpage';};
+const syncFitChips=()=>{
+ const mv=$('mode')?$('mode').value:'auto';
+ if($('pf_fit_paper'))$('pf_fit_paper').checked=(mv==='fitpage');
+ const pn=shortPaperName();
+ slots.forEach(sl=>{
+  const on=isSlotFitPage(sl);
+  if(sl._fitBtn){sl._fitBtn.classList.toggle('on',on);sl._fitBtn.querySelector('span').textContent=(on?'Fitted to ':'Fit to ')+pn;}
+  if(sl._ks)sl._ks.value=sl.kind||'default';
+  if(sl.lab)sl.lab.textContent=label(sl);
+ });
+};
+const setPfOrient=(ori,quiet)=>{
+ pfOrient=ori==='landscape'?'landscape':'portrait';
+ document.querySelectorAll('#pf_orient button[data-ori]').forEach(b=>{
+  const on=b.dataset.ori===pfOrient;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+ });
+ if(!quiet){syncFitChips();saveChoices();schedulePreview();}
+};
+document.querySelectorAll('#pf_orient button[data-ori]').forEach(b=>{b.onclick=()=>setPfOrient(b.dataset.ori);});
+function posLab(){if(!$('posy')||!$('posx'))return;const y=+$('posy').value,x=+$('posx').value;if($('vy'))$('vy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'% down';if($('vx'))$('vx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'% across';}
+const centerDefPos=()=>{if($('posx')&&$('posy')&&+$('posx').value===50&&+$('posy').value===0){$('posy').value=50;posLab();}};
+$('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=(v==='cw'||v==='csize')?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';if(v==='fitpage')centerDefPos();syncFitChips();};
+if($('pf_fit_paper'))$('pf_fit_paper').onchange=()=>{
+ const on=$('pf_fit_paper').checked;
+ if(on){
+  slots.forEach(sl=>{if(!sl.kind||sl.kind==='fitpage'||sl.kind==='auto')sl.kind='default';});
+  $('mode').value='fitpage';
+  centerDefPos();
+ }else{
+  slots.forEach(sl=>{if(sl.kind==='fitpage')sl.kind='default';});
+  if($('mode').value==='fitpage')$('mode').value='auto';
+ }
+ $('mode').onchange();saveChoices();schedulePreview();
+};
 ['f','f2','f4'].forEach(id=>$(id).onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;st('Loading '+fs.length+' file(s)…');await loadBatch(fs);st('');e.target.value='';});
 const isDesktopOS=()=>document.documentElement.getAttribute('data-desktop')==='1';
 const pasteClipboardImages=async(onFiles,onMsg)=>{
@@ -4387,7 +4484,7 @@ const setPfStep=step=>{
 document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{b.onclick=()=>setPfStep(b.dataset.pfstep);});
 if($('pf_to_preview'))$('pf_to_preview').onclick=()=>setPfStep('preview');
 if($('pf_back_crop'))$('pf_back_crop').onclick=()=>setPfStep('crop');
-const resetAddTool=()=>{slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
+const resetAddTool=()=>{slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
 if($('dz_rm_doc'))$('dz_rm_doc').onclick=e=>{e.preventDefault();e.stopPropagation();resetAddTool();};
@@ -4470,7 +4567,11 @@ function render(){
    lbBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Loupe: '+(SET.loupe?'On':'Off')+'</span>';
    const alBtn=document.createElement('button');alBtn.type='button';alBtn.className='crop-chip'+(SET.autolock?' on':'');alBtn.dataset.opt='autolock';alBtn.title='Automatically lock crop when scrolled out of view';
    alBtn.innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Scroll lock: '+(SET.autolock?'On':'Off')+'</span>';
-   acts.appendChild(rd);acts.appendChild(eb);opts.appendChild(lbBtn);opts.appendChild(alBtn);
+   const fpOn=isSlotFitPage(s);
+   const fpBtn=document.createElement('button');fpBtn.type='button';fpBtn.className='crop-chip'+(fpOn?' on':'');fpBtn.dataset.opt='fitpage';fpBtn.title='Fit the whole cropped document proportionally into the selected Paper size';
+   fpBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>'+(fpOn?'Fitted to ':'Fit to ')+shortPaperName()+'</span>';
+   s._fitBtn=fpBtn;
+   acts.appendChild(rd);acts.appendChild(eb);opts.appendChild(lbBtn);opts.appendChild(alBtn);opts.appendChild(fpBtn);
    const hint=document.createElement('div');hint.className='hint';hint.textContent='Crop is locked, so you can scroll freely. Tap Edit crop to adjust it.';
    const apply=()=>{cv.style.touchAction=o.locked?'auto':'none';cv.style.outline=o.locked?'none':'3px solid #2563eb';eb.textContent=o.locked?'Edit crop':'Done';eb.className=o.locked?'sm':'sm g';hint.style.display=o.locked?'block':'none';s.lp=null;draw(s);};
    s._apply=apply;apply();
@@ -4479,7 +4580,7 @@ function render(){
   }
   const dt=document.createElement('details');dt.className='typ';const lb=document.createElement('summary');dt.appendChild(lb);s.lab=lb;
   const ks=document.createElement('select');ks.innerHTML='<option value="default">Use the default type</option>'+$('mode').innerHTML.replace(' selected','');
-  ks.value=s.kind||'default';ks.onchange=()=>{s.kind=ks.value;lb.textContent=label(s);if(!missing)draw(s);schedulePreview();};dt.appendChild(ks);d.appendChild(dt);
+  ks.value=s.kind||'default';s._ks=ks;ks.onchange=()=>{s.kind=ks.value;if(s.kind==='fitpage')centerDefPos();syncFitChips();if(!missing)draw(s);schedulePreview();};dt.appendChild(ks);d.appendChild(dt);
   if(s.back){const fbrow=document.createElement('div');fbrow.className='two';fbrow.style.marginTop='10px';const sw=document.createElement('button');sw.className='g sm';sw.dataset.a='sw';sw.textContent='Swap front / back';const sp=document.createElement('button');sp.className='g sm';sp.dataset.a='sp';sp.textContent='Split into 2 docs';fbrow.append(sw,sp);d.appendChild(fbrow);if(isBack){const rb=document.createElement('button');rb.className='g sm';rb.dataset.a='rb';rb.textContent='Remove back side';rb.style.cssText='margin-top:8px;width:100%';d.appendChild(rb);}}
   L.appendChild(d);
   if(!missing)draw(s);else lb.textContent=label(s);
@@ -4493,6 +4594,24 @@ function render(){
     SET.autolock=!SET.autolock;saveSet();
     document.querySelectorAll('.crop-chip[data-opt="autolock"]').forEach(c=>{c.classList.toggle('on',SET.autolock);c.querySelector('span').textContent='Scroll lock: '+(SET.autolock?'On':'Off');});
     return;
+   }
+   if(opt==='fitpage'){
+    const wasOn=isSlotFitPage(s);
+    if(slots.length===1){
+     if(wasOn){
+      s.kind='default';
+      if($('mode').value==='fitpage'){$('mode').value='auto';$('mode').onchange();}
+     }else{
+      s.kind='default';
+      $('mode').value='fitpage';
+      $('mode').onchange();
+     }
+    }else{
+     if(wasOn)s.kind=($('mode').value==='fitpage')?'auto':'default';
+     else{s.kind='fitpage';centerDefPos();}
+     syncFitChips();
+    }
+    saveChoices();schedulePreview();return;
    }
    if(a==='x')slots.splice(idx,1);
    if(a==='e'&&!missing){o.locked=!o.locked;s._apply();return;}
@@ -4560,16 +4679,22 @@ function warp(s,W,H){
   o[p+3]=255;}
  ox.putImageData(od,0,0);return out;}
 
-function label(s){dims(s);const m=s._m,names={cardr:'ID card (portrait)',cw2:'Unusual shape, kept as photographed (148 mm wide)'};
- const o=$('mode').querySelector('option[value="'+m+'"]');const t=names[m]||(o?o.text:m);
+function label(s){const[w,h]=dims(s),m=s._m,names={cardr:'ID card (portrait)',cw2:'Unusual shape, kept as photographed (148 mm wide)'};
+ const o=$('mode').querySelector('option[value="'+m+'"]');let t=names[m]||(o?o.text:m);
+ if(m==='fitpage')t='Fit to '+shortPaperName()+' ('+(pfOrient==='landscape'?'Horizontal':'Vertical')+', '+Math.round(w)+' × '+Math.round(h)+' mm)';
  const auto=(s.kind==='auto'||((!s.kind||s.kind==='default')&&$('mode').value==='auto'));return (auto?'Detected: ':'Size: ')+t;}
 function dims(s){
  const q=s.pts,dd=(a,b)=>Math.hypot(q[a][0]-q[b][0],q[a][1]-q[b][1]);
- const ratio=((dd(0,1)+dd(3,2))/2)/((dd(0,3)+dd(1,2))/2);
+ const ratio=Math.max(0.05,Math.min(20,((dd(0,1)+dd(3,2))/2)/Math.max(1e-3,(dd(0,3)+dd(1,2))/2)));
  let m=s.kind&&s.kind!=='default'?s.kind:$('mode').value;
  if(m==='auto'){const r=ratio,ar=Math.abs(q[0][0]*q[1][1]-q[1][0]*q[0][1]+q[1][0]*q[2][1]-q[2][0]*q[1][1]+q[2][0]*q[3][1]-q[3][0]*q[2][1]+q[3][0]*q[0][1]-q[0][0]*q[3][1])/2/(s.src.width*s.src.height),cue=!!s.back||ar<.45;
   m=(r>=(cue?1.3:1.5)&&r<=1.9)?'card':(r>=.52&&r<(cue?.72:.67))?'cardr':((r>=.67&&r<=.78)||(r>=1.3&&r<1.5))?'a4':'cw2';}
  s._m=m;
+ if(m==='fitpage'){
+  const[pw,ph]=getPaperDims();
+  const sc=Math.min(pw/ratio,ph);
+  return[ratio*sc,sc,true,true];
+ }
  const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],voterold:[54,85.6],ppphoto:[35,45]};
  if(T[m])return[T[m][0],T[m][1],false];
  if(m==='passbook')return ratio>1?[210,148,false]:[148,210,false];
@@ -4655,14 +4780,14 @@ async function docxBuild(pages){
 }
 
 function layout(items){
-  const[PWm,PHm]=$('paper').value.split(',').map(Number),M=PWm<150?5:15,GAP=6,PW=PWm-2*M,PH=PHm-2*M;let pages=[],cur=null,y=M,row=[],rw=0,rh=0;
+  const[PWm,PHm]=getPaperDims(),M=Math.min(PWm,PHm)<150?5:15,GAP=6,PW=PWm-2*M,PH=PHm-2*M;let pages=[],cur=null,y=M,row=[],rw=0,rh=0;
   const np=(w,h)=>{cur={w,h,items:[]};pages.push(cur);y=M;};
   const flush=()=>{if(!row.length)return;
    if(!cur||cur.full||y+rh>M+PH)np(PWm,PHm);
    let x=(PWm-rw)/2;row.forEach(it=>{cur.items.push({...it,x,y,line:true});x+=it.w+GAP;});
    y+=rh+GAP;row=[];rw=0;rh=0;};
   items.forEach(it=>{
-   if(it.full){flush();const land=it.w>it.h,pw=land?PHm:PWm,ph=land?PWm:PHm,k=Math.min(1,pw/it.w,ph/it.h),w=it.w*k,h=it.h*k;np(pw,ph);cur.full=true;cur.items.push({...it,x:(pw-w)/2,y:(ph-h)/2,w,h,line:pw>it.w+.5||ph>it.h+.5});return;}
+   if(it.full){flush();const pw=PWm,ph=PHm,k=Math.min(1,pw/it.w,ph/it.h),w=it.w*k,h=it.h*k;np(pw,ph);cur.full=true;cur.items.push({...it,x:(pw-w)/2,y:(ph-h)/2,w,h,line:it.fitPage?false:(pw>it.w+.5||ph>it.h+.5)});return;}
    const fw=Math.min(it.w,PW),fh=it.h*fw/it.w;it.w=fw;it.h=fh;
    if(row.length&&rw+GAP+it.w>PW)flush();
    rw+=(row.length?GAP:0)+it.w;rh=Math.max(rh,it.h);row.push(it);});
@@ -4686,8 +4811,8 @@ function redraw(){
   p.items.forEach(it=>{x.drawImage(it.cv,px(it.x),px(it.y),px(it.w),px(it.h));if(it.line){x.strokeStyle='#999';x.lineWidth=1;x.strokeRect(px(it.x),px(it.y),px(it.w),px(it.h));}});
   c.style.cssText='display:block;width:100%;max-width:'+Math.round(p.w*1.5)+'px;margin:0 auto;border:1px solid var(--bd);box-shadow:0 1px 6px #0003;background:#fff';
   box.appendChild(c);});
- const fm=$('fmt').selectedOptions[0].text.split(' (')[0],pp=$('paper').selectedOptions[0].text.split(' (')[0];
- $('pvinfo').textContent=pages.length+' page'+(pages.length>1?'s':'')+' · '+pp+' paper · '+fm+' · shown at real proportions';
+ const fm=$('fmt').selectedOptions[0].text.split(' (')[0],pp=$('paper').selectedOptions[0].text.split(' (')[0],ori=pfOrient==='landscape'?'Horizontal':'Vertical';
+ $('pvinfo').textContent=pages.length+' page'+(pages.length>1?'s':'')+' · '+pp+' ('+ori+') · '+fm+' · shown at real proportions';
 }
 
 function schedulePreview(){clearTimeout(pvT);pvT=setTimeout(updatePreview,300);}
@@ -4697,10 +4822,10 @@ async function updatePreview(){
  card.style.display='block';$('pvinfo').textContent='Updating preview…';
  const dpi=window.innerWidth>=960?110:80,px=v=>Math.max(1,Math.round(v/25.4*dpi)),items=[];
  for(const sl of slots){
-  const[w,h,full]=dims(sl);
+  const[w,h,full,fitPage]=dims(sl);
   for(const sd of (sl.back?[sl,sl.back]:[sl])){
    await new Promise(r=>setTimeout(r,0));if(tok!==pvTok)return;
-   items.push({w,h,full,cv:warp(sd,px(w),px(h))});}}
+   items.push({w,h,full,fitPage:!!fitPage,cv:warp(sd,px(w),px(h))});}}
  if(tok!==pvTok)return;
  lastItems=items;redraw();
 }
@@ -4881,15 +5006,22 @@ $('cunit').addEventListener('change',()=>{
  $('ch').value=(Math.round((+$('ch').value||54)*r*100)/100);
  prevCU=nu;
 });
-function saveChoices(){if(SET.remember)store.set('prd_choices',Object.fromEntries(CH.map(id=>[id,$(id).value])));}
+function saveChoices(){if(SET.remember){const obj=Object.fromEntries(CH.map(id=>[id,$(id).value]));obj.pf_orient=pfOrient;store.set('prd_choices',obj);}}
 ['remember'].forEach(k=>{const el=$('s_'+k);if(!el)return;el.checked=!!SET[k];el.onchange=()=>{SET[k]=el.checked;saveSet();if(k==='remember'){if(el.checked)saveChoices();else store.del('prd_choices');}};});
-(function(){const c=SET.remember&&store.get('prd_choices');if(c)CH.forEach(id=>{const el=$(id);if(c[id]==null)return;if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===c[id]))el.value=c[id];}else el.value=c[id];});$('mode').onchange();})();
-CH.forEach(id=>{const f=()=>{schedulePreview();saveChoices();};$(id).addEventListener('change',f);$(id).addEventListener('input',f);});
+(function(){const c=SET.remember&&store.get('prd_choices');if(c){CH.forEach(id=>{const el=$(id);if(c[id]==null)return;if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===c[id]))el.value=c[id];}else el.value=c[id];});if(c.pf_orient==='landscape'||c.pf_orient==='portrait')setPfOrient(c.pf_orient,true);}$('mode').onchange();})();
+CH.forEach(id=>{const f=()=>{if(id==='paper'||id==='mode')syncFitChips();schedulePreview();saveChoices();};$(id).addEventListener('change',f);$(id).addEventListener('input',f);});
 const dr=$('drawer'),scr=$('scrim');
 const openD=()=>{dr.classList.add('open');scr.classList.add('show');};
 const closeD=()=>{dr.classList.remove('open');scr.classList.remove('show');};
 $('menu').onclick=openD;$('dclose').onclick=closeD;scr.onclick=closeD;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;}});
+window._setFsBtn=(btn,on)=>{
+ if(!btn)return;
+ btn.classList.toggle('on',!!on);
+ const lbl=on?'Exit full screen':'Full screen';
+ btn.setAttribute('aria-label',lbl);btn.title=lbl;
+ btn.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);}});}});
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
@@ -5093,6 +5225,8 @@ function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_s
   if(show&&cls){
    void e.offsetWidth;
    e.classList.add(cls);
+   clearTimeout(e._animT);
+   e._animT=setTimeout(()=>e.classList.remove('anim-in','anim-back'),320);
   }
  });
  document.querySelectorAll('#drawer .nav button,.sn-links button,#app_dock button').forEach(b=>b.classList.toggle('on',b.dataset.v===navV||b.dataset.v===v));
@@ -6367,7 +6501,6 @@ if(CFG.supportEmail){$('supporttext').textContent='Email us and describe the pro
 $('dfoot').textContent=(CFG.appName||'PocketDocs')+' · v'+(CFG.version||'1.0')+' (build '+BUILD+')';
 
 
-const posLab=()=>{const y=+$('posy').value,x=+$('posx').value;$('vy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'% down';$('vx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'% across';};
 wireSlTabs('pvsl');
 const setPfAlign=(px,py)=>{$('posx').value=px;$('posy').value=py;posLab();redraw();};
 $('pf_al_tl').onclick=()=>setPfAlign(0,0);
@@ -6380,37 +6513,37 @@ $('pv_print').onclick=async()=>{
  const btn=$('pv_print'),orig=btn.innerHTML;btn.disabled=true;btn.textContent='Preparing…';
  try{
   const items=[];
-  for(let i=0;i<slots.length;i++){
-   await new Promise(r=>setTimeout(r,20));
-   const[w,h,full]=dims(slots[i]),px=v=>Math.round(v/25.4*300);
-   for(const sd of (slots[i].back?[slots[i],slots[i].back]:[slots[i]])){
-    const cv=warp(sd,px(w),px(h));
-    const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
-    items.push({w,h,full,pw:cv.width,ph:cv.height,bytes:new Uint8Array(await b.arrayBuffer())});
+   for(let i=0;i<slots.length;i++){
+    await new Promise(r=>setTimeout(r,20));
+    const[w,h,full,fitPage]=dims(slots[i]),px=v=>Math.round(v/25.4*300);
+    for(const sd of (slots[i].back?[slots[i],slots[i].back]:[slots[i]])){
+     const cv=warp(sd,px(w),px(h));
+     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+     items.push({w,h,full,fitPage:!!fitPage,pw:cv.width,ph:cv.height,bytes:new Uint8Array(await b.arrayBuffer())});
+    }
    }
-  }
-  const pages=layout(items),blob=pdfBuild(pages);
-  const rec={id:Date.now(),ts:Date.now(),n:slots.length,ext:'pdf',tool:'PrintFit',paper:$('paper').selectedOptions[0].text.split(' (')[0],pdf:blob,
-   pages:pages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
-  openDoc(rec);
-  await new Promise(r=>setTimeout(r,120));
-  window.print();
- }catch(e){st('Print failed: '+(e.message||e));}
- btn.disabled=false;btn.innerHTML=orig;
-};
+   const pages=layout(items),blob=pdfBuild(pages);
+   const rec={id:Date.now(),ts:Date.now(),n:slots.length,ext:'pdf',tool:'PrintFit',paper:$('paper').selectedOptions[0].text.split(' (')[0],pdf:blob,
+    pages:pages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
+   openDoc(rec);
+   await new Promise(r=>setTimeout(r,120));
+   window.print();
+  }catch(e){st('Print failed: '+(e.message||e));}
+  btn.disabled=false;btn.innerHTML=orig;
+ };
 
-$('go').onclick=async()=>{
- if(!slots.length){st('Add at least one photo first.');return;}
- $('go').disabled=true;$('out').innerHTML='';
- try{
-  const items=[];
-  for(let i=0;i<slots.length;i++){
-   st('Straightening '+(i+1)+' of '+slots.length+'…');await new Promise(r=>setTimeout(r,30));
-   const[w,h,full]=dims(slots[i]),px=v=>Math.round(v/25.4*300);
-   for(const sd of (slots[i].back?[slots[i],slots[i].back]:[slots[i]])){
-    const cv=warp(sd,px(w),px(h));
-    const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
-    items.push({w,h,full,pw:cv.width,ph:cv.height,bytes:new Uint8Array(await b.arrayBuffer())});}}
+ $('go').onclick=async()=>{
+  if(!slots.length){st('Add at least one photo first.');return;}
+  $('go').disabled=true;$('out').innerHTML='';
+  try{
+   const items=[];
+   for(let i=0;i<slots.length;i++){
+    st('Straightening '+(i+1)+' of '+slots.length+'…');await new Promise(r=>setTimeout(r,30));
+    const[w,h,full,fitPage]=dims(slots[i]),px=v=>Math.round(v/25.4*300);
+    for(const sd of (slots[i].back?[slots[i],slots[i].back]:[slots[i]])){
+     const cv=warp(sd,px(w),px(h));
+     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+     items.push({w,h,full,fitPage:!!fitPage,pw:cv.width,ph:cv.height,bytes:new Uint8Array(await b.arrayBuffer())});}}
   st('Building PDF…');
   const pages=layout(items);
   const fmt=$('fmt').value;let blob,ext;
@@ -8686,8 +8819,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   };
   im.src=sv.dataUrl;
  };
- $('sig_pad_full').onclick=()=>{const on=$('sig_pad_box').classList.toggle('full');$('sig_pad_full').textContent=on?'Done':'Full screen';};
- $('sig_pv_full').onclick=()=>{const on=$('sig_pvwrap').classList.toggle('full');$('sig_pv_full').textContent=on?'Done':'Full screen';};
+ $('sig_pad_full').onclick=()=>{const on=$('sig_pad_box').classList.toggle('full');window._setFsBtn($('sig_pad_full'),on);};
+ $('sig_pv_full').onclick=()=>{const on=$('sig_pvwrap').classList.toggle('full');window._setFsBtn($('sig_pv_full'),on);};
  $('sig_add').onclick=()=>{
   if(!hasSig){$('sign_st').textContent='Draw a signature on the pad first.';return;}
   const c=document.createElement('canvas');c.width=pad.width;c.height=pad.height;c.getContext('2d').drawImage(pad,0,0);
@@ -8822,12 +8955,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }catch(err){$('sign_st').textContent='Failed: '+(err.message||err);}
   $('sign_go').disabled=false;
  };
- const resetSign=()=>{expandDz('sign_dz');sFile=null;sBlob=null;sNumPages=1;sigX=0.62;sigY=0.78;moving=-1;if($('sign_f'))$('sign_f').value='';$('sig_pg').value=1;$('sig_pg').max='';$('sig_sz').value=28;$('sig_szlab').textContent='28%';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');$('sig_pv_full').textContent='Full screen';$('sig_pad_box').classList.remove('full');$('sig_pad_full').textContent='Full screen';bgImg=null;px.clearRect(0,0,pv.width,pv.height);placed=[];sel=-1;editIdx=-1;editingDocId=null;cx.clearRect(0,0,pad.width,pad.height);hasSig=false;$('sign_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('sig_pvwrap').style.display='none';$('sign_go').disabled=true;$('sign_out').style.display='none';if($('sign_out_pv')){$('sign_out_pv').hidden=true;$('sign_out_pv').innerHTML='';}$('sign_st').textContent='';if(window._wsTabs&&window._wsTabs.sign)window._wsTabs.sign('draw');renderSigList();};
+ const resetSign=()=>{expandDz('sign_dz');sFile=null;sBlob=null;sNumPages=1;sigX=0.62;sigY=0.78;moving=-1;if($('sign_f'))$('sign_f').value='';$('sig_pg').value=1;$('sig_pg').max='';$('sig_sz').value=28;$('sig_szlab').textContent='28%';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');window._setFsBtn($('sig_pv_full'),false);$('sig_pad_box').classList.remove('full');window._setFsBtn($('sig_pad_full'),false);bgImg=null;px.clearRect(0,0,pv.width,pv.height);placed=[];sel=-1;editIdx=-1;editingDocId=null;cx.clearRect(0,0,pad.width,pad.height);hasSig=false;$('sign_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('sig_pvwrap').style.display='none';$('sign_go').disabled=true;$('sign_out').style.display='none';if($('sign_out_pv')){$('sign_out_pv').hidden=true;$('sign_out_pv').innerHTML='';}$('sign_st').textContent='';if(window._wsTabs&&window._wsTabs.sign)window._wsTabs.sign('draw');renderSigList();};
  window._toolResets.sign=resetSign;
  window._dzClears.sign_dz=()=>{
   expandDz('sign_dz');sFile=null;sBlob=null;sNumPages=1;moving=-1;
   if($('sign_f'))$('sign_f').value='';
-  $('sig_pg').value=1;$('sig_pg').max='';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');$('sig_pv_full').textContent='Full screen';
+  $('sig_pg').value=1;$('sig_pg').max='';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');window._setFsBtn($('sig_pv_full'),false);
   bgImg=null;px.clearRect(0,0,pv.width,pv.height);placed=[];sel=-1;editIdx=-1;editingDocId=null;
   $('sign_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('sig_pvwrap').style.display='none';$('sign_go').disabled=true;
   $('sign_out').style.display='none';if($('sign_out_pv')){$('sign_out_pv').hidden=true;$('sign_out_pv').innerHTML='';}
@@ -9822,7 +9955,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(stage&&stage.scrollWidth>stage.clientWidth)rx=(stage.scrollLeft+stage.clientWidth/2)/stage.scrollWidth;
   if(stage&&stage.scrollHeight>stage.clientHeight)ry=(stage.scrollTop+stage.clientHeight/2)/stage.scrollHeight;
   rZoom=Math.max(1,Math.min(4,Math.round(nz*100)/100));
-  cv.style.width=rZoom>1?(Math.round(rZoom*100)+'%'):'100%';
+  cv.style.width=rZoom>1?(Math.round(rZoom*100)+'%'):'';
+  if(stage)stage.dataset.zoom=rZoom>1?'over':'fit';
   if($('red_zlab'))$('red_zlab').textContent=Math.round(rZoom*100)+'%';
   if($('red_zout'))$('red_zout').disabled=rZoom<=1.01;
   if($('red_zin'))$('red_zin').disabled=rZoom>=3.99;
@@ -9839,7 +9973,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  if($('red_zout'))$('red_zout').onclick=()=>{const pv=[...R_ZOOMS].reverse().find(z=>z<rZoom-0.01)||1;setRedZoom(pv);};
  if($('red_zreset'))$('red_zreset').onclick=()=>setRedZoom(1);
  $('red_str').oninput=()=>{$('red_slab').textContent=$('red_str').value;};
- $('red_full').onclick=()=>{const on=$('red_wrap').classList.toggle('full');$('red_full').textContent=on?'Done':'Full screen';};
+ $('red_full').onclick=()=>{const on=$('red_wrap').classList.toggle('full');window._setFsBtn($('red_full'),on);};
  const syncPageBoxes=p=>{rBoxesByPage[p]=rBoxesByPage[p]||[];rBoxes=rBoxesByPage[p];};
  const paintBox=(targetCtx,srcImg,W,H,b)=>{
   const x=Math.max(0,Math.floor(b.x)),y=Math.max(0,Math.floor(b.y)),w=Math.max(1,Math.min(W-x,Math.ceil(b.w))),h=Math.max(1,Math.min(H-y,Math.ceil(b.h)));
@@ -10006,7 +10140,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }catch(err){$('red_st').textContent='Export failed: '+(err.message||err);}
   $('red_go').disabled=false;
  };
- const resetRed=()=>{if(rPdf){rPdf.destroy().catch(()=>{});rPdf=null;}rFile=null;rImg=null;rPage=1;rNumPages=1;rBoxesByPage={};rBoxes=[];drag=null;pan=null;rBlob=null;rDrawMode=true;if($('red_f'))$('red_f').value='';if($('red_style'))$('red_style').value='solid';if($('red_col'))$('red_col').value='#111827';if($('red_str')){$('red_str').value='14';$('red_slab').textContent='14';}setRedZoom(1);$('red_pgnav').hidden=true;$('red_wrap').classList.remove('full');$('red_full').textContent='Full screen';$('red_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('red_wrap').style.display='none';$('red_out').style.display='none';if($('red_out_pv')){$('red_out_pv').hidden=true;$('red_out_pv').innerHTML='';}$('red_go').disabled=true;$('red_st').textContent='';expandDz('red_dz');};
+ const resetRed=()=>{if(rPdf){rPdf.destroy().catch(()=>{});rPdf=null;}rFile=null;rImg=null;rPage=1;rNumPages=1;rBoxesByPage={};rBoxes=[];drag=null;pan=null;rBlob=null;rDrawMode=true;if($('red_f'))$('red_f').value='';if($('red_style'))$('red_style').value='solid';if($('red_col'))$('red_col').value='#111827';if($('red_str')){$('red_str').value='14';$('red_slab').textContent='14';}setRedZoom(1);$('red_pgnav').hidden=true;$('red_wrap').classList.remove('full');window._setFsBtn($('red_full'),false);$('red_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('red_wrap').style.display='none';$('red_out').style.display='none';if($('red_out_pv')){$('red_out_pv').hidden=true;$('red_out_pv').innerHTML='';}$('red_go').disabled=true;$('red_st').textContent='';expandDz('red_dz');};
  window._toolResets.red=resetRed;
  $('red_new').onclick=()=>{resetRed();window.scrollTo({top:0,behavior:'smooth'});};
  $('red_save').onclick=async()=>{if(!rBlob)return;const rec={id:Date.now(),ts:Date.now(),n:rNumPages,ext:'pdf',tool:'Redact & Mask',paper:'Redacted PDF',pdf:rBlob,text:null,pages:[]};try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();$('red_st').textContent='Saved to My documents.';}catch(e){$('red_st').textContent='Could not save.';}};
