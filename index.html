@@ -506,24 +506,33 @@ body>*:not(#viewer){display:none!important}
 .inv-row input{margin:0;padding:9px 10px;font-size:13px}
 .inv-row button{width:34px!important;min-height:36px!important;padding:0!important;border-radius:8px!important}
 .inv-tot{padding:10px 14px;background:var(--soft);border:1px solid var(--bd);border-radius:10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}
-.dz-bar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px}
+.dz-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px;min-width:0}
 .dz-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dz-meta b{font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.25}
-.dz-meta .dz-nm{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.dz-bar button{width:auto!important;flex:none;white-space:nowrap;padding:8px 12px!important;min-height:34px!important}
-#dz_done{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px}
-#dz_done .dz-top{display:flex;align-items:center;gap:12px;min-width:0}
+.dz-nm-row{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.dz-meta .dz-nm{flex:0 1 auto;min-width:0;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:1.3}
+.dz-x{position:relative;flex:none!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid color-mix(in srgb,var(--bd) 90%,transparent)!important;background:var(--card)!important;color:var(--mut)!important;display:inline-grid!important;place-items:center!important;cursor:pointer;transition:background .14s,color .14s,border-color .14s}
+.dz-x::after{content:"";position:absolute;inset:-7px}
+.dz-x svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.dz-x:hover{background:color-mix(in srgb,#dc2626 12%,var(--card))!important;color:#dc2626!important;border-color:color-mix(in srgb,#dc2626 42%,var(--bd))!important}
+:root[data-theme="dark"] .dz-x:hover{color:#f87171!important}
+.dz-bar button:not(.dz-x){width:auto!important;flex:none;white-space:nowrap;padding:8px 12px!important;min-height:34px!important}
+#dz_done{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;min-width:0}
+#dz_done .dz-top{display:flex;align-items:center;gap:10px;min-width:0}
 #dz_done .dz-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 #dz_done .dz-acts button{width:100%!important;min-height:36px!important;padding:8px 10px!important}
+.rst-btn,.tool-rst,#dz_clr,#done_new{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.rst-btn svg,.tool-rst svg,#dz_clr svg,#done_new svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pick[hidden],.dz-bar[hidden],#dz_box[hidden],#dz_done[hidden],.dz-av [hidden]{display:none!important}
-.dz-av{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center}
-.dz-av svg.dz-ring{grid-area:1/1;width:44px;height:44px;transform:rotate(-90deg);pointer-events:none}
+.dz-av{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.dz-av svg.dz-ring{grid-area:1/1;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;display:block}
 .dz-av svg.dz-ring circle{fill:none;stroke-width:2.5}
 .dz-av svg.dz-ring .trk{stroke:color-mix(in srgb,var(--bd) 80%,transparent)}
 .dz-av svg.dz-ring .prg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;transition:stroke-dashoffset .35s ease}
-.dz-av img,.dz-av .dz-ic{grid-area:1/1;width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;color:var(--acc-txt);overflow:hidden}
-.dz-av .dz-ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.dz-av img,.dz-av .dz-ic{grid-area:1/1;width:72%;height:72%;border-radius:50%;object-fit:cover;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;color:var(--acc-txt);overflow:hidden;margin:auto}
+.dz-av .dz-ic svg{width:50%;height:50%;stroke:currentColor;fill:none;stroke-width:2}
+.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-top:10px;padding:8px 10px;border-radius:11px;background:var(--soft);border:1px solid var(--bd)}
+.crop-acts{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;flex-wrap:wrap}
 .tools .lock{margin:0;padding:0;background:none;gap:10px;flex-direction:row-reverse}
 .lock input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:99px;background:var(--bd);position:relative;transition:background .15s;cursor:pointer;flex:none;margin:0}
 .lock input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
@@ -659,10 +668,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .view:not(#v-home) .pick.big small{font-size:12px}
  .view:not(#v-home) .dz-tips{margin-top:8px;padding:8px 10px;font-size:12px;gap:5px}
  .view:not(#v-home) .dz-bar{padding:5px 9px;gap:8px;margin-bottom:6px;border-radius:10px}
- .view:not(#v-home) .dz-bar .dz-av{width:30px;height:30px}
+ .view:not(#v-home) .dz-bar .dz-av{width:34px;height:34px}
  .view:not(#v-home) .dz-bar .dz-meta b{font-size:12.5px}
- .view:not(#v-home) .dz-bar .dz-meta span{font-size:11px}
- .view:not(#v-home) .dz-bar button{min-height:28px!important;padding:4px 9px!important;font-size:11.5px!important}
+ .view:not(#v-home) .dz-bar .dz-meta .dz-nm{font-size:11.5px}
+ .view:not(#v-home) .dz-bar button:not(.dz-x){min-height:28px!important;padding:4px 9px!important;font-size:11.5px!important}
 
  /* Hide tips once a workspace or file preview opens */
  .card:has(.pdf-pv:not([hidden])) .dz-tips,
@@ -786,8 +795,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Tablet PrintFit (#v-add) 2-step */
  #v-add:has(#list > .card){display:grid;grid-template-columns:minmax(0,1.15fr) clamp(265px,38%,340px);gap:8px 12px;align-items:start}
  #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1}
- #v-add:has(#list > .card) #dz_done{flex-direction:row;align-items:center;justify-content:space-between}
- #v-add:has(#list > .card) #dz_done .dz-meta span{display:none}
+ #v-add:has(#list > .card) #dz_done{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+ #v-add:has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
+ #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:210px}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:auto;display:flex;gap:6px;flex:none}
  #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{grid-column:1;grid-row:2 / span 2;margin:0!important;max-height:calc(100dvh - 180px);overflow-y:auto}
@@ -940,16 +950,17 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* PrintFit (#v-add) 2-step on Phones */
  #v-add:has(#list > .card){display:flex;flex-direction:column;gap:7px}
- #v-add:has(#list > .card) #dz_done{flex-direction:column;align-items:stretch}
+ #v-add:has(#list > .card) #dz_done{flex-direction:column;align-items:stretch;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-top{gap:8px}
- #v-add:has(#list > .card) #dz_done .dz-meta span{display:none}
+ #v-add:has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
+ #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px}
  #v-add:has(#list > .card) #pf_ws_tabs{width:100%}
  #v-add:has(#list > .card) #pf_ws_tabs button{flex:1 1 0!important}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-acts button{min-height:30px!important;padding:4px 8px!important;font-size:12px!important}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{margin:0!important;gap:8px;max-height:clamp(190px,calc(100dvh - 365px),400px);overflow-y:auto}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{margin:0!important;gap:8px;max-height:clamp(190px,calc(100dvh - 380px),400px);overflow-y:auto}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card{padding:8px 10px}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card canvas{max-height:clamp(155px,calc(100dvh - 485px),300px);width:auto;max-width:100%;margin-inline:auto}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card canvas{max-height:clamp(145px,calc(100dvh - 505px),290px);width:auto;max-width:100%;margin-inline:auto}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{gap:6px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:2px 0;min-height:0;font-size:13px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview{min-height:38px;padding:7px 12px;font-size:13.5px;margin-top:0!important}
@@ -1066,7 +1077,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 }
 
 @media (min-width:960px){
- .view:not(#v-home),.page-head{max-width:min(1380px,100%)}
+ .view:not(#v-home),.page-head{max-width:min(1720px,100%)}
  #tab_stage:has(#page_head:not([hidden])){padding:8px clamp(16px,2.4vw,32px) 10px}
  #page_head:not([hidden]){
   display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
@@ -1086,19 +1097,19 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .view:not(#v-home) .dz-tips{margin-top:8px;padding:8px 11px}
  .view:not(#v-home) .pick.big{min-height:132px;padding:16px}
  .view:not(#v-home) .dz-bar{padding:5px 10px;gap:10px;margin-bottom:8px;border-radius:10px}
- .view:not(#v-home) .dz-bar .dz-av{width:32px;height:32px}
+ .view:not(#v-home) .dz-bar .dz-av{width:36px;height:36px}
  .view:not(#v-home) .dz-bar .dz-meta b{font-size:13px}
- .view:not(#v-home) .dz-bar .dz-meta span{font-size:11.5px}
- .view:not(#v-home) .dz-bar button{min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
+ .view:not(#v-home) .dz-bar .dz-meta .dz-nm{font-size:11.5px}
+ .view:not(#v-home) .dz-bar button:not(.dz-x){min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
 
  /* Enlarged document preview (.pdf-pv) across Conv, Comp, Lock, Meta, OCR once loaded */
  .card:has(.pdf-pv:not([hidden]))>.hd{padding-bottom:4px;margin-bottom:5px}
  .view:not(#v-home) .pdf-pv{margin-top:4px;padding:7px}
  .view:not(#v-home) .pdf-pv-hd{margin-bottom:4px;font-size:12px}
  .view:not(#v-home) .pdf-stage{min-height:150px;padding:6px;margin-bottom:4px}
- .view:not(#v-home) .pdf-stage img{max-height:clamp(220px,calc(100dvh - 375px),520px)}
+ .view:not(#v-home) .pdf-stage img{max-height:clamp(220px,calc(100dvh - 375px),640px)}
  #tab_stage #v-ocr .pdf-stage{min-height:130px}
- #tab_stage #v-ocr .pdf-stage img{max-height:clamp(170px,calc(100dvh - 485px),410px)}
+ #tab_stage #v-ocr .pdf-stage img{max-height:clamp(170px,calc(100dvh - 485px),480px)}
  .view:not(#v-home) .pdf-strip{padding:2px;gap:6px}
  .view:not(#v-home) .pdf-pg{gap:2px}
  .view:not(#v-home) .pdf-pg img{height:42px;min-width:32px;max-width:68px}
@@ -1167,18 +1178,18 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .studio-canvas-wrap{
   grid-column:1;grid-row:2;
   min-height:0;
-  height:clamp(310px,calc(100dvh - 260px),620px);
+  height:clamp(310px,calc(100dvh - 240px),820px);
   padding:8px;
  }
  .studio-shell:has(.cp-straighten) .studio-canvas-wrap,
  .studio-shell:has(.cg-float-bar) .studio-canvas-wrap{
-  height:clamp(270px,calc(100dvh - 315px),565px);
+  height:clamp(270px,calc(100dvh - 295px),760px);
  }
  .studio-canvas-wrap canvas{width:auto;height:auto;max-width:100%;max-height:100%}
  .cp-straighten,.cg-float-bar{grid-column:1;grid-row:3;margin:0;padding:5px 10px}
  .studio-dock{
   grid-column:2;grid-row:2 / span 2;
-  max-height:clamp(310px,calc(100dvh - 250px),630px);
+  max-height:clamp(310px,calc(100dvh - 235px),820px);
   overflow-y:auto;
   justify-content:space-between;
   padding:10px;
@@ -1198,17 +1209,17 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
   gap:8px 14px;
   align-items:start;
  }
- #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1;padding:5px 12px}
+ #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1;padding:7px 12px}
  #v-add:has(#list > .card)>section.card>.hd{display:none}
  #v-add:has(#list > .card) #dz_done{
   max-width:none;flex-direction:row;align-items:center;justify-content:space-between;
   padding:0;border:0;background:transparent;gap:12px;
  }
- #v-add:has(#list > .card) #dz_done .dz-av{width:32px;height:32px}
+ #v-add:has(#list > .card) #dz_done .dz-av{width:36px;height:36px}
  #v-add:has(#list > .card) #dz_done .dz-meta b{font-size:13px}
- #v-add:has(#list > .card) #dz_done .dz-meta span{font-size:11.5px;max-width:240px}
+ #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:240px}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:auto;display:flex;gap:8px;flex:none}
- #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 11px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
 
  /* PrintFit Step 1 ("crop"): large crop canvases on left, options + Next Preview CTA on right */
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pvcard{display:none!important}
@@ -1217,7 +1228,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
   grid-column:1;grid-row:2 / span 2;
   grid-template-columns:1fr;gap:10px;
   margin:0!important;
-  max-height:calc(100dvh - 155px);
+  max-height:calc(100dvh - 150px);
   overflow-y:auto;padding-right:2px;
  }
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card{padding:10px 12px}
@@ -1225,7 +1236,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card .seg{margin-bottom:6px;padding:3px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card .seg button{min-height:30px;padding:5px 8px;font-size:12.5px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list .card canvas{
-  max-height:clamp(270px,calc(100dvh - 335px),540px);
+  max-height:clamp(220px,calc(100dvh - 415px),520px);
   width:auto;max-width:100%;margin-inline:auto;
  }
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{
@@ -1237,7 +1248,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* PrintFit Step 2 ("preview"): 3-column layout — tight tall sheet preview on left + Output options + Position & Export on right */
  #v-add[data-pf-step="preview"]:has(#list > .card){
-  grid-template-columns:clamp(320px,34%,455px) minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:auto minmax(290px,1fr) minmax(280px,1fr);
   gap:8px 12px;
   align-items:start;
  }
@@ -1249,13 +1260,15 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
   display:flex;flex-direction:column;gap:5px;
   grid-column:1;grid-row:2 / span 4;align-self:start;
-  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;box-shadow:var(--sh);min-width:0;
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:8px 10px;box-shadow:var(--sh);
+  width:fit-content;min-width:100%;box-sizing:border-box;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:5px;margin-bottom:0}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12px}
- #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{padding:4px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+ #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
-  max-height:clamp(300px,calc(100dvh - 245px),630px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+  max-height:clamp(260px,calc(100dvh - 245px),920px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.22)!important;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold{
   grid-column:2;grid-row:2 / span 3;padding:10px 12px;align-self:start;
@@ -1276,7 +1289,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .pe-side .ed-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-bottom:0}
  .pe-side .ed-seg button{width:100%!important;padding:5px 8px;font-size:12px;min-height:30px}
  .pe-side .ed-bar{margin-bottom:0;padding:8px 10px}
- #pe_stage{height:clamp(310px,calc(100dvh - 230px),630px);max-height:none;padding:8px;display:flex;align-items:center;justify-content:center}
+ #pe_stage{height:clamp(310px,calc(100dvh - 230px),820px);max-height:none;padding:8px;display:flex;align-items:center;justify-content:center}
  #pe_stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  .card:has(#red_wrap:not([style*="none"])){
@@ -1296,7 +1309,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .red-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
  .red-side .typ{margin:0!important}
  .red-side .red-ctrl{margin:0;padding:7px 10px}
- .red-stage{height:clamp(310px,calc(100dvh - 235px),630px);max-height:none;display:flex;align-items:center;justify-content:center}
+ .red-stage{height:clamp(310px,calc(100dvh - 235px),820px);max-height:none;display:flex;align-items:center;justify-content:center}
  .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  .zu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:12px;align-items:start}
@@ -1391,26 +1404,28 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* Passport Step 2 ("preview"): 3-column studio — tight full-height sheet preview (Col 1) + Size/People (Col 2) + Layout/Export (Col 3) */
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"]{
-  grid-template-columns:clamp(320px,34%,450px) minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:auto minmax(290px,1fr) minmax(280px,1fr);
   grid-template-rows:auto auto auto auto auto;
   gap:8px 12px;
+  align-items:start;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel:first-child,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .dz-col,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_to_preview{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{
   grid-column:1;grid-row:2;background:var(--soft);border:1px solid var(--bd);border-radius:12px 12px 0 0;
-  border-bottom:0;padding:6px 12px 4px;margin:0;
+  border-bottom:0;padding:6px 10px 4px;margin:0;width:100%;box-sizing:border-box;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-col{
   grid-column:1;grid-row:3 / span 4;align-self:start;background:var(--soft);border:1px solid var(--bd);border-top:0;
-  border-radius:0 0 12px 12px;padding:2px 8px 6px;gap:4px;
+  border-radius:0 0 12px 12px;padding:2px 8px 6px;gap:4px;width:fit-content;min-width:100%;box-sizing:border-box;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-frame{
-  padding:2px;border:0;background:transparent;
+  padding:0;border:0;background:transparent;width:100%;display:flex;justify-content:center;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_pv_cv{
-  max-height:clamp(280px,calc(100dvh - 290px),615px)!important;width:auto!important;height:auto!important;max-width:100%!important;
+  max-height:clamp(260px,calc(100dvh - 245px),920px)!important;width:auto!important;height:auto!important;max-width:100%!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.22)!important;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{
   grid-column:2;grid-row:2 / span 2;
@@ -1483,22 +1498,22 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-done>.done-bar button{min-height:34px;padding:6px 12px;font-size:12.5px}
  #v-done>.done-grid{
   grid-column:1 / -1;grid-row:2;
-  grid-template-columns:clamp(340px,36%,480px) minmax(0,1fr);
+  grid-template-columns:auto minmax(0,1fr);
   gap:14px;align-items:start;
  }
- #v-done .done-grid>.card:first-child{padding:8px 10px}
+ #v-done .done-grid>.card:first-child{padding:8px 10px;width:fit-content;min-width:clamp(320px,36%,460px);box-sizing:border-box}
  #v-done .done-grid>.card:first-child:has(#done_pv:not([hidden]))>.hd{display:none}
  #v-done #done_pv{padding:2px;border:0;background:transparent;margin:0}
  #v-done #done_pv .pdf-pv-hd{margin-bottom:4px;font-size:12px;padding:0 2px}
  #v-done #done_pv .pdf-stage{padding:2px;border:0;background:transparent;min-height:0;margin-bottom:4px}
  #v-done #done_pv .pdf-stage img{
-  max-height:clamp(290px,calc(100dvh - 262px),635px);width:auto;max-width:100%;height:auto;
+  max-height:clamp(290px,calc(100dvh - 245px),900px);width:auto;max-width:100%;height:auto;
  }
  #v-done #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-nav,
  #v-done #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-strip{display:none}
  #v-done #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-stage{margin-bottom:0}
  #v-done #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-stage img{
-  max-height:clamp(340px,calc(100dvh - 196px),690px);
+  max-height:clamp(340px,calc(100dvh - 175px),940px);
  }
  #v-done #done_pv .pdf-nav{margin-bottom:4px}
  #v-done #done_pv .pdf-nav button{min-height:28px;padding:4px 11px!important;font-size:12px}
@@ -1761,17 +1776,29 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .tool-doc-col p,.tool-doc-col ol{margin:0;padding:0;font-size:13px;line-height:1.5;color:var(--mut)}
 .tool-doc-col ol{padding-left:18px;display:grid;gap:3px}
 
-/* PrintFit Inline Crop Option Chips */
+/* PrintFit Inline Crop Option Chips & Action Bar */
 .tools{flex-wrap:wrap}
 .crop-opts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.crop-chip{
- width:auto!important;min-height:32px!important;padding:5px 10px!important;border-radius:8px!important;
- font-size:12.5px!important;font-weight:600!important;display:inline-flex!important;align-items:center;gap:6px;
- background:var(--soft);color:var(--mut);border:1px solid var(--bd);white-space:nowrap;
+.tools .crop-acts button,.crop-chip{
+ width:auto!important;height:32px!important;min-height:32px!important;padding:0 11px!important;border-radius:8px!important;
+ font-size:12.5px!important;font-weight:600!important;line-height:1!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+ white-space:nowrap;box-sizing:border-box;
 }
-.crop-chip:hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));color:var(--fg)}
-.crop-chip.on{background:color-mix(in srgb,var(--acc) 12%,var(--soft));color:var(--acc-txt);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.tools .crop-acts button.g,.crop-chip{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.tools .crop-acts button.g:hover,.crop-chip:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--bd));color:var(--fg)}
+.crop-chip{color:var(--mut)}
+.crop-chip.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc-txt);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .crop-chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:959.98px) and (min-width:520px){
+ .tools{padding:7px 8px;gap:6px}
+ .crop-acts,.crop-opts{gap:5px}
+ .tools .crop-acts button,.crop-opts .crop-chip{padding:0 8.5px!important;font-size:12px!important;gap:4px}
+}
+@media (max-width:519.98px){
+ .tools{padding:7px;gap:6px}
+ .crop-acts,.crop-opts{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-left:0}
+ .tools .crop-acts button,.crop-opts .crop-chip{width:100%!important;padding:0 8px!important;font-size:12px!important}
+}
 
 /* Output & Invoice Previews */
 .pv-txt-box{
@@ -2264,9 +2291,9 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <section class="card">
 <div class="hd"><span class="step">1</span><h2>Add your documents</h2><button type="button" class="g sm tool-rst" data-rst="add">Start over</button></div>
 <div id="dz_done" hidden>
-<div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span></div></div>
+<div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><div class="dz-nm-row"><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span><button type="button" class="dz-x" id="dz_rm_doc" aria-label="Remove uploaded document" title="Remove uploaded document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div></div>
 <div class="ws-steps desk-ws" id="pf_ws_tabs" role="tablist" aria-label="Workspace step"><button type="button" role="tab" class="on" data-pfstep="crop" aria-selected="true">1. Crop &amp; Options</button><button type="button" role="tab" data-pfstep="preview" aria-selected="false">2. Page Preview &amp; Print</button></div>
-<div class="dz-acts"><button type="button" class="g sm" id="dz_more">+ Add more</button><button type="button" class="g sm" id="dz_clr">Start over</button></div>
+<div class="dz-acts"><button type="button" class="g sm" id="dz_more">+ Add more</button><button type="button" class="g sm rst-btn" id="dz_clr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div>
 </div>
 <div id="dz_box">
 <div class="dz-split">
@@ -3907,6 +3934,7 @@ function renderPdfStrip(box,title,meta,maxShow,fallbackMsg,opts){
 }
 window._toolOpeners={};
 window._toolResets={};
+window._dzClears={};
 async function openToolWithFile(toolId,file){
  if(!file)return;
  const viewId=toolId.startsWith('ms-')?'ms':toolId;
@@ -4015,16 +4043,25 @@ const collapseDz=(dzId,label,file)=>{
  let bar=dz.previousElementSibling;
  if(!bar||!bar.classList.contains('dz-bar')){
   bar=document.createElement('div');bar.className='dz-bar';
-  bar.innerHTML='<div class="dz-av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img alt="" hidden><span class="dz-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b>File selected</b><span class="dz-nm"></span></div><button type="button" class="g sm">Change</button>';
+  bar.innerHTML='<div class="dz-av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img alt="" hidden><span class="dz-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b>File selected</b><div class="dz-nm-row"><span class="dz-nm"></span><button type="button" class="dz-x" aria-label="Remove uploaded document" title="Remove document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div><button type="button" class="g sm dz-chg">Change</button>';
   dz.parentNode.insertBefore(bar,dz);
  }
- bar.querySelector('button').onclick=e=>{
+ const chgBtn=bar.querySelector('.dz-chg');
+ if(chgBtn)chgBtn.onclick=e=>{
   e.preventDefault();e.stopPropagation();
   dz.disabled=false;
   if(typeof dz.onclick==='function')dz.onclick(e);
   else dz.click();
  };
- bar.hidden=false;bar.style.display='flex';
+ const rmBtn=bar.querySelector('.dz-x');
+ if(rmBtn)rmBtn.onclick=e=>{
+  e.preventDefault();e.stopPropagation();
+  if(window._dzClears&&typeof window._dzClears[dzId]==='function'){window._dzClears[dzId]();return;}
+  const v=dz.closest('.view'),rst=v&&v.querySelector('.tool-rst[data-rst]'),k=rst&&rst.dataset.rst;
+  if(k&&window._toolResets&&typeof window._toolResets[k]==='function'){window._toolResets[k]();}
+  else{expandDz(dzId);}
+ };
+ bar.hidden=false;bar.style.display='';
  bar.querySelector('.dz-nm').textContent=label;
  const av=bar.querySelector('.dz-av');
  if(file)fillThumbFromFile(av,file);
@@ -4034,7 +4071,7 @@ const expandDz=dzId=>{
  const dz=$(dzId);if(!dz)return;
  dz.hidden=false;dz.disabled=false;
  const bar=dz.previousElementSibling;
- if(bar&&bar.classList.contains('dz-bar'))bar.hidden=true;
+ if(bar&&bar.classList.contains('dz-bar')){bar.hidden=true;bar.style.display='';}
 };
 const st=t=>$('st').textContent=t;
 $('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=(v==='cw'||v==='csize')?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';};
@@ -4353,6 +4390,7 @@ if($('pf_back_crop'))$('pf_back_crop').onclick=()=>setPfStep('crop');
 const resetAddTool=()=>{slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
+if($('dz_rm_doc'))$('dz_rm_doc').onclick=e=>{e.preventDefault();e.stopPropagation();resetAddTool();};
 function render(){
  IOS.splice(0).forEach(i=>i.disconnect());
  const hadSlots=!!($('v-add')&&$('v-add').dataset.pfHas==='1');
@@ -4424,6 +4462,7 @@ function render(){
    cv.onpointerup=cv.onpointercancel=e=>{pm.delete(e.pointerId);if(pm.size<2)pin=null;if(pm.size===0){if(drag>=0)schedulePreview();drag=-1;s.lp=null;draw(s);}};
    cv.addEventListener('wheel',e=>{if(o.locked)return;e.preventDefault();const[mx,my]=cpos(e);zAt((o.vz||1)*(e.deltaY<0?1.12:0.89),mx,my);draw(s);},{passive:false});
    const tl=document.createElement('div');tl.className='tools';
+   const acts=document.createElement('div');acts.className='crop-acts';
    const rd=document.createElement('button');rd.type='button';rd.className='g sm';rd.dataset.a='r';rd.textContent='Re-analyse'+(o.tryN>1?' · '+((o.try||0)+1)+'/'+o.tryN:'');rd.title='Try another way of finding the document edges';
    const eb=document.createElement('button');eb.type='button';eb.dataset.a='e';
    const opts=document.createElement('div');opts.className='crop-opts';
@@ -4431,11 +4470,11 @@ function render(){
    lbBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Loupe: '+(SET.loupe?'On':'Off')+'</span>';
    const alBtn=document.createElement('button');alBtn.type='button';alBtn.className='crop-chip'+(SET.autolock?' on':'');alBtn.dataset.opt='autolock';alBtn.title='Automatically lock crop when scrolled out of view';
    alBtn.innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Scroll lock: '+(SET.autolock?'On':'Off')+'</span>';
-   opts.appendChild(lbBtn);opts.appendChild(alBtn);
+   acts.appendChild(rd);acts.appendChild(eb);opts.appendChild(lbBtn);opts.appendChild(alBtn);
    const hint=document.createElement('div');hint.className='hint';hint.textContent='Crop is locked, so you can scroll freely. Tap Edit crop to adjust it.';
    const apply=()=>{cv.style.touchAction=o.locked?'auto':'none';cv.style.outline=o.locked?'none':'3px solid #2563eb';eb.textContent=o.locked?'Edit crop':'Done';eb.className=o.locked?'sm':'sm g';hint.style.display=o.locked?'block':'none';s.lp=null;draw(s);};
    s._apply=apply;apply();
-   tl.appendChild(rd);tl.appendChild(eb);tl.appendChild(opts);d.appendChild(tl);d.appendChild(hint);
+   tl.appendChild(acts);tl.appendChild(opts);d.appendChild(tl);d.appendChild(hint);
    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(SET.autolock&&!es[0].isIntersecting&&!o.locked){o.locked=true;apply();}});io.observe(cv);IOS.push(io);}
   }
   const dt=document.createElement('details');dt.className='typ';const lb=document.createElement('summary');dt.appendChild(lb);s.lab=lb;
@@ -4893,7 +4932,8 @@ function applyLang(syncOcr,skipLate){
  if($('lang_badge'))$('lang_badge').textContent=LANG_META[SET.lang].name;
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(k)el.textContent=tr(k,el.textContent);});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(k)el.setAttribute('placeholder',tr(k,el.getAttribute('placeholder')||''));});
- document.querySelectorAll('.tool-rst').forEach(el=>{el.textContent=tr('tool_rst','Start over');});
+ const RST_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+ document.querySelectorAll('.tool-rst,#dz_clr,#done_new,#ocr_clr,#conv_new,#ms_new,#comp_new,#sign_new,#pp_new,#qr_new,#qr_scan_new,#red_new,#lk_new,#mt_new,#iv_new').forEach(el=>{el.classList.add('rst-btn');el.innerHTML=RST_SVG+'<span>'+tr('tool_rst','Start over')+'</span>';});
  Object.keys(BASE_VIEWS).forEach(k=>{
   const mk=VIEW_I18N_MAP[k];
   VIEWS[k]=SET.lang==='en'?BASE_VIEWS[k]:(mk?tr(mk,BASE_VIEWS[k]):BASE_VIEWS[k]);
@@ -6384,7 +6424,7 @@ $('go').onclick=async()=>{
   const o=$('out');
   const a=document.createElement('a');a.href=url;a.download=fname;a.className='pick alt';a.textContent='Download '+ext.toUpperCase();o.appendChild(a);
   if(canTriggerShare(blob,fname,ext)){const b=document.createElement('button');b.textContent='Share / Save to phone';b.style.marginTop='8px';const pre=prepareShareFile(blob,fname,ext);b.onclick=()=>shareDocBlob(blob,fname,ext,pre.get());o.appendChild(b);}
-  const nb=document.createElement('button');nb.type='button';nb.className='g';nb.textContent='Start over';nb.style.marginTop='8px';nb.onclick=()=>{resetAddTool();window.scrollTo({top:0,behavior:'smooth'});};o.appendChild(nb);
+  const nb=document.createElement('button');nb.type='button';nb.className='g rst-btn';nb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>'+tr('tool_rst','Start over')+'</span>';nb.style.marginTop='8px';nb.onclick=()=>{resetAddTool();window.scrollTo({top:0,behavior:'smooth'});};o.appendChild(nb);
   st('Document ready.');
   const rec=await saveDoc(pages,blob,slots.length,ext,'PrintFit').catch(()=>null);
   if(rec)renderHist();
@@ -8366,6 +8406,16 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  const resetMs=()=>{mListTok++;sPvTok++;closeMergePreview();mFiles=[];sFile=null;sPages=0;sPlan=[];sThumbs=[];msBlob=null;msExt='pdf';msCount=1;if($('ms_f'))$('ms_f').value='';if($('ms_sf'))$('ms_sf').value='';if($('ms_range'))$('ms_range').value='';if($('ms_mode')){$('ms_mode').value='range';$('ms_rbox').style.display='block';$('ms_go_split').textContent='Export organized PDF';}renderMList();$('ms_sp_pv').hidden=true;$('ms_sp_pv').innerHTML='';if($('ms_sp_empty'))$('ms_sp_empty').hidden=false;$('ms_sinfo').textContent='Drag & drop or select a multi-page PDF file';$('ms_go_split').disabled=true;expandDz('ms_sdz');resetOut();$('ms_st').textContent='';if(window._wsTabs){if(window._wsTabs.msm)window._wsTabs.msm('queue');if(window._wsTabs.mss)window._wsTabs.mss('pages');}};
  window._toolResets.ms=resetMs;
+ window._dzClears.ms_sdz=()=>{
+  sPvTok++;sFile=null;sPages=0;sPlan=[];sThumbs=[];
+  if($('ms_sf'))$('ms_sf').value='';
+  if($('ms_range'))$('ms_range').value='';
+  $('ms_sp_pv').hidden=true;$('ms_sp_pv').innerHTML='';
+  if($('ms_sp_empty'))$('ms_sp_empty').hidden=false;
+  $('ms_sinfo').textContent='Drag & drop or select a multi-page PDF file';
+  $('ms_go_split').disabled=true;expandDz('ms_sdz');resetOut();$('ms_st').textContent='';
+  if(window._wsTabs&&window._wsTabs.mss)window._wsTabs.mss('pages');
+ };
  $('ms_new').onclick=()=>{resetMs();window.scrollTo({top:0,behavior:'smooth'});};
  $('ms_save').onclick=async()=>{
   if(!msBlob)return;
@@ -8774,6 +8824,15 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  const resetSign=()=>{expandDz('sign_dz');sFile=null;sBlob=null;sNumPages=1;sigX=0.62;sigY=0.78;moving=-1;if($('sign_f'))$('sign_f').value='';$('sig_pg').value=1;$('sig_pg').max='';$('sig_sz').value=28;$('sig_szlab').textContent='28%';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');$('sig_pv_full').textContent='Full screen';$('sig_pad_box').classList.remove('full');$('sig_pad_full').textContent='Full screen';bgImg=null;px.clearRect(0,0,pv.width,pv.height);placed=[];sel=-1;editIdx=-1;editingDocId=null;cx.clearRect(0,0,pad.width,pad.height);hasSig=false;$('sign_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('sig_pvwrap').style.display='none';$('sign_go').disabled=true;$('sign_out').style.display='none';if($('sign_out_pv')){$('sign_out_pv').hidden=true;$('sign_out_pv').innerHTML='';}$('sign_st').textContent='';if(window._wsTabs&&window._wsTabs.sign)window._wsTabs.sign('draw');renderSigList();};
  window._toolResets.sign=resetSign;
+ window._dzClears.sign_dz=()=>{
+  expandDz('sign_dz');sFile=null;sBlob=null;sNumPages=1;moving=-1;
+  if($('sign_f'))$('sign_f').value='';
+  $('sig_pg').value=1;$('sig_pg').max='';$('sig_pv_nav').hidden=true;$('sig_pvwrap').classList.remove('full');$('sig_pv_full').textContent='Full screen';
+  bgImg=null;px.clearRect(0,0,pv.width,pv.height);placed=[];sel=-1;editIdx=-1;editingDocId=null;
+  $('sign_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('sig_pvwrap').style.display='none';$('sign_go').disabled=true;
+  $('sign_out').style.display='none';if($('sign_out_pv')){$('sign_out_pv').hidden=true;$('sign_out_pv').innerHTML='';}
+  $('sign_st').textContent='';if(window._wsTabs&&window._wsTabs.sign)window._wsTabs.sign('draw');renderSigList();
+ };
  $('sign_new').onclick=()=>{resetSign();window.scrollTo({top:0,behavior:'smooth'});};
  $('sign_save').onclick=async()=>{
   if(!sBlob||!sFile)return;
@@ -9598,6 +9657,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('qr_col').addEventListener('change',()=>renderQR(false));
  const resetQr=()=>{clearTimeout(qrLogTimer);$('qr_txt').value='';$('qr_w_ssid').value='';$('qr_w_pw').value='';$('qr_u_id').value='';$('qr_u_nm').value='';$('qr_u_amt').value='';qBlob=null;$('qr_pvbox').style.display='none';$('qr_out').style.display='none';$('qr_st').textContent='';if($('qr_empty'))$('qr_empty').hidden=false;stopQrCam();if($('qr_sf'))$('qr_sf').value='';if($('qr_res'))$('qr_res').value='';if($('qr_sst'))$('qr_sst').textContent='';if($('qr_open'))$('qr_open').style.display='none';if($('qr_scan_pv')){$('qr_scan_pv').hidden=true;$('qr_scan_pv').innerHTML='';}expandDz('qr_sdz');};
  window._toolResets.qr=resetQr;
+ window._dzClears.qr_sdz=()=>{
+  if($('qr_sf'))$('qr_sf').value='';if($('qr_res'))$('qr_res').value='';if($('qr_sst'))$('qr_sst').textContent='';
+  if($('qr_open'))$('qr_open').style.display='none';
+  if($('qr_scan_pv')){$('qr_scan_pv').hidden=true;$('qr_scan_pv').innerHTML='';}
+  expandDz('qr_sdz');
+ };
  $('qr_new').onclick=()=>{resetQr();window.scrollTo({top:0,behavior:'smooth'});};
  if($('qr_scan_new'))$('qr_scan_new').onclick=()=>{resetQr();window.scrollTo({top:0,behavior:'smooth'});};
  $('qr_save').onclick=async()=>{if(!qBlob)return;flushGenLog();const rec={id:Date.now(),ts:Date.now(),n:1,ext:'png',tool:'QR Studio',paper:'QR PNG',pdf:qBlob,text:null,pages:[]};try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();$('qr_st').textContent='Saved to My documents.';}catch(e){$('qr_st').textContent='Could not save.';}};
@@ -12412,6 +12477,14 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   expandDz('zp_dz');expandDz('zu_dz');renderPackQueue();
  };
  window._toolResets.zip=resetZip;
+ window._dzClears.zp_dz=()=>{if($('zp_clr_btn'))$('zp_clr_btn').click();};
+ window._dzClears.zu_dz=()=>{
+  zuEntries=[];zuFile=null;if($('zu_f'))$('zu_f').value='';
+  $('zu_ws').style.display='none';$('zu_q').value='';
+  $('zu_pv').hidden=true;$('zu_pv').innerHTML='';$('zu_st').textContent='';
+  $('zu_prog').hidden=true;$('zu_prog_fill').style.width='0%';
+  expandDz('zu_dz');
+ };
 })();
 
 (function(){
