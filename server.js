@@ -22,6 +22,14 @@ app.use(
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.webmanifest')) {
         res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+      } else if (filePath.endsWith('.wasm')) {
+        res.setHeader('Content-Type', 'application/wasm');
+      } else if (filePath.endsWith('.mjs')) {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      } else if (filePath.endsWith('.traineddata.gz')) {
+        res.setHeader('Content-Type', 'application/octet-stream');
+        res.removeHeader('Content-Encoding');
       } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js') || filePath.endsWith('.html')) {
         res.setHeader('Cache-Control', 'no-cache');
       }
