@@ -783,19 +783,56 @@ select,input[type=number]{min-width:0;max-width:100%}
 body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-about):not(#v-privacy):not(#v-terms):not(#v-cookies):not(#v-get):not(#v-set-app):not(#v-set-sync):not([hidden])) .site-foot{display:none!important}
 
 /* Active-workspace focus mode: hide redundant page_head across phones, tablets & desktop once a tool file/workspace or Done screen is open */
-body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#pe_ws:not([style*="none"]),#red_wrap:not([style*="none"]),#pp_workspace:not([style*="none"]),#sig_pvwrap:not([style*="none"]),#list>.card,.pdf-pv:not([hidden]),#zu_ws:not([style*="none"]),#zp_queue_wrap:not([style*="none"])),#tab_stage>#v-done:not([hidden])) #page_head{display:none!important}
+body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#pe_ws:not([style*="none"]),#red_wrap:not([style*="none"]),#pp_workspace:not([style*="none"]),#sig_pvwrap:not([style*="none"]),#list>.card,#ms_list>.ms-card,.dz-bar:not([hidden]),.pdf-pv:not([hidden]),#zu_ws:not([style*="none"]),#zp_queue_wrap:not([style*="none"])),#tab_stage>#v-done:not([hidden])) #page_head{display:none!important}
 
 /* Shared 2-step workspace tabs (PrintFit & Passport) across all viewports */
 .ws-steps{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--fg) 5%,var(--soft));border:1px solid var(--bd);flex:none;box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden}
 .ws-steps button{width:auto!important;min-width:0;max-width:100%;box-sizing:border-box;min-height:30px!important;padding:5px 12px!important;border-radius:8px!important;background:transparent!important;color:var(--mut)!important;font-size:12.5px!important;font-weight:650!important;white-space:nowrap;border:0;box-shadow:none!important}
 .ws-steps button:hover{color:var(--fg)!important}
 .ws-steps button.on{background:var(--card)!important;color:var(--fg)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)!important}
-.pf-doc-hd,.land-only-act,.pp-crop-hd .pp-pv-acts{display:none!important}
+.pf-doc-hd,.land-only-act,.land-pv-hd,.pp-crop-hd .pp-pv-acts{display:none!important}
 .pf-pv-acts,.pp-pv-acts{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-left:auto;max-width:100%;min-width:0}
 .pf-pv-acts button,.pp-pv-acts button{width:auto!important;min-height:30px!important;padding:5px 10px!important;font-size:12px!important;white-space:nowrap;flex:0 0 auto}
 .pp-crop-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .pp-crop-hd label{margin:0;flex:1 1 150px;min-width:0}
 .land-side-scroll[hidden]{display:none!important}
+#v-zip #zu_ws:has(#zu_pv:not([hidden])) #zu_empty{display:none!important}
+
+/* Passport Photo Sheet header parity: hide step pills in tool card headers */
+#tab_stage>.view:not(#v-home):not(#v-done) .card>.hd>.step,
+#tab_stage>.view:not(#v-home):not(#v-done) .pf-doc-hd .step,
+#tab_stage>.view:not(#v-home):not(#v-done) .pv-main-pane>.hd .step{display:none!important}
+
+/* Never show Start over / + Add more / + Add person before a file is uploaded */
+#v-add:not(:has(#list > .card)) .pf-doc-col,
+#v-add:not(:has(#list > .card))>section.card>.hd .tool-rst,
+#v-pp .card:not(:has(#pp_workspace:not([style*="none"])))>.hd .tool-rst,
+#v-ocr:not(:has(.dz-bar:not([hidden]))) .tool-rst,
+#v-ocr:not(:has(.dz-bar:not([hidden]))) #ocr_clr,
+#v-conv:not(:has(.dz-bar:not([hidden]))) .tool-rst,
+#v-conv:not(:has(.dz-bar:not([hidden]))) #conv_land_hd,
+#v-ms:has(#ms_merge_box:not([hidden])):not(:has(#ms_list > .ms-card))>section.card>.hd .tool-rst,
+#v-ms:has(#ms_split_box:not([hidden])):not(:has(#ms_split_box .dz-bar:not([hidden]),#ms_sp_pv:not([hidden])))>section.card>.hd .tool-rst,
+#v-ms:not(:has(#ms_list > .ms-card)) .ms-m-hd,
+#v-ms:not(:has(#ms_split_box .dz-bar:not([hidden]),#ms_sp_pv:not([hidden]))) .ms-s-hd,
+#v-comp .card:not(:has(.dz-bar:not([hidden]))) .tool-rst,
+#v-comp .card:not(:has(.dz-bar:not([hidden]))) #comp_land_hd,
+#v-sign .card:not(:has(#sig_pvwrap:not([style*="none"])))>.hd .tool-rst,
+#v-qr:has(#qr_gen_box:not([hidden])):not(:has(#qr_pvbox:not([style*="none"])))>section.card:first-of-type>.hd .tool-rst,
+#v-qr:has(#qr_scan_box:not([hidden])):not(:has(#qr_scan_box .dz-bar:not([hidden]),#qr_cam_wrap:not([hidden]),#qr_open:not([style*="none"])))>section.card:first-of-type>.hd .tool-rst,
+#v-qr:has(#qr_scan_box:not([hidden])):not(:has(#qr_scan_box .dz-bar:not([hidden]),#qr_cam_wrap:not([hidden]),#qr_open:not([style*="none"]))) #qr_scan_new,
+#v-red .card:not(:has(#red_wrap:not([style*="none"]))) .tool-rst,
+#v-lock .card:not(:has(.dz-bar:not([hidden]))) .tool-rst,
+#v-lock .card:not(:has(.dz-bar:not([hidden]))) #lk_land_hd,
+#v-meta .card:not(:has(#mt_pv:not([hidden]))) .tool-rst,
+#v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_land_hd,
+#v-crop .card:not(:has(.studio-shell:not([style*="none"]))) .tool-rst,
+#v-pdfed .card:not(:has(#pe_ws:not([style*="none"]))) .tool-rst,
+#v-collage .card:not(:has(.studio-shell:not([style*="none"]))) .tool-rst,
+#v-imgedit .card:not(:has(.studio-shell:not([style*="none"]))) .tool-rst,
+#v-bgrem .card:not(:has(.studio-shell:not([style*="none"]))) .tool-rst,
+#v-zip:has(#zp_pack_pane:not([hidden])):not(:has(#zp_queue_wrap:not([style*="none"])))>section.card>.hd .tool-rst,
+#v-zip:has(#zp_unpack_pane:not([hidden])):not(:has(#zu_ws:not([style*="none"])))>section.card>.hd .tool-rst{display:none!important}
 
 /* Phone workspace tab switcher (hidden >=700px where side-by-side layout fits 1 screen) */
 .mob-ws-tabs{display:flex;align-items:center;gap:4px;padding:3px;border-radius:11px;background:color-mix(in srgb,var(--fg) 5%,var(--soft));border:1px solid var(--bd);margin-bottom:8px;width:100%}
@@ -842,26 +879,20 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .card:has(#pp_workspace:not([style*="none"])) .dz-tips,
  #ms_merge_box:has(.ms-card,.hi) .dz-tips{display:none!important}
 
- /* Merge card header + dz-bar onto 1 compact strip in Studio, PDF Editor & Redact */
+ /* Passport-Photo-style clean header + dz-bar stack in Studio, PDF Editor & Redact (<960px) */
  .card:has(.studio-shell:not([style*="none"])),
  .card:has(#pe_ws:not([style*="none"])),
- .card:has(#red_wrap:not([style*="none"])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center}
+ .card:has(#red_wrap:not([style*="none"])){display:flex;flex-direction:column;gap:6px}
  .card:has(.studio-shell:not([style*="none"]))>.hd,
  .card:has(#pe_ws:not([style*="none"]))>.hd,
- .card:has(#red_wrap:not([style*="none"]))>.hd{grid-column:2;grid-row:1;padding:0;margin:0;border:0;justify-content:flex-end}
- .card:has(.studio-shell:not([style*="none"]))>.hd .step,
- .card:has(.studio-shell:not([style*="none"]))>.hd h2,
- .card:has(#pe_ws:not([style*="none"]))>.hd .step,
- .card:has(#pe_ws:not([style*="none"]))>.hd h2,
- .card:has(#red_wrap:not([style*="none"]))>.hd .step,
- .card:has(#red_wrap:not([style*="none"]))>.hd h2{display:none}
+ .card:has(#red_wrap:not([style*="none"]))>.hd{margin:0;padding-bottom:6px;border-bottom:1px solid var(--bd);justify-content:space-between}
  .card:has(.studio-shell:not([style*="none"]))>.dz-bar,
- .card:has(#pe_ws:not([style*="none"]))>.dz-bar{grid-column:1;grid-row:1;margin:0;padding:4px 8px}
- .card:has(#red_wrap:not([style*="none"]))>.dz-split{grid-column:1;grid-row:1;grid-template-columns:1fr;margin:0}
+ .card:has(#pe_ws:not([style*="none"]))>.dz-bar{margin:0;padding:4px 8px}
+ .card:has(#red_wrap:not([style*="none"]))>.dz-split{grid-template-columns:1fr;margin:0}
  .card:has(#red_wrap:not([style*="none"])) .dz-bar{margin:0;padding:4px 8px}
  .card:has(.studio-shell:not([style*="none"]))>.studio-shell,
  .card:has(#pe_ws:not([style*="none"]))>#pe_ws,
- .card:has(#red_wrap:not([style*="none"]))>#red_wrap{grid-column:1 / -1;grid-row:2;margin-top:0!important}
+ .card:has(#red_wrap:not([style*="none"]))>#red_wrap{margin-top:0!important}
 
  /* Compact PDF/Image page preview strip across all tools & Done */
  .view:not(#v-home) .pdf-pv{margin-top:6px;padding:6px 8px;border-radius:11px}
@@ -879,9 +910,15 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-stage{margin-bottom:0}
 
  /* PrintFit 2-step layout shared setup (<960px) */
- #v-add:has(#list > .card)>section.card{padding:6px 10px}
- #v-add:has(#list > .card)>section.card>.hd{display:none}
- #v-add:has(#list > .card) #dz_done{max-width:none;gap:6px;padding:0;border:0;background:transparent}
+ #v-add:has(#list > .card)>section.card{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+ #v-add:has(#list > .card)>section.card>.hd{order:1;margin:0;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+ #v-add:has(#list > .card)>section.card>.hd .tool-rst{display:none!important}
+ #v-add:has(#list > .card) #dz_done{display:contents!important}
+ #v-add:has(#list > .card) #pf_ws_tabs{order:2;width:100%}
+ #v-add:has(#list > .card) #pf_ws_tabs button{flex:1 1 0!important}
+ #v-add:has(#list > .card) #dz_done .dz-top{order:3;display:flex;align-items:center;gap:8px;min-width:0;padding:5px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--bd)}
+ #v-add:has(#list > .card) #dz_done .dz-acts{order:4}
+ #v-add:has(#list > .card) #dz_box{order:5}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pvcard{display:none!important}
  #v-add:has(#list > .card)[data-pf-step="preview"] #list{display:none!important}
  #v-add:has(#list > .card)[data-pf-step="preview"] #pf_to_preview{display:none!important}
@@ -956,10 +993,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Tablet PrintFit (#v-add) 2-step */
  #v-add:has(#list > .card){display:grid;grid-template-columns:minmax(0,1.15fr) clamp(265px,38%,340px);gap:8px 12px;align-items:start}
  #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1}
- #v-add:has(#list > .card) #dz_done{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
  #v-add:has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
- #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:210px}
- #v-add:has(#list > .card) #dz_done .dz-acts{width:auto;display:flex;gap:6px;flex:none}
+ #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:260px}
+ #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:flex;justify-content:flex-end;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto 1fr;align-items:start}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col{grid-column:1;grid-row:2 / span 2;display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -1123,7 +1159,6 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* PrintFit (#v-add) 2-step on Phones */
  #v-add:has(#list > .card){display:flex;flex-direction:column;gap:7px}
- #v-add:has(#list > .card) #dz_done{flex-direction:column;align-items:stretch;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-top{gap:8px}
  #v-add:has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
  #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px}
@@ -1248,7 +1283,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-zip #zp_pack_pane:not([data-zp-tab="options"])>.tool-grid>.tool-col:nth-child(2){display:none!important}
  #v-zip #zp_pack_pane[data-zp-tab="options"]>.tool-grid>.tool-col:first-child{display:none!important}
  #v-zip #zp_list{max-height:clamp(150px,calc(100dvh - 335px),320px);overflow-y:auto}
- #v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_pv{display:none!important}
+ #v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_pv,#v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_empty{display:none!important}
  #v-zip #zu_ws[data-zu-tab="preview"] .zu-grid>div:first-child{display:none!important}
  #v-zip #zu_list{max-height:clamp(180px,calc(100dvh - 305px),400px);overflow-y:auto}
 
@@ -1327,29 +1362,24 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .card:has(#red_wrap:not([style*="none"])) .dz-tips{display:none}
  .card:has(#pp_workspace:not([style*="none"])) .dz-tips{display:none}
 
- /* Merge card header (.hd) and file-change strip (.dz-bar) onto ONE sleek top row for active Studio & PDF Editor tools */
+ /* Clean Title + dz-bar header stack for Studio & PDF Editor (>=960px fallback) */
  .card:has(.studio-shell:not([style*="none"])),
  .card:has(#pe_ws:not([style*="none"])){
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:6px 10px;
-  align-items:center;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
  }
  .card:has(.studio-shell:not([style*="none"]))>.hd,
  .card:has(#pe_ws:not([style*="none"]))>.hd{
-  grid-column:2;grid-row:1;padding:0;margin:0;border:0;justify-content:flex-end;gap:8px;
+  padding:0 0 6px;margin:0;border-bottom:1px solid var(--bd);justify-content:space-between;gap:8px;
  }
- .card:has(.studio-shell:not([style*="none"]))>.hd .step,
- .card:has(.studio-shell:not([style*="none"]))>.hd h2,
- .card:has(#pe_ws:not([style*="none"]))>.hd .step,
- .card:has(#pe_ws:not([style*="none"]))>.hd h2{display:none}
  .card:has(.studio-shell:not([style*="none"]))>.dz-bar,
  .card:has(#pe_ws:not([style*="none"]))>.dz-bar{
-  grid-column:1;grid-row:1;margin:0;padding:4px 10px;
+  margin:0;padding:5px 10px;
  }
  .card:has(.studio-shell:not([style*="none"]))>.studio-shell,
  .card:has(#pe_ws:not([style*="none"]))>#pe_ws{
-  grid-column:1 / -1;grid-row:2;margin-top:0!important;
+  margin-top:0!important;
  }
 
  /* 1. Studio tools (Crop, Collage, Image Editor, BG Remover) spacious 2-column desktop cockpit */
@@ -1396,17 +1426,19 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
   gap:8px 14px;
   align-items:start;
  }
- #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1;padding:7px 12px}
- #v-add:has(#list > .card)>section.card>.hd{display:none}
- #v-add:has(#list > .card) #dz_done{
-  max-width:none;flex-direction:row;align-items:center;justify-content:space-between;
-  padding:0;border:0;background:transparent;gap:12px;
- }
+ #v-add:has(#list > .card)>section.card{grid-column:1 / -1;grid-row:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px}
+ #v-add:has(#list > .card)>section.card>.hd{order:1;margin:0;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+ #v-add:has(#list > .card)>section.card>.hd .tool-rst{display:none!important}
+ #v-add:has(#list > .card) #dz_done{display:contents!important}
+ #v-add:has(#list > .card) #pf_ws_tabs{order:2;width:100%}
+ #v-add:has(#list > .card) #pf_ws_tabs button{flex:1 1 0!important}
+ #v-add:has(#list > .card) #dz_done .dz-top{order:3;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
  #v-add:has(#list > .card) #dz_done .dz-av{width:36px;height:36px}
  #v-add:has(#list > .card) #dz_done .dz-meta b{font-size:13px}
- #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:240px}
- #v-add:has(#list > .card) #dz_done .dz-acts{width:auto;display:flex;gap:8px;flex:none}
+ #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:280px}
+ #v-add:has(#list > .card) #dz_done .dz-acts{order:4;width:auto;display:flex;justify-content:flex-end;gap:8px}
  #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #dz_box{order:5}
 
  /* PrintFit Step 1 ("crop"): responsive multi-column/row pure canvas grid + sticky floating bottom bar */
  #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto 1fr;align-items:start}
@@ -1503,17 +1535,15 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #pe_stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  .card:has(#red_wrap:not([style*="none"])){
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;
+  display:flex;flex-direction:column;gap:8px;
  }
- .card:has(#red_wrap:not([style*="none"]))>.hd{grid-column:2;grid-row:1;padding:0;margin:0;border:0;justify-content:flex-end}
- .card:has(#red_wrap:not([style*="none"]))>.hd .step,
- .card:has(#red_wrap:not([style*="none"]))>.hd h2{display:none}
- .card:has(#red_wrap:not([style*="none"]))>.dz-split{grid-column:1;grid-row:1;grid-template-columns:1fr;margin:0}
+ .card:has(#red_wrap:not([style*="none"]))>.hd{padding:0 0 6px;margin:0;border-bottom:1px solid var(--bd);justify-content:space-between}
+ .card:has(#red_wrap:not([style*="none"]))>.dz-split{grid-template-columns:1fr;margin:0}
  .card:has(#red_wrap:not([style*="none"])) .dz-bar{margin:0;padding:4px 10px}
  .card:has(#red_wrap:not([style*="none"])) .pick.big{flex-direction:row;justify-content:flex-start;min-height:38px;padding:5px 12px;gap:10px}
  .card:has(#red_wrap:not([style*="none"])) .pick.big svg{width:24px;height:24px;padding:4px;margin:0}
  .card:has(#red_wrap:not([style*="none"])) .pick.big small{display:none}
- #red_wrap:not([style*="none"]){grid-column:1 / -1;grid-row:2;margin-top:0!important}
+ #red_wrap:not([style*="none"]){margin-top:0!important}
  .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,31%,420px);gap:10px 14px;align-items:start}
  .red-main{min-width:0;display:flex;flex-direction:column;gap:6px}
  .red-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
@@ -2285,11 +2315,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .studio-shell{display:flex;flex-direction:column;gap:12px}
 .studio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:13px;background:var(--soft);border:1px solid var(--bd)}
 .studio-top-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 170px;font-size:12.5px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
-.studio-top-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-top-meta>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .studio-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;margin-left:auto}
 .studio-top select+button,.ed-bar select+button,.hstrip select+button{margin-top:0!important}
 .studio-top-acts select{width:auto;height:36px;min-height:36px;padding:0 28px 0 11px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;line-height:34px;background-color:var(--card);border:1px solid var(--bd);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%}
-.studio-top-acts button,.studio-top-meta button{width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
+.studio-top-acts button,.studio-top-meta button{flex:none;width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
 .studio-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .studio-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
 .studio-top button.g.sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
@@ -2366,7 +2396,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  .pp-sheet-body{grid-template-columns:minmax(190px,auto) minmax(220px,1fr);gap:14px;align-items:start}
 }
 .pp-pv-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.pp-pv-frame{width:100%;display:flex;justify-content:center;align-items:center;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--card) 70%,var(--soft));border:1px solid var(--bd)}
+.pp-pv-frame{position:relative;width:100%;display:flex;justify-content:center;align-items:center;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--card) 70%,var(--soft));border:1px solid var(--bd)}
 #pp_pv_cv{width:auto;max-width:100%;max-height:clamp(190px,35dvh,275px);height:auto;margin:0;border:1px solid var(--bd);border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.08);touch-action:none;cursor:grab}
 #pp_pv_cv:active{cursor:grabbing}
 .pp-pv-tip{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.3}
@@ -2514,24 +2544,43 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  color:color-mix(in srgb,var(--mut) 55%,var(--card))!important;
 }
 
-/* Studio Tools (Crop, Collage, Image Editor, BG Remover) — unified single-scroll Col 1 + Start over & canvas controls on Col 2 */
+/* Shared Col 2 Preview Header with Start over (visible only in active loaded states) */
+:root[data-land="1"] .land-pv-hd{
+ display:none!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ padding:0 0 6px;margin:0;border-bottom:1px solid var(--bd);flex:0 0 auto;width:100%;box-sizing:border-box;
+}
+:root[data-land="1"] .land-pv-hd label{margin:0;font-size:13.5px;font-weight:700;color:var(--fg);flex:1 1 auto;min-width:0}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden])) #conv_land_hd,
+:root[data-land="1"] #v-ms #ms_merge_box:not([hidden]):has(#ms_list > .ms-card) .ms-m-hd,
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden]):has(.dz-bar:not([hidden]),#ms_sp_pv:not([hidden])) .ms-s-hd,
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) #comp_land_hd,
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) #lk_land_hd,
+:root[data-land="1"] #v-red .card:has(#red_wrap:not([style*="none"])) .red-land-hd,
+:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_hd{display:flex!important}
+
+/* Studio Tools (Crop, Collage, Image Editor, BG Remover) — Passport-Photo-style Col 1 header + dz-bar + single-scroll controls; Start over & canvas controls on Col 2 */
 :root[data-land="1"] .card:has(.studio-shell:not([style*="none"])){
  height:var(--land-h);overflow:hidden;
  display:grid!important;
  grid-template-columns:var(--land-side-wide) minmax(0,1fr);
- grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-rows:auto auto minmax(0,1fr) auto;
  gap:8px 16px;align-items:stretch;
 }
-:root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.hd{display:none!important}
+:root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.hd{
+ display:flex!important;grid-column:1;grid-row:1;margin:0;padding:0 0 6px;
+ border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;gap:6px;
+}
+:root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.hd h2{font-size:15px;margin:0}
+:root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.hd .tool-rst{display:none!important}
 :root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.dz-bar{
- grid-column:1;grid-row:1;margin:0!important;padding:5px 10px;align-self:start;
+ grid-column:1;grid-row:2;margin:0!important;padding:5px 10px;align-self:start;
 }
 :root[data-land="1"] .studio-shell:not([style*="none"]){
  display:contents!important;margin-top:0!important;
 }
 :root[data-land="1"] .studio-top{display:contents!important}
 :root[data-land="1"] .studio-land-left:not([hidden]){
- grid-column:1;grid-row:2;align-self:stretch;
+ grid-column:1;grid-row:3;align-self:stretch;
  display:flex!important;flex-direction:column;gap:8px;min-width:0;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
@@ -2545,13 +2594,16 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  overflow:visible;padding:10px;justify-content:flex-start;
 }
 :root[data-land="1"] .studio-dock .studio-chips{flex-wrap:wrap;overflow:visible}
+:root[data-land="1"] .studio-dock .ed-seg{flex-wrap:wrap;overflow:visible}
+:root[data-land="1"] .studio-dock .ed-seg button{flex:1 1 auto}
+:root[data-land="1"] .studio-dock .hstrip{flex-wrap:wrap;overflow:visible}
 :root[data-land="1"] .studio-dock .ie-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;overflow:visible}
 :root[data-land="1"] .studio-dock .ie-flt{width:100%}
 :root[data-land="1"] .studio-dock .col-layouts{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important;gap:6px;overflow:visible!important}
 :root[data-land="1"] .studio-dock .col-lay{width:100%;min-width:0}
 :root[data-land="1"] .studio-dock .ie-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
 :root[data-land="1"] .studio-top-acts{
- grid-column:1;grid-row:3;align-self:end;
+ grid-column:1;grid-row:4;align-self:end;
  position:sticky;bottom:0;z-index:25;
  width:100%;box-sizing:border-box;margin-left:0;
  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
@@ -2560,15 +2612,16 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 }
 :root[data-land="1"] .studio-top-acts .studio-save{flex:1 1 auto}
 :root[data-land="1"] .studio-land-right:not([hidden]){
- grid-column:2;grid-row:1 / span 3;align-self:stretch;
+ grid-column:2;grid-row:1 / span 4;align-self:stretch;
  display:flex!important;flex-direction:column;gap:8px;min-width:0;
  height:100%;min-height:0;overflow:hidden;
 }
 :root[data-land="1"] .studio-top-meta{
- flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;
+ flex:0 0 auto;display:flex;align-items:center;justify-content:flex-start;gap:6px 8px;flex-wrap:wrap;
  padding:6px 10px;border-radius:13px;background:var(--soft);border:1px solid var(--bd);margin:0;
 }
-:root[data-land="1"] .studio-top-meta .tool-rst.land-only-act{margin-left:auto}
+:root[data-land="1"] .studio-top-meta>span{margin-right:4px}
+:root[data-land="1"] .studio-top-meta .tool-rst.land-only-act{margin-left:auto!important}
 :root[data-land="1"] .studio-canvas-wrap{
  flex:1 1 0;min-height:0;height:auto!important;
  overflow:auto;overscroll-behavior:contain;padding:10px;
@@ -2581,34 +2634,28 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;
 }
 
-/* PDF Editor */
+/* PDF Editor — Passport-Photo-style Col 1 header + dz-bar; Start over & page toolbar in Col 2 */
 :root[data-land="1"] .card:has(#pe_ws:not([style*="none"])){
  height:var(--land-h);overflow:hidden;
- display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:6px 10px;align-items:stretch;
+ display:grid!important;grid-template-columns:var(--land-side-wide) minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr);gap:8px 16px;align-items:stretch;
 }
 :root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.hd{
- grid-column:2;grid-row:1;padding:0;margin:0;border:0;justify-content:flex-end;gap:8px;align-self:center;
+ display:flex!important;grid-column:1;grid-row:1;margin:0;padding:0 0 6px;
+ border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;gap:6px;
 }
-:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.hd .step,
-:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.hd h2{display:none!important}
-:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.dz-bar{
- grid-column:1;grid-row:1;margin:0!important;padding:4px 10px;align-self:center;
+:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.hd h2{font-size:15px;margin:0}
+:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.hd .tool-rst{display:none!important}
+:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>.dz-bar:not([hidden]){
+ grid-column:1;grid-row:2;margin:0!important;padding:5px 10px;align-self:start;
 }
-:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>#pe_ws{
- grid-column:1 / -1;grid-row:2;margin-top:0!important;
-}
-:root[data-land="1"] #pe_ws:not([style*="none"]){
- flex:1 1 0;height:100%;min-height:0;display:flex!important;flex-direction:column;overflow:hidden;
-}
-:root[data-land="1"] .pe-grid{
- flex:1 1 0;height:100%;min-height:0;overflow:hidden;
- display:grid!important;
- grid-template-columns:var(--land-side-wide) minmax(0,1fr);
- grid-template-rows:minmax(0,1fr);
- gap:10px 16px;align-items:stretch;
+:root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>#pe_ws,
+:root[data-land="1"] #pe_ws:not([style*="none"]),
+:root[data-land="1"] #pe_ws:not([style*="none"]) .pe-grid{
+ display:contents!important;margin-top:0!important;
 }
 :root[data-land="1"] .pe-side{
- grid-column:1;grid-row:1;
+ grid-column:1;grid-row:3;
  display:flex!important;flex-direction:column;gap:6px;
  height:100%;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
@@ -2620,45 +2667,41 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] .pe-side #pe_out{order:4;flex-shrink:0}
 :root[data-land="1"] .pe-side #pe_go{order:5;margin-top:auto!important;bottom:0}
 :root[data-land="1"] .pe-main{
- grid-column:2;grid-row:1;
+ grid-column:2;grid-row:1 / span 3;
  display:flex!important;flex-direction:column;gap:8px;min-width:0;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
 }
 :root[data-land="1"] .pe-main>.ed-bar{flex-wrap:wrap;gap:6px}
+:root[data-land="1"] .pe-main>.ed-bar .hstrip{flex-wrap:wrap;overflow:visible}
 :root[data-land="1"] #pe_stage{
  flex:1 1 0;min-height:180px;height:auto;max-height:none;padding:8px;
  display:flex!important;align-items:center;justify-content:center;overflow:auto;
 }
 :root[data-land="1"] #pe_stage canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
 
-/* Redact & Mask — unified top row (dz-bar + Start over) across all landscape widths */
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"])){
+/* Redact & Mask — Passport-Photo-style Col 1 header + dz-bar; Start over & preview in Col 2 */
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full)){
  height:var(--land-h);overflow:hidden;
- display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:6px 10px;align-items:stretch;
+ display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr);gap:8px 16px;align-items:stretch;
 }
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]))>.hd{
- grid-column:2;grid-row:1;padding:0;margin:0;border:0;justify-content:flex-end;align-self:center;
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>.hd{
+ display:flex!important;grid-column:1;grid-row:1;margin:0;padding:0 0 6px;
+ border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;gap:6px;
 }
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]))>.hd .step,
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]))>.hd h2{display:none!important}
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]))>.dz-split{
- grid-column:1;grid-row:1;grid-template-columns:1fr;margin:0;align-self:center;
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>.hd h2{font-size:15px;margin:0}
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>.dz-split{
+ grid-column:1;grid-row:2;grid-template-columns:1fr;margin:0;align-self:start;
 }
 :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"])) .dz-tips{display:none!important}
-:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"])) .dz-bar{margin:0;padding:4px 10px}
-:root[data-land="1"] #red_wrap:not([style*="none"]):not(.full){
- grid-column:1 / -1;grid-row:2;margin-top:0!important;
- height:100%;min-height:0;display:flex!important;flex-direction:column;overflow:hidden;
+:root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"])) .dz-bar{margin:0;padding:5px 10px}
+:root[data-land="1"] #red_wrap:not([style*="none"]):not(.full),
+:root[data-land="1"] #red_wrap:not([style*="none"]):not(.full) .red-grid{
+ display:contents!important;margin-top:0!important;
 }
-:root[data-land="1"] .red-grid{
- flex:1 1 0;height:100%;min-height:0;overflow:hidden;
- display:grid!important;
- grid-template-columns:var(--land-side) minmax(0,1fr);
- grid-template-rows:minmax(0,1fr);
- gap:10px 16px;align-items:stretch;
-}
-:root[data-land="1"] .red-side{
- grid-column:1;grid-row:1;
+:root[data-land="1"] #red_wrap:not(.full) .red-side{
+ grid-column:1;grid-row:3;
  display:flex!important;flex-direction:column;gap:6px;
  height:100%;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
@@ -2668,13 +2711,18 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] .red-side #red_st,
 :root[data-land="1"] .red-side #red_out{order:4;flex-shrink:0}
 :root[data-land="1"] .red-side #red_go{order:5;margin-top:auto!important;bottom:0}
-:root[data-land="1"] .red-main{
- grid-column:2;grid-row:1;
- display:flex!important;flex-direction:column;gap:6px;min-width:0;
+:root[data-land="1"] #red_wrap:not(.full) .red-main{
+ grid-column:2;grid-row:1 / span 3;
+ display:flex!important;flex-direction:column;gap:8px;min-width:0;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
 }
 :root[data-land="1"] .red-stage{flex:1 1 0;min-height:180px;height:auto;max-height:none;display:flex}
 :root[data-land="1"] .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
+:root[data-land="1"] #red_wrap.full .red-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr) var(--land-side);gap:12px 16px;align-items:stretch;height:100%;
+}
+:root[data-land="1"] #red_wrap.full .red-main{grid-column:1;grid-row:1;height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+:root[data-land="1"] #red_wrap.full .red-side{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 36px);overflow-y:auto}
 :root[data-land="1"] #red_wrap.full .red-stage{height:0!important;flex:1 1 0}
 
 /* PrintFit (#v-add) */
@@ -2716,25 +2764,29 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  gap:8px 16px;align-items:stretch;
  height:var(--land-h);overflow:hidden;
 }
-:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card{grid-column:1;grid-row:1;order:unset!important;padding:10px 12px;min-width:0;overflow:hidden}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card{grid-column:1;grid-row:1;order:unset!important;display:flex!important;flex-direction:column;gap:8px;padding:10px 12px;min-width:0;overflow:hidden}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card:has(#dz_box:not([hidden])){max-height:min(265px,44dvh);overflow-y:auto;overscroll-behavior:contain}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) .dz-split{grid-template-columns:1fr;align-items:stretch}
-:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card > .hd{display:none!important}
-:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done{
- max-width:none;width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;background:transparent;
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card > .hd{display:flex!important;order:1;margin:0;padding:0 0 6px;border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;gap:6px}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card > .hd h2{font-size:15px;margin:0}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card > .hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done{display:contents!important}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-top{
+ order:3;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 9px;
+ border-radius:12px;background:var(--soft);border:1px solid var(--bd);
 }
-:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-top{display:flex;align-items:center;gap:8px;min-width:0}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-meta b{font-size:13px}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:none}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs:not([hidden]){
- display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;gap:3px!important;overflow:hidden!important;
+ order:2;display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;gap:3px!important;overflow:hidden!important;
 }
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs button{
  flex:1 1 auto!important;min-width:0!important;max-width:100%!important;padding:5px 6px!important;
  font-size:clamp(10.5px,1vw,12px)!important;white-space:normal!important;line-height:1.18!important;text-align:center!important;
 }
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_done .dz-acts{display:none!important}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #dz_box{order:4}
 :root[data-land="1"] .land-only-act,
 :root[data-land="1"] .pp-crop-hd .pp-pv-acts{display:inline-flex!important}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd{
@@ -2873,6 +2925,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  height:var(--land-h);overflow:hidden;
 }
 :root[data-land="1"] #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1;grid-row:1;margin-bottom:0;padding-bottom:6px}
+:root[data-land="1"] #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd h2{font-size:15px}
 :root[data-land="1"] #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd .tool-rst{display:none!important}
 :root[data-land="1"] #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split{display:none!important}
 :root[data-land="1"] #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sign_land_scroll{grid-column:1;grid-row:2}
@@ -2999,19 +3052,37 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  max-height:clamp(190px,calc(100dvh - 230px),840px)!important;width:auto!important;height:auto!important;max-width:100%!important;
 }
 
-/* Merge & Split PDF (#v-ms) */
-:root[data-land="1"] #v-ms>section.card{height:var(--land-h);display:flex;flex-direction:column;overflow:hidden}
+/* Merge & Split PDF (#v-ms) — Col 1 Header + Tabs + File/Action; Col 2 Queue & Preview with Start over */
+:root[data-land="1"] #v-ms>section.card{
+ height:var(--land-h);display:grid!important;
+ grid-template-columns:var(--land-side) minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr) auto auto;
+ gap:8px 16px;align-items:stretch;overflow:hidden;
+}
+:root[data-land="1"] #v-ms>section.card>.hd{grid-column:1;grid-row:1;margin:0!important;padding:0 0 6px}
+:root[data-land="1"] #v-ms>section.card>.hd h2{font-size:15px}
+:root[data-land="1"] #v-ms>section.card>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-ms #ms_seg{grid-column:1;grid-row:2;margin:0!important}
 :root[data-land="1"] #v-ms #ms_merge_box:not([hidden]),
-:root[data-land="1"] #v-ms #ms_split_box:not([hidden]){flex:1 1 0;min-height:0;display:flex!important;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-ms .tool-split{
- display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px 16px;align-items:stretch;flex:1 1 0;min-height:0;
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden]),
+:root[data-land="1"] #v-ms .tool-split{display:contents!important}
+:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col:first-child,
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col:first-child{
+ display:flex!important;flex-direction:column;grid-column:1;grid-row:3;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
-:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col,
-:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col{
- display:flex!important;flex-direction:column;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
+:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col:first-child>*,
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col:first-child>*{flex-shrink:0}
+:root[data-land="1"] #v-ms #ms_st{grid-column:1;grid-row:4;margin-top:0!important}
+:root[data-land="1"] #v-ms #ms_st:empty{display:none!important}
+:root[data-land="1"] #v-ms #ms_out:not([style*="none"]){grid-column:1;grid-row:5;margin-top:0!important;flex:0 0 auto;max-height:36dvh;overflow-y:auto;overscroll-behavior:contain}
+:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col:nth-child(2),
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col:nth-child(2){
+ display:flex!important;flex-direction:column;gap:8px;grid-column:2;grid-row:1 / -1;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
-:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col>*,
-:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col>*{flex-shrink:0}
+:root[data-land="1"] #v-ms #ms_merge_box:not([hidden])>.tool-split>.tool-col:nth-child(2)>*,
+:root[data-land="1"] #v-ms #ms_split_box:not([hidden])>.tool-split>.tool-col:nth-child(2)>*{flex-shrink:0}
 :root[data-land="1"] #v-ms #ms_m_pv:not([hidden]),
 :root[data-land="1"] #v-ms #ms_sp_pv:not([hidden]){display:flex!important;flex-direction:column}
 :root[data-land="1"] #v-ms #ms_go_merge,
@@ -3025,40 +3096,54 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] #v-ms #ms_m_pv[hidden],
 :root[data-land="1"] #v-ms #ms_sp_pv[hidden]{display:none!important}
 :root[data-land="1"] #v-ms #ms_sp_pv .org-grid{max-height:none;overflow:visible}
-:root[data-land="1"] #v-ms #ms_out:not([style*="none"]){flex:0 0 auto;max-height:36dvh;overflow-y:auto;overscroll-behavior:contain}
 
-/* Resize (#v-comp) & PDF Lock (#v-lock) */
+/* Resize (#v-comp) & PDF Lock (#v-lock) — strictly key loaded state on .dz-bar:not([hidden]) */
 :root[data-land="1"] #v-comp>section.card,
-:root[data-land="1"] #v-lock>section.card{height:var(--land-h);display:flex;flex-direction:column;overflow:hidden}
+:root[data-land="1"] #v-lock>section.card{
+ height:var(--land-h);display:grid!important;
+ grid-template-columns:var(--land-side) minmax(0,1fr);
+ gap:8px 16px;align-items:stretch;overflow:hidden;
+}
+:root[data-land="1"] #v-comp>section.card>.hd,
+:root[data-land="1"] #v-lock>section.card>.hd{grid-column:1;grid-row:1;margin:0!important;padding:0 0 6px}
+:root[data-land="1"] #v-comp>section.card>.hd h2,
+:root[data-land="1"] #v-lock>section.card>.hd h2{font-size:15px}
+:root[data-land="1"] #v-comp>section.card>.hd .tool-rst,
+:root[data-land="1"] #v-lock>section.card>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-lock>section.card>.seg{grid-column:1;grid-row:2;margin:0!important}
 :root[data-land="1"] #v-comp .tool-split,
-:root[data-land="1"] #v-lock .tool-split{
- display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);gap:10px 16px;align-items:stretch;flex:1 1 0;min-height:0;overflow:hidden;
-}
-:root[data-land="1"] #v-comp .card:not(:has(.dz-bar)) .tool-split,
-:root[data-land="1"] #v-lock .card:not(:has(.dz-bar)) .tool-split{grid-template-rows:minmax(0,1fr)}
-:root[data-land="1"] #v-comp .card:not(:has(.dz-bar)) .tool-col:nth-child(2),
-:root[data-land="1"] #v-lock .card:not(:has(.dz-bar)) .tool-col:nth-child(2){
- grid-column:1;grid-row:1;display:flex!important;flex-direction:column;gap:10px;
- height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
-}
-:root[data-land="1"] #v-comp .card:not(:has(.dz-bar)) .tool-col:first-child,
-:root[data-land="1"] #v-lock .card:not(:has(.dz-bar)) .tool-col:first-child{
- grid-column:2;grid-row:1;display:flex!important;flex-direction:column;gap:10px;
- height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
-}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .tool-split,
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .tool-split{grid-template-rows:auto minmax(0,1fr)}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .tool-col:first-child,
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .tool-col:first-child{display:contents!important}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .dz-col,
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .dz-col{grid-column:1;grid-row:1}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .dz-bar,
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .dz-bar{margin-bottom:0}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .dz-tips,
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .dz-tips{display:none!important}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) .tool-col:nth-child(2),
-:root[data-land="1"] #v-lock .card:has(.dz-bar) .tool-col:nth-child(2){
+:root[data-land="1"] #v-lock .tool-split{display:contents!important}
+:root[data-land="1"] #v-comp .card:not(:has(.dz-bar:not([hidden]))){grid-template-rows:auto minmax(0,1fr)}
+:root[data-land="1"] #v-lock .card:not(:has(.dz-bar:not([hidden]))){grid-template-rows:auto auto minmax(0,1fr)}
+:root[data-land="1"] #v-comp .card:not(:has(.dz-bar:not([hidden]))) .tool-col:nth-child(2){
  grid-column:1;grid-row:2;display:flex!important;flex-direction:column;gap:10px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
+}
+:root[data-land="1"] #v-lock .card:not(:has(.dz-bar:not([hidden]))) .tool-col:nth-child(2){
+ grid-column:1;grid-row:3;display:flex!important;flex-direction:column;gap:10px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
+}
+:root[data-land="1"] #v-comp .card:not(:has(.dz-bar:not([hidden]))) .tool-col:first-child,
+:root[data-land="1"] #v-lock .card:not(:has(.dz-bar:not([hidden]))) .tool-col:first-child{
+ grid-column:2;grid-row:1 / -1;display:flex!important;flex-direction:column;gap:10px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
+}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)}
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])){grid-template-rows:auto auto auto minmax(0,1fr)}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) .tool-col:first-child,
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) .tool-col:first-child{display:contents!important}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) .dz-col{grid-column:1;grid-row:2}
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) .dz-col{grid-column:1;grid-row:3}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) .dz-bar,
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) .dz-bar{margin-bottom:0}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) .dz-tips,
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) .dz-tips{display:none!important}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) .tool-col:nth-child(2){
+ grid-column:1;grid-row:3;display:flex!important;flex-direction:column;gap:10px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
+}
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) .tool-col:nth-child(2){
+ grid-column:1;grid-row:4;display:flex!important;flex-direction:column;gap:10px;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
 :root[data-land="1"] #v-comp .tool-col:nth-child(2)>*,
@@ -3072,33 +3157,38 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] #v-lock #lk_out{order:1;margin-top:0!important}
 :root[data-land="1"] #v-comp #comp_go,
 :root[data-land="1"] #v-lock #lk_go{order:2;margin-top:auto!important;bottom:0}
-:root[data-land="1"] #v-comp .card:has(.dz-bar) #comp_pv:not([hidden]),
-:root[data-land="1"] #v-lock .card:has(.dz-bar) #lk_pv:not([hidden]){
- grid-column:2;grid-row:1 / span 2;margin-top:0!important;
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) #comp_land_hd,
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) #lk_land_hd{grid-column:2;grid-row:1}
+:root[data-land="1"] #v-comp .card:has(.dz-bar:not([hidden])) #comp_pv:not([hidden]),
+:root[data-land="1"] #v-lock .card:has(.dz-bar:not([hidden])) #lk_pv:not([hidden]){
+ grid-column:2;grid-row:2 / -1;margin-top:0!important;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
 
-/* Metadata Stripper (#v-meta) — single-scroll Col 1 + full-height preview Col 2 */
-:root[data-land="1"] #v-meta>section.card{height:var(--land-h);display:flex;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-meta .tool-split{
- display:grid!important;grid-template-columns:var(--land-side-wide) minmax(0,1fr);gap:10px 16px;align-items:stretch;flex:1 1 0;min-height:0;overflow:hidden;
+/* Metadata Stripper (#v-meta) — single-scroll Col 1 + full-height preview Col 2 with Start over */
+:root[data-land="1"] #v-meta>section.card{
+ height:var(--land-h);display:grid!important;
+ grid-template-columns:var(--land-side-wide) minmax(0,1fr);
+ gap:8px 16px;align-items:stretch;overflow:hidden;
 }
+:root[data-land="1"] #v-meta>section.card>.hd{grid-column:1;grid-row:1;margin:0!important;padding:0 0 6px}
+:root[data-land="1"] #v-meta>section.card>.hd h2{font-size:15px}
+:root[data-land="1"] #v-meta>section.card>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-meta .tool-split{display:contents!important}
+:root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))){grid-template-rows:auto auto minmax(0,1fr)}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) .tool-col{display:contents!important}
-:root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) .tool-split{grid-template-rows:auto auto minmax(0,1fr);align-items:start}
-:root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_st{grid-column:1;grid-row:1;margin-top:0!important}
+:root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_st{grid-column:1;grid-row:2;margin-top:0!important}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_out{grid-column:1;grid-row:2;margin-top:0!important}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_go{grid-column:1;grid-row:3;align-self:end}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) .dz-col{grid-column:2;grid-row:1}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_tips{grid-column:2;grid-row:2}
 :root[data-land="1"] #v-meta .card:not(:has(#mt_pv:not([hidden]))) #mt_empty{grid-column:2;grid-row:3;margin:0!important}
 
-:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) .tool-split{
- grid-template-rows:minmax(0,1fr) auto;align-items:stretch;
-}
+:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}
+:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden]))>#mt_seg:not([hidden]){grid-column:1;grid-row:2;margin:0!important}
 :root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) .tool-col{display:none!important}
-:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_scroll{grid-column:1;grid-row:1}
+:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_scroll{grid-column:1;grid-row:3}
 :root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_scroll .dz-bar{margin-bottom:0}
-:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_scroll #mt_seg{margin-bottom:0!important}
 :root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_scroll #mt_rep{
  max-height:none;overflow:visible;padding:10px 12px;margin:0!important;
 }
@@ -3106,10 +3196,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  margin:0!important;max-height:none;overflow:visible;
 }
 :root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_go{
- display:block!important;grid-column:1;grid-row:2;align-self:end;margin-top:0!important;min-height:42px;padding:8px 14px;
+ display:block!important;grid-column:1;grid-row:4;align-self:end;margin-top:0!important;min-height:42px;padding:8px 14px;
 }
+:root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_land_hd{grid-column:2;grid-row:1}
 :root[data-land="1"] #v-meta .card:has(#mt_pv:not([hidden])) #mt_pv{
- display:block!important;grid-column:2;grid-row:1 / span 2;margin:0!important;
+ display:block!important;grid-column:2;grid-row:2 / span 3;margin:0!important;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
 
@@ -3118,18 +3209,33 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
  gap:12px 16px;align-items:stretch;height:var(--land-h);overflow:hidden;
 }
-:root[data-land="1"] #v-conv .tool-grid>.card:nth-child(2){
+:root[data-land="1"] #v-conv .tool-grid:not(:has(.dz-bar:not([hidden])))>.card:nth-child(2){
  grid-column:1;grid-row:1;margin-top:0!important;display:flex!important;flex-direction:column;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
-:root[data-land="1"] #v-conv .tool-grid>.card:nth-child(2)>*{flex-shrink:0}
-:root[data-land="1"] #v-conv #conv_st,
-:root[data-land="1"] #v-conv #conv_out{order:1}
-:root[data-land="1"] #v-conv #conv_go{order:2;margin-top:auto!important;bottom:0}
-:root[data-land="1"] #v-conv .tool-grid>.card:first-child{
+:root[data-land="1"] #v-conv .tool-grid:not(:has(.dz-bar:not([hidden])))>.card:nth-child(2)>*{flex-shrink:0}
+:root[data-land="1"] #v-conv .tool-grid:not(:has(.dz-bar:not([hidden])))>.card:first-child{
  grid-column:2;grid-row:1;margin-top:0!important;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:first-child{
+ grid-column:1;grid-row:1;margin-top:0!important;display:flex!important;flex-direction:column;gap:8px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:first-child>*{flex-shrink:0}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:first-child>.hd{margin:0;padding:0 0 6px}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:first-child>.hd h2{font-size:15px}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:first-child>.hd .tool-rst,
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden])):has(#conv_pv:not([hidden])) #conv_tips{display:none!important}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden])) .dz-bar{margin-bottom:0}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:nth-child(2){
+ grid-column:2;grid-row:1;margin-top:0!important;display:flex!important;flex-direction:column;gap:8px;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+}
+:root[data-land="1"] #v-conv .tool-grid:has(.dz-bar:not([hidden]))>.card:nth-child(2)>.hd{display:none!important}
+:root[data-land="1"] #v-conv #conv_st,
+:root[data-land="1"] #v-conv #conv_out{order:1}
+:root[data-land="1"] #v-conv #conv_go{order:2;margin-top:auto!important;bottom:0}
 
 :root[data-land="1"] #v-ocr .tool-grid{
  display:grid!important;grid-template-columns:var(--land-side-wide) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
@@ -3139,6 +3245,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  display:flex!important;flex-direction:column;grid-column:1;grid-row:1;margin-top:0!important;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
+:root[data-land="1"] #v-ocr .tool-grid>.card:first-child>.hd .tool-rst,
+:root[data-land="1"] #v-ocr #ocr_clr{display:none!important}
 :root[data-land="1"] #v-ocr .tool-grid>.card:first-child>*{flex-shrink:0}
 :root[data-land="1"] #v-ocr .tool-grid>.card:nth-child(2){
  display:flex!important;flex-direction:column;grid-column:2;grid-row:1;margin-top:0!important;
@@ -3147,13 +3255,18 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] #v-ocr .ocr-area{flex:1 1 auto;min-height:140px;height:auto}
 
 /* Invoice (#v-inv), QR (#v-qr), ZIP (#v-zip) */
-:root[data-land="1"] #v-inv>section.card{height:var(--land-h);display:flex;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-inv .tool-grid{
- display:grid!important;grid-template-columns:clamp(270px,38%,450px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
- gap:14px;align-items:stretch!important;flex:1 1 0;min-height:0;overflow:hidden;
+:root[data-land="1"] #v-inv>section.card{
+ height:var(--land-h);display:grid!important;
+ grid-template-columns:clamp(290px,36%,450px) minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);
+ gap:8px 16px;align-items:stretch;overflow:hidden;
 }
+:root[data-land="1"] #v-inv>section.card>.hd{grid-column:1;grid-row:1;margin:0!important;padding:0 0 6px}
+:root[data-land="1"] #v-inv>section.card>.hd h2{font-size:15px}
+:root[data-land="1"] #v-inv>section.card>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-inv .tool-grid{display:contents!important}
 :root[data-land="1"] #v-inv .tool-grid>.tool-col:first-child{
- display:flex!important;flex-direction:column;grid-column:1;grid-row:1;
+ display:flex!important;flex-direction:column;grid-column:1;grid-row:2;
  height:100%;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;
 }
 :root[data-land="1"] #v-inv .tool-grid>.tool-col:first-child>*{flex-shrink:0}
@@ -3162,7 +3275,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] #v-inv .inv-tot{order:2;margin-top:auto!important}
 :root[data-land="1"] #v-inv #iv_go{order:3;bottom:0}
 :root[data-land="1"] #v-inv .tool-grid>.tool-col:nth-child(2){
- display:flex!important;flex-direction:column;grid-column:2;grid-row:1;
+ display:flex!important;flex-direction:column;grid-column:2;grid-row:1 / span 2;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
 :root[data-land="1"] #v-inv #iv_live_pv{max-height:none;overflow:visible}
@@ -3193,41 +3306,56 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  :root[data-land="1"] #v-qr #qr_cv{max-width:clamp(135px,34dvh,210px)!important}
 }
 
-:root[data-land="1"] #v-zip>section.card{height:var(--land-h);display:flex;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]){flex:1 1 0;min-height:0;display:flex!important;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-zip #zp_pack_pane .tool-grid{
- display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
- gap:12px 16px;align-items:stretch;flex:1 1 0;min-height:0;overflow:hidden;
+:root[data-land="1"] #v-zip>section.card{
+ height:var(--land-h);display:grid!important;
+ grid-template-columns:var(--land-side) minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr);
+ gap:8px 16px;align-items:stretch;overflow:hidden;
 }
-:root[data-land="1"] #v-zip #zp_pack_pane .tool-grid>.tool-col:nth-child(2){
- display:flex!important;flex-direction:column;grid-column:1;grid-row:1;
+:root[data-land="1"] #v-zip>section.card>.hd{grid-column:1;grid-row:1;margin:0!important;padding:0 0 6px}
+:root[data-land="1"] #v-zip>section.card>.hd h2{font-size:15px}
+:root[data-land="1"] #v-zip>section.card>.hd .tool-rst{display:none!important}
+:root[data-land="1"] #v-zip>section.card>.seg{grid-column:1;grid-row:2;margin:0!important}
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]),
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]) .tool-grid,
+:root[data-land="1"] #v-zip #zp_unpack_pane:not([hidden]),
+:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]),
+:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]) .zu-grid{display:contents!important}
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]) .tool-grid>.tool-col:nth-child(2){
+ display:flex!important;flex-direction:column;grid-column:1;grid-row:3;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
-:root[data-land="1"] #v-zip #zp_pack_pane .tool-grid>.tool-col:nth-child(2)>*{flex-shrink:0}
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]) .tool-grid>.tool-col:nth-child(2)>*{flex-shrink:0}
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]) .tool-grid>.tool-col:nth-child(2) .dz-bar{margin-bottom:8px}
 :root[data-land="1"] #v-zip #zp_st,
 :root[data-land="1"] #v-zip #zp_out{order:1}
 :root[data-land="1"] #v-zip #zp_go{order:2;margin-top:auto!important;bottom:0}
-:root[data-land="1"] #v-zip #zp_pack_pane .tool-grid>.tool-col:first-child{
- display:flex!important;flex-direction:column;grid-column:2;grid-row:1;
+:root[data-land="1"] #v-zip #zp_pack_pane:not([hidden]) .tool-grid>.tool-col:first-child{
+ display:flex!important;flex-direction:column;grid-column:2;grid-row:1 / span 3;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
+:root[data-land="1"] #v-zip #zp_queue_wrap{margin-top:0!important}
 :root[data-land="1"] #v-zip #zp_list{max-height:none;overflow:visible}
-:root[data-land="1"] #v-zip #zp_unpack_pane:not([hidden]){flex:1 1 0;min-height:0;display:flex!important;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]){flex:1 1 0;min-height:0;display:flex!important;flex-direction:column;overflow:hidden}
-:root[data-land="1"] #v-zip #zu_ws>.ed-bar{flex-wrap:wrap;gap:6px 10px}
-:root[data-land="1"] #v-zip #zu_ws .zu-grid{
- display:grid!important;grid-template-columns:var(--land-side) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
- gap:12px 16px;align-items:stretch;flex:1 1 0;min-height:0;overflow:hidden;
+:root[data-land="1"] #v-zip #zp_unpack_pane:not([hidden]):has(#zu_ws[style*="none"])>#zu_dz{
+ grid-column:2;grid-row:1 / span 3;align-self:start;
 }
-:root[data-land="1"] #v-zip #zu_ws .zu-grid>div:first-child{
- display:flex!important;flex-direction:column;grid-column:1;grid-row:1;
+:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]) .zu-grid>div:first-child{
+ display:flex!important;flex-direction:column;grid-column:1;grid-row:3;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
+:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]) .zu-grid>div:first-child>*{flex-shrink:0}
+:root[data-land="1"] #v-zip #zu_ws:not([style*="none"]) .zu-grid>div:first-child>.dz-bar{margin-bottom:8px}
 :root[data-land="1"] #v-zip #zu_list{max-height:none;overflow:visible}
-:root[data-land="1"] #v-zip #zu_ws #zu_pv:not([hidden]){
- display:block!important;grid-column:2;grid-row:1;
- height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+:root[data-land="1"] #v-zip #zu_land_right:not([hidden]){
+ display:flex!important;flex-direction:column;gap:8px;grid-column:2;grid-row:1 / span 3;
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
 }
+:root[data-land="1"] #v-zip #zu_land_right .ed-bar{flex-wrap:wrap;gap:6px 10px;margin:0;flex-shrink:0}
+:root[data-land="1"] #v-zip #zu_land_right #zu_pv:not([hidden]){
+ display:block!important;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:0!important;
+}
+:root[data-land="1"] #v-zip #zu_ws #zu_pv:not([hidden]) ~ #zu_empty{display:none!important}
+:root[data-land="1"] #v-zip #zu_empty{margin:0!important;flex:1 1 auto}
 :root[data-land="1"] #v-zip #zu_ws #zu_pv[hidden]{display:none!important}
 
 /* Done Screen (#v-done) */
@@ -3312,7 +3440,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  :root[data-land="1"] #v-conv .tool-grid>.card,:root[data-land="1"] #v-ocr .tool-grid>.card,
  :root[data-land="1"] #v-inv .tool-grid,:root[data-land="1"] #v-inv .tool-col,
  :root[data-land="1"] #v-qr>section.card,:root[data-land="1"] #v-qr>#qr_hist_card,:root[data-land="1"] #v-qr .tool-split,:root[data-land="1"] #v-qr .tool-col,
- :root[data-land="1"] #v-zip #zp_pack_pane,:root[data-land="1"] #v-zip #zp_unpack_pane,:root[data-land="1"] #v-zip #zu_ws,:root[data-land="1"] #v-zip .tool-grid,:root[data-land="1"] #v-zip .zu-grid,:root[data-land="1"] #v-zip .tool-col,:root[data-land="1"] #v-zip .zu-grid>div,
+ :root[data-land="1"] #v-zip #zp_pack_pane,:root[data-land="1"] #v-zip #zp_unpack_pane,:root[data-land="1"] #v-zip #zu_ws,:root[data-land="1"] #v-zip .tool-grid,:root[data-land="1"] #v-zip .zu-grid,:root[data-land="1"] #v-zip .tool-col,:root[data-land="1"] #v-zip .zu-grid>div,:root[data-land="1"] #v-zip #zu_land_right:not([hidden]),
  :root[data-land="1"] #v-done>.done-grid,:root[data-land="1"] #v-done .done-grid>.card{
   height:auto!important;max-height:none!important;overflow:visible!important;
  }
@@ -3349,18 +3477,27 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 @media (max-width:639.98px){
  :root[data-land="1"] .card:has(.studio-shell:not([style*="none"])),
+ :root[data-land="1"] .card:has(#pe_ws:not([style*="none"])),
+ :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full)),
+ :root[data-land="1"] #red_wrap.full .red-grid,
  :root[data-land="1"] #v-add:not([hidden]),
  :root[data-land="1"] #v-sign .card,
  :root[data-land="1"] #v-pp .card,
+ :root[data-land="1"] #v-ms>section.card,
  :root[data-land="1"] #v-ms .tool-split,
+ :root[data-land="1"] #v-comp>section.card,
  :root[data-land="1"] #v-comp .tool-split,
+ :root[data-land="1"] #v-lock>section.card,
  :root[data-land="1"] #v-lock .tool-split,
+ :root[data-land="1"] #v-meta>section.card,
  :root[data-land="1"] #v-meta .tool-split,
  :root[data-land="1"] #v-conv .tool-grid,
  :root[data-land="1"] #v-ocr .tool-grid,
+ :root[data-land="1"] #v-inv>section.card,
  :root[data-land="1"] #v-inv .tool-grid,
  :root[data-land="1"] #v-qr:not([hidden]),
  :root[data-land="1"] #v-qr .tool-split,
+ :root[data-land="1"] #v-zip>section.card,
  :root[data-land="1"] #v-zip #zp_pack_pane .tool-grid,
  :root[data-land="1"] #v-zip #zu_ws .zu-grid,
  :root[data-land="1"] #v-done:not([hidden]),
@@ -3371,22 +3508,35 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
   grid-template-rows:auto!important;
  }
  :root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>*,
+ :root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>*,
+ :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>*,
+ :root[data-land="1"] #red_wrap.full .red-grid>*,
  :root[data-land="1"] #v-add:not([hidden])>*,
  :root[data-land="1"] #v-sign .card>*,
  :root[data-land="1"] #v-pp .card>*,
+ :root[data-land="1"] #v-ms>section.card>*,
  :root[data-land="1"] #v-ms .tool-split>*,
+ :root[data-land="1"] #v-comp>section.card>*,
  :root[data-land="1"] #v-comp .tool-split>*,
+ :root[data-land="1"] #v-lock>section.card>*,
  :root[data-land="1"] #v-lock .tool-split>*,
+ :root[data-land="1"] #v-meta>section.card>*,
  :root[data-land="1"] #v-meta .tool-split>*,
  :root[data-land="1"] #v-conv .tool-grid>*,
  :root[data-land="1"] #v-ocr .tool-grid>*,
+ :root[data-land="1"] #v-inv>section.card>*,
  :root[data-land="1"] #v-inv .tool-grid>*,
+ :root[data-land="1"] #v-zip>section.card>*,
  :root[data-land="1"] #v-zip #zp_pack_pane .tool-grid>*,
  :root[data-land="1"] #v-zip #zu_ws .zu-grid>*,
  :root[data-land="1"] #v-done:not([hidden])>*,
  :root[data-land="1"] #v-done>.done-grid>*,
  :root[data-land="1"] .pe-grid>*,
- :root[data-land="1"] .red-grid>*{
+ :root[data-land="1"] .red-grid>*,
+ :root[data-land="1"] .pe-side,:root[data-land="1"] .pe-main,
+ :root[data-land="1"] #red_wrap:not(.full) .red-side,:root[data-land="1"] #red_wrap:not(.full) .red-main,
+ :root[data-land="1"] #v-zip #zu_ws:not([style*="none"]) .zu-grid>div:first-child,
+ :root[data-land="1"] #v-zip #zu_land_right:not([hidden]){
   grid-column:1!important;grid-row:auto!important;
  }
 }
@@ -3595,7 +3745,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 <section class="view" id="v-add" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Add your documents</h2><button type="button" class="g sm tool-rst" data-rst="add">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_pf">PrintFit</h2><button type="button" class="g sm tool-rst" data-rst="add">Start over</button></div>
 <div id="dz_done" hidden>
 <div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span></div><button type="button" class="dz-x" id="dz_rm_doc" aria-label="Remove uploaded document" title="Remove uploaded document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <div class="ws-steps desk-ws" id="pf_ws_tabs" role="tablist" aria-label="Workspace step"><button type="button" role="tab" class="on" data-pfstep="crop" aria-selected="true">1. Crop &amp; Options</button><button type="button" role="tab" data-pfstep="preview" aria-selected="false">2. Page Preview &amp; Print</button></div>
@@ -3672,6 +3822,10 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </optgroup>
 <optgroup label="Photos and pages">
 <option value="ppphoto">Passport photo · 35 × 45 mm</option>
+<option value="pp2x2">Passport / Visa · 2 × 2 in (50.8 × 50.8 mm)</option>
+<option value="photo2x3">Wallet photo · 2 × 3 in (50.8 × 76.2 mm)</option>
+<option value="photo35x5">Photo · 3.5 × 5 in (88.9 × 127 mm)</option>
+<option value="photo4x6">Photo · 4 × 6 in (101.6 × 152.4 mm)</option>
 <option value="a5">A5 page · 148 × 210 mm</option>
 <option value="cw">Custom width</option>
 <option value="csize">Custom width × height</option>
@@ -3696,6 +3850,24 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <option value="jpg">JPG images</option>
 <option value="png">PNG images</option>
 <option value="docx">Word (.docx)</option>
+</select></div>
+</div>
+<div class="two">
+<div class="field"><label for="pf_mg">Page margin</label>
+<select id="pf_mg">
+<option value="auto" selected>Minimal (Auto: 2–5 mm)</option>
+<option value="0">Borderless (0 mm)</option>
+<option value="2">Narrow (2 mm)</option>
+<option value="4">Compact (4 mm)</option>
+<option value="8">Standard (8 mm)</option>
+</select></div>
+<div class="field"><label for="pf_gap">Photo / item gap</label>
+<select id="pf_gap">
+<option value="auto" selected>Tight (2 mm)</option>
+<option value="0">None (0 mm)</option>
+<option value="2">2 mm</option>
+<option value="4">4 mm</option>
+<option value="6">6 mm</option>
 </select></div>
 </div>
 <label class="lock" style="margin:6px 0 0"><input id="pf_fit_paper" type="checkbox"><span>Fit whole document to selected page size</span></label>
@@ -3734,7 +3906,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="mob-ws-tabs" id="ocr_mob_tabs" role="tablist" aria-label="OCR view"><button type="button" role="tab" class="on" data-wtab="scan" aria-selected="true">1. Input &amp; Scan</button><button type="button" role="tab" data-wtab="text" aria-selected="false">2. Text &amp; PDF</button></div>
 <div class="tool-grid">
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Choose image, PDF or file</h2><button type="button" class="g sm tool-rst" data-rst="ocr">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_ocr">OCR Scanner</h2><button type="button" class="g sm tool-rst" data-rst="ocr">Start over</button></div>
 <div class="dz-col">
 <button type="button" class="pick big" id="ocr_dz"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg><b>Add image, PDF or text file</b><small>Drag &amp; drop, paste (Ctrl+V), or tap to choose</small></button>
 <input id="ocr_f" type="file" accept="application/pdf,.pdf,.txt,.md,.csv,.json,image/*" hidden>
@@ -3753,7 +3925,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 </section>
 <section class="card" style="margin-top:14px">
-<div class="hd"><span class="step">2</span><h2>Searchable PDF &amp; text</h2><span id="ocr_cnt" style="font-size:12.5px;color:var(--mut);font-weight:600"></span></div>
+<div class="hd"><span class="step">2</span><h2>Searchable PDF &amp; text</h2><span id="ocr_cnt" style="font-size:12.5px;color:var(--mut);font-weight:600"></span><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="ocr">Start over</button></div>
 <div class="two" style="margin-bottom:12px">
 <a class="pick" id="ocr_pdf_dl" download="searchable-document.pdf" href="#" style="display:none">Download Searchable PDF</a>
 <button type="button" class="g" id="ocr_save">Save to My documents</button>
@@ -3771,13 +3943,14 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <section class="view" id="v-conv" hidden>
 <div class="tool-grid">
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Choose file(s) to convert</h2><button type="button" class="g sm tool-rst" data-rst="conv">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_conv">File Converter</h2><button type="button" class="g sm tool-rst" data-rst="conv">Start over</button></div>
 <div class="dz-col">
 <button type="button" class="pick big" id="conv_dz"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg><b>Add document, spreadsheet, design or image</b><small>Drag &amp; drop, paste (Ctrl+V), or tap · PDF, DOCX, XLSX/XLS/ODS, PPTX, PSD, Affinity, SVG, BMP, ICO, Images, EPUB, CSV, JSON, XML, YAML</small></button>
 <input id="conv_f" type="file" accept=".pdf,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml,image/*" multiple hidden>
 <input id="conv_cam" type="file" accept="image/*" capture="environment" hidden>
 </div>
 <div class="hint" id="conv_info" style="margin-top:10px"></div>
+<div class="land-pv-hd" id="conv_land_hd" hidden><label>File preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="conv">Start over</button></div>
 <div id="conv_pv" class="pdf-pv" hidden></div>
 <div class="dz-tips" id="conv_tips">
 <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span><b>Batch images:</b> Drop multiple photos or designs to pack into PDF, DOCX, PPTX, HTML, or ZIP.</span></div>
@@ -3812,6 +3985,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" id="ms_go_merge" style="margin-top:12px" disabled>Merge into one PDF</button>
 </div>
 <div class="tool-col">
+<div class="land-pv-hd ms-m-hd" hidden><label>Merge queue &amp; preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="ms">Start over</button></div>
 <div class="pv-empty-box" id="ms_m_empty"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><b>Merge queue is empty</b><small>Added PDFs and images appear in a grid. Drag cards to place them at exact pages, or tap the lock icon to lock order.</small></div>
 <div id="ms_m_sum" class="ms-sum" hidden><span id="ms_m_sum_txt"></span><span class="ms-sum-acts"><button type="button" class="g sm ms-lock-btn" id="ms_m_lock" aria-label="Lock page order" title="Unlocked — drag cards to reorder. Click to lock order."><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg></button><button type="button" class="g sm" id="ms_m_clr">Clear all</button></span></div>
 <div id="ms_list"></div>
@@ -3832,6 +4006,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" id="ms_go_split" disabled>Export organized PDF</button>
 </div>
 <div class="tool-col">
+<div class="land-pv-hd ms-s-hd" hidden><label>Pages &amp; preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="ms">Start over</button></div>
 <div class="pv-empty-box" id="ms_sp_empty"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h4"/></svg><b>No PDF selected yet</b><small>Interactive page thumbnails appear here so you can rotate 90°, reorder, or remove pages before exporting.</small></div>
 <div id="ms_sp_pv" class="pdf-pv" style="margin-top:0" hidden></div>
 </div>
@@ -3851,6 +4026,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" class="pick big" id="comp_dz"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><b>Select image or PDF</b><small id="comp_info">Drag &amp; drop, paste (Ctrl+V), or select a file</small></button>
 <input id="comp_f" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf,*/*" hidden>
 </div>
+<div class="land-pv-hd" id="comp_land_hd" hidden><label>File preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="comp">Start over</button></div>
 <div id="comp_pv" class="pdf-pv" hidden></div>
 <div class="dz-tips" id="comp_tips">
 <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Hit an exact KB/MB target size or adjust quality &amp; max width.</span></div>
@@ -3876,7 +4052,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 <section class="view" id="v-sign" hidden>
 <section class="card" data-sign-tab="draw">
-<div class="hd"><span class="step">1</span><h2>Document &amp; Signature</h2><button type="button" class="g sm tool-rst" data-rst="sign">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_sign">Sign &amp; Stamp</h2><button type="button" class="g sm tool-rst" data-rst="sign">Start over</button></div>
 <div class="mob-ws-tabs" id="sign_mob_tabs" role="tablist" aria-label="Signature steps"><button type="button" role="tab" class="on" data-wtab="draw" aria-selected="true">1. Draw Signature</button><button type="button" role="tab" data-wtab="place" aria-selected="false">2. Place &amp; Export</button></div>
 <div class="tool-split">
 <div class="tool-col">
@@ -3949,7 +4125,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="pp-panel-hd"><label id="pp_pvlab">Sheet preview</label><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px;width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div>
 <div class="pp-sheet-body">
 <div class="pp-pv-col">
-<div class="pp-pv-frame"><canvas id="pp_pv_cv"></canvas></div>
+<div class="pp-pv-frame"><canvas id="pp_pv_cv"></canvas><button type="button" class="pv-ori-btn" id="pp_orient" aria-label="Sheet orientation: Vertical. Switch to Horizontal" title="Vertical sheet — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div>
 <div class="pp-pv-tip">Drag directly on sheet or use sliders</div>
 <div class="pp-pv-nav" id="pp_pv_nav" hidden style="margin:2px 0 0"><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
 </div>
@@ -3959,11 +4135,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" role="tab" data-ppsl="y" aria-selected="false">Vertical</button>
 <button type="button" role="tab" data-ppsl="gx" aria-selected="false">Col gap</button>
 <button type="button" role="tab" data-ppsl="gy" aria-selected="false">Row gap</button>
+<button type="button" role="tab" data-ppsl="mg" aria-selected="false">Margin</button>
 </div>
 <div class="pp-sl-item" data-pppanel="x"><label for="pp_posx"><span>Horizontal position</span><b id="pp_vpx">Centre</b></label><input id="pp_posx" type="range" min="0" max="100" value="50"></div>
 <div class="pp-sl-item" data-pppanel="y" hidden><label for="pp_posy"><span>Vertical position</span><b id="pp_vpy">Top</b></label><input id="pp_posy" type="range" min="0" max="100" value="5"></div>
-<div class="pp-sl-item" data-pppanel="gx" hidden><label for="pp_gapx"><span>Column gap</span><b id="pp_vgx">4 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="4"></div>
-<div class="pp-sl-item" data-pppanel="gy" hidden><label for="pp_gapy"><span>Row gap</span><b id="pp_vgy">4 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="4"></div>
+<div class="pp-sl-item" data-pppanel="gx" hidden><label for="pp_gapx"><span>Column gap</span><b id="pp_vgx">2 mm</b></label><input id="pp_gapx" type="range" min="0" max="20" step="0.5" value="2"></div>
+<div class="pp-sl-item" data-pppanel="gy" hidden><label for="pp_gapy"><span>Row gap</span><b id="pp_vgy">2 mm</b></label><input id="pp_gapy" type="range" min="0" max="20" step="0.5" value="2"></div>
+<div class="pp-sl-item" data-pppanel="mg" hidden><label for="pp_mg"><span>Edge margin</span><b id="pp_vmg">2 mm</b></label><input id="pp_mg" type="range" min="0" max="15" step="0.5" value="2"></div>
 <div class="pp-align-row">
 <button type="button" class="g sm" id="pp_al_tl">Top-left</button>
 <button type="button" class="g sm" id="pp_al_tc">Top-centre</button>
@@ -4073,6 +4251,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div id="red_wrap" class="fs-box" style="display:none;margin-top:10px">
 <div class="red-grid">
 <div class="red-main">
+<div class="land-pv-hd red-land-hd" hidden><label>Document preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="red">Start over</button></div>
 <div class="pdf-nav" id="red_pgnav" hidden style="margin-bottom:4px"><button type="button" class="g sm" id="red_prev">← Prev</button><span class="pdf-pg-ind" id="red_pgind">Page 1 of 1</span><button type="button" class="g sm" id="red_next">Next →</button></div>
 <div class="red-stage" id="red_stage" data-noswipe="1"><canvas id="red_cv" style="touch-action:none;cursor:crosshair"></canvas></div>
 </div>
@@ -4103,6 +4282,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" class="pick big" id="lk_dz"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Choose PDF file</b><small id="lk_info">Drag &amp; drop or select a PDF to protect or unlock</small></button>
 <input id="lk_f" type="file" accept=".pdf,application/pdf" hidden>
 </div>
+<div class="land-pv-hd" id="lk_land_hd" hidden><label>PDF preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="lock">Start over</button></div>
 <div id="lk_pv" class="pdf-pv" hidden></div>
 <div class="dz-tips" id="lk_tips">
 <div><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Encryption &amp; password removal run completely offline on your device.</span></div>
@@ -4121,7 +4301,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 <section class="view" id="v-meta" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Metadata Stripper &amp; PDF Editor</h2><button type="button" class="g sm tool-rst" data-rst="meta">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_meta">Metadata Stripper</h2><button type="button" class="g sm tool-rst" data-rst="meta">Start over</button></div>
 <div class="seg" id="mt_seg" hidden style="margin-bottom:12px"><button type="button" class="on" data-m="strip">Strip all metadata</button><button type="button" data-m="edit">Edit PDF fields</button></div>
 <div class="tool-split">
 <div class="tool-col">
@@ -4134,6 +4314,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 </div>
 <div class="tool-col">
+<div class="land-pv-hd" id="mt_land_hd" hidden><label>File &amp; metadata preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="meta">Start over</button></div>
 <div class="pv-empty-box" id="mt_empty" style="margin-bottom:12px"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>Metadata inspection</b><small>Select a photo or PDF on the left to preview the file and inspect or edit metadata tags.</small></div>
 <div id="mt_pv" class="pdf-pv" style="margin-top:0;margin-bottom:12px" hidden></div>
 <div id="mt_rep" class="meta-kv" style="display:none;margin-top:0;margin-bottom:12px"></div>
@@ -4155,7 +4336,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 <section class="view" id="v-inv" hidden data-iv-tab="edit">
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Quick Invoice &amp; Receipt</h2><button type="button" class="g sm tool-rst" data-rst="inv">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_inv">Invoice &amp; Receipt</h2><button type="button" class="g sm tool-rst" data-rst="inv">Start over</button></div>
 <div class="mob-ws-tabs" id="iv_mob_tabs" role="tablist" aria-label="Invoice workflow"><button type="button" role="tab" class="on" data-wtab="edit" aria-selected="true">1. Edit Details</button><button type="button" role="tab" data-wtab="preview" aria-selected="false">2. Live Preview &amp; PDF</button></div>
 <div class="tool-grid" style="align-items:start">
 <div class="tool-col">
@@ -4172,7 +4353,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="hint" id="iv_st" style="margin-top:10px"></div>
 </div>
 <div class="tool-col">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><label style="margin:0">Live document preview</label><small style="color:var(--mut);font-size:12px">Updates as you type</small></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><label style="margin:0">Live document preview</label><div style="display:flex;align-items:center;gap:8px"><small style="color:var(--mut);font-size:12px">Updates as you type</small><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="inv">Start over</button></div></div>
 <div id="iv_live_pv"></div>
 <div id="iv_out" style="margin-top:12px;display:none"><div id="iv_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="three"><a class="pick" id="iv_dl" download="invoice.pdf" href="#">Download</a><button type="button" class="g" id="iv_print">Print</button><button type="button" class="g" id="iv_save">Save</button></div><button type="button" class="g sm" id="iv_new" style="margin-top:8px;width:100%">Start over</button></div>
 </div>
@@ -4302,6 +4483,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <button type="button" class="g sm" id="pe_zm_out">−</button>
     <span id="pe_zm_val" style="font-size:12.5px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
     <button type="button" class="g sm" id="pe_zm_in">+</button>
+    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pdfed" style="margin-left:4px">Start over</button>
    </div>
   </div>
   <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
@@ -4468,7 +4650,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 
 <section class="view" id="v-imgedit" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Gallery Photo Editor</h2><button type="button" class="g sm tool-rst" data-rst="imgedit">Start over</button></div>
+<div class="hd"><span class="step">1</span><h2 data-i18n="t_imgedit">Image Editor</h2><button type="button" class="g sm tool-rst" data-rst="imgedit">Start over</button></div>
 <input id="ie_f" type="file" accept="image/*" hidden>
 <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select a photo to edit</b><small>Gallery-style photo editor with live filter previews, fine dials, rotation, and markup</small></button>
 <div id="ie_ws" class="studio-shell" style="display:none;margin-top:12px">
@@ -4568,7 +4750,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <div id="zp_queue_wrap" style="display:none;margin-top:12px">
     <div class="ed-bar" style="justify-content:space-between">
      <span id="zp_sum" style="font-size:13px;font-weight:650;color:var(--fg);font-variant-numeric:tabular-nums"></span>
-     <div style="display:flex;gap:6px"><button type="button" class="g sm" id="zp_add_btn">+ Add files</button><button type="button" class="g sm" id="zp_clr_btn">Clear</button></div>
+     <div style="display:flex;gap:6px"><button type="button" class="g sm" id="zp_add_btn">+ Add files</button><button type="button" class="g sm" id="zp_clr_btn">Clear</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="zip">Start over</button></div>
     </div>
     <div class="zip-list" id="zp_list"></div>
    </div>
@@ -4610,6 +4792,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <button type="button" class="sm" id="zu_dl_folder">Extract to folder</button>
     <button type="button" class="g sm" id="zu_dl_all">Download all</button>
     <button type="button" class="g sm" id="zu_other_zip">Choose another ZIP</button>
+    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="zip">Start over</button>
    </div>
   </div>
   <div class="zip-bar" id="zu_prog" hidden><div class="zip-bar-fill" id="zu_prog_fill"></div></div>
@@ -4620,6 +4803,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <div class="hint" id="zu_st" style="margin-top:8px"></div>
    </div>
    <div id="zu_pv" class="pdf-pv" style="margin-top:0" hidden></div>
+   <div class="pv-empty-box" id="zu_empty" style="margin-top:0"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><b>Archive file preview</b><small>Tap Preview on any image, PDF, or text file on the left to inspect it before extracting.</small></div>
   </div>
  </div>
 </div>
@@ -5399,12 +5583,14 @@ const collapseDz=(dzId,label,file)=>{
  const av=bar.querySelector('.dz-av');
  if(file)fillThumbFromFile(av,file);
  else setRing(av,100);
+ if(typeof syncLandLayouts==='function')syncLandLayouts();
 };
 const expandDz=dzId=>{
  const dz=$(dzId);if(!dz)return;
  dz.hidden=false;dz.disabled=false;
  const bar=dz.previousElementSibling;
  if(bar&&bar.classList.contains('dz-bar')){bar.hidden=true;bar.style.display='';}
+ if(typeof syncLandLayouts==='function')syncLandLayouts();
 };
 const st=t=>$('st').textContent=t;
 let pfOrient='portrait';
@@ -5838,7 +6024,7 @@ const setPfStep=step=>{
 };
 document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{b.onclick=()=>setPfStep(b.dataset.pfstep);});
 if($('pf_to_preview'))$('pf_to_preview').onclick=()=>setPfStep('preview');
-const resetAddTool=()=>{closePfFs();pfSelSlot=null;pvSelIdx=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;$('posy').value=0;$('posx').value=50;$('posx').disabled=false;$('posy').disabled=false;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
+const resetAddTool=()=>{closePfFs();pfSelSlot=null;pvSelIdx=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='auto';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;if($('pf_mg'))$('pf_mg').value='auto';if($('pf_gap'))$('pf_gap').value='auto';$('posy').value=0;$('posx').value=50;$('posx').disabled=false;$('posy').disabled=false;setSlTabGroup('pvsl','x');posLab();if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
 document.querySelectorAll('.pf-rst-btn').forEach(b=>{b.onclick=()=>{resetAddTool();};});
@@ -6079,8 +6265,11 @@ function dims(s){
   const sc=Math.min(pw/ratio,ph);
   return[ratio*sc,sc,true,true];
  }
- const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],voterold:[54,85.6],ppphoto:[35,45]};
+ const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],voterold:[54,85.6],ppphoto:[35,45],pp2x2:[50.8,50.8]};
  if(T[m])return[T[m][0],T[m][1],false];
+ if(m==='photo2x3')return ratio>1?[76.2,50.8,false]:[50.8,76.2,false];
+ if(m==='photo35x5')return ratio>1?[127,88.9,false]:[88.9,127,false];
+ if(m==='photo4x6')return ratio>1?[152.4,101.6,false]:[101.6,152.4,false];
  if(m==='passbook')return ratio>1?[210,148,false]:[148,210,false];
  if(m==='passport')return ratio>1?[125,88,false]:[88,125,false];
  const uMul=()=>{const u=$('cunit')?$('cunit').value:'mm';return u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;};
@@ -6097,7 +6286,7 @@ function dims(s){
 function pdfBuild(pages){
  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
  const push=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);len+=u.length;};
- const mm=v=>(v*72/25.4).toFixed(2);
+ const mm=v=>{const s=(v*72/25.4).toFixed(2);return s==='-0.00'?'0.00':s;};
  let n=2;const pageIds=[],plan=[];
  pages.forEach(p=>{const pid=++n,cid=++n;const imgs=p.items.map(it=>({it,id:++n}));pageIds.push(pid);plan.push({p,pid,cid,imgs});});
  const total=n;
@@ -6164,17 +6353,47 @@ async function docxBuild(pages){
 }
 
 function layout(items){
-  const[PWm,PHm]=getPaperDims(),M=Math.min(PWm,PHm)<150?5:15,GAP=6,PW=PWm-2*M,PH=PHm-2*M;let pages=[],cur=null,y=M,row=[],rw=0,rh=0;
+  const[PWm,PHm]=getPaperDims();
+  const mgSel=$('pf_mg')?$('pf_mg').value:'auto',gapSel=$('pf_gap')?$('pf_gap').value:'auto';
+  const smallSheet=Math.min(PWm,PHm)<150;
+  let M=mgSel==='auto'?(smallSheet?2:5):Math.max(0,+mgSel||0);
+  let GAP=gapSel==='auto'?(smallSheet?2:3):Math.max(0,+gapSel||0);
+  const nonFull=items.filter(it=>!it.full);
+  if(mgSel==='auto'&&nonFull.length>=2){
+   for(let i=0;i+1<nonFull.length;i++){
+    const sumW=nonFull[i].w+nonFull[i+1].w;
+    if(sumW<=PWm+0.5&&sumW+GAP>PWm-2*M){
+     const spare=Math.max(0,PWm-sumW);
+     const ng=gapSel==='auto'?Math.min(GAP,Math.floor((spare/2)*10)/10):GAP;
+     const nm=Math.max(0,Math.floor(((spare-ng)/2)*10)/10);
+     if(nm<M)M=nm;
+     if(gapSel==='auto'&&ng<GAP)GAP=ng;
+    }
+   }
+   const minH=Math.min(...nonFull.map(it=>it.h));
+   if(minH>0){
+    const fitRows=Math.floor((PHm+0.5)/minH);
+    if(fitRows>=2&&fitRows*minH+(fitRows-1)*GAP>PHm-2*M){
+     const spareY=Math.max(0,PHm-fitRows*minH);
+     const ngY=gapSel==='auto'?Math.min(GAP,Math.floor((spareY/Math.max(1,fitRows))*10)/10):GAP;
+     const nmY=Math.max(0,Math.floor(((spareY-(fitRows-1)*ngY)/2)*10)/10);
+     if(nmY<M)M=nmY;
+     if(gapSel==='auto'&&ngY<GAP)GAP=ngY;
+    }
+   }
+  }
+  const PW=Math.max(1,PWm-2*M),PH=Math.max(1,PHm-2*M);
+  let pages=[],cur=null,y=M,row=[],rw=0,rh=0;
   const np=(w,h)=>{cur={w,h,items:[]};pages.push(cur);y=M;};
   const flush=()=>{if(!row.length)return;
-   if(!cur||cur.full||y+rh>M+PH)np(PWm,PHm);
-   let x=(PWm-rw)/2;row.forEach(it=>{cur.items.push({...it,x,y,line:true});x+=it.w+GAP;});
+   if(!cur||cur.full||y+rh>M+PH+0.25)np(PWm,PHm);
+   let x=Math.max(0,(PWm-rw)/2);row.forEach(it=>{cur.items.push({...it,x,y,line:true});x+=it.w+GAP;});
    y+=rh+GAP;row=[];rw=0;rh=0;};
   items.forEach((it,idx)=>{
    it._pvIdx=idx;
    if(it.full){flush();const pw=PWm,ph=PHm,k=Math.min(1,pw/it.w,ph/it.h),w=it.w*k,h=it.h*k;np(pw,ph);cur.full=true;cur.items.push({...it,x:(pw-w)/2,y:(ph-h)/2,w,h,line:it.fitPage?false:(pw>it.w+.5||ph>it.h+.5)});return;}
    const fw=Math.min(it.w,PW),fh=it.h*fw/it.w;it.w=fw;it.h=fh;
-   if(row.length&&rw+GAP+it.w>PW)flush();
+   if(row.length&&rw+GAP+it.w>PW+0.5)flush();
    rw+=(row.length?GAP:0)+it.w;rh=Math.max(rh,it.h);row.push(it);});
   flush();
   pages.forEach((p,pi)=>{if(!p.items.length)return;
@@ -6515,7 +6734,7 @@ const _sysMql=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'
 if(_sysMql){const _onSys=()=>{if(SET.theme==='system')applyTheme(true);};if(_sysMql.addEventListener)_sysMql.addEventListener('change',_onSys);else if(_sysMql.addListener)_sysMql.addListener(_onSys);}
 window.addEventListener('focus',()=>applyTheme());window.addEventListener('pageshow',()=>applyTheme());document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyTheme();});
 applyTheme();
-const CH=['mode','paper','fmt','cw','ch','cunit'];
+const CH=['mode','paper','fmt','cw','ch','cunit','pf_mg','pf_gap'];
 let prevCU='mm';
 $('cunit').addEventListener('change',()=>{
  const nu=$('cunit').value,m=u=>u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1,r=m(prevCU)/m(nu);
@@ -6751,6 +6970,24 @@ const syncPpLandLayout=isLand=>{
   if(box)box.hidden=true;
  }
 };
+const syncOrder=(parent,nodes)=>{
+ if(!parent)return;
+ const list=nodes.filter(Boolean);
+ let cur=parent.firstElementChild;
+ for(const el of list){
+  while(cur&&!list.includes(cur))cur=cur.nextElementSibling;
+  if(cur===el){cur=cur.nextElementSibling;}
+  else{parent.insertBefore(el,cur||null);}
+ }
+};
+const insertBeforeAnchor=(parent,nodes,anchor)=>{
+ if(!parent)return;
+ const list=nodes.filter(Boolean);
+ for(let i=list.length-1;i>=0;i--){
+  const el=list[i],next=i<list.length-1?list[i+1]:anchor;
+  if(el.parentElement!==parent||el.nextElementSibling!==(next||null))parent.insertBefore(el,next||null);
+ }
+};
 const syncSignLandLayout=isLand=>{
  const card=document.querySelector('#v-sign > section.card'),pv=$('sig_pvwrap');
  if(!card||!pv)return;
@@ -6765,11 +7002,11 @@ const syncSignLandLayout=isLand=>{
   if(box.parentElement!==card)card.insertBefore(box,goBtn);
   box.hidden=false;
   if(loaded){
-   if(dzCol&&dzCol.parentElement!==box)box.appendChild(dzCol);
+   syncOrder(box,[dzCol,padBox,det1,det2,st,out]);
   }else{
    if(dzCol&&dzCol.parentElement!==c1)c1.insertBefore(dzCol,c1.firstChild);
+   syncOrder(box,[padBox,det1,det2,st,out]);
   }
-  [padBox,det1,det2,st,out].forEach(el=>{if(el&&el.parentElement!==box)box.appendChild(el);});
  }else{
   if(dzCol&&dzCol.parentElement!==c1)c1.insertBefore(dzCol,c1.firstChild);
   if(padBox&&padBox.parentElement!==c2)c2.appendChild(padBox);
@@ -6786,22 +7023,77 @@ const syncMetaLandLayout=isLand=>{
  const split=card.querySelector(':scope > .tool-split'),pv=$('mt_pv');
  if(!split||!pv)return;
  const c1=split.children[0],c2=split.children[1];
- const dzCol=card.querySelector('.dz-col'),seg=$('mt_seg'),rep=$('mt_rep'),edit=$('mt_edit_box'),goBtn=$('mt_go'),st=$('mt_st'),out=$('mt_out');
+ const dzCol=card.querySelector('.dz-col'),tips=$('mt_tips'),seg=$('mt_seg'),mtLandHd=$('mt_land_hd'),mtEmpty=$('mt_empty'),rep=$('mt_rep'),edit=$('mt_edit_box'),goBtn=$('mt_go'),st=$('mt_st'),out=$('mt_out');
  if(!c1||!c2||!goBtn)return;
  let box=$('mt_land_scroll');
  const loaded=!pv.hidden;
+ if(seg&&seg.parentElement!==card)card.insertBefore(seg,split);
  if(isLand&&loaded){
   if(!box){box=document.createElement('div');box.id='mt_land_scroll';box.className='land-side-scroll';}
   if(box.parentElement!==split)split.appendChild(box);
   box.hidden=false;
-  [dzCol,seg,rep,edit,st,out].forEach(el=>{if(el&&el.parentElement!==box)box.appendChild(el);});
-  if(goBtn.parentElement!==split)split.appendChild(goBtn);
-  if(pv.parentElement!==split)split.appendChild(pv);
+  syncOrder(box,[dzCol,rep,edit,st,out]);
+  syncOrder(split,[box,goBtn,mtLandHd,pv]);
  }else{
-  if(dzCol&&dzCol.parentElement!==c1)c1.insertBefore(dzCol,c1.firstChild);
-  if(seg&&seg.parentElement!==card)card.insertBefore(seg,split);
-  [pv,rep,edit,goBtn,st,out].forEach(el=>{if(el&&el.parentElement!==c2)c2.appendChild(el);});
+  syncOrder(c1,[dzCol,tips]);
+  syncOrder(c2,[mtLandHd,mtEmpty,pv,rep,edit,goBtn,st,out]);
   if(box)box.hidden=true;
+ }
+};
+const syncConvLandLayout=isLand=>{
+ const grid=document.querySelector('#v-conv > .tool-grid');
+ if(!grid)return;
+ const c1=grid.children[0],c2=grid.children[1];
+ if(!c1||!c2)return;
+ const c1Hd=c1.querySelector(':scope > .hd'),c2Hd=c2.querySelector(':scope > .hd');
+ const dzCol=c1.querySelector(':scope > .dz-col'),dzBar=dzCol&&dzCol.querySelector('.dz-bar');
+ const info=$('conv_info'),landHd=$('conv_land_hd'),pv=$('conv_pv'),tips=$('conv_tips');
+ const fmt=$('conv_fmt'),fmtField=fmt&&fmt.closest('.field'),goBtn=$('conv_go'),st=$('conv_st'),out=$('conv_out');
+ const loaded=!!(dzBar&&!dzBar.hidden);
+ if(isLand&&loaded){
+  syncOrder(c1,[c1Hd,dzCol,info,fmtField,st,out,goBtn]);
+  syncOrder(c2,[c2Hd,landHd,pv,tips]);
+ }else{
+  syncOrder(c1,[c1Hd,dzCol,info,landHd,pv,tips]);
+  syncOrder(c2,[c2Hd,fmtField,goBtn,st,out]);
+ }
+};
+const syncZipLandLayout=isLand=>{
+ const packPane=$('zp_pack_pane'),zpWrap=$('zp_queue_wrap');
+ if(packPane&&zpWrap){
+  const packGrid=packPane.querySelector('.tool-grid'),packC1=packGrid&&packGrid.children[0],packC2=packGrid&&packGrid.children[1];
+  const zpF=$('zp_f'),zpDz=$('zp_dz'),zpBar=zpDz&&zpDz.previousElementSibling&&zpDz.previousElementSibling.classList.contains('dz-bar')?zpDz.previousElementSibling:null;
+  if(packC1&&packC2&&zpDz){
+   const packLoaded=zpWrap.style.display!=='none';
+   if(isLand&&packLoaded){
+    const anchor=packC2.querySelector('.field');
+    insertBeforeAnchor(packC2,[zpF,zpBar,zpDz],anchor);
+   }else{
+    insertBeforeAnchor(packC1,[zpF,zpBar,zpDz],zpWrap);
+   }
+  }
+ }
+ const unpackPane=$('zp_unpack_pane'),zuWs=$('zu_ws');
+ if(unpackPane&&zuWs){
+  const zuGrid=zuWs.querySelector('.zu-grid'),zuListCol=zuGrid&&zuGrid.children[0];
+  const zuF=$('zu_f'),zuDz=$('zu_dz'),zuBar=zuDz&&zuDz.previousElementSibling&&zuDz.previousElementSibling.classList.contains('dz-bar')?zuDz.previousElementSibling:null;
+  const edBar=zuWs.querySelector(':scope > .ed-bar')||(zuGrid&&zuGrid.querySelector('#zu_land_right > .ed-bar')),zuProg=$('zu_prog'),zuPv=$('zu_pv'),zuEmpty=$('zu_empty');
+  if(zuGrid&&zuListCol&&zuDz){
+   let rBox=$('zu_land_right');
+   const unpackLoaded=zuWs.style.display!=='none';
+   if(isLand&&unpackLoaded){
+    insertBeforeAnchor(zuListCol,[zuF,zuBar,zuDz],zuListCol.querySelector('.field'));
+    if(!rBox){rBox=document.createElement('div');rBox.id='zu_land_right';rBox.className='zu-land-right';}
+    if(rBox.parentElement!==zuGrid)zuGrid.appendChild(rBox);
+    rBox.hidden=false;
+    syncOrder(rBox,[edBar,zuProg,zuPv,zuEmpty]);
+   }else{
+    insertBeforeAnchor(unpackPane,[zuF,zuBar,zuDz],zuWs);
+    insertBeforeAnchor(zuWs,[edBar,zuProg],zuGrid);
+    syncOrder(zuGrid,[zuListCol,zuPv,zuEmpty]);
+    if(rBox)rBox.hidden=true;
+   }
+  }
  }
 };
 const syncStudioLandLayout=isLand=>{
@@ -6838,6 +7130,8 @@ const syncLandLayouts=()=>{
  syncPpLandLayout(isLand);
  syncSignLandLayout(isLand);
  syncMetaLandLayout(isLand);
+ syncConvLandLayout(isLand);
+ syncZipLandLayout(isLand);
  syncStudioLandLayout(isLand);
 };
 const updLand=()=>{
@@ -9929,7 +10223,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const m=b.dataset.m;
   document.querySelectorAll('#ms_seg button').forEach(x=>x.className=x===b?'on':'');
   $('ms_merge_box').hidden=m!=='merge';$('ms_split_box').hidden=m!=='split';
-  resetOut();setSt('');
+  resetOut();setSt('');syncLandLayouts();
  });
  $('ms_dz').onclick=()=>$('ms_f').click();
  $('ms_sdz').onclick=()=>$('ms_sf').click();
@@ -10785,12 +11079,29 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 
 (function(){
  // 3. Passport Photo Sheet (multi-person queue, per-person crop/tilt/copies, custom saved sizes)
- let people=[],activeId=null,nextPid=1,pvPageIdx=0;
+ let people=[],activeId=null,nextPid=1,pvPageIdx=0,ppOrient='portrait';
  let pBlob=null,pPages=null,ptMap=new Map(),pinch=null,mode=-1,lx=0,ly=0;
  const cCv=$('pp_crop_cv'),cCtx=cCv.getContext('2d'),pCv=$('pp_pv_cv'),pCtx=pCv.getContext('2d');
  const PP_KEY='pp_presets';
  const clampInt=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
  const activePerson=()=>people.find(p=>p.id===activeId)||people[0]||null;
+ const getPaperSize=()=>{const[a,b]=$('pp_paper').value.split(',').map(Number);const lo=Math.min(a,b),hi=Math.max(a,b);return ppOrient==='landscape'?[hi,lo]:[lo,hi];};
+ const setPpOrient=(ori,quiet)=>{
+  ppOrient=ori==='landscape'?'landscape':'portrait';
+  const btn=$('pp_orient');
+  if(btn){
+   const land=ppOrient==='landscape';
+   btn.classList.toggle('land',land);
+   btn.setAttribute('aria-pressed',land?'true':'false');
+   const lbl=land?'Horizontal sheet — click to switch to Vertical':'Vertical sheet — click to switch to Horizontal';
+   btn.title=lbl;btn.setAttribute('aria-label',lbl);
+   btn.innerHTML=land
+    ?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="10" rx="1.8"/><path d="M10 4a4.5 4.5 0 0 1 4.5 2.5"/><path d="M14.5 3.5V6.5h-3"/></svg>'
+    :'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg>';
+  }
+  if(!quiet){pBlob=null;$('pp_out').style.display='none';renderSheetOnly();}
+ };
+ if($('pp_orient'))$('pp_orient').onclick=()=>setPpOrient(ppOrient==='landscape'?'portrait':'landscape');
  const loadPresets=()=>{
   const saved=store.get(PP_KEY)||[];
   const sel=$('pp_sz'),curVal=sel.value;
@@ -10886,12 +11197,46 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   else $('pp_info').textContent='Drag & drop, paste (Ctrl+V), or select 1 or more photos';
  };
  const computeSheetPages=()=>{
-  const[pw,ph]=getDims(),[sw,sh]=$('pp_paper').value.split(',').map(Number);
-  const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value,mg=4;
-  const autoCols=Math.max(1,Math.floor((sw-2*mg+gx)/(pw+gx)));
+  const[pw,ph]=getDims(),[sw,sh]=getPaperSize();
+  const gx=+$('pp_gapx').value,gy=+$('pp_gapy').value;
+  const baseMg=$('pp_mg')?+$('pp_mg').value:(Math.min(sw,sh)<150?2:4);
   const reqCols=Math.max(0,+$('pp_cols').value||0);
+  let mgX=baseMg,effGx=gx;
+  let autoCols=Math.max(1,Math.floor((sw-2*mgX+effGx+0.5)/(pw+effGx)));
+  if(reqCols!==1&&(baseMg<=2.5||reqCols>0)){
+   const targetCols=reqCols>0?reqCols:Math.floor((sw+0.5)/pw);
+   if(targetCols>autoCols&&targetCols>=2){
+    const tightCols=Math.min(targetCols,Math.max(1,Math.floor((sw+effGx+0.5)/(pw+effGx))));
+    if(tightCols>autoCols){
+     autoCols=tightCols;
+     mgX=Math.min(baseMg,Math.max(0,(sw-(autoCols*pw+(autoCols-1)*effGx))/2));
+    }else if(gx<=2.5||reqCols>0){
+     const maxColsZeroGap=Math.min(targetCols,Math.max(1,Math.floor((sw+0.5)/pw)));
+     if(maxColsZeroGap>autoCols){
+      autoCols=maxColsZeroGap;
+      effGx=Math.min(gx,Math.max(0,(sw-autoCols*pw)/Math.max(1,autoCols-1)));
+      mgX=Math.min(baseMg,Math.max(0,(sw-(autoCols*pw+(autoCols-1)*effGx))/2));
+     }
+    }
+   }
+  }
   const cols=reqCols>0?Math.min(reqCols,Math.max(1,autoCols)):autoCols;
-  const maxRows=Math.max(1,Math.floor((sh-2*mg+gy)/(ph+gy)));
+  let mgY=baseMg,effGy=gy;
+  let maxRows=Math.max(1,Math.floor((sh-2*mgY+effGy+0.5)/(ph+effGy)));
+  if(baseMg<=2.5){
+   const tightRows=Math.max(1,Math.floor((sh+effGy+0.5)/(ph+effGy)));
+   if(tightRows>maxRows){
+    maxRows=tightRows;
+    mgY=Math.min(baseMg,Math.max(0,(sh-(maxRows*ph+(maxRows-1)*effGy))/2));
+   }else if(gy<=2.5){
+    const maxRowsZeroGap=Math.max(1,Math.floor((sh+0.5)/ph));
+    if(maxRowsZeroGap>maxRows){
+     maxRows=maxRowsZeroGap;
+     effGy=Math.min(gy,Math.max(0,(sh-maxRows*ph)/Math.max(1,maxRows-1)));
+     mgY=Math.min(baseMg,Math.max(0,(sh-(maxRows*ph+(maxRows-1)*effGy))/2));
+    }
+   }
+  }
   const perPage=Math.max(1,cols*maxRows);
   const fx=(+$('pp_posx').value)/100,fy=(+$('pp_posy').value)/100;
   const slots=[];
@@ -10899,24 +11244,24 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const pages=[],pageMeta=[];
   if(!slots.length){
    pages.push([]);
-   pageMeta.push({ox:mg,oy:mg,availX:Math.max(0,sw-2*mg-pw),availY:Math.max(0,sh-2*mg-ph)});
+   pageMeta.push({ox:mgX,oy:mgY,availX:Math.max(0,sw-2*mgX-pw),availY:Math.max(0,sh-2*mgY-ph)});
   }else{
    for(let start=0;start<slots.length;start+=perPage){
     const slice=slots.slice(start,start+perPage),n=slice.length;
     const useCols=Math.min(n,cols),rows=Math.ceil(n/cols);
-    const blockW=useCols*pw+Math.max(0,useCols-1)*gx,blockH=rows*ph+Math.max(0,rows-1)*gy;
-    const availX=Math.max(0,sw-2*mg-blockW),availY=Math.max(0,sh-2*mg-blockH);
-    const ox=mg+availX*fx,oy=mg+availY*fy;
+    const blockW=useCols*pw+Math.max(0,useCols-1)*effGx,blockH=rows*ph+Math.max(0,rows-1)*effGy;
+    const availX=Math.max(0,sw-2*mgX-blockW),availY=Math.max(0,sh-2*mgY-blockH);
+    const ox=mgX+availX*fx,oy=mgY+availY*fy;
     const placed=[];
     for(let i=0;i<n;i++){
-     const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+gx),y=oy+r*(ph+gy);
+     const c=i%cols,r=Math.floor(i/cols),x=ox+c*(pw+effGx),y=oy+r*(ph+effGy);
      if(x+pw<=sw+0.5&&y+ph<=sh+0.5)placed.push({per:slice[i],x,y});
     }
     pages.push(placed);
     pageMeta.push({ox,oy,availX,availY});
    }
   }
-  return{pw,ph,sw,sh,mg,perPage,totalPhotos:slots.length,pages,pageMeta};
+  return{pw,ph,sw,sh,mgX,mgY,perPage,totalPhotos:slots.length,pages,pageMeta};
  };
  const updateSheetSummary=sheet=>{
   const pCount=people.length,shCount=sheet.pages.length;
@@ -11143,7 +11488,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_cnt_custom').addEventListener('change',()=>{if($('pp_cnt').value==='custom')applySelCopies($('pp_cnt_custom').value);});
  $('pp_pv_prev').onclick=()=>{if(pvPageIdx>0){pvPageIdx--;renderSheetOnly();}};
  $('pp_pv_next').onclick=()=>{pvPageIdx++;renderSheetOnly();};
- const updPP=()=>{const x=+$('pp_posx').value,y=+$('pp_posy').value;$('pp_vpx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'%';$('pp_vpy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'%';$('pp_vgx').textContent=$('pp_gapx').value+' mm';$('pp_vgy').textContent=$('pp_gapy').value+' mm';};
+ const updPP=()=>{const x=+$('pp_posx').value,y=+$('pp_posy').value;$('pp_vpx').textContent=x<=2?'Left':x>=98?'Right':x>=48&&x<=52?'Centre':x+'%';$('pp_vpy').textContent=y<=2?'Top':y>=98?'Bottom':y>=48&&y<=52?'Middle':y+'%';$('pp_vgx').textContent=$('pp_gapx').value+' mm';$('pp_vgy').textContent=$('pp_gapy').value+' mm';if($('pp_vmg')&&$('pp_mg'))$('pp_vmg').textContent=$('pp_mg').value+' mm';};
  const setSlTab=k=>{
   $('pp_sl_tabs').querySelectorAll('[data-ppsl]').forEach(b=>{const on=b.dataset.ppsl===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
   $('pp_layout_sl').querySelectorAll('[data-pppanel]').forEach(p=>{p.hidden=p.dataset.pppanel!==k;});
@@ -11153,9 +11498,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_al_tl').onclick=()=>setSheetAlign(0,0);
  $('pp_al_tc').onclick=()=>setSheetAlign(50,5);
  $('pp_al_mid').onclick=()=>setSheetAlign(50,50);
- $('pp_lreset').onclick=()=>{$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};
+ $('pp_lreset').onclick=()=>{$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=2;$('pp_gapy').value=2;if($('pp_mg'))$('pp_mg').value=2;$('pp_cols').value=0;setPpOrient('portrait',true);pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};
  ['pp_w','pp_h'].forEach(id=>{const fn=()=>{pBlob=null;$('pp_out').style.display='none';updPP();renderPeopleList();renderPreview();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
- ['pp_paper','pp_dpi','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy'].forEach(id=>{const fn=()=>{pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
+ ['pp_paper','pp_dpi','pp_cols','pp_posx','pp_posy','pp_gapx','pp_gapy','pp_mg'].forEach(id=>{if(!$(id))return;const fn=()=>{pBlob=null;$('pp_out').style.display='none';updPP();renderSheetOnly();};$(id).addEventListener('change',fn);$(id).addEventListener('input',fn);});
  let pvDrag=null;
  pCv.onpointerdown=e=>{
   if(!people.length)return;
@@ -11164,7 +11509,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const meta=sheet.pageMeta[pvPageIdx]||sheet.pageMeta[0];
   if(!meta)return;
   pCv.setPointerCapture(e.pointerId);
-  pvDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:meta.ox,oy:meta.oy,availX:meta.availX,availY:meta.availY,mg:sheet.mg,sw:sheet.sw,sh:sheet.sh};
+  pvDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:meta.ox,oy:meta.oy,availX:meta.availX,availY:meta.availY,mgX:sheet.mgX,mgY:sheet.mgY,sw:sheet.sw,sh:sheet.sh};
  };
  pCv.onpointermove=e=>{
   if(!pvDrag||pvDrag.id!==e.pointerId)return;
@@ -11172,11 +11517,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(!r.width||!r.height)return;
   const dxMm=(e.clientX-pvDrag.sx)*(pvDrag.sw/r.width),dyMm=(e.clientY-pvDrag.sy)*(pvDrag.sh/r.height);
   if(pvDrag.availX>0.5){
-   const fx=Math.max(0,Math.min(1,(pvDrag.ox+dxMm-pvDrag.mg)/pvDrag.availX));
+   const fx=Math.max(0,Math.min(1,(pvDrag.ox+dxMm-pvDrag.mgX)/pvDrag.availX));
    $('pp_posx').value=Math.round(fx*100);
   }
   if(pvDrag.availY>0.5){
-   const fy=Math.max(0,Math.min(1,(pvDrag.oy+dyMm-pvDrag.mg)/pvDrag.availY));
+   const fy=Math.max(0,Math.min(1,(pvDrag.oy+dyMm-pvDrag.mgY)/pvDrag.availY));
    $('pp_posy').value=Math.round(fy*100);
   }
   pBlob=null;$('pp_out').style.display='none';
@@ -11306,7 +11651,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if($('pp_people_list'))$('pp_people_list').innerHTML='';
   $('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;
   $('pp_cnt').value='6';$('pp_cnt_box').style.display='none';$('pp_cnt_custom').value='10';
-  $('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=4;$('pp_gapy').value=4;$('pp_cols').value=0;setSlTab('x');updPP();
+  $('pp_dpi').value='300';$('pp_posx').value=50;$('pp_posy').value=5;$('pp_gapx').value=2;$('pp_gapy').value=2;if($('pp_mg'))$('pp_mg').value=2;$('pp_cols').value=0;setPpOrient('portrait',true);setSlTab('x');updPP();
   $('pp_rot').value=0;$('pp_rotlab').textContent='0°';
   $('pp_cnt_lbl').textContent='Copies';$('pp_crop_who').textContent='Manual crop (drag box, corners, or top rotate handle)';
   $('pp_pv_nav').hidden=true;
@@ -11864,6 +12209,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    if(redTyp)redTyp.open=(window.innerWidth>=700);
    setRedZoom(1);$('red_go').disabled=false;$('red_info').textContent=f.name+(rNumPages>1?' ('+rNumPages+' pages)':'');
    $('red_st').textContent='Zoom in for tiny areas, turn off Redact & Mask mode to scroll, or drag boxes to mask.';
+   syncLandLayouts();
   }catch(err){$('red_st').textContent='Failed: '+(err.message||err);}
  };
  window._toolOpeners.red=handleRedFile;
@@ -11909,7 +12255,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }catch(err){$('red_st').textContent='Export failed: '+(err.message||err);}
   $('red_go').disabled=false;
  };
- const resetRed=()=>{if(rPdf){rPdf.destroy().catch(()=>{});rPdf=null;}rFile=null;rImg=null;rPage=1;rNumPages=1;rBoxesByPage={};rBoxes=[];drag=null;pan=null;rBlob=null;rDrawMode=true;if($('red_f'))$('red_f').value='';if($('red_style'))$('red_style').value='solid';if($('red_col'))$('red_col').value='#111827';if($('red_str')){$('red_str').value='14';$('red_slab').textContent='14';}setRedZoom(1);$('red_pgnav').hidden=true;$('red_wrap').classList.remove('full');window._setFsBtn($('red_full'),false);$('red_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('red_wrap').style.display='none';$('red_out').style.display='none';if($('red_out_pv')){$('red_out_pv').hidden=true;$('red_out_pv').innerHTML='';}$('red_go').disabled=true;$('red_st').textContent='';expandDz('red_dz');};
+ const resetRed=()=>{if(rPdf){rPdf.destroy().catch(()=>{});rPdf=null;}rFile=null;rImg=null;rPage=1;rNumPages=1;rBoxesByPage={};rBoxes=[];drag=null;pan=null;rBlob=null;rDrawMode=true;if($('red_f'))$('red_f').value='';if($('red_style'))$('red_style').value='solid';if($('red_col'))$('red_col').value='#111827';if($('red_str')){$('red_str').value='14';$('red_slab').textContent='14';}setRedZoom(1);$('red_pgnav').hidden=true;$('red_wrap').classList.remove('full');window._setFsBtn($('red_full'),false);$('red_info').textContent='Drag & drop, paste (Ctrl+V), or select a file';$('red_wrap').style.display='none';$('red_out').style.display='none';if($('red_out_pv')){$('red_out_pv').hidden=true;$('red_out_pv').innerHTML='';}$('red_go').disabled=true;$('red_st').textContent='';expandDz('red_dz');syncLandLayouts();};
  window._toolResets.red=resetRed;
  $('red_new').onclick=()=>{resetRed();window.scrollTo({top:0,behavior:'smooth'});};
  $('red_save').onclick=async()=>{if(!rBlob)return;const rec={id:Date.now(),ts:Date.now(),n:rNumPages,ext:'pdf',tool:'Redact & Mask',paper:'Redacted PDF',pdf:rBlob,text:null,pages:[]};try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();$('red_st').textContent='Saved to My documents.';}catch(e){$('red_st').textContent='Could not save.';}};
@@ -13357,7 +13703,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     peSrcs.forEach(s=>{if(s.pdfDoc)try{s.pdfDoc.destroy();}catch(e){}});
     peSrcs=[];pePages=[];peCur=0;peSel=-1;peEditIdx=-1;peZoom=1;
     peCurName=f.name.replace(/\.[^.]+$/,'')+'-edited.pdf';
-    collapseDz('pe_dz',f.name,f);$('pe_ws').style.display='block';$('pe_out').style.display='none';
+    collapseDz('pe_dz',f.name,f);$('pe_ws').style.display='block';$('pe_out').style.display='none';syncLandLayouts();
    }
    if(isPdfFile(f)){
     if(!window.pdfjsLib)throw new Error('PDF engine unavailable offline.');
@@ -13510,7 +13856,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   peSrcs=[];pePages=[];peCur=0;peTool='select';peZoom=1;peSel=-1;peEditIdx=-1;peOutBlob=null;
   if($('pe_f'))$('pe_f').value='';$('pe_ws').style.display='none';$('pe_out').style.display='none';$('pe_st').textContent='';
   if($('pe_out_pv')){$('pe_out_pv').hidden=true;$('pe_out_pv').innerHTML='';}
-  syncSubBars();expandDz('pe_dz');
+  syncSubBars();expandDz('pe_dz');syncLandLayouts();
  };
  window._toolResets.pdfed=resetPdfEd;
 })();
@@ -14103,6 +14449,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('zp_m_unpack').classList.toggle('on',m==='unpack');
   $('zp_pack_pane').hidden=m!=='pack';
   $('zp_unpack_pane').hidden=m!=='unpack';
+  syncLandLayouts();
  };
  $('zp_m_pack').onclick=()=>setZipMode('pack');
  $('zp_m_unpack').onclick=()=>setZipMode('unpack');
@@ -14124,6 +14471,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    rm.onclick=()=>{zpFiles.splice(i,1);if(!zpFiles.length)expandDz('zp_dz');renderPackQueue();};
    row.append(meta,rm);list.appendChild(row);
   });
+  syncLandLayouts();
  };
  const addPackFiles=fs=>{
   const list=[...(fs||[])];if(!list.length)return;
@@ -14267,7 +14615,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     const sz=(entry._data&&typeof entry._data.uncompressedSize==='number')?entry._data.uncompressedSize:null;
     return{entry,safeName:safeEntryPath(entry.name),size:sz||0,sizeKnown:sz!=null};
    });
-   collapseDz('zu_dz',f.name,f);$('zu_ws').style.display='block';
+   collapseDz('zu_dz',f.name,f);$('zu_ws').style.display='block';syncLandLayouts();
    if(window._wsTabs&&window._wsTabs.zu)window._wsTabs.zu('files');
    const totalSz=zuEntries.reduce((a,x)=>a+x.size,0);
    $('zu_sum').textContent=`${zuEntries.length} file${zuEntries.length===1?'':'s'}${totalSz?(' · '+fmtSz(totalSz)+' uncompressed'):''}`;
@@ -14378,7 +14726,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if($('zp_out_pv')){$('zp_out_pv').hidden=true;$('zp_out_pv').innerHTML='';}
   $('zu_ws').style.display='none';$('zu_q').value='';$('zu_pv').hidden=true;$('zu_pv').innerHTML='';$('zu_st').textContent='';
   $('zu_prog').hidden=true;$('zu_prog_fill').style.width='0%';
-  expandDz('zp_dz');expandDz('zu_dz');renderPackQueue();
+  expandDz('zp_dz');expandDz('zu_dz');renderPackQueue();syncLandLayouts();
  };
  window._toolResets.zip=resetZip;
  window._dzClears.zp_dz=()=>{if($('zp_clr_btn'))$('zp_clr_btn').click();};
@@ -14387,7 +14735,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('zu_ws').style.display='none';$('zu_q').value='';
   $('zu_pv').hidden=true;$('zu_pv').innerHTML='';$('zu_st').textContent='';
   $('zu_prog').hidden=true;$('zu_prog_fill').style.width='0%';
-  expandDz('zu_dz');
+  expandDz('zu_dz');syncLandLayouts();
  };
 })();
 
