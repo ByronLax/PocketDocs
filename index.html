@@ -415,20 +415,20 @@ canvas{width:100%;display:block;border-radius:10px;touch-action:none;background:
 .pv-tray-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:var(--mut);padding:0 2px;flex:none}
 .pv-tray-hd b{font-size:11px;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
 .pv-tray-list{display:flex;flex-direction:row;gap:8px;overflow-x:auto;overflow-y:hidden;padding:1px 1px 3px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.pv-tray-item{flex:0 0 auto;width:116px;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:10px;background:var(--card);border:1.5px solid var(--bd);cursor:grab;user-select:none;touch-action:pan-x;transition:border-color .15s,box-shadow .15s,opacity .15s,background-color .15s;box-sizing:border-box}
+.pv-tray-item{flex:0 0 auto;width:168px;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;padding:6px;border-radius:10px;background:var(--card);border:1.5px solid var(--bd);cursor:grab;user-select:none;touch-action:pan-x;transition:border-color .15s,box-shadow .15s,opacity .15s,background-color .15s;box-sizing:border-box}
 .pv-tray-item:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--bd))}
 .pv-tray-item.sel{border-color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
 .pv-tray-item.offpg{opacity:.92;border-style:dashed;border-color:color-mix(in srgb,var(--acc) 38%,var(--bd))}
 .pv-tray-item.dragging{opacity:.42}
-.pv-tray-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
-.pv-tray-grip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border-radius:6px;color:var(--mut);background:var(--soft);font-size:12px;line-height:1;letter-spacing:-1px;cursor:grab;touch-action:none;flex:none}
+.pv-tray-top{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.pv-tray-grip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:20px;border-radius:6px;color:var(--mut);background:var(--soft);font-size:11.5px;line-height:1;letter-spacing:-1px;cursor:grab;touch-action:none;flex:none}
 .pv-tray-grip:active{cursor:grabbing;color:var(--acc-txt)}
 .pv-tray-name{font-size:11.5px;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.pv-tray-thumb{width:100%;height:66px;border-radius:7px;background:var(--soft);border:1px solid color-mix(in srgb,var(--bd) 80%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.pv-tray-thumb{grid-column:1;grid-row:1 / span 2;width:40px;height:52px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid color-mix(in srgb,var(--bd) 80%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;box-sizing:border-box}
 .pv-tray-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:4px}
-.pv-tray-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.pv-tray-foot{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;flex-wrap:wrap}
 .pv-tray-dim{font-size:10px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
-.pv-tray-pgsel{width:auto!important;max-width:68px;height:24px!important;min-height:24px!important;padding:0 16px 0 6px!important;margin:0!important;font-size:10.5px!important;font-weight:700!important;border-radius:6px!important;flex:none}
+.pv-tray-pgsel{width:auto!important;max-width:62px;height:22px!important;min-height:22px!important;padding:0 15px 0 5px!important;margin:0!important;font-size:10.5px!important;font-weight:700!important;border-radius:6px!important;flex:none}
 .pv-canvas-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;flex:1 1 auto}
 .pv-stage{position:relative;width:100%;max-width:100%;min-width:0}
 #pvbox{background-color:var(--soft);background-image:radial-gradient(color-mix(in srgb,var(--mut) 20%,transparent) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--bd);padding:10px 8px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;width:100%;box-sizing:border-box;max-height:clamp(240px,52dvh,480px);overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;overscroll-behavior:contain}
@@ -1094,19 +1094,20 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .red-stage canvas{width:auto;height:auto;max-width:100%;max-height:100%}
 
  /* Tablet Sign */
- #v-sign .card:has(#sig_pvwrap:not([style*="none"])){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px 12px;align-items:start}
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1 / -1;margin-bottom:0}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"])){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto auto auto auto auto auto auto minmax(0,1fr);gap:8px 12px;align-items:start}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1 / -1;grid-row:1;margin-bottom:0}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split{grid-column:2;grid-row:2;grid-template-columns:1fr;gap:8px}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big{flex-direction:row;justify-content:flex-start;min-height:40px;padding:6px 12px;gap:10px}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big svg{width:26px;height:26px;padding:4px;margin:0}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big small{display:none}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pad{max-height:125px;width:100%}
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_pvwrap{grid-column:1;grid-row:2 / span 4;margin:0}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_pvwrap{grid-column:1;grid-row:2 / span 6;align-self:start;margin:0}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pv{max-height:clamp(280px,calc(100dvh - 230px),620px);width:auto;max-width:100%}
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_st,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_out{grid-column:2;margin-top:0!important;margin-bottom:0!important}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ:not(#sig_list_det){grid-column:2;grid-row:3;margin-top:0!important;margin-bottom:0!important}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_list_det{grid-column:2;grid-row:4;margin-top:0!important;margin-bottom:0!important}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go{grid-column:2;grid-row:5;margin-top:0!important;margin-bottom:0!important}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_st{grid-column:2;grid-row:6;margin-top:0!important;margin-bottom:0!important}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_out{grid-column:2;grid-row:7;margin-top:0!important;margin-bottom:0!important}
 
  /* Tablet PrintFit (#v-add) 2-step */
  #v-add:has(#list > .card){display:grid;grid-template-columns:minmax(0,1.15fr) clamp(265px,38%,340px);gap:8px 12px;align-items:start}
@@ -1115,7 +1116,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:260px}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:flex;justify-content:flex-end;gap:6px}
  #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
- #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto 1fr;align-items:start}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto minmax(0,1fr);align-items:start}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col{grid-column:1;grid-row:2 / span 2;display:flex;flex-direction:column;gap:8px;min-width:0}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{display:grid;grid-template-columns:1fr;gap:8px;margin:0!important;max-height:none;overflow:visible;padding-right:0}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:has(> .card:nth-child(2)){grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:stretch}
@@ -1126,14 +1127,15 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:has(> .card:nth-child(2)) .card .pf-card-foot{width:min(100%,calc(clamp(200px,calc(100dvh - 270px),410px) * 210 / 297))}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools{margin:0}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{grid-column:2;grid-row:2;grid-template-columns:1fr;gap:8px}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .main .mcol:nth-child(2){display:none!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .dock{grid-column:2;grid-row:3;align-self:start;margin:0}
- #v-add[data-pf-step="preview"]:has(#list > .card){grid-template-columns:minmax(285px,.98fr) minmax(0,1.02fr);gap:8px 12px}
+ #v-add[data-pf-step="preview"]:has(#list > .card){grid-template-columns:minmax(285px,.98fr) minmax(0,1.02fr);grid-template-rows:auto auto auto auto minmax(0,1fr);gap:8px 12px;align-items:start}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pf-doc-col,
  #v-add[data-pf-step="preview"]:has(#list > .card) #pf_active_tools{display:none!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .main,
  #v-add[data-pf-step="preview"]:has(#list > .card) .mcol,
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{display:contents!important}
- #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{grid-column:1;grid-row:2 / span 4;display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px;box-shadow:var(--sh)}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{grid-column:1;grid-row:2 / span 4;align-self:start;display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px;box-shadow:var(--sh)}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{max-height:clamp(240px,calc(100dvh - 375px),540px);padding:8px}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{max-height:clamp(210px,calc(100dvh - 410px),500px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold{grid-column:2;grid-row:2;padding:0!important}
@@ -1152,21 +1154,23 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-editors,
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-panel:nth-child(2),
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-sheet-body{display:contents!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel:first-child{grid-column:1;grid-row:2 / span 4}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"]{grid-template-rows:auto auto auto auto auto minmax(0,1fr)}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel:first-child{grid-column:1;grid-row:2 / span 5;align-self:start}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_crop_cv{max-height:clamp(260px,calc(100dvh - 340px),540px)!important;width:auto!important;max-width:100%!important;height:auto!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-col{grid-column:2;grid-row:2}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_people_box{grid-column:2;grid-row:3;margin:0;padding:8px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] details.typ{grid-column:2;grid-row:4}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{grid-column:2;grid-row:5}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{grid-column:1;grid-row:2;background:var(--soft);border:1px solid var(--bd);border-bottom:0;border-radius:12px 12px 0 0;padding:6px 10px 4px;margin:0}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-col{grid-column:1;grid-row:3 / span 4;background:var(--soft);border:1px solid var(--bd);border-top:0;border-radius:0 0 12px 12px;padding:4px 8px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"]{grid-template-rows:auto auto auto auto auto auto auto auto minmax(0,1fr)}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{grid-column:1;grid-row:2;background:var(--soft);border:1px solid var(--bd);border-bottom:0;border-radius:12px 12px 0 0;padding:6px 10px 10px;margin:0 0 -8px;position:relative;z-index:1}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-col{grid-column:1;grid-row:3 / span 7;align-self:start;background:var(--soft);border:1px solid var(--bd);border-top:0;border-radius:0 0 12px 12px;padding:4px 8px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_pv_cv{max-height:clamp(260px,calc(100dvh - 310px),600px)!important;width:auto!important;max-width:100%!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{grid-column:2;grid-row:2;padding:6px 10px;background:var(--soft);border:1px solid var(--bd);border-radius:12px}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{grid-column:2;grid-row:3;margin:0;padding:7px 9px}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_layout_sl{grid-column:2;grid-row:4}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_go{grid-column:2;grid-row:5;margin-top:0!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_st,
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_out{grid-column:2}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{grid-column:2;grid-row:2 / span 2;padding:6px 10px;background:var(--soft);border:1px solid var(--bd);border-radius:12px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{grid-column:2;grid-row:4;margin:0;padding:7px 9px}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_layout_sl{grid-column:2;grid-row:5}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_go{grid-column:2;grid-row:6;margin-top:0!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_st{grid-column:2;grid-row:7;margin-top:0!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_out{grid-column:2;grid-row:8;margin-top:0!important}
 
  /* Tablet Invoice, QR & Done */
  #v-inv .tool-grid>.tool-col:first-child{max-height:calc(100dvh - 175px);overflow-y:auto}
@@ -1193,6 +1197,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
 /* Phones (<700px): true 1-screen per view/tab, zero vertical clutter */
 @media (max-width:699.98px){
+ .ws-steps{width:100%}
+ .ws-steps button{flex:1 1 0!important;padding:5px 6px!important;font-size:clamp(10.5px,3.1vw,12.5px)!important;overflow:hidden;text-overflow:ellipsis}
  .view:not(#v-home):not(#v-docs):not(#v-profile):not(#v-settings) .field{margin-bottom:8px}
  .view:not(#v-home) label{margin-bottom:4px;font-size:12px}
  .view:not(#v-home) .pdf-stage img{max-height:clamp(135px,calc(100dvh - 515px),250px)}
@@ -1293,8 +1299,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:has(> .card:nth-child(2)) .card .pf-crop-stage{width:100%;height:auto;max-height:none;margin-inline:auto}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:has(> .card:nth-child(2)) .card .pf-card-foot{width:100%}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools{order:3}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{order:4;gap:6px}
- #v-add:has(#list > .card):not([data-pf-step="preview"]) .dock{order:5}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .main .mcol:nth-child(2){display:none!important}
+ #v-add:has(#list > .card) .main{order:4;gap:6px}
+ #v-add:has(#list > .card) .dock{order:5;margin-top:0}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:10px 12px;min-height:0;font-size:13px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview{min-height:38px;padding:7px 12px;font-size:13.5px;margin-top:0!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pf-doc-col,
@@ -1305,8 +1312,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .hd{padding-bottom:4px;margin-bottom:4px}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin-bottom:4px;font-size:11.5px}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{padding:5px;gap:4px}
- #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:104px;padding:5px;gap:4px}
- #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{height:54px}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:162px;padding:5px;grid-template-columns:36px minmax(0,1fr);column-gap:7px;row-gap:3px}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{width:36px;height:46px}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{padding:6px;max-height:clamp(175px,44dvh,320px)}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{max-height:clamp(145px,38dvh,260px)!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-add-pg-btn{min-height:34px!important;height:34px!important;font-size:12px!important}
@@ -1318,7 +1325,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd .step{display:none}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))>.hd h2{flex:1 1 auto;font-size:14.5px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_ws_tabs{order:3;width:100%}
- #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_ws_tabs button{flex:1 1 0!important;font-size:12px!important;padding:5px 6px!important}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_ws_tabs button{flex:1 1 0!important;font-size:clamp(10.5px,3.1vw,12px)!important;padding:5px 6px!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .tool-split,
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .tool-col{display:contents!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .dz-tips{display:none!important}
@@ -1328,6 +1335,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_workspace{order:3;margin-top:0!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{order:4;display:block!important;margin-top:0!important;min-height:40px;padding:9px 14px;font-size:14px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{order:2}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_go{order:4}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_st{order:5}
+ #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_out{order:6}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-box{padding:6px 8px;margin-bottom:7px;border-radius:11px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-people-hd{margin-bottom:5px}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-person{min-width:170px;padding:5px 22px 5px 5px;gap:7px}
@@ -1461,10 +1471,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .view:not(#v-home) .pdf-more{height:42px;min-width:50px;font-size:10.5px;padding:3px}
 
  /* Put Metadata preview comfortably in Col 1 while inspection/editor & Strip button sit in Col 2 */
- #v-meta .card:has(#mt_pv:not([hidden])) .tool-split{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:start}
+ #v-meta .card:has(#mt_pv:not([hidden])) .tool-split{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);grid-template-rows:auto auto auto auto auto auto minmax(0,1fr);align-items:start}
  #v-meta .card:has(#mt_pv:not([hidden])) .tool-col{display:contents}
  #v-meta .card:has(#mt_pv:not([hidden])) .dz-col{grid-column:1;grid-row:1}
- #v-meta .card:has(#mt_pv:not([hidden])) #mt_pv{grid-column:1;grid-row:2 / span 4;margin:0!important}
+ #v-meta .card:has(#mt_pv:not([hidden])) #mt_pv{grid-column:1;grid-row:2 / span 6;align-self:start;margin:0!important}
  #v-meta .card:has(#mt_pv:not([hidden])) #mt_rep{grid-column:2;grid-row:1 / span 2;max-height:clamp(130px,calc(100dvh - 610px),230px);overflow-y:auto;padding:10px 12px;margin:0!important}
  #v-meta .card:has(#mt_pv:not([hidden])) #mt_edit_box{grid-column:2;grid-row:3}
  #v-meta .card:has(#mt_pv:not([hidden])) #mt_go{grid-column:2;grid-row:4;margin-top:0!important;min-height:42px;padding:8px 14px}
@@ -1563,7 +1573,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #dz_box{order:5}
 
  /* PrintFit Step 1 ("crop"): responsive multi-column/row pure canvas grid + sticky floating bottom bar */
- #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto 1fr;align-items:start}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto minmax(0,1fr);align-items:start}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pvcard{display:none!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col{
   grid-column:1;grid-row:2 / span 2;
@@ -1596,6 +1606,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .main{
   grid-column:2;grid-row:2;grid-template-columns:1fr;gap:8px;
  }
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .main .mcol:nth-child(2){display:none!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .dock{
   grid-column:2;grid-row:3;align-self:start;position:static;margin:0;padding:10px 12px;
  }
@@ -1603,6 +1614,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* PrintFit Step 2 ("preview"): 3-column layout — edited docs tray + print canvas on left + Output options + Position & Export on right */
  #v-add[data-pf-step="preview"]:has(#list > .card){
   grid-template-columns:minmax(0,1.45fr) minmax(220px,.82fr) minmax(220px,.78fr);
+  grid-template-rows:auto auto auto minmax(0,1fr);
   gap:8px 12px;
   align-items:start;
  }
@@ -1615,18 +1627,19 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{display:contents!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
   display:flex;flex-direction:column;gap:6px;
-  grid-column:1;grid-row:2 / span 4;align-self:start;
+  grid-column:1;grid-row:2 / span 3;align-self:start;
   background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;box-shadow:var(--sh);
   width:100%;max-width:none;min-width:0;overflow:hidden;box-sizing:border-box;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:5px;margin-bottom:0}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12px}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
-  display:grid;grid-template-columns:clamp(124px,27%,184px) minmax(0,1fr);gap:10px;align-items:stretch;
+  display:grid;grid-template-columns:clamp(176px,27%,218px) minmax(0,1fr);gap:10px;align-items:stretch;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{max-height:clamp(270px,calc(100dvh - 235px),860px)}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:column;overflow-y:auto;overflow-x:hidden;flex:1 1 0;min-height:0}
- #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:100%;touch-action:pan-y}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:100%;grid-template-columns:42px minmax(0,1fr);column-gap:8px;row-gap:4px;touch-action:pan-y}
+ #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{width:42px;height:54px}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
   padding:8px;border:1px solid var(--bd);
   background-color:color-mix(in srgb,var(--soft) 72%,transparent);
@@ -1637,7 +1650,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
   padding:8px 10px;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
-  max-height:clamp(230px,calc(100dvh - 310px),780px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+  max-height:clamp(220px,calc(100dvh - 330px),780px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
   box-shadow:0 4px 18px rgba(0,0,0,.22)!important;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold{
@@ -1646,10 +1659,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold>summary{padding:10px 12px;min-height:0;font-size:13.5px}
  #v-add[data-pf-step="preview"]:has(#list > .card) details.card.fold>:not(summary){margin:0 12px 10px}
  #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{
-  grid-column:3;grid-row:2;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;margin:0;
+  grid-column:3;grid-row:2;align-self:start;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;margin:0;
  }
  #v-add[data-pf-step="preview"]:has(#list > .card) .dock{
-  grid-column:3;grid-row:3;position:static;margin:0;padding:10px 12px;
+  grid-column:3;grid-row:3;align-self:start;position:static;margin:0;padding:10px 12px;
  }
 
  /* 3. PDF Editor & Redact & Mask & ZIP Unzip 2-column desktop workbenches */
@@ -1688,10 +1701,11 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])){
   display:grid;
   grid-template-columns:minmax(340px,.92fr) minmax(380px,1.08fr);
+  grid-template-rows:auto auto auto auto auto auto auto minmax(0,1fr);
   gap:8px 14px;
   align-items:start;
  }
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1 / -1;margin-bottom:0;padding-bottom:6px}
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.hd{grid-column:1 / -1;grid-row:1;margin-bottom:0;padding-bottom:6px}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split{
   grid-column:2;grid-row:2;grid-template-columns:1fr;gap:8px;
  }
@@ -1702,16 +1716,25 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>.tool-split .pick.big small{display:none}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pad{max-height:130px;width:100%}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_pvwrap{
-  grid-column:1;grid-row:2 / span 4;margin:0;
+  grid-column:1;grid-row:2 / span 7;align-self:start;margin:0;
  }
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sig_pv{
   max-height:clamp(300px,calc(100dvh - 215px),635px);width:auto;max-width:100%;
  }
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_st,
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>details.typ:not(#sig_list_det){
+  grid-column:2;grid-row:3;margin-top:0!important;margin-bottom:0!important;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sig_list_det{
+  grid-column:2;grid-row:4;margin-top:0!important;margin-bottom:0!important;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_go{
+  grid-column:2;grid-row:5;margin-top:0!important;margin-bottom:0!important;
+ }
+ #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_st{
+  grid-column:2;grid-row:6;margin-top:0!important;margin-bottom:0!important;
+ }
  #v-sign .card:has(#sig_pvwrap:not([style*="none"]))>#sign_out{
-  grid-column:2;margin-top:0!important;margin-bottom:0!important;
+  grid-column:2;grid-row:7;margin-top:0!important;margin-bottom:0!important;
  }
 
  /* 5. Passport Photo (#v-pp) 2-page desktop workflow (Face Crop vs 3-col Sheet Preview) */
@@ -1745,6 +1768,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"])) .pp-p-thumb{width:36px;height:46px}
 
  /* Passport Step 1 ("crop"): large face crop editor on left; people cards + size + Next CTA on right */
+ #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"]{
+  grid-template-rows:auto auto auto auto auto minmax(0,1fr);
+ }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel-hd,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-pv-col,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_layout_sl,
@@ -1752,7 +1778,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_st,
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_out{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel:first-child{
-  grid-column:1;grid-row:2 / span 4;
+  grid-column:1;grid-row:2 / span 5;align-self:start;
   display:flex;flex-direction:column;align-items:stretch;padding:10px 14px;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_crop_cv{
@@ -1773,7 +1799,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Passport Step 2 ("preview"): 3-column studio — tight full-height sheet preview (Col 1) + Size/People (Col 2) + Layout/Export (Col 3) */
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"]{
   grid-template-columns:auto minmax(290px,1fr) minmax(280px,1fr);
-  grid-template-rows:auto auto auto auto auto;
+  grid-template-rows:auto auto auto auto auto auto minmax(0,1fr);
   gap:8px 12px;
   align-items:start;
  }
@@ -1782,10 +1808,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_to_preview{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{
   grid-column:1;grid-row:2;background:var(--soft);border:1px solid var(--bd);border-radius:12px 12px 0 0;
-  border-bottom:0;padding:6px 10px 4px;margin:0;width:100%;box-sizing:border-box;
+  border-bottom:0;padding:6px 10px 10px;margin:0 0 -8px;width:100%;box-sizing:border-box;position:relative;z-index:1;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-col{
-  grid-column:1;grid-row:3 / span 4;align-self:start;background:var(--soft);border:1px solid var(--bd);border-top:0;
+  grid-column:1;grid-row:3 / span 5;align-self:start;background:var(--soft);border:1px solid var(--bd);border-top:0;
   border-radius:0 0 12px 12px;padding:2px 8px 6px;gap:4px;width:fit-content;min-width:100%;box-sizing:border-box;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-frame{
@@ -1799,7 +1825,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
   grid-column:2;grid-row:2 / span 2;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{
-  grid-column:2;grid-row:4 / span 2;margin:0;padding:8px 10px;
+  grid-column:2;grid-row:4 / span 3;margin:0;padding:8px 10px;
  }
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-people-list{
   max-height:clamp(76px,calc(100dvh - 510px),175px);
@@ -3033,18 +3059,19 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:8px;margin-bottom:0;flex-shrink:0;flex-wrap:wrap;gap:8px}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12.5px;flex-shrink:0}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
- display:grid;grid-template-columns:clamp(146px,24%,206px) minmax(0,1fr);gap:10px;flex:1 1 0;min-height:0;align-items:stretch;
+ display:grid;grid-template-columns:clamp(178px,26%,224px) minmax(0,1fr);gap:10px;flex:1 1 0;min-height:0;align-items:stretch;
 }
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:100%;max-height:none;min-height:0}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:column;overflow-y:auto;overflow-x:hidden;flex:1 1 0;min-height:0}
-:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:100%;touch-action:pan-y}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:100%;grid-template-columns:44px minmax(0,1fr);column-gap:8px;row-gap:4px;touch-action:pan-y}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{width:44px;height:54px}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{min-height:0;height:100%}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
  flex:1 1 0;min-height:0;max-height:none;padding:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
- max-height:clamp(200px,calc(100dvh - 285px),800px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+ max-height:clamp(185px,calc(100dvh - 320px),780px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
  box-shadow:0 4px 18px rgba(0,0,0,.22)!important;
 }
 
@@ -3617,7 +3644,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column;height:auto;flex:0 0 auto}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:112px;touch-action:pan-x}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:164px;grid-template-columns:38px minmax(0,1fr);column-gap:7px;row-gap:3px;touch-action:pan-x}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{width:38px;height:48px}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{height:auto;flex:none}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
   max-height:clamp(200px,78dvh,520px)!important;
@@ -3632,7 +3660,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none;flex:none}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:none}
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:112px;touch-action:pan-x}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:164px;grid-template-columns:38px minmax(0,1fr);column-gap:7px;row-gap:3px;touch-action:pan-x}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{width:38px;height:48px}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{flex:1 1 0;min-height:0;height:auto}
 }
 
