@@ -168,7 +168,7 @@ body{
 /* Main Website Content Container & Tool Page Header */
 .app{flex:1;display:flex;flex-direction:column;width:100%}
 .content{flex:1;min-width:0;display:flex;flex-direction:column;width:100%}
-#tab_stage{position:relative;overflow-x:clip;flex:1 0 auto;width:100%;max-width:1440px;margin-inline:auto;padding:clamp(16px,2.5vw,28px) clamp(14px,3vw,36px) 48px}
+#tab_stage{position:relative;overflow-x:clip;flex:1 0 auto;width:100%;max-width:1440px;margin-inline:auto;padding:clamp(16px,2.5vw,28px) clamp(14px,3vw,36px) var(--stage-pb,48px)}
 .view:not(#v-home){max-width:1160px;margin-inline:auto}
 .page-head{max-width:1160px;margin:0 auto 18px;text-align:left}
 .page-head[hidden]{display:none!important}
@@ -961,8 +961,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
 /* Shared phone & tablet (<960px) single-screen compaction */
 @media (max-width:959.98px){
- #tab_stage:has(#page_head:not([hidden])){padding:6px 12px 10px}
- #tab_stage:has(>#v-home:not([hidden])){padding:12px 14px 28px}
+ #tab_stage:has(#page_head:not([hidden])){padding:6px 12px var(--stage-pb,10px)}
+ #tab_stage:has(>#v-home:not([hidden])){padding:12px 14px var(--stage-pb,28px)}
  #page_head:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 auto 6px}
  #page_head .page-crumb{margin:0;flex:none}
  #page_head .page-crumb button{min-height:32px;padding:5px 10px;font-size:12px}
@@ -972,7 +972,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #page_head .tool-doc[open]{flex:1 0 100%;margin-top:4px}
  #page_head .tool-doc>summary{padding:5px 10px;font-size:12px}
  #page_head .tool-doc-sum small{display:none}
- body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-get):not([hidden])) #tab_stage{padding:6px 10px 10px}
+ body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-get):not([hidden])) #tab_stage{padding:6px 10px var(--stage-pb,10px)}
 
  .view:not(#v-home):not(#v-profile):not(#v-settings):not(#v-help) .card{padding:10px 12px;border-radius:15px}
  .view:not(#v-home):not(#v-docs):not(#v-profile):not(#v-settings):not(#v-help) .hd{padding-bottom:6px;margin-bottom:8px;gap:8px}
@@ -2345,8 +2345,10 @@ html.pwa-app .sn-inner{height:max(54px,env(titlebar-area-height,54px));padding-l
  .sn-inner{height:max(54px,env(titlebar-area-height,54px))}
 }
 @media (max-width:899.98px){
- html.pwa-app #tab_stage{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
- html.pwa-app .dock{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ :root.pwa-app{--stage-pb:calc(88px + env(safe-area-inset-bottom,0px))}
+ html.pwa-app #tab_stage{padding-bottom:var(--stage-pb)}
+ html.pwa-app .dock,
+ html.pwa-app .pf-at-bar{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  html.pwa-app #upd{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
  html.pwa-app #offline_pill{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
  html.pwa-app .app-dock{
@@ -2365,9 +2367,16 @@ html.pwa-app .sn-inner{height:max(54px,env(titlebar-area-height,54px));padding-l
  .app-dock button.on{color:var(--acc-txt)}
  .app-dock button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 }
+@media (max-width:699.98px){
+ html.pwa-app #v-inv .tool-grid>.tool-col:first-child{max-height:calc(100dvh - 262px - env(safe-area-inset-bottom,0px));padding-bottom:6px}
+ html.pwa-app #v-inv #iv_live_pv{max-height:calc(100dvh - 295px - env(safe-area-inset-bottom,0px))}
+ html.pwa-app #v-qr>#qr_hist_card{max-height:calc(100dvh - 210px - env(safe-area-inset-bottom,0px))}
+}
 @media (display-mode:standalone) and (max-width:899.98px){
- #tab_stage{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
- .dock{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ :root{--stage-pb:calc(88px + env(safe-area-inset-bottom,0px))}
+ #tab_stage{padding-bottom:var(--stage-pb)}
+ .dock,
+ .pf-at-bar{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  #upd{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
  #offline_pill{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
  .app-dock{
@@ -2377,6 +2386,11 @@ html.pwa-app .sn-inner{height:max(54px,env(titlebar-area-height,54px));padding-l
   border-top:1px solid var(--bd);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));
   min-height:58px;
  }
+}
+@media (display-mode:standalone) and (max-width:699.98px){
+ #v-inv .tool-grid>.tool-col:first-child{max-height:calc(100dvh - 262px - env(safe-area-inset-bottom,0px));padding-bottom:6px}
+ #v-inv #iv_live_pv{max-height:calc(100dvh - 295px - env(safe-area-inset-bottom,0px))}
+ #v-qr>#qr_hist_card{max-height:calc(100dvh - 210px - env(safe-area-inset-bottom,0px))}
 }
 .done-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .done-bar button{width:auto}
@@ -2628,7 +2642,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  }
 }
 :root[data-land="1"]:not(.pwa-app) body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-about):not(#v-privacy):not(#v-terms):not(#v-cookies):not(#v-get):not(#v-set-app):not(#v-set-sync):not([hidden])) #tab_stage{
- padding-top:8px;padding-bottom:12px;
+ padding-top:8px;padding-bottom:var(--stage-pb,12px);
 }
 
 /* Shared opaque sticky bottom CTA & consistent header treatment across all tools */
