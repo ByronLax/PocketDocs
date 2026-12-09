@@ -1,4 +1,4 @@
-const C = 'docscan-v251';
+const C = 'docscan-v252';
 const F = [
   '/',
   '/index.html',
