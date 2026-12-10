@@ -5,17 +5,19 @@
 <meta name="description" content="Every tool you need to work with PDFs and documents — PrintFit, OCR, Merge & Split, Convert, Resize, Sign, Redact & more, 100% private in your browser.">
 <meta property="og:title" content="PocketDocs — Online PDF, PrintFit & Document Tools">
 <meta property="og:description" content="Straighten document photos, merge, split, convert, resize, sign, redact and export PDFs right in your browser with zero uploads.">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#2563eb">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:(sysD?"dark":"light");document.documentElement.setAttribute("data-theme",t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":"#2563eb";}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PocketDocs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
  color-scheme:light dark;--sys-scheme:light;box-sizing:border-box;--r:18px;
@@ -83,6 +85,15 @@ body{
  background:var(--nav-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  border-bottom:1px solid var(--bd);
 }
+.offline-strip{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ padding:5px 14px;font-size:12px;font-weight:600;line-height:1.3;
+ background:color-mix(in srgb,#d97706 14%,var(--card));color:var(--fg);
+ border-top:1px solid color-mix(in srgb,#d97706 30%,var(--bd));
+ text-align:center;
+}
+.offline-strip[hidden]{display:none!important}
+.offline-dot{width:7px;height:7px;border-radius:50%;background:#d97706;flex:none}
 .sn-inner{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
  height:60px;max-width:1440px;margin-inline:auto;padding:env(safe-area-inset-top,0px) clamp(14px,3vw,40px) 0;
@@ -1076,12 +1087,25 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* Tablet PDF Editor & Redact */
  .pe-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,37%,325px);gap:10px 12px;align-items:start}
+ .pe-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:minmax(0,1fr);gap:7px;align-items:stretch}
+ .pe-main>#pe_stage{grid-column:1;grid-row:1;min-width:0}
+ .pe-main>.pe-vbar{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;gap:6px;padding:7px 5px;margin:0;height:clamp(380px,calc(100dvh - 205px),740px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+ .pe-vbar-zm{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:3px;align-items:center;width:100%}
+ .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:10.5px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+ .pe-vbar-acts,.pe-vbar-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;align-items:center}
+ .pe-vbar-pg{margin-top:auto}
+ .pe-vbar .pe-full{grid-column:1 / -1}
+ .pe-vbar #pe_pg_ind{min-width:0!important;width:100%;text-align:center;font-size:11px;line-height:1.2;padding:2px 0}
+ .pe-vbar button{width:100%!important;min-width:0;min-height:29px!important;padding:4px 3px!important;font-size:11.5px!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
+ .pe-vbar button.pe-half{font-size:10.5px!important;padding:4px 2px!important}
  .pe-side{max-height:calc(100dvh - 185px);overflow-y:auto;display:flex;flex-direction:column;gap:6px}
  .pe-side .ed-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-bottom:0}
  .pe-side .ed-seg button{width:100%!important;padding:5px 6px;font-size:11.5px;min-height:30px}
- #pe_stage{height:clamp(280px,calc(100dvh - 255px),620px);max-height:none;padding:8px;display:flex;align-items:center;justify-content:center}
- #pe_stage.pe-zoomed{align-items:flex-start;justify-content:flex-start}
- #pe_stage:not(.pe-zoomed) canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+ #pe_stage{height:clamp(380px,calc(100dvh - 205px),740px);max-height:none;padding:8px;display:flex;align-items:flex-start;justify-content:flex-start}
+ #pe_stage.pe-fit-page{align-items:center;justify-content:center}
+ #pe_stage canvas{margin:auto;display:block;flex:none}
+ #pe_stage:not(.pe-fit-page) canvas{max-width:none!important;max-height:none!important}
+ #pe_stage.pe-fit-page canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
 
  .red-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,37%,320px);gap:10px 12px;align-items:start}
  .red-side{display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 185px);overflow-y:auto}
@@ -1198,6 +1222,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .view:not(#v-home):not(#v-docs):not(#v-profile):not(#v-settings) .field{margin-bottom:8px}
  .view:not(#v-home) label{margin-bottom:4px;font-size:12px}
  .view:not(#v-home) .pdf-stage img{max-height:clamp(135px,calc(100dvh - 515px),250px)}
+ #v-pdfed .pdf-stage img{max-height:clamp(220px,44dvh,360px)}
  .view:not(#v-home) .pick.big{min-height:102px;padding:14px 12px}
  #v-add #dz_box .three .pick{padding:9px 6px;font-size:12.5px}
 
@@ -1258,12 +1283,22 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* PDF Editor & Redact on Phones */
  .pe-grid{display:flex;flex-direction:column;gap:7px}
- .pe-main{display:flex;flex-direction:column;gap:6px}
- .pe-main>.ed-bar{padding:5px 7px;gap:4px;margin:0}
- .pe-main>.ed-bar button{min-height:28px!important;padding:4px 8px!important;font-size:11.5px!important}
- #pe_stage{height:clamp(195px,calc(100dvh - 465px),340px);max-height:none;padding:6px;display:flex;align-items:center;justify-content:center}
- #pe_stage.pe-zoomed{align-items:flex-start;justify-content:flex-start}
- #pe_stage:not(.pe-zoomed) canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+ :root:not([data-land="1"]) .pe-main{display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:6px;align-items:stretch}
+ :root:not([data-land="1"]) .pe-main>#pe_stage{grid-column:1;grid-row:1;min-width:0;height:clamp(360px,calc(100dvh - 250px),540px)}
+ :root:not([data-land="1"]) .pe-main>.pe-vbar{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;gap:5px;padding:6px 5px;margin:0;height:clamp(360px,calc(100dvh - 250px),540px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+ :root:not([data-land="1"]) .pe-vbar-zm{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:2px;align-items:center;width:100%}
+ :root:not([data-land="1"]) .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:10px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+ :root:not([data-land="1"]) .pe-vbar-acts,:root:not([data-land="1"]) .pe-vbar-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;align-items:center}
+ :root:not([data-land="1"]) .pe-vbar-pg{margin-top:auto}
+ :root:not([data-land="1"]) .pe-vbar .pe-full{grid-column:1 / -1}
+ :root:not([data-land="1"]) .pe-vbar #pe_pg_ind{min-width:0!important;width:100%;text-align:center;font-size:10.5px;line-height:1.2;padding:2px 0}
+ :root:not([data-land="1"]) .pe-vbar button{width:100%!important;min-width:0;min-height:28px!important;padding:4px 3px!important;font-size:11px!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
+ :root:not([data-land="1"]) .pe-vbar button.pe-half{font-size:10px!important;padding:4px 2px!important}
+ #pe_stage{height:clamp(360px,calc(100dvh - 210px),560px);max-height:none;padding:8px;display:flex;align-items:flex-start;justify-content:flex-start}
+ #pe_stage.pe-fit-page{align-items:center;justify-content:center}
+ #pe_stage canvas{margin:auto;display:block;flex:none}
+ #pe_stage:not(.pe-fit-page) canvas{max-width:none!important;max-height:none!important}
+ #pe_stage.pe-fit-page canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
  .pe-side{display:flex;flex-direction:column;gap:6px}
  .pe-side .ed-seg{margin:0;padding:3px}
  .pe-side .ed-seg button{min-height:30px;padding:4px 9px;font-size:12px}
@@ -1668,14 +1703,26 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* 3. PDF Editor & Redact & Mask & ZIP Unzip 2-column desktop workbenches */
  .pe-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,31%,425px);gap:10px 14px;align-items:start}
- .pe-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+ .pe-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,11.5vw,130px);grid-template-rows:minmax(0,1fr);gap:8px;align-items:stretch}
+ .pe-main>#pe_stage{grid-column:1;grid-row:1;min-width:0}
+ .pe-main>.pe-vbar{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;gap:6px;padding:8px 6px;margin:0;height:clamp(440px,calc(100dvh - 175px),860px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+ .pe-vbar-zm{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:3px;align-items:center;width:100%}
+ .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:11px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+ .pe-vbar-acts,.pe-vbar-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;align-items:center}
+ .pe-vbar-pg{margin-top:auto}
+ .pe-vbar .pe-full{grid-column:1 / -1}
+ .pe-vbar #pe_pg_ind{min-width:0!important;width:100%;text-align:center;font-size:11.5px;line-height:1.2;padding:2px 0}
+ .pe-vbar button{width:100%!important;min-width:0;min-height:30px!important;padding:5px 4px!important;font-size:12px!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
+ .pe-vbar button.pe-half{font-size:11px!important;padding:5px 2px!important}
  .pe-side{min-width:0;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 195px);overflow-y:auto}
  .pe-side .ed-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-bottom:0}
  .pe-side .ed-seg button{width:100%!important;padding:5px 8px;font-size:12px;min-height:30px}
  .pe-side .ed-bar{margin-bottom:0;padding:8px 10px}
- #pe_stage{height:clamp(310px,calc(100dvh - 230px),820px);max-height:none;padding:8px;display:flex;align-items:center;justify-content:center}
- #pe_stage.pe-zoomed{align-items:flex-start;justify-content:flex-start}
- #pe_stage:not(.pe-zoomed) canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+ #pe_stage{height:clamp(440px,calc(100dvh - 175px),860px);max-height:none;padding:10px;display:flex;align-items:flex-start;justify-content:flex-start}
+ #pe_stage.pe-fit-page{align-items:center;justify-content:center}
+ #pe_stage canvas{margin:auto;display:block;flex:none}
+ #pe_stage:not(.pe-fit-page) canvas{max-width:none!important;max-height:none!important}
+ #pe_stage.pe-fit-page canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
 
  .card:has(#red_wrap:not([style*="none"])){
   display:flex;flex-direction:column;gap:8px;
@@ -2827,17 +2874,33 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 :root[data-land="1"] .pe-side #pe_go{order:5;margin-top:auto!important;bottom:0}
 :root[data-land="1"] .pe-main{
  grid-column:2;grid-row:1 / span 3;
- display:flex!important;flex-direction:column;gap:8px;min-width:0;
- height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
+ display:grid!important;grid-template-columns:minmax(0,1fr) clamp(114px,11.5vw,130px);grid-template-rows:minmax(0,1fr);
+ gap:8px;min-width:0;align-items:stretch;
+ height:100%;min-height:0;overflow:hidden;padding-right:0;
 }
-:root[data-land="1"] .pe-main>.ed-bar{flex-wrap:wrap;gap:6px}
-:root[data-land="1"] .pe-main>.ed-bar .hstrip{flex-wrap:wrap;overflow:visible}
-:root[data-land="1"] #pe_stage{
- flex:1 1 0;min-height:180px;height:auto;max-height:none;padding:8px;
- display:flex!important;align-items:center;justify-content:center;overflow:auto;
+:root[data-land="1"] .pe-main>#pe_stage{
+ grid-column:1;grid-row:1;min-width:0;
+ flex:none;min-height:0;height:100%;max-height:none;padding:8px;
+ display:flex!important;align-items:flex-start;justify-content:flex-start;overflow:auto;
 }
-:root[data-land="1"] #pe_stage.pe-zoomed{align-items:flex-start;justify-content:flex-start}
-:root[data-land="1"] #pe_stage:not(.pe-zoomed) canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
+:root[data-land="1"] .pe-main>.pe-vbar{
+ grid-column:2;grid-row:1;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;
+ gap:6px;padding:7px 6px;margin:0;height:100%;min-height:0;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;
+}
+:root[data-land="1"] .pe-vbar-zm{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:3px;align-items:center;width:100%}
+:root[data-land="1"] .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:11px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+:root[data-land="1"] .pe-vbar-acts,:root[data-land="1"] .pe-vbar-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;align-items:center}
+:root[data-land="1"] .pe-vbar-pg{margin-top:auto}
+:root[data-land="1"] .pe-vbar .pe-full{grid-column:1 / -1}
+:root[data-land="1"] .pe-vbar #pe_pg_ind{min-width:0!important;width:100%;text-align:center;font-size:11px;line-height:1.2;padding:2px 0}
+:root[data-land="1"] .pe-vbar button{width:100%!important;min-width:0;min-height:30px!important;padding:5px 4px!important;font-size:11.5px!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
+:root[data-land="1"] .pe-vbar button.pe-half{font-size:11px!important;padding:5px 2px!important}
+:root[data-land="1"] #pe_stage.pe-fit-page{align-items:center;justify-content:center}
+:root[data-land="1"] #pe_stage canvas{margin:auto;display:block;flex:none}
+:root[data-land="1"] #pe_stage:not(.pe-fit-page) canvas{max-width:none!important;max-height:none!important}
+:root[data-land="1"] #pe_stage.pe-fit-page canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important}
 
 /* Redact & Mask — Passport-Photo-style Col 1 header + dz-bar; Start over & preview in Col 2 */
 :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full)){
@@ -3632,9 +3695,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  }
  :root[data-land="1"] .studio-canvas-wrap,
  :root[data-land="1"] #pe_stage,
+ :root[data-land="1"] .pe-main>.ed-bar,
  :root[data-land="1"] .red-stage{
   min-height:220px;height:clamp(220px,64dvh,420px)!important;max-height:none!important;
  }
+ :root[data-land="1"] .pe-main>.ed-bar{overflow-y:auto!important}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column;height:auto;flex:0 0 auto}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
@@ -3765,7 +3830,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  <div class="sn-inner">
   <div class="sn-left">
    <button class="g ic" id="menu" aria-controls="drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-   <a href="#home" class="sn-brand" id="nav_logo"><img src="icon-192.png" alt=""><span>Pocket<em>Docs</em></span></a>
+    <a href="#home" class="sn-brand" id="nav_logo"><img src="/icon-192.png" alt=""><span>Pocket<em>Docs</em></span></a>
   </div>
    <nav class="sn-links" aria-label="Primary">
    <button type="button" data-v="home" id="nav_all" data-i18n="nav_all">All Tools</button>
@@ -3780,10 +3845,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <button type="button" class="sn-cta" id="nav_profile" aria-label="Profile"><span class="bar-av" id="bar_av">?</span><span id="nav_prof_lbl">Profile</span></button>
   </div>
  </div>
+ <div class="offline-strip" id="offline_bar" hidden role="status" aria-live="polite"><span class="offline-dot" aria-hidden="true"></span><span>Offline mode · Local PDF, Photo &amp; PrintFit tools ready</span></div>
 </header>
 
 <aside id="drawer" aria-label="Mobile Menu">
- <div class="brand"><div class="logo" style="background:#fff;padding:0;overflow:hidden;border:1px solid var(--bd)"><img src="icon-192.png" alt="PocketDocs logo" style="width:100%;height:100%;object-fit:cover;display:block"></div><b>PocketDocs</b><button class="g sm ic" id="dclose" aria-label="Close menu">✕</button></div>
+ <div class="brand"><div class="logo" style="background:#fff;padding:0;overflow:hidden;border:1px solid var(--bd)"><img src="/icon-192.png" alt="PocketDocs logo" style="width:100%;height:100%;object-fit:cover;display:block"></div><b>PocketDocs</b><button class="g sm ic" id="dclose" aria-label="Close menu">✕</button></div>
  <button class="me" id="me" type="button"><span class="av" id="av">?</span><span class="mt"><b id="mename">Guest</b><small id="mesub">Tap to set up your profile</small></span></button>
  <nav class="nav" aria-label="Main">
   <button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span data-i18n="nav_all">All Tools</span></button>
@@ -4661,29 +4727,30 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div id="pe_ws" style="display:none;margin-top:10px">
  <div class="pe-grid">
  <div class="pe-main">
-  <div class="ed-bar" style="justify-content:space-between;margin-bottom:0">
-   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-    <button type="button" class="g sm" id="pe_pg_prev">← Prev</button>
-    <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:86px">Page 1 of 1</span>
-    <button type="button" class="g sm" id="pe_pg_next">Next →</button>
+  <div class="ed-bar pe-vbar" style="margin-bottom:0">
+   <button type="button" class="g sm rst-btn tool-rst land-only-act pe-vbar-rst" data-rst="pdfed">Start over</button>
+   <div class="pe-vbar-zm">
+    <button type="button" class="g sm" id="pe_zm_out" aria-label="Zoom out">−</button>
+    <span id="pe_zm_val">100%</span>
+    <button type="button" class="g sm" id="pe_zm_in" aria-label="Zoom in">+</button>
+    <button type="button" class="g sm pe-full" id="pe_zm_fit" title="Switch between Fit width and Fit page">Fit page</button>
    </div>
-   <div class="hstrip" style="flex:1 1 220px">
-    <button type="button" class="g sm" id="pe_pg_rot" title="Rotate current page 90°">↻ Rotate</button>
-    <button type="button" class="g sm" id="pe_pg_left" title="Move page earlier">Move ◀</button>
-    <button type="button" class="g sm" id="pe_pg_right" title="Move page later">Move ▶</button>
-    <button type="button" class="g sm" id="pe_pg_dup" title="Duplicate page">Duplicate</button>
-    <button type="button" class="g sm" id="pe_pg_blank" title="Insert blank page">+ Blank</button>
-    <button type="button" class="g sm" id="pe_pg_ins" title="Append PDF or image">+ File</button>
-    <button type="button" class="g sm" id="pe_pg_del" title="Remove current page" style="color:#dc2626">Delete</button>
+   <div class="pe-vbar-acts">
+    <button type="button" class="g sm pe-full" id="pe_pg_rot" title="Rotate current page 90°">↻ Rotate</button>
+    <button type="button" class="g sm pe-half" id="pe_pg_left" title="Move page earlier">Move ◀</button>
+    <button type="button" class="g sm pe-half" id="pe_pg_right" title="Move page later">Move ▶</button>
+    <button type="button" class="g sm pe-full" id="pe_pg_dup" title="Duplicate page">Duplicate</button>
+    <button type="button" class="g sm pe-full" id="pe_pg_blank" title="Insert blank page">+ Blank</button>
+    <button type="button" class="g sm pe-full" id="pe_pg_ins" title="Append PDF or image">+ File</button>
+    <button type="button" class="g sm pe-full" id="pe_pg_del" title="Remove current page" style="color:#dc2626">Delete</button>
    </div>
-   <div style="display:flex;align-items:center;gap:4px">
-    <button type="button" class="g sm" id="pe_zm_out">−</button>
-    <span id="pe_zm_val" style="font-size:12.5px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
-    <button type="button" class="g sm" id="pe_zm_in">+</button>
-    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pdfed" style="margin-left:4px">Start over</button>
+   <div class="pe-vbar-pg">
+    <span class="pdf-pg-ind pe-full" id="pe_pg_ind">Page 1 of 1</span>
+    <button type="button" class="g sm pe-half" id="pe_pg_prev">← Prev</button>
+    <button type="button" class="g sm pe-half" id="pe_pg_next">Next →</button>
    </div>
   </div>
-  <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
+  <div class="ed-stage" id="pe_stage"><canvas id="pe_cv"></canvas></div>
  </div>
  <div class="pe-side">
   <div class="ed-seg" id="pe_tools">
@@ -5354,19 +5421,19 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  <div id="pages"></div>
 </div>
 <style id="pst"></style>
-<script src="downloads.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="vendor/qrcode.min.js"></script>
-<script src="vendor/flexsearch.bundle.min.js"></script>
-<script src="vendor/xlsx.full.min.js"></script>
-<script src="vendor/ag-psd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="/downloads.js"></script>
+<script src="/vendor/ocr/tesseract.min.js"></script>
+<script src="/vendor/pdf.min.js"></script>
+<script src="/vendor/jszip.min.js"></script>
+<script src="/vendor/pdf-lib.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js"></script>
+<script src="/vendor/qrcode.min.js"></script>
+<script src="/vendor/flexsearch.bundle.min.js"></script>
+<script src="/vendor/xlsx.full.min.js"></script>
+<script src="/vendor/ag-psd.min.js"></script>
+<script src="/vendor/jsQR.js"></script>
 <script>
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js';
 const slots=[],$=id=>document.getElementById(id);
 const isImgFile=f=>!!f&&(/^image\//i.test(f.type||'')||/\.(png|jpe?g|webp|bmp|gif|avif|ico|svg)$/i.test(f.name||''));
 const isPdfFile=f=>!!f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
@@ -7753,8 +7820,15 @@ function applyTheme(animate){
   if(typeof document.startViewTransition==='function'){
    try{if(_themeVt&&_themeVt.skipTransition)_themeVt.skipTransition();}catch(e){}
    try{
-    _themeVt=document.startViewTransition(commit);
-    if(_themeVt&&_themeVt.finished)_themeVt.finished.then(()=>{_themeVt=null;},()=>{_themeVt=null;});
+    let committed=false;
+    const runCommit=()=>{if(!committed){committed=true;commit();}};
+    const vt=document.startViewTransition(runCommit);
+    _themeVt=vt;
+    if(vt){
+     if(vt.ready&&typeof vt.ready.catch==='function')vt.ready.catch(()=>{});
+     if(vt.updateCallbackDone&&typeof vt.updateCallbackDone.catch==='function')vt.updateCallbackDone.catch(()=>{runCommit();});
+     if(vt.finished&&typeof vt.finished.then==='function')vt.finished.then(()=>{if(_themeVt===vt)_themeVt=null;},()=>{if(_themeVt===vt)_themeVt=null;runCommit();});
+    }
     return;
    }catch(e){}
   }
@@ -8726,7 +8800,7 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
  if(pv){$('auth_user').textContent=n||'Signed in';$('auth_email').textContent=p.mail||pv;}if(typeof updSyncUI==='function')updSyncUI();
 }
 (function(){
- if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js';
  const setSt=(msg,pct)=>{$('ocr_st').textContent=msg;if(pct==null){$('ocr_bar').hidden=true;}else{$('ocr_bar').hidden=false;$('ocr_prog').style.width=Math.max(4,Math.min(100,pct))+'%';}};
  let ocrPdfBlob=null,ocrPageMeta=[],ocrSrcKind='',ocrSrcExt='txt';
  const pdfEsc=s=>String(s||'').replace(/[\\()]/g,m=>'\\'+m).replace(/[^\x20-\x7E]/g,' ');
@@ -8768,7 +8842,21 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
  async function runOCR(src,label){
   if(!window.Tesseract)throw new Error('OCR engine is unavailable offline until cached.');
   const lang=$('ocr_lang').value||'eng';
-  const res=await Tesseract.recognize(src,lang,{logger:m=>{if(m.status==='recognizing text')setSt((label?label+': ':'')+'Reading text… '+Math.round((m.progress||0)*100)+'%',(m.progress||0)*100);}},{text:true,blocks:true});
+  const base=location.origin+'/vendor/ocr';
+  const tOpts={
+   workerPath:base+'/worker.min.js',
+   corePath:base,
+   workerBlobURL:false,
+   logger:m=>{if(m.status==='recognizing text')setSt((label?label+': ':'')+'Reading text… '+Math.round((m.progress||0)*100)+'%',(m.progress||0)*100);}
+  };
+  if(lang==='eng')tOpts.langPath=base;
+  let res;
+  try{
+   res=await Tesseract.recognize(src,lang,tOpts);
+  }catch(err){
+   if(!navigator.onLine&&lang!=='eng')throw new Error('This language pack needs an internet connection once to download. Switch to English for built-in offline OCR.');
+   throw err;
+  }
   const d=(res&&res.data)||{};let raw=d.words||[];
   if(!raw.length&&d.blocks){raw=[];d.blocks.forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>raw.push(w)))));}
   const words=raw.filter(w=>w&&w.bbox&&w.text).map(w=>({text:w.text,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}));
@@ -8910,10 +8998,11 @@ const setAuthStatusMsg=msg=>{
 };
 const loadOAuthClientId=()=>{
  if(oauthClientId)return Promise.resolve(oauthClientId);
+ if(!navigator.onLine)return Promise.resolve('');
  if(oauthCfgPromise)return oauthCfgPromise;
  oauthCfgPromise=(async()=>{
   try{
-   const r=await fetch('./firebase-applet-config.json',{cache:'no-store'});
+   const r=await fetch('/firebase-applet-config.json',{cache:'no-store'});
    if(r.ok){
     const cfg=await r.json();
     const id=String((cfg&&(cfg.oAuthClientId||cfg.googleClientId))||'').trim();
@@ -8927,6 +9016,7 @@ const loadOAuthClientId=()=>{
 };
 const ensureGisScript=()=>{
  if(window.google&&window.google.accounts&&window.google.accounts.oauth2)return Promise.resolve(true);
+ if(!navigator.onLine)return Promise.reject(Object.assign(new Error('offline'),{code:'offline'}));
  if(gisLoadPromise)return gisLoadPromise;
  gisLoadPromise=new Promise((resolve,reject)=>{
   const deadline=Date.now()+6000;
@@ -9027,6 +9117,7 @@ const initTokenClientSync=()=>{
  return gisTokenClient;
 };
 const preloadGoogleAuth=()=>{
+ if(!navigator.onLine)return;
  loadOAuthClientId().then(()=>initTokenClientSync()).catch(()=>{});
  ensureGisScript().then(()=>loadOAuthClientId()).then(()=>initTokenClientSync()).catch(()=>{});
 };
@@ -10444,12 +10535,18 @@ $('upd_btn').onclick=async()=>{const m=$('upd_msg');
  else if(swReg.waiting){updReady(true);}
  else if(swReg.installing){m.textContent='Downloading the new version…';swReg.installing.addEventListener('statechange',()=>{if(swReg.waiting)updReady(true);});}
  else m.textContent='You are using the latest version.';};
+function updOfflineBar(){
+ const bar=$('offline_bar');if(bar)bar.hidden=navigator.onLine;
+}
+window.addEventListener('online',()=>{updOfflineBar();if(typeof preloadGoogleAuth==='function')preloadGoogleAuth();});
+window.addEventListener('offline',updOfflineBar);
+updOfflineBar();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
- navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;watchSW(r);r.update().catch(()=>{});}).catch(()=>{});
+ navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;watchSW(r);if(navigator.onLine)r.update().catch(()=>{});}).catch(()=>{});
  const hadCtl=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload();else if(hadCtl)updReady(true);});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{});});
- setInterval(()=>{if(swReg)swReg.update().catch(()=>{});},30*60*1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg&&navigator.onLine)swReg.update().catch(()=>{});});
+ setInterval(()=>{if(swReg&&navigator.onLine)swReg.update().catch(()=>{});},30*60*1000);
 }
 
 (function(){
@@ -14481,9 +14578,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 
 (function(){
  // 11. PDF Editor
- let peSrcs=[],pePages=[],peCur=0,peTool='select',peZoom=1,peSel=-1,peEditIdx=-1,peDrag=null;
+ let peSrcs=[],pePages=[],peCur=0,peTool='select',peZoom=1,peFitMode='width',peSel=-1,peEditIdx=-1,peDrag=null;
  let peColor='#111827',peLw=3,peBold=false,peCurName='edited.pdf',peOutBlob=null;
  const cv=$('pe_cv'),cx=cv.getContext('2d');
+ const syncPeTouchAction=()=>{cv.style.touchAction=(peTool==='draw'||peTool==='hi'||peTool==='shape'||(peTool==='select'&&peSel>=0))?'none':'pan-x pan-y';};
 
  const curPage=()=>pePages[peCur]||null;
  const rgbHex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -14549,6 +14647,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('pe_sub_shape').hidden=peTool!=='shape';
   $('pe_sub_stamp').hidden=peTool!=='stamp';
   cv.style.cursor=peTool==='select'?'default':(peTool==='text'||peTool==='edittext'?'text':'crosshair');
+  syncPeTouchAction();
   if(peTool==='edittext')syncEditTextBar();
  };
  document.querySelectorAll('#pe_tools button').forEach(b=>b.onclick=()=>{peTool=b.dataset.t||'select';peSel=-1;if(peTool!=='edittext')peEditIdx=-1;syncSubBars();renderPeCanvas();});
@@ -14641,7 +14740,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const baseRot=(pdfPg.rotate||0);
   const vp1=pdfPg.getViewport({scale:1,rotation:(baseRot+pg.rot)%360});
   pg.wPt=vp1.width;pg.hPt=vp1.height;
-  const sc=Math.min(2.2,Math.max(1.2,1400/Math.max(1,vp1.width,vp1.height)));
+  const sc=Math.min(2.6,Math.max(1.6,1800/Math.max(1,vp1.width,vp1.height)));
   const vp=pdfPg.getViewport({scale:sc,rotation:(baseRot+pg.rot)%360});
   const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
   const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
@@ -14750,14 +14849,20 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const pg=curPage();if(!pg)return;
   if(!pg.bgCv)await renderBgToCache(pg);
   const stage=$('pe_stage');
-  const fitW=Math.max(240,(stage.clientWidth||620)-28);
-  const baseW=Math.min(680,fitW);
-  const dw=Math.round(baseW*peZoom),dh=Math.round(dw*(pg.hPt/Math.max(1,pg.wPt)));
+  const fitW=Math.max(150,(stage.clientWidth||620)-20);
+  const fitH=Math.max(150,(stage.clientHeight||520)-20);
+  const aspect=pg.hPt/Math.max(1,pg.wPt);
+  let baseW=Math.min(960,fitW);
+  if(peFitMode==='page')baseW=Math.min(baseW,fitH/Math.max(0.1,aspect));
+  const dw=Math.max(120,Math.round(baseW*peZoom)),dh=Math.max(120,Math.round(dw*aspect));
   const dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(dw*dpr);cv.height=Math.round(dh*dpr);
-  stage.classList.toggle('pe-zoomed',peZoom>1.01);
-  if(peZoom<=1.01){cv.style.width='';cv.style.height='';}
+  const isFitPage=peFitMode==='page'&&peZoom<=1.01;
+  stage.classList.toggle('pe-fit-page',isFitPage);
+  stage.classList.toggle('pe-zoomed',!isFitPage);
+  if(isFitPage){cv.style.width='';cv.style.height='';}
   else{cv.style.width=dw+'px';cv.style.height=dh+'px';}
+  syncPeTouchAction();
   cx.setTransform(dpr,0,0,dpr,0,0);
   cx.drawImage(pg.bgCv,0,0,dw,dh);
   (pg.textBlocks||[]).forEach((b,idx)=>{
@@ -14793,6 +14898,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('pe_pg_prev').disabled=peCur<=0;$('pe_pg_next').disabled=peCur>=pePages.length-1;
   $('pe_pg_del').disabled=pePages.length<=1;
   $('pe_zm_val').textContent=Math.round(peZoom*100)+'%';
+  if($('pe_zm_fit'))$('pe_zm_fit').textContent=isFitPage?'Fit width':'Fit page';
  };
 
  const getNormPt=e=>{
@@ -14920,8 +15026,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  $('pe_pg_del').onclick=()=>{if(pePages.length<=1)return;pePages.splice(peCur,1);peCur=Math.min(peCur,pePages.length-1);peSel=-1;peEditIdx=-1;renderPeCanvas();};
  $('pe_pg_ins').onclick=()=>$('pe_add_f').click();
- $('pe_zm_out').onclick=()=>{peZoom=Math.max(0.5,+(peZoom-0.2).toFixed(2));renderPeCanvas();};
- $('pe_zm_in').onclick=()=>{peZoom=Math.min(2.5,+(peZoom+0.2).toFixed(2));renderPeCanvas();};
+ $('pe_zm_out').onclick=()=>{if(peFitMode==='page'){peFitMode='width';peZoom=0.8;}else peZoom=Math.max(0.5,+(peZoom-0.2).toFixed(2));renderPeCanvas();};
+ $('pe_zm_in').onclick=()=>{if(peFitMode==='page'){peFitMode='width';peZoom=1;}else peZoom=Math.min(2.5,+(peZoom+0.2).toFixed(2));renderPeCanvas();};
+ if($('pe_zm_fit'))$('pe_zm_fit').onclick=()=>{peFitMode=peFitMode==='page'?'width':'page';peZoom=1;renderPeCanvas();};
  window.addEventListener('resize',()=>{if($('v-pdfed')&&!$('v-pdfed').hidden&&pePages.length)renderPeCanvas();});
 
  const appendFileToEditor=async(f,replace=false)=>{
@@ -14930,7 +15037,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   try{
    if(replace){
     peSrcs.forEach(s=>{if(s.pdfDoc)try{s.pdfDoc.destroy();}catch(e){}});
-    peSrcs=[];pePages=[];peCur=0;peSel=-1;peEditIdx=-1;peZoom=1;
+    peSrcs=[];pePages=[];peCur=0;peSel=-1;peEditIdx=-1;peZoom=1;peFitMode='width';
     peCurName=f.name.replace(/\.[^.]+$/,'')+'-edited.pdf';
     collapseDz('pe_dz',f.name,f);$('pe_ws').style.display='block';$('pe_out').style.display='none';syncLandLayouts();
    }
@@ -15082,7 +15189,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  const resetPdfEd=()=>{
   peSrcs.forEach(s=>{if(s.pdfDoc)try{s.pdfDoc.destroy();}catch(e){}});
-  peSrcs=[];pePages=[];peCur=0;peTool='select';peZoom=1;peSel=-1;peEditIdx=-1;peOutBlob=null;
+  peSrcs=[];pePages=[];peCur=0;peTool='select';peZoom=1;peFitMode='width';peSel=-1;peEditIdx=-1;peOutBlob=null;
   if($('pe_f'))$('pe_f').value='';$('pe_ws').style.display='none';$('pe_out').style.display='none';$('pe_st').textContent='';
   if($('pe_out_pv')){$('pe_out_pv').hidden=true;$('pe_out_pv').innerHTML='';}
   syncSubBars();expandDz('pe_dz');syncLandLayouts();
@@ -16005,7 +16112,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(neuralLoading)return neuralLoading;
   neuralLoading=(async()=>{
    try{
-    const mod=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs');
+    const modUrl='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs';
+    if(!navigator.onLine){
+     const hasCached=typeof caches!=='undefined'&&!!(await caches.match(modUrl).catch(()=>null));
+     if(!hasCached)return null;
+    }
+    const mod=await import(modUrl);
     const{FilesetResolver,InteractiveSegmenterLegacy}=mod;
     if(!FilesetResolver||!InteractiveSegmenterLegacy)throw new Error('Missing MediaPipe segmenter');
     const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm');
@@ -16025,7 +16137,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     }
     return neuralSeg;
    }catch(err){
-    neuralFailed=true;
+    if(navigator.onLine)neuralFailed=true;
     return null;
    }finally{
     neuralLoading=null;

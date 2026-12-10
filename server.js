@@ -31,14 +31,14 @@ app.use(
         res.setHeader('Content-Type', 'application/octet-stream');
         res.removeHeader('Content-Encoding');
       } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js') || filePath.endsWith('.html')) {
-        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       }
     },
   })
 );
 
 app.get('/', (_req, res) => {
-  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
