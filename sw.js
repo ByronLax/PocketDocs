@@ -1,4 +1,4 @@
-const C = 'docscan-v261';
+const C = 'docscan-v262';
 
 const CORE = [
   '/',
