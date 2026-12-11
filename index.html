@@ -916,15 +916,25 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 :root[data-theme="dark"] #pp_crop_cv.has-alpha{background:repeating-conic-gradient(#1e293b 0% 25%,#0f172a 0% 50%) 50% / 14px 14px}
 .pp-crop-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
 .pp-crop-bar button{width:100%;min-height:36px!important;padding:6px 8px!important;font-size:12px!important;line-height:1.2;white-space:normal;text-align:center;display:inline-flex;align-items:center;justify-content:center}
-.pp-bg-opts{margin-top:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--bd);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.pp-bg-opts{margin-top:8px;padding:9px 10px;border-radius:11px;border:1px solid var(--bd);background:var(--card);display:flex;flex-direction:column;gap:8px}
 .pp-bg-opts[hidden]{display:none!important}
+.pp-bg-top{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.pp-bg-lbl{font-size:12px;font-weight:700;color:var(--fg);white-space:nowrap}
+.pp-bg-modes{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pp-bg-mode{width:auto!important;min-height:28px!important;padding:3px 9px!important;font-size:11.5px!important;font-weight:600!important;white-space:nowrap}
+.pp-bg-mode.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.pp-bg-row{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
 .pp-bg-swatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pp-bg-sw{width:24px!important;min-width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;border-radius:999px!important;border:2px solid var(--bd)!important;flex:none;cursor:pointer}
 .pp-bg-sw.on{border-color:var(--acc)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)!important}
 .pp-bg-sw.alpha-sw{background:repeating-conic-gradient(#cbd5e1 0% 25%,#ffffff 0% 50%) 50% / 8px 8px!important}
-.pp-bg-tol{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-width:130px;font-size:12px;color:var(--mut)}
+.pp-bg-pname{font-size:11.5px;color:var(--mut);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-bg-pname[hidden]{display:none!important}
+.pp-bg-tol{display:flex;align-items:center;gap:6px;flex:1 1 140px;min-width:120px;font-size:12px;color:var(--mut)}
 .pp-bg-tol input[type=range]{flex:1;margin:0;min-width:70px}
 .pp-bg-tol b{color:var(--acc-txt);font-variant-numeric:tabular-nums;min-width:22px;text-align:right}
+.bg-photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bg-photo-row[hidden]{display:none!important}
 #pp_crop_box.full{
  position:fixed!important;inset:0!important;z-index:55!important;background:var(--bg)!important;
  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
@@ -937,16 +947,16 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 #pp_crop_box.full .pp-pv-acts{display:none!important}
 #pp_crop_box.full .pp-fs-done{display:inline-flex!important}
 #pp_crop_box.full #pp_crop_full{display:none!important}
-#pp_crop_box.full .pp-crop-stage{flex:1 1 auto!important;min-height:180px;display:flex;align-items:center;justify-content:center;margin:0 auto!important}
-#pp_crop_box.full #pp_crop_cv{max-height:clamp(210px,calc(100dvh - 255px),740px)!important;max-width:100%!important;width:auto!important;height:auto!important;margin:auto!important}
+#pp_crop_box.full .pp-crop-stage{flex:1 1 auto!important;min-height:160px;display:flex;align-items:center;justify-content:center;margin:0 auto!important}
+#pp_crop_box.full #pp_crop_cv{max-height:clamp(195px,calc(100dvh - 285px),720px)!important;max-width:100%!important;width:auto!important;height:auto!important;margin:auto!important}
 @media (max-width:599.98px){
  .pp-crop-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pp-crop-bar #pp_creset{grid-column:1 / -1}
- #pp_crop_box.full #pp_crop_cv{max-height:clamp(185px,calc(100dvh - 265px),620px)!important}
+ #pp_crop_box.full #pp_crop_cv{max-height:clamp(170px,calc(100dvh - 295px),600px)!important}
 }
 @media (max-height:559.98px){
  #pp_crop_box.full{gap:5px!important;padding:calc(6px + env(safe-area-inset-top,0px)) clamp(10px,3vw,20px) calc(8px + env(safe-area-inset-bottom,0px))!important}
- #pp_crop_box.full #pp_crop_cv{max-height:clamp(145px,calc(100dvh - 190px),520px)!important}
+ #pp_crop_box.full #pp_crop_cv{max-height:clamp(135px,calc(100dvh - 205px),500px)!important}
 }
 .land-side-scroll[hidden]{display:none!important}
 #v-zip #zu_ws:has(#zu_pv:not([hidden])) #zu_empty{display:none!important}
@@ -4317,7 +4327,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  <div class="pp-people-list" id="pp_people_list"></div>
 </div>
 <div class="pp-editors">
-<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm" id="pp_undo" disabled title="Undo last crop or background change">↶ Undo</button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><div class="pp-crop-bar"><button type="button" class="sm" id="pp_apply_crop" title="Delete the cropped-out area outside the box so only your cropped photo remains">✂ Cut Outside</button><button type="button" class="g sm" id="pp_bg_rm" title="Remove background only from the cropped photo">✦ Remove BG</button><button type="button" class="g sm" id="pp_creset">Reset crop</button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="Backdrop color"><button type="button" class="pp-bg-sw alpha-sw" data-bg="transparent" title="Transparent"></button><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Custom backdrop color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
+<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm" id="pp_undo" disabled title="Undo last crop or background change">↶ Undo</button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><div class="pp-crop-bar"><button type="button" class="sm" id="pp_apply_crop" title="Delete the cropped-out area outside the box so only your cropped photo remains">✂ Cut Outside</button><button type="button" class="g sm" id="pp_bg_rm" title="Remove background only from the cropped photo">✦ Remove BG</button><button type="button" class="g sm" id="pp_creset">Reset crop</button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-top"><span class="pp-bg-lbl">New background</span><div class="pp-bg-modes"><button type="button" class="g sm pp-bg-mode" id="pp_bg_blur" title="Use a blurred studio version of the original background">Blur</button><input id="pp_bg_f" type="file" accept="image/*" hidden><button type="button" class="g sm pp-bg-mode" id="pp_bg_pick" title="Add a photo or custom image as the new background">+ Photo BG</button><button type="button" class="g sm pp-bg-mode" id="pp_bg_clr" hidden title="Remove custom background photo">✕</button><span id="pp_bg_pname" class="pp-bg-pname" hidden></span></div></div><div class="pp-bg-row"><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="New background color"><button type="button" class="pp-bg-sw alpha-sw" data-bg="transparent" title="Transparent"></button><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><button type="button" class="pp-bg-sw" data-bg="#0f172a" style="background:#0f172a" title="Dark Slate"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Pick custom background color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
 <div class="pp-panel">
 <div class="pp-panel-hd"><label id="pp_pvlab">Sheet preview</label><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px;width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div>
 <div class="pp-sheet-body">
@@ -5098,7 +5108,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <div id="bg_blur_row" hidden>
     <div class="ed-sl" style="margin:0"><label for="bg_blur_r">Background blur <b id="bg_blur_v">16 px</b></label><input id="bg_blur_r" type="range" min="4" max="36" step="2" value="16"></div>
    </div>
-   <div id="bg_photo_row" hidden style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+   <div id="bg_photo_row" class="bg-photo-row" hidden>
     <input id="bg_bg_f" type="file" accept="image/*" hidden>
     <button type="button" class="g sm" id="bg_bg_pick" style="width:auto">Choose Backdrop Photo</button>
     <span id="bg_bg_name" style="font-size:12.5px;color:var(--mut)">No backdrop selected</span>
@@ -7613,7 +7623,7 @@ async function updatePreview(){
  redraw();
  renderPvTray(true);
 }
-const BUILD=157;
+const BUILD=161;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const CFG=window.APPCFG||{};
 const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'system',lang:'en'};
@@ -10449,9 +10459,10 @@ $('upd_btn').onclick=async()=>{const m=$('upd_msg');
  else if(swReg.installing){m.textContent='Downloading the new version…';swReg.installing.addEventListener('statechange',()=>{if(swReg.waiting)updReady(true);});}
  else m.textContent='You are using the latest version.';};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ const isPreviewSession=new URLSearchParams(location.search).has('__session_index');
  navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;watchSW(r);r.update().catch(()=>{});}).catch(()=>{});
  const hadCtl=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload();else if(hadCtl)updReady(true);});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating||(hadCtl&&isPreviewSession))location.reload();else if(hadCtl)updReady(true);});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{});});
  setInterval(()=>{if(swReg)swReg.update().catch(()=>{});},30*60*1000);
 }
@@ -12256,7 +12267,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   crop:{x:per.crop.x,y:per.crop.y,w:per.crop.w,h:per.crop.h,ang:per.crop.ang||0},
   view:{z:(per.view&&per.view.z)||1,x:(per.view&&per.view.x)||0,y:(per.view&&per.view.y)||0},
   bgMeta:per.bgMeta||null,
+  bgMode:per.bgMode||'solid',
   bgCol:per.bgCol||'#ffffff',
+  bgImg:per.bgImg||null,
+  bgPhotoName:per.bgPhotoName||'',
   bgTol:per.bgTol||36
  }):null;
  const pushUndo=(per,snap)=>{
@@ -12273,13 +12287,20 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const hasBg=!!(per&&per.bgMeta);
   if($('pp_bg_opts'))$('pp_bg_opts').hidden=!hasBg;
   const bgCol=(per&&per.bgCol)||'#ffffff',bgTol=(per&&per.bgTol)||36;
+  const bgMode=(per&&per.bgMode)||(bgCol==='transparent'?'transparent':'solid');
+  const hasBgPhoto=!!(per&&per.bgImg);
+  const swActive=bgMode==='solid'||bgMode==='transparent';
   if($('pp_bg_sw')){
-   $('pp_bg_sw').querySelectorAll('.pp-bg-sw').forEach(b=>b.classList.toggle('on',b.dataset.bg===bgCol));
+   $('pp_bg_sw').querySelectorAll('.pp-bg-sw').forEach(b=>b.classList.toggle('on',swActive&&b.dataset.bg===bgCol));
   }
+  if($('pp_bg_blur'))$('pp_bg_blur').classList.toggle('on',bgMode==='blur');
+  if($('pp_bg_pick'))$('pp_bg_pick').classList.toggle('on',bgMode==='photo'&&hasBgPhoto);
+  if($('pp_bg_clr'))$('pp_bg_clr').hidden=!hasBgPhoto;
+  if($('pp_bg_pname')){$('pp_bg_pname').hidden=!hasBgPhoto;$('pp_bg_pname').textContent=(per&&per.bgPhotoName)||'';}
   if($('pp_bg_col')&&/^#[0-9a-f]{6}$/i.test(bgCol))$('pp_bg_col').value=bgCol;
   if($('pp_bg_tol'))$('pp_bg_tol').value=String(bgTol);
   if($('pp_bg_tol_v'))$('pp_bg_tol_v').textContent=String(bgTol);
-  if(cCv)cCv.classList.toggle('has-alpha',!!(per&&per.bgMeta&&per.bgCol==='transparent'));
+  if(cCv)cCv.classList.toggle('has-alpha',!!(per&&per.bgMeta&&(bgMode==='transparent'||bgCol==='transparent')));
  };
  const popUndo=()=>{
   const per=activePerson();
@@ -12289,7 +12310,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   per.crop={...s.crop};
   per.view={...s.view};
   per.bgMeta=s.bgMeta;
+  per.bgMode=s.bgMode||'solid';
   per.bgCol=s.bgCol||'#ffffff';
+  per.bgImg=s.bgImg||null;
+  per.bgPhotoName=s.bgPhotoName||'';
   per.bgTol=s.bgTol||36;
   clampCropFor(per);
   updRotUI();
@@ -12756,12 +12780,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    const needsCut=Math.abs(c.w-per.img.width)>2||Math.abs(c.h-per.img.height)>2||Math.abs(c.ang||0)>0.05;
    if(needsCut)commitCropToPerson(per);
    const srcCv=(per.bgMeta&&per.bgMeta.appliedOnImg===per.img&&per.bgMeta.srcCv)?per.bgMeta.srcCv:cloneImgAsCanvas(per.img);
-   const res=await window._ppRemoveBgCutout(srcCv,{tol:per.bgTol||36,bgCol:per.bgCol||'#ffffff'});
+   const res=await window._ppRemoveBgCutout(srcCv,{tol:per.bgTol||36,bgMode:per.bgMode||'solid',bgCol:per.bgCol||'#ffffff',bgImg:per.bgImg||null});
    per.bgMeta=res.meta;
    per.img=res.resultCv;
    per.bgMeta.appliedOnImg=res.resultCv;
    pBlob=null;$('pp_out').style.display='none';
-   setCropSt(needsCut?'Deleted outer pixels and removed background.':'Background removed from cropped pixels.');
+   setCropSt('Background removed! Pick a color, Blur, or + Photo BG below to add a new background.');
    renderPeopleList();syncActiveControls();renderPreview();
   }catch(err){
    setCropSt('Could not remove background cleanly.');
@@ -12771,7 +12795,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const applyBgStyleUpdate=(per,saveUndo)=>{
   if(!per||!per.bgMeta||typeof window._ppRecompositeBg!=='function')return;
   if(saveUndo)pushUndo(per);
-  const resCv=window._ppRecompositeBg(per.bgMeta,{tol:per.bgTol||36,bgCol:per.bgCol||'#ffffff'});
+  const resCv=window._ppRecompositeBg(per.bgMeta,{tol:per.bgTol||36,bgMode:per.bgMode||'solid',bgCol:per.bgCol||'#ffffff',bgImg:per.bgImg||null});
   per.img=resCv;
   per.bgMeta.appliedOnImg=resCv;
   pBlob=null;$('pp_out').style.display='none';
@@ -12784,6 +12808,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     const col=b.dataset.bg||'#ffffff';
     if(per.bgMeta)pushUndo(per);
     per.bgCol=col;
+    per.bgMode=col==='transparent'?'transparent':'solid';
     if(per.bgMeta)applyBgStyleUpdate(per,false);
     else syncCropActions();
    };
@@ -12795,7 +12820,47 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    const per=activePerson();if(!per)return;
    if(!tolSnapSaved&&per.bgMeta){pushUndo(per);tolSnapSaved=true;}
    per.bgCol=e.target.value||'#ffffff';
+   per.bgMode='solid';
    if(per.bgMeta)applyBgStyleUpdate(per,false);
+  };
+ }
+ if($('pp_bg_blur')){
+  $('pp_bg_blur').onclick=()=>{
+   const per=activePerson();if(!per)return;
+   if(per.bgMeta)pushUndo(per);
+   per.bgMode=per.bgMode==='blur'?(per.bgCol==='transparent'?'transparent':'solid'):'blur';
+   if(per.bgMeta)applyBgStyleUpdate(per,false);
+   else syncCropActions();
+  };
+ }
+ if($('pp_bg_pick')&&$('pp_bg_f')){
+  $('pp_bg_pick').onclick=()=>$('pp_bg_f').click();
+  $('pp_bg_f').onchange=async e=>{
+   const f=e.target.files[0];e.target.value='';
+   const per=activePerson();if(!f||!per)return;
+   const u=URL.createObjectURL(f);
+   try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
+    if(per.bgMeta)pushUndo(per);
+    per.bgImg=img;
+    per.bgPhotoName=f.name||'Backdrop';
+    per.bgMode='photo';
+    setCropSt('Added new background photo: '+per.bgPhotoName);
+    if(per.bgMeta)applyBgStyleUpdate(per,false);
+    else syncCropActions();
+   }catch(_err){setCropSt('Could not load background photo.');}
+   finally{URL.revokeObjectURL(u);}
+  };
+ }
+ if($('pp_bg_clr')){
+  $('pp_bg_clr').onclick=()=>{
+   const per=activePerson();if(!per)return;
+   if(per.bgMeta)pushUndo(per);
+   per.bgImg=null;
+   per.bgPhotoName='';
+   if(per.bgMode==='photo')per.bgMode=(per.bgCol==='transparent'?'transparent':'solid');
+   if(per.bgMeta)applyBgStyleUpdate(per,false);
+   else syncCropActions();
   };
  }
  if($('pp_bg_tol')){
@@ -12811,7 +12876,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('pp_creset').onclick=()=>{
   const per=activePerson();if(!per)return;
   pushUndo(per);
-  if(per.origImg){per.img=per.origImg;per.bgMeta=null;per.bgCol='#ffffff';per.bgTol=36;}
+  if(per.origImg){per.img=per.origImg;per.bgMeta=null;per.bgMode='solid';per.bgCol='#ffffff';per.bgImg=null;per.bgPhotoName='';per.bgTol=36;}
   initCropFor(per);
   pBlob=null;$('pp_out').style.display='none';
   setCropSt('Restored original photo & crop.');
@@ -12930,7 +12995,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    let firstAddedId=null;
    loaded.forEach(({f,img})=>{
     const clean=(f.name||'').replace(/\.[^.]+$/,'').trim()||('Person '+nextPid);
-    const per={id:'p'+nextPid++,name:clean,origImg:img,img,crop:{x:0,y:0,w:100,h:100,ang:0},view:{z:1,x:0,y:0},copies:initCopies,undoStack:[],bgMeta:null,bgCol:'#ffffff',bgTol:36};
+    const per={id:'p'+nextPid++,name:clean,origImg:img,img,crop:{x:0,y:0,w:100,h:100,ang:0},view:{z:1,x:0,y:0},copies:initCopies,undoStack:[],bgMeta:null,bgMode:'solid',bgCol:'#ffffff',bgImg:null,bgPhotoName:'',bgTol:36};
     initCropFor(per);
     people.push(per);
     if(!firstAddedId)firstAddedId=per.id;
@@ -13032,7 +13097,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const resetPp=()=>{
   togglePpFs(false);
   people=[];activeId=null;nextPid=1;pvPageIdx=0;pBlob=null;pPages=null;ptMap.clear();pinch=null;mode=-1;pvDrag=null;dragStartSnap=null;lastTapTs=0;lastTapPt=null;thumbMap.clear();
-  if($('pp_f'))$('pp_f').value='';if($('pp_add_f'))$('pp_add_f').value='';
+  if($('pp_f'))$('pp_f').value='';if($('pp_add_f'))$('pp_add_f').value='';if($('pp_bg_f'))$('pp_bg_f').value='';
   if($('pp_people_list'))$('pp_people_list').innerHTML='';
   $('pp_sz').selectedIndex=0;updPresetUI();$('pp_paper').selectedIndex=0;
   $('pp_cnt').value='6';$('pp_cnt_box').style.display='none';$('pp_cnt_custom').value='10';
@@ -16165,8 +16230,6 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  let bgHoldTimer=0,bgHoldTriggered=false,bgDownClient=null,bgDownPt=null,bgHoldRing=null;
  let bgAnim=null,bgAnimRaf=0,bgEdgePts=null;
 
- let neuralSeg=null,neuralLoading=null,neuralFailed=false;
-
  const cv=$('bg_cv'),cx=cv.getContext('2d');
  cv.oncontextmenu=e=>e.preventDefault();
  const clamp=(v,lo,hi)=>v<lo?lo:(v>hi?hi:v);
@@ -16180,39 +16243,117 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   b.hidden=!show;
  };
 
- const loadNeuralSeg=async()=>{
+ let neuralSeg=null,neuralDelegate='GPU',neuralLoading=null;
+ let selfieSeg=null,selfieDelegate='GPU',selfieLoading=null;
+ let mpModPromise=null,mpVisionPromise=null;
+ const MP_BASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32';
+ const loadMpVision=async()=>{
+  if(!mpModPromise)mpModPromise=import(MP_BASE+'/vision_bundle.mjs').catch(err=>{mpModPromise=null;throw err;});
+  const mod=await mpModPromise;
+  if(!mpVisionPromise)mpVisionPromise=mod.FilesetResolver.forVisionTasks(MP_BASE+'/wasm').catch(err=>{mpVisionPromise=null;throw err;});
+  const vision=await mpVisionPromise;
+  return{mod,vision};
+ };
+ const createMagicSeg=async delegate=>{
+  const{mod,vision}=await loadMpVision();
+  const Ctor=mod.InteractiveSegmenter||mod.InteractiveSegmenterLegacy;
+  if(!Ctor)throw new Error('Missing InteractiveSegmenter');
+  const modelUrl='https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite';
+  return await Ctor.createFromOptions(vision,{
+   baseOptions:{modelAssetPath:modelUrl,delegate},
+   outputCategoryMask:false,
+   outputConfidenceMasks:true
+  });
+ };
+ const createSelfieSeg=async delegate=>{
+  const{mod,vision}=await loadMpVision();
+  const Ctor=mod.ImageSegmenter;
+  if(!Ctor)throw new Error('Missing ImageSegmenter');
+  const modelUrl='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
+  return await Ctor.createFromOptions(vision,{
+   baseOptions:{modelAssetPath:modelUrl,delegate},
+   runningMode:'IMAGE',
+   outputCategoryMask:false,
+   outputConfidenceMasks:true
+  });
+ };
+ const loadNeuralSeg=async forceCpu=>{
+  if(forceCpu&&neuralSeg&&neuralDelegate!=='CPU'){
+   try{neuralSeg.close();}catch(_e){}
+   neuralSeg=null;
+  }
   if(neuralSeg)return neuralSeg;
-  if(neuralFailed)return null;
   if(neuralLoading)return neuralLoading;
   neuralLoading=(async()=>{
    try{
-    const mod=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs');
-    const{FilesetResolver,InteractiveSegmenterLegacy}=mod;
-    if(!FilesetResolver||!InteractiveSegmenterLegacy)throw new Error('Missing MediaPipe segmenter');
-    const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm');
-    const modelUrl='https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite';
-    try{
-     neuralSeg=await InteractiveSegmenterLegacy.createFromOptions(vision,{
-      baseOptions:{modelAssetPath:modelUrl,delegate:'GPU'},
-      outputCategoryMask:true,
-      outputConfidenceMasks:true
-     });
-    }catch(_gpuErr){
-     neuralSeg=await InteractiveSegmenterLegacy.createFromOptions(vision,{
-      baseOptions:{modelAssetPath:modelUrl,delegate:'CPU'},
-      outputCategoryMask:true,
-      outputConfidenceMasks:true
-     });
+    if(!forceCpu){
+     try{
+      neuralSeg=await createMagicSeg('GPU');neuralDelegate='GPU';return neuralSeg;
+     }catch(_gpuErr){}
     }
+    neuralSeg=await createMagicSeg('CPU');neuralDelegate='CPU';
     return neuralSeg;
-   }catch(err){
-    neuralFailed=true;
+   }catch(_err){
     return null;
    }finally{
     neuralLoading=null;
    }
   })();
   return neuralLoading;
+ };
+ const loadSelfieSeg=async forceCpu=>{
+  if(forceCpu&&selfieSeg&&selfieDelegate!=='CPU'){
+   try{selfieSeg.close();}catch(_e){}
+   selfieSeg=null;
+  }
+  if(selfieSeg)return selfieSeg;
+  if(selfieLoading)return selfieLoading;
+  selfieLoading=(async()=>{
+   try{
+    if(!forceCpu){
+     try{
+      selfieSeg=await createSelfieSeg('GPU');selfieDelegate='GPU';return selfieSeg;
+     }catch(_gpuErr){}
+    }
+    selfieSeg=await createSelfieSeg('CPU');selfieDelegate='CPU';
+    return selfieSeg;
+   }catch(_err){
+    return null;
+   }finally{
+    selfieLoading=null;
+   }
+  })();
+  return selfieLoading;
+ };
+ const extractMaskProb=(res,kxN,kyN,outW,outH)=>{
+  const masks=res&&res.confidenceMasks;
+  if(!masks||!masks.length)return null;
+  const sw=masks[0].width,sh=masks[0].height,sn=sw*sh;
+  const kx=clamp(Math.round(kxN*(sw-1)),0,sw-1),ky=clamp(Math.round(kyN*(sh-1)),0,sh-1),ki=ky*sw+kx;
+  let bestArr=null,bestScore=-999;
+  for(let m=0;m<masks.length;m++){
+   const arr=masks[m].getAsFloat32Array();
+   const corner=(arr[0]+arr[sw-1]+arr[(sh-1)*sw]+arr[sn-1])*0.25;
+   const score=arr[ki]-corner*0.55;
+   if(score>bestScore){bestScore=score;bestArr=arr;}
+  }
+  if(!bestArr)return null;
+  const raw=new Float32Array(bestArr);
+  if(masks.length===1){
+   const corner=(raw[0]+raw[sw-1]+raw[(sh-1)*sw]+raw[sn-1])*0.25;
+   if(raw[ki]<0.28&&corner>0.65){for(let i=0;i<sn;i++)raw[i]=1-raw[i];}
+  }
+  if(sw===outW&&sh===outH)return raw;
+  const out=new Float32Array(outW*outH);
+  for(let y=0;y<outH;y++){
+   const sy=y*(sh-1)/Math.max(1,outH-1),y0=Math.floor(sy),y1=Math.min(sh-1,y0+1),fy=sy-y0;
+   for(let x=0;x<outW;x++){
+    const sx=x*(sw-1)/Math.max(1,outW-1),x0=Math.floor(sx),x1=Math.min(sw-1,x0+1),fx=sx-x0;
+    const v00=raw[y0*sw+x0],v10=raw[y0*sw+x1],v01=raw[y1*sw+x0],v11=raw[y1*sw+x1];
+    out[y*outW+x]=(v00*(1-fx)+v10*fx)*(1-fy)+(v01*(1-fx)+v11*fx)*fy;
+   }
+  }
+  return out;
  };
 
  const buildCanvasMax=(img,maxDim)=>{
@@ -16408,7 +16549,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }
 
   const runDial=(seeds,costBiasFn)=>{
-   const MAXB=512,dist=new Int32Array(gn);dist.fill(1e7);
+   const MAXB=2048,dist=new Int32Array(gn);dist.fill(MAXB);
    const buckets=Array.from({length:MAXB},()=>[]);
    let curB=0;
    for(let s=0;s<seeds.length;s++){
@@ -16486,47 +16627,52 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   return outProb;
  };
 
- // Evaluate Google MediaPipe MagicTouch at normalized (nx, ny) -> Float32Array (mw * mh)
- const evalMagicTouchAt=async(nx,ny)=>{
-  const seg=await loadNeuralSeg();
-  if(!seg||!bgWorkCv)return null;
-  let res=null;
-  try{
-   res=seg.segment(bgWorkCv,{keypoint:{x:clamp(nx,0.01,0.99),y:clamp(ny,0.01,0.99)}});
-   const masks=res&&res.confidenceMasks;
-   if(!masks||!masks.length)return null;
-   const sw=masks[0].width,sh=masks[0].height,sn=sw*sh;
-   const kx=clamp(Math.round(nx*(sw-1)),0,sw-1),ky=clamp(Math.round(ny*(sh-1)),0,sh-1),ki=ky*sw+kx;
-   let bestArr=null,bestScore=-999;
-   for(let m=0;m<masks.length;m++){
-    const arr=masks[m].getAsFloat32Array();
-    const corner=(arr[0]+arr[sw-1]+arr[(sh-1)*sw]+arr[sn-1])*0.25;
-    const score=arr[ki]-corner*0.55;
-    if(score>bestScore){bestScore=score;bestArr=arr;}
-   }
-   if(!bestArr)return null;
-   let raw=new Float32Array(bestArr);
-   if(masks.length===1){
-    const corner=(raw[0]+raw[sw-1]+raw[(sh-1)*sw]+raw[sn-1])*0.25;
-    if(raw[ki]<0.28&&corner>0.65){for(let i=0;i<sn;i++)raw[i]=1-raw[i];}
-   }
-   if(sw===mw&&sh===mh)return raw;
-   const out=new Float32Array(mw*mh);
-   for(let y=0;y<mh;y++){
-    const sy=y*(sh-1)/Math.max(1,mh-1),y0=Math.floor(sy),y1=Math.min(sh-1,y0+1),fy=sy-y0;
-    for(let x=0;x<mw;x++){
-     const sx=x*(sw-1)/Math.max(1,mw-1),x0=Math.floor(sx),x1=Math.min(sw-1,x0+1),fx=sx-x0;
-     const v00=raw[y0*sw+x0],v10=raw[y0*sw+x1],v01=raw[y1*sw+x0],v11=raw[y1*sw+x1];
-     out[y*mw+x]=(v00*(1-fx)+v10*fx)*(1-fy)+(v01*(1-fx)+v11*fx)*fy;
+ const evalSelfieOnCanvas=async(cvIn,outW,outH)=>{
+  let seg=await loadSelfieSeg(false);
+  if(!seg||!cvIn)return null;
+  for(let attempt=0;attempt<2;attempt++){
+   let res=null;
+   try{
+    res=seg.segment(cvIn);
+    const prob=extractMaskProb(res,0.5,0.44,outW,outH);
+    if(prob)return prob;
+    return null;
+   }catch(_err){
+    if(attempt===0&&selfieDelegate!=='CPU'){
+     seg=await loadSelfieSeg(true);
+     if(seg)continue;
     }
+    return null;
+   }finally{
+    try{if(res&&res.close)res.close();}catch(_e){}
    }
-   return out;
-  }catch(_e){
-   return null;
-  }finally{
-   try{if(res&&res.close)res.close();}catch(_e){}
   }
+  return null;
  };
+
+ // Evaluate Google MediaPipe MagicTouch at normalized (nx, ny) -> Float32Array (outW * outH)
+ const evalMagicTouchOnCanvas=async(cvIn,nx,ny,outW,outH)=>{
+  let seg=await loadNeuralSeg(false);
+  if(!seg||!cvIn)return null;
+  const kp={keypoint:{x:clamp(nx,0.01,0.99),y:clamp(ny,0.01,0.99)}};
+  for(let attempt=0;attempt<2;attempt++){
+   let res=null;
+   try{
+    res=seg.segment(cvIn,kp);
+    return extractMaskProb(res,nx,ny,outW,outH);
+   }catch(_err){
+    if(attempt===0&&neuralDelegate!=='CPU'){
+     seg=await loadNeuralSeg(true);
+     if(seg)continue;
+    }
+    return null;
+   }finally{
+    try{if(res&&res.close)res.close();}catch(_e){}
+   }
+  }
+  return null;
+ };
+ const evalMagicTouchAt=(nx,ny)=>evalMagicTouchOnCanvas(bgWorkCv,nx,ny,mw,mh);
 
  const buildEdgeTrace=()=>{
   if(!mask||!mw||!mh){bgEdgePts=null;return;}
@@ -16662,25 +16808,43 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 
  const runNeuralAuto=async jobId=>{
   if(bgMode!=='smart'||!bgWorkCv)return;
-  setAiBadge(true,'Detecting edges…');
-  let prob=await evalMagicTouchAt(bgFocalPt.x,bgFocalPt.y);
+  setAiBadge(true,'Detecting subject…');
+  const probStats=p=>{
+   if(!p||!p.length)return{frac:0,topC:1};
+   let fgCnt=0;for(let i=0;i<p.length;i++)if(p[i]>=0.5)fgCnt++;
+   const topC=(p[1]+p[Math.max(0,mw-2)])*0.5;
+   return{frac:fgCnt/p.length,topC};
+  };
+  const[selfieP,magicP]=await Promise.all([
+   evalSelfieOnCanvas(bgWorkCv,mw,mh),
+   evalMagicTouchAt(bgFocalPt.x,bgFocalPt.y)
+  ]);
   if(jobId!==bgJobId||!bgWorkCv){setAiBadge(false);return;}
-  if(prob){
-   let fgCnt=0;
-   for(let i=0;i<prob.length;i++)if(prob[i]>=0.5)fgCnt++;
-   const frac=fgCnt/prob.length;
-   if(frac<0.018||frac>0.9){
-    const pCenter=await evalMagicTouchAt(0.5,0.48);
-    if(jobId!==bgJobId||!bgWorkCv){setAiBadge(false);return;}
-    if(pCenter){
-     let cCnt=0;for(let i=0;i<pCenter.length;i++)if(pCenter[i]>=0.5)cCnt++;
-     const cFrac=cCnt/pCenter.length;
-     if(cFrac>=0.025&&cFrac<=0.88)prob=pCenter;
+  let chosen=magicP;
+  const ms=probStats(chosen);
+  if(!chosen||ms.frac<0.025||ms.frac>0.9){
+   const pCenter=await evalMagicTouchAt(0.5,0.48);
+   if(jobId!==bgJobId||!bgWorkCv){setAiBadge(false);return;}
+   const cs=probStats(pCenter);
+   if(pCenter&&cs.frac>=0.025&&cs.frac<=0.9){chosen=pCenter;}
+  }
+  if(selfieP){
+   const ss=probStats(selfieP);
+   const cs=probStats(chosen);
+   if(ss.frac>=0.08&&ss.frac<=0.92&&ss.topC<0.35){
+    if(!chosen||cs.frac<ss.frac*0.72||cs.topC>0.38){
+     chosen=selfieP;
+    }else if(cs.frac>=0.08){
+     const merged=new Float32Array(mw*mh);
+     for(let i=0;i<merged.length;i++)merged[i]=selfieP[i]*0.65+chosen[i]*0.35;
+     chosen=merged;
     }
    }
-   bgNeuralProb=prob;
+  }
+  if(chosen){
+   bgNeuralProb=chosen;
    if(bgMode==='smart'&&bgTapCount===0){
-    bgBaseProb=new Float32Array(prob);
+    bgBaseProb=new Float32Array(chosen);
     refineProbToMask(true);
     startStickerAnim(bgFocalPt.x,bgFocalPt.y);
    }
@@ -17319,6 +17483,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const fgBins=new Map(),fgSeedsIdx=[];
   const fx0=clamp(Math.round(gw*0.5),1,gw-2),fy0=clamp(Math.round(gh*0.38),1,gh-2);
   fgSeedsIdx.push(fy0*gw+fx0);
+  fgSeedsIdx.push(clamp(Math.round(gh*0.76),1,gh-2)*gw+fx0);
   const addFgRegion=(x0,x1,y0,y1,minDist)=>{
    const xs=Math.max(0,Math.round(gw*x0)),xe=Math.min(gw-1,Math.round(gw*x1));
    const ys=Math.max(0,Math.round(gh*y0)),ye=Math.min(gh-1,Math.round(gh*y1));
@@ -17335,8 +17500,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     }
    }
   };
-  addFgRegion(0.35,0.65,0.20,0.58,14);
-  addFgRegion(0.36,0.64,0.66,0.96,15);
+  addFgRegion(0.35,0.65,0.20,0.58,12);
+  addFgRegion(0.34,0.66,0.66,0.96,12);
   const fgPal=[...fgBins.values()].sort((a,b)=>b.w-a.w).slice(0,14).map(c=>[c.r/c.w,c.g/c.w,c.b/c.w]);
   const dFgCol=new Float32Array(gn);
   for(let i=0;i<gn;i++){
@@ -17355,7 +17520,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const cW=Math.max(2,Math.round(gw*0.08));
   for(let x=0;x<cW;x++)bgSeedsIdx.push((gh-1)*gw+x,(gh-1)*gw+(gw-1-x));
   const runDial=(seeds,costBiasFn)=>{
-   const MAXB=512,dist=new Int32Array(gn);dist.fill(1e7);
+   const MAXB=2048,dist=new Int32Array(gn);dist.fill(MAXB);
    const buckets=Array.from({length:MAXB},()=>[]);
    let curB=0;
    for(let s=0;s<seeds.length;s++){const idx=seeds[s];if(dist[idx]>0){dist[idx]=0;buckets[0].push(idx);}}
@@ -17398,9 +17563,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const ppRecompositeBg=(meta,opts)=>{
   const tol=(opts&&typeof opts.tol==='number')?opts.tol:36;
   const bgCol=(opts&&opts.bgCol)||'#ffffff';
+  const bgMode=(opts&&opts.bgMode)||(bgCol==='transparent'?'transparent':'solid');
+  const bgImg=(opts&&opts.bgImg)||null;
   const ww=meta.ww,wh=meta.wh,wn=ww*wh;
-  const gProb=guidedFilterFloat(meta.baseProb,meta.luma,ww,wh,3,0.0028);
-  const bias=(tol-36)/104,steep=8.2;
+  const gProb=guidedFilterFloat(meta.baseProb,meta.luma,ww,wh,2,0.0018);
+  const bias=(tol-36)/104,steep=8.6;
   const alphaWork=new Uint8ClampedArray(wn);
   for(let i=0;i<wn;i++){
    const v=clamp(gProb[i]+bias,0,1);
@@ -17422,10 +17589,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    ug.drawImage(mc,0,0,w,h);
    const ud=ug.getImageData(0,0,w,h).data;
    aScaled=new Uint8ClampedArray(n);
-   if(n<=4500000){
+   if(n<=2500000){
     const pHi=new Float32Array(n),lHi=new Float32Array(n);
     for(let i=0;i<n;i++){const p=i*4;pHi[i]=ud[p+3]/255;lHi[i]=(0.299*pd[p]+0.587*pd[p+1]+0.114*pd[p+2])/255;}
-    const gHi=guidedFilterFloat(pHi,lHi,w,h,2,0.0018);
+    const gHi=guidedFilterFloat(pHi,lHi,w,h,1,0.0014);
     for(let i=0;i<n;i++){const v=gHi[i];aScaled[i]=v<=0.04?0:(v>=0.96?255:Math.round(((v-0.04)/0.92)*255));}
    }else{
     for(let i=0;i<n;i++)aScaled[i]=ud[i*4+3];
@@ -17438,7 +17605,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    for(let x=0;x<w;x++){
     const i=row+x,a=aScaled[i],p=i*4;
     pd[p+3]=a;
-    if(a>6&&a<242){
+    if(a>8&&a<240){
      let fr=0,fgC=0,fb=0,fc=0,br=0,bgC=0,bb=0,bc=0;
      for(let k=0;k<8;k++){
       const nx=x+dirs[k][0],ny=y+dirs[k][1];
@@ -17447,13 +17614,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
       if(na>=240){fr+=origRgb[np];fgC+=origRgb[np+1];fb+=origRgb[np+2];fc++;}
       else if(na<=14){br+=origRgb[np];bgC+=origRgb[np+1];bb+=origRgb[np+2];bc++;}
      }
-     const af=a/255,inv=1-af,div=Math.max(0.36,af);
+     const af=a/255,inv=1-af,div=Math.max(0.54,af);
      const locBr=bc?br/bc:bgAvgCol[0],locBg=bc?bgC/bc:bgAvgCol[1],locBb=bc?bb/bc:bgAvgCol[2];
      let nr=clamp(Math.round((origRgb[p]-inv*locBr)/div),0,255);
      let ng=clamp(Math.round((origRgb[p+1]-inv*locBg)/div),0,255);
      let nb=clamp(Math.round((origRgb[p+2]-inv*locBb)/div),0,255);
      if(fc&&af<0.75){
-      const mix=(0.75-af)*0.65;
+      const mix=(0.75-af)*0.72;
       nr=Math.round(nr*(1-mix)+(fr/fc)*mix);
       ng=Math.round(ng*(1-mix)+(fgC/fc)*mix);
       nb=Math.round(nb*(1-mix)+(fb/fc)*mix);
@@ -17463,10 +17630,33 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    }
   }
   fgCtx.putImageData(imgData,0,0);
-  if(bgCol==='transparent')return fgCv;
+  if(bgMode==='transparent'||(bgMode==='solid'&&bgCol==='transparent'))return fgCv;
   const outCv=document.createElement('canvas');outCv.width=w;outCv.height=h;
   const og=outCv.getContext('2d');
-  og.fillStyle=bgCol;og.fillRect(0,0,w,h);
+  og.fillStyle='#ffffff';og.fillRect(0,0,w,h);
+  if(bgMode==='photo'&&bgImg){
+   const iw=bgImg.naturalWidth||bgImg.width||1,ih=bgImg.naturalHeight||bgImg.height||1;
+   const sc=Math.max(w/iw,h/ih),dw=iw*sc,dh=ih*sc;
+   og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';
+   og.drawImage(bgImg,(w-dw)/2,(h-dh)/2,dw,dh);
+  }else if(bgMode==='blur'){
+   const blurPx=Math.max(6,Math.min(28,Math.round(Math.max(w,h)*0.028)));
+   if('filter' in og){
+    og.save();
+    const ov=Math.max(12,blurPx*2);
+    og.filter=`blur(${blurPx}px)`;
+    og.drawImage(srcCv,-ov,-ov,w+ov*2,h+ov*2);
+    og.restore();
+   }else{
+    const bw=Math.max(16,Math.round(w/14)),bh=Math.max(16,Math.round(h/14));
+    const b1=document.createElement('canvas');b1.width=bw;b1.height=bh;
+    const b1g=b1.getContext('2d');b1g.imageSmoothingEnabled=true;b1g.drawImage(srcCv,0,0,bw,bh);
+    og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(b1,0,0,w,h);
+   }
+  }else{
+   og.fillStyle=bgCol==='transparent'?'#ffffff':bgCol;
+   og.fillRect(0,0,w,h);
+  }
   og.drawImage(fgCv,0,0);
   return outCv;
  };
@@ -17513,58 +17703,33 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   if(!bgPal.length)bgPal.push(bgAvgCol);
 
   const geoProb=ppGeodesicPortrait(d,edge,ww,wh,bgPal,bgAvgCol);
-  let neuralProb=null;
-  try{
-   const seg=await loadNeuralSeg();
-   if(seg){
-    let res=null;
-    try{
-     res=seg.segment(workCv,{keypoint:{x:0.5,y:0.42}});
-     const masks=res&&res.confidenceMasks;
-     if(masks&&masks.length){
-      const sw=masks[0].width,sh=masks[0].height,sn=sw*sh;
-      const kx=clamp(Math.round(0.5*(sw-1)),0,sw-1),ky=clamp(Math.round(0.42*(sh-1)),0,sh-1),ki=ky*sw+kx;
-      let bestArr=null,bestScore=-999;
-      for(let m=0;m<masks.length;m++){
-       const arr=masks[m].getAsFloat32Array();
-       const topC=(arr[0]+arr[sw-1])*0.5;
-       const score=arr[ki]-topC*0.65;
-       if(score>bestScore){bestScore=score;bestArr=arr;}
-      }
-      if(bestArr){
-       const raw=new Float32Array(bestArr);
-       if(masks.length===1){
-        const topC=(raw[0]+raw[sw-1])*0.5;
-        if(raw[ki]<0.28&&topC>0.65){for(let i=0;i<sn;i++)raw[i]=1-raw[i];}
-       }
-       if(sw===ww&&sh===wh){neuralProb=raw;}
-       else{
-        const np=new Float32Array(wn);
-        for(let y=0;y<wh;y++){
-         const sy=y*(sh-1)/Math.max(1,wh-1),y0=Math.floor(sy),y1=Math.min(sh-1,y0+1),fy=sy-y0;
-         for(let x=0;x<ww;x++){
-          const sx=x*(sw-1)/Math.max(1,ww-1),x0=Math.floor(sx),x1=Math.min(sw-1,x0+1),fx=sx-x0;
-          const v00=raw[y0*sw+x0],v10=raw[y0*sw+x1],v01=raw[y1*sw+x0],v11=raw[y1*sw+x1];
-          np[y*ww+x]=(v00*(1-fx)+v10*fx)*(1-fy)+(v01*(1-fx)+v11*fx)*fy;
-         }
-        }
-        neuralProb=np;
-       }
-      }
-     }
-    }finally{
-     try{if(res&&res.close)res.close();}catch(_e){}
-    }
-   }
-  }catch(_e){}
-
   let baseProb=geoProb;
-  if(neuralProb){
-   let fgCnt=0;for(let i=0;i<wn;i++)if(neuralProb[i]>=0.5)fgCnt++;
+  const checkPortraitProb=p=>{
+   if(!p||p.length!==wn)return false;
+   let fgCnt=0;for(let i=0;i<wn;i++)if(p[i]>=0.5)fgCnt++;
    const frac=fgCnt/wn;
    const faceI=clamp(Math.round(wh*0.40),0,wh-1)*ww+clamp(Math.round(ww*0.5),0,ww-1);
-   const topC=(neuralProb[1]+neuralProb[ww-2])*0.5;
-   if(frac>=0.08&&frac<=0.93&&neuralProb[faceI]>topC+0.12)baseProb=neuralProb;
+   const topC=(p[1]+p[Math.max(0,ww-2)])*0.5;
+   return frac>=0.08&&frac<=0.96&&p[faceI]>topC+0.08;
+  };
+  const selfieProb=await evalSelfieOnCanvas(workCv,ww,wh).catch(()=>null);
+  if(checkPortraitProb(selfieProb)){
+   baseProb=selfieProb;
+  }else{
+   const[pHead,pTorso]=await Promise.all([
+    evalMagicTouchOnCanvas(workCv,0.5,0.36,ww,wh).catch(()=>null),
+    evalMagicTouchOnCanvas(workCv,0.5,0.72,ww,wh).catch(()=>null)
+   ]);
+   const okHead=checkPortraitProb(pHead),okTorso=checkPortraitProb(pTorso);
+   if(okHead&&okTorso){
+    const merged=new Float32Array(wn);
+    for(let i=0;i<wn;i++)merged[i]=Math.max(pHead[i],pTorso[i]);
+    if(checkPortraitProb(merged))baseProb=merged;
+   }else if(okHead){
+    baseProb=pHead;
+   }else if(okTorso){
+    baseProb=pTorso;
+   }
   }
   const meta={srcCv,ww,wh,luma,baseProb,bgAvgCol};
   const resultCv=ppRecompositeBg(meta,opts);

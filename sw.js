@@ -1,4 +1,4 @@
-const C = 'docscan-v264';
+const C = 'docscan-v268';
 
 const CORE = [
   '/',
@@ -135,6 +135,9 @@ self.addEventListener('fetch', e => {
   }
 
   if (req.mode === 'navigate' || req.destination === 'document') {
+    if (parsed.searchParams.has('__session_index')) {
+      return;
+    }
     e.respondWith(
       (async () => {
         const cached = await matchDocCache(req);
@@ -225,7 +228,7 @@ self.addEventListener('fetch', e => {
         if (cached) return cached;
         return fetch(req)
           .then(r => {
-            if (r && (r.ok || r.type === 'opaque')) {
+            if (r && r.ok) {
               const cl = r.clone();
               caches.open(C).then(c => c.put(req, cl).catch(() => {}));
             }
