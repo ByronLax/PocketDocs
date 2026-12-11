@@ -1,4 +1,4 @@
-const C = 'docscan-v258';
+const C = 'docscan-v261';
 
 const CORE = [
   '/',
@@ -148,21 +148,24 @@ self.addEventListener('fetch', e => {
             cached ? 5000 : 12000
           );
           if (r && r.ok) {
-            const cl1 = r.clone();
-            const cl2 = r.clone();
+            const cleanRes = r.redirected
+              ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers })
+              : r;
+            const cl1 = cleanRes.clone();
+            const cl2 = cleanRes.clone();
             caches.open(C).then(c => {
               c.put(req, cl1).catch(() => {});
               if (parsed.pathname === '/' || parsed.pathname === '/index.html') {
                 c.put(parsed.pathname, cl2).catch(() => {});
               }
             });
-            return r;
+            return cleanRes;
           }
           if (cached) return cached;
-          return r || Response.error();
+          return r || fetch(req).catch(() => Response.error());
         } catch (_) {
           if (cached) return cached;
-          return Response.error();
+          return fetch(req).catch(() => Response.error());
         }
       })()
     );
