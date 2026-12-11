@@ -1288,18 +1288,21 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* PDF Editor & Redact on Phones */
  .pe-grid{display:flex;flex-direction:column;gap:7px}
- :root:not([data-land="1"]) .pe-main{display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:6px;align-items:stretch}
- :root:not([data-land="1"]) .pe-main>#pe_stage{grid-column:1;grid-row:1;min-width:0;height:clamp(360px,calc(100dvh - 250px),540px)}
- :root:not([data-land="1"]) .pe-main>.pe-vbar{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;gap:5px;padding:6px 5px;margin:0;height:clamp(360px,calc(100dvh - 250px),540px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
- :root:not([data-land="1"]) .pe-vbar-zm{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:2px;align-items:center;width:100%}
- :root:not([data-land="1"]) .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:10px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
- :root:not([data-land="1"]) .pe-vbar-acts,:root:not([data-land="1"]) .pe-vbar-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;align-items:center}
- :root:not([data-land="1"]) .pe-vbar-pg{margin-top:auto}
- :root:not([data-land="1"]) .pe-vbar .pe-full{grid-column:1 / -1}
- :root:not([data-land="1"]) .pe-vbar #pe_pg_ind{min-width:0!important;width:100%;text-align:center;font-size:10.5px;line-height:1.2;padding:2px 0}
- :root:not([data-land="1"]) .pe-vbar button{width:100%!important;min-width:0;min-height:28px!important;padding:4px 3px!important;font-size:11px!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
- :root:not([data-land="1"]) .pe-vbar button.pe-half{font-size:10px!important;padding:4px 2px!important}
- #pe_stage{height:clamp(360px,calc(100dvh - 210px),560px);max-height:none;padding:8px;display:flex;align-items:flex-start;justify-content:flex-start}
+ :root:not([data-land="1"]) .pe-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+ :root:not([data-land="1"]) .pe-main>#pe_stage{order:1;width:100%;min-width:0;height:clamp(290px,calc(100dvh - 340px),490px)}
+ :root:not([data-land="1"]) .pe-main>.pe-vbar{order:2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start!important;flex-wrap:nowrap;gap:6px;padding:7px 8px;margin:0;width:100%;height:auto;max-height:none;overflow:visible}
+ :root:not([data-land="1"]) .pe-vbar-zm{display:grid;grid-template-columns:34px minmax(42px,auto) 34px minmax(0,1fr);gap:5px;align-items:center;width:100%}
+ :root:not([data-land="1"]) .pe-vbar-zm .pe-full{grid-column:auto}
+ :root:not([data-land="1"]) .pe-vbar-zm #pe_zm_val{min-width:0!important;font-size:11.5px!important;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;padding:0 2px}
+ :root:not([data-land="1"]) .pe-vbar-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;align-items:stretch}
+ :root:not([data-land="1"]) .pe-vbar-acts .pe-full{grid-column:auto}
+ :root:not([data-land="1"]) .pe-vbar-pg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;width:100%;align-items:center;margin-top:0}
+ :root:not([data-land="1"]) .pe-vbar-pg #pe_pg_prev{order:1}
+ :root:not([data-land="1"]) .pe-vbar-pg #pe_pg_ind{order:2;grid-column:auto;min-width:74px!important;width:auto;text-align:center;font-size:11.5px;font-weight:600;line-height:1.2;padding:0 4px;white-space:nowrap}
+ :root:not([data-land="1"]) .pe-vbar-pg #pe_pg_next{order:3}
+ :root:not([data-land="1"]) .pe-vbar button{width:100%!important;min-width:0;min-height:32px!important;padding:5px 4px!important;font-size:clamp(10.5px,2.9vw,11.5px)!important;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:0!important}
+ :root:not([data-land="1"]) .pe-vbar button.pe-half{font-size:clamp(10px,2.8vw,11px)!important;padding:5px 3px!important}
+ #pe_stage{height:clamp(290px,calc(100dvh - 340px),490px);max-height:none;padding:8px;display:flex;align-items:flex-start;justify-content:flex-start}
  #pe_stage.pe-fit-page{align-items:center;justify-content:center}
  #pe_stage canvas{margin:auto;display:block;flex:none}
  #pe_stage:not(.pe-fit-page) canvas{max-width:none!important;max-height:none!important}
