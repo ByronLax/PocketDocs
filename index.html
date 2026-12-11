@@ -783,6 +783,8 @@ select,input[type=number]{min-width:0;max-width:100%}
 .pf-cv-btn:hover{border-color:var(--acc)!important;color:var(--acc-txt)!important}
 .pf-cv-btn.on{background:color-mix(in srgb,var(--acc) 18%,var(--card))!important;color:var(--acc-txt)!important;border-color:var(--acc)!important}
 .pf-cv-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf-cv-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0}
+#v-add #list .card:not(.full) .pf-fs-side{display:none!important}
 #v-add #list .card.full{
  position:fixed!important;inset:0!important;z-index:55!important;background:var(--bg)!important;
  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
@@ -794,15 +796,29 @@ select,input[type=number]{min-width:0;max-width:100%}
 #v-add #list .card.full>.hd .pf-fs-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
 #v-add #list .card.full>.hd .pf-fs-right{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
 #v-add #list .card.full>.hd .pf-fs-nav{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;flex:1 1 auto}
-#v-add #list .card.full>.hd .pf-fs-navbtn{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;font-size:16px!important;line-height:1!important;flex:none}
-#v-add #list .card.full>.hd .pf-fs-sel{flex:0 1 auto;min-width:0;width:auto!important;max-width:min(240px,100%);height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;margin:0!important;font-size:12.5px!important;font-weight:700!important;border-radius:8px!important}
+#v-add #list .card.full>.hd .pf-fs-sel{flex:0 1 auto;min-width:0;width:auto!important;max-width:min(260px,100%);height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;margin:0!important;font-size:12.5px!important;font-weight:700!important;border-radius:8px!important}
 #v-add #list .card.full .pf-slot-badge{display:none}
 #v-add #list .card.full>.hd .pf-fs-done{width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 11px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:12px!important;font-weight:700!important}
 #v-add #list .card.full>.hd .pf-fs-done svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #v-add #list .card.full::before,#v-add #list .card.full::after{content:"";flex:1 0 0}
 #v-add #list .card.full>.hd,
-#v-add #list .card.full>.note,
-#v-add #list .card.full>.pf-crop-stage{aspect-ratio:auto!important;width:min(1080px,100%)!important;height:auto!important;max-height:none!important;background:transparent!important;border:0!important;padding:0!important;overflow:visible!important;margin-inline:auto!important;flex:none}
+#v-add #list .card.full>.note{width:min(1080px,100%)!important;margin-inline:auto!important;flex:none}
+#v-add #list .card.full>.pf-crop-stage{
+ aspect-ratio:auto!important;width:min(1160px,100%)!important;height:auto!important;max-height:none!important;
+ background:transparent!important;border:0!important;padding:0!important;overflow:visible!important;
+ margin-inline:auto!important;flex:none;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(6px,1.8vw,18px)!important;
+}
+#v-add #list .card.full .pf-cv-wrap{width:auto;height:auto;flex:0 1 auto;min-width:0;max-width:100%}
+#v-add #list .card.full .pf-crop-stage:has(.pf-fs-side) .pf-cv-wrap{max-width:calc(100% - 104px)}
+#v-add #list .card.full .pf-fs-side{
+ flex:none;width:40px!important;min-width:40px!important;height:48px!important;min-height:48px!important;
+ padding:0!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;
+ background:color-mix(in srgb,var(--card) 92%,transparent)!important;border:1px solid var(--bd)!important;color:var(--fg)!important;
+ box-shadow:0 4px 14px rgba(15,23,42,.16)!important;backdrop-filter:blur(6px);cursor:pointer;
+}
+#v-add #list .card.full .pf-fs-side:hover{border-color:var(--acc)!important;color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 10%,var(--card))!important}
+#v-add #list .card.full .pf-fs-side svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #v-add #list .card.full>.pick.big,
 #v-add #list .card.full>.tools,
 #v-add #list .card.full>.pf-card-foot,
@@ -829,6 +845,9 @@ select,input[type=number]{min-width:0;max-width:100%}
  #v-add #list .card.full>.hd .pf-fs-right [data-a="u"],
  #v-add #list .card.full>.hd .pf-fs-right [data-a="d"]{display:none!important}
  #v-add #list .card.full>.hd .pf-fs-sel{flex:1 1 auto;width:100%!important;max-width:none}
+ #v-add #list .card.full .pf-fs-side{width:32px!important;min-width:32px!important;height:44px!important;min-height:44px!important}
+ #v-add #list .card.full .pf-fs-side svg{width:18px;height:18px}
+ #v-add #list .card.full .pf-crop-stage:has(.pf-fs-side) .pf-cv-wrap{max-width:calc(100% - 76px)}
  #v-add #list .card.full canvas{max-height:clamp(175px,calc(100dvh - 255px),640px)!important}
 }
 @media (max-height:559.98px){
@@ -837,6 +856,7 @@ select,input[type=number]{min-width:0;max-width:100%}
   gap:6px!important;
  }
  #v-add #list .card.full>.hd .pf-fs-right [data-a="fs"]{display:none!important}
+ #v-add #list .card.full .pf-fs-side{height:40px!important;min-height:40px!important}
  #v-add #list .card.full canvas{max-height:clamp(140px,calc(100dvh - 190px),520px)!important}
 }
 @media (max-width:699.98px){
@@ -2267,6 +2287,11 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pf-at-back{display:inline-flex;align-items:center;gap:4px;flex:none}
 .pf-at-back[hidden]{display:none!important}
 .pf-at-bar button.danger-ic:hover{border-color:#ef4444!important;color:#ef4444!important}
+.pf-rot-ctrl{display:inline-flex;align-items:center;gap:5px;padding:0 6px;height:30px;border-radius:8px;background:var(--soft);border:1px solid var(--bd);flex:0 1 auto;min-width:0}
+.pf-rot-ctrl[hidden]{display:none!important}
+.pf-rot-ctrl input[type="range"]{width:clamp(74px,13vw,122px)!important;min-width:0!important;margin:0!important;padding:0!important;accent-color:var(--acc)}
+.pf-rot-val{font-size:11.5px!important;font-weight:700!important;font-variant-numeric:tabular-nums;color:var(--fg)!important;min-width:34px!important;text-align:center;cursor:pointer;background:transparent!important;border:0!important;padding:0 3px!important;height:24px!important;min-height:24px!important;width:auto!important;border-radius:5px!important;line-height:1!important}
+.pf-rot-val:hover{color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 10%,transparent)!important}
 @media (max-width:1180px){
  .pf-at-bar .pf-u-lbl{display:none}
  .pf-at-bar .crop-chip.pf-u-ic-chip{width:30px!important;min-width:30px!important;padding:0!important}
@@ -3978,6 +4003,9 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <button type="button" class="g sm pf-ic" id="pf_u_crop" aria-label="Edit crop corners" title="Edit crop corners"></button>
 <div class="pf-cmode-seg" id="pf_u_cmode" role="group" aria-label="Crop mode"><button type="button" data-cm="free" class="on" title="Free 4-corner perspective crop">Free</button><button type="button" data-cm="fixed" title="Fixed aspect-ratio (prefix) crop">Fixed</button></div>
 <button type="button" class="g sm pf-ic" id="pf_u_cflip" aria-label="Swap crop orientation" title="Flip crop portrait / landscape" hidden><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+<button type="button" class="g sm pf-ic" id="pf_u_rotl" aria-label="Rotate image 90 degrees left" title="Rotate 90° left"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button type="button" class="g sm pf-ic" id="pf_u_rotr" aria-label="Rotate image 90 degrees right" title="Rotate 90° right"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+<div class="pf-rot-ctrl" id="pf_u_ang_wrap" hidden title="Rotate fixed crop angle (or drag handle on image)"><input type="range" id="pf_u_ang" min="-180" max="180" step="0.5" value="0" aria-label="Rotate fixed crop angle"><button type="button" class="pf-rot-val" id="pf_u_ang_val" title="Reset crop rotation to 0°">0°</button></div>
 <button type="button" class="crop-chip pf-u-ic-chip" id="pf_u_loupe" data-opt="loupe" title="Toggle 3x zoom magnifier"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="pf-u-lbl">Loupe</span></button>
 <button type="button" class="crop-chip pf-u-ic-chip" id="pf_u_lock" data-opt="autolock" title="Toggle scroll auto-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="pf-u-lbl">Lock</span></button>
 <button type="button" class="crop-chip" id="pf_u_fit" data-opt="fitpage" title="Fit cropped document to selected paper size"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Fit A4</span></button>
@@ -5986,26 +6014,74 @@ const cur=s=>s.side==='back'&&s.back?s.back:s;
 const PF_PHOTO_MODES=new Set(['ppphoto','pp2x2','photo2x3','photo35x5','photo4x6','csize']);
 const PF_REV_MODES=new Set(['photo2x3','photo35x5','photo4x6','passbook','passport','a5','birthold','a4','birth','st','prc','fitpage']);
 const getSlotEffMode=s=>(s&&s.kind&&s.kind!=='default')?s.kind:($('mode')?$('mode').value:'fitpage');
+const PF_LAND_DEFAULTS=new Set(['aadhaar','pan','voter','dl','card']);
+const PF_PORT_DEFAULTS=new Set(['voterold','cardr','ppphoto']);
 function getFixedTargetInfo(s,o){
  let m=getSlotEffMode(s);
  if(m==='auto'||!m)m='fitpage';
- const ori=(o&&o.fixedOri)||((o&&o.src&&o.src.width>=o.src.height)?'landscape':'portrait');
- const rev=PF_REV_MODES.has(m);
- const land=ori==='landscape';
  const uMul=()=>{const u=$('cunit')?$('cunit').value:'mm';return u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;};
- let w=85.6,h=54;
+ let bw=85.6,bh=54;
  const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],card:[85.6,54],voterold:[54,85.6],cardr:[54,85.6],ppphoto:[35,45],pp2x2:[50.8,50.8]};
- if(T[m]){w=T[m][0];h=T[m][1];}
- else if(m==='photo2x3'){w=land?76.2:50.8;h=land?50.8:76.2;}
- else if(m==='photo35x5'){w=land?127:88.9;h=land?88.9:127;}
- else if(m==='photo4x6'){w=land?152.4:101.6;h=land?101.6:152.4;}
- else if(m==='passbook'||m==='a5'||m==='birthold'){w=land?210:148;h=land?148:210;}
- else if(m==='passport'){w=land?125:88;h=land?88:125;}
- else if(['a4','birth','st','prc'].includes(m)){w=land?297:210;h=land?210:297;}
- else if(m==='fitpage'){const[pw,ph]=getPaperDims();w=pw;h=ph;}
- else if(m==='csize'){const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul();w=cl((+$('cw').value||85.6)*k,10,297);h=cl((+$('ch').value||54)*k,10,420);}
- else if(o&&o.src){w=o.src.width;h=o.src.height;}
+ if(T[m]){bw=T[m][0];bh=T[m][1];}
+ else if(m==='photo2x3'){bw=50.8;bh=76.2;}
+ else if(m==='photo35x5'){bw=88.9;bh=127;}
+ else if(m==='photo4x6'){bw=101.6;bh=152.4;}
+ else if(m==='passbook'||m==='a5'||m==='birthold'){bw=148;bh=210;}
+ else if(m==='passport'){bw=88;bh=125;}
+ else if(['a4','birth','st','prc'].includes(m)){bw=210;bh=297;}
+ else if(m==='fitpage'){const[pw,ph]=getPaperDims();bw=pw;bh=ph;}
+ else if(m==='csize'){const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul();bw=cl((+$('cw').value||85.6)*k,10,297);bh=cl((+$('ch').value||54)*k,10,420);}
+ else if(o&&o.src){bw=o.src.width;bh=o.src.height;}
+ const rev=Math.abs(bw-bh)>0.5;
+ let ori=o&&o.fixedOri;
+ if(!ori){
+  if(PF_PORT_DEFAULTS.has(m))ori='portrait';
+  else if(PF_LAND_DEFAULTS.has(m))ori='landscape';
+  else if(m==='csize')ori=(bw>=bh)?'landscape':'portrait';
+  else ori=(o&&o.src&&o.src.width>=o.src.height)?'landscape':'portrait';
+ }
+ const land=ori==='landscape';
+ const w=rev?(land?Math.max(bw,bh):Math.min(bw,bh)):bw;
+ const h=rev?(land?Math.min(bw,bh):Math.max(bw,bh)):bh;
  return{w,h,ar:Math.max(0.05,Math.min(20,w/Math.max(1e-3,h))),reversible:rev,ori,mode:m};
+}
+const normAng180=deg=>{let d=((deg%360)+360)%360;if(d>180)d-=360;return Math.round(d*10)/10;};
+function getFixedBox(o,ar){
+ const W=o&&o.src?o.src.width:100,H=o&&o.src?o.src.height:100;
+ const pts=(o&&o.pts)||[[0,0],[W,0],[W,H],[0,H]];
+ const cx=(pts[0][0]+pts[1][0]+pts[2][0]+pts[3][0])/4;
+ const cy=(pts[0][1]+pts[1][1]+pts[2][1]+pts[3][1])/4;
+ const w=Math.max(1,Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1]));
+ const h=w/Math.max(1e-3,ar);
+ const ang=(o&&typeof o.fixedAng==='number'&&isFinite(o.fixedAng))?o.fixedAng:(Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])*180/Math.PI);
+ return{cx,cy,w,h,ang:normAng180(ang)};
+}
+function setFixedBox(o,cx,cy,w,ar,angDeg,W,H){
+ const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const ang=normAng180(angDeg||0),th=ang*Math.PI/180;
+ const ux=Math.cos(th),uy=Math.sin(th),vx=-uy,vy=ux;
+ const ac=Math.abs(ux),as=Math.abs(uy);
+ const maxW=Math.max(8,Math.min(W/Math.max(1e-6,ac+as/ar),H/Math.max(1e-6,as+ac/ar)));
+ const minW=Math.min(maxW,Math.max(24,Math.min(W,H)*0.06));
+ const nw=cl(w,minW,maxW),nh=nw/ar;
+ const hx=(nw*ac+nh*as)/2,hy=(nw*as+nh*ac)/2;
+ const ncx=cl(cx,hx,W-hx),ncy=cl(cy,hy,H-hy);
+ const hw=nw/2,hh=nh/2;
+ o.fixedAng=ang;
+ o.pts=[
+  [ncx-ux*hw-vx*hh,ncy-uy*hw-vy*hh],
+  [ncx+ux*hw-vx*hh,ncy+uy*hw-vy*hh],
+  [ncx+ux*hw+vx*hh,ncy+uy*hw+vy*hh],
+  [ncx-ux*hw+vx*hh,ncy-uy*hw+vy*hh]
+ ];
+}
+function getFixedRotKnob(o,k,z){
+ const pts=o.pts,mx=(pts[0][0]+pts[1][0])/2,my=(pts[0][1]+pts[1][1])/2;
+ const ex=pts[1][0]-pts[0][0],ey=pts[1][1]-pts[0][1],L=Math.hypot(ex,ey)||1;
+ const nx=ey/L,ny=-ex/L,dist=30/Math.max(1e-3,k*z),pad=14/Math.max(1e-3,k*z);
+ const kx=Math.max(pad,Math.min(o.src.width-pad,mx+nx*dist));
+ const ky=Math.max(pad,Math.min(o.src.height-pad,my+ny*dist));
+ return{topMid:[mx,my],knob:[kx,ky]};
 }
 function snapPtsToAspect(o,ar,preserveScale=true){
  if(!o||!o.src)return;
@@ -6014,11 +6090,13 @@ function snapPtsToAspect(o,ar,preserveScale=true){
  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
  const bbW=Math.max(1,maxX-minX),bbH=Math.max(1,maxY-minY);
  const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
- const maxW=Math.min(W,H*ar),maxH=maxW/ar;
+ const ang=normAng180(o.fixedAng||0),th=ang*Math.PI/180;
+ const ac=Math.abs(Math.cos(th)),as=Math.abs(Math.sin(th));
+ const maxW=Math.max(8,Math.min(W/Math.max(1e-6,ac+as/ar),H/Math.max(1e-6,as+ac/ar)));
+ const maxH=maxW/ar;
  const fillFrac=(!preserveScale||(bbW*bbH)/(W*H)>0.65)?0.96:Math.min(0.96,Math.max(0.28,Math.sqrt((bbW*bbH)/(maxW*maxH))));
- const nw=Math.max(24,Math.min(W,maxW*fillFrac)),nh=nw/ar;
- const nx=Math.max(0,Math.min(W-nw,cx-nw/2)),ny=Math.max(0,Math.min(H-nh,cy-nh/2));
- o.pts=[[nx,ny],[nx+nw,ny],[nx+nw,ny+nh],[nx,ny+nh]];
+ const nw=Math.max(24,Math.min(maxW,maxW*fillFrac));
+ setFixedBox(o,cx,cy,nw,ar,ang,W,H);
 }
 function applyPresetCropForSide(s,o,opts={}){
  if(!s||!o||!o.src)return;
@@ -6027,8 +6105,12 @@ function applyPresetCropForSide(s,o,opts={}){
  else if(PF_PHOTO_MODES.has(m)&&!o.userFree)o.cropMode='fixed';
  if(o.cropMode==='fixed'){
   if(opts.resetOri||!o.fixedOri){
-   o.fixedOri=(o.src.width>=o.src.height)?'landscape':'portrait';
+   if(PF_PORT_DEFAULTS.has(m))o.fixedOri='portrait';
+   else if(PF_LAND_DEFAULTS.has(m))o.fixedOri='landscape';
+   else if(m==='csize'){const info0=getFixedTargetInfo(s,o);o.fixedOri=info0.ori;}
+   else o.fixedOri=(o.src.width>=o.src.height)?'landscape':'portrait';
   }
+  if(typeof o.fixedAng!=='number'||!isFinite(o.fixedAng))o.fixedAng=0;
   const info=getFixedTargetInfo(s,o);
   snapPtsToAspect(o,info.ar,!opts.fullFit);
   if(opts.unlock){o.locked=false;o._unlockTs=Date.now();}
@@ -6039,7 +6121,7 @@ function applyPresetCropForSide(s,o,opts={}){
 function cloneSideData(src){
  return{
   locked:src.locked,src:src.src,pts:src.pts.map(p=>[p[0],p[1]]),idx:src.idx||0,name:src.name,
-  cropMode:src.cropMode||'free',fixedOri:src.fixedOri||null,userFree:!!src.userFree,_pvRot:src._pvRot||0,_pgIdx:src._pgIdx
+  cropMode:src.cropMode||'free',fixedOri:src.fixedOri||null,fixedAng:src.fixedAng||0,userFree:!!src.userFree,_pvRot:src._pvRot||0,_pgIdx:src._pgIdx
  };
 }
 function duplicatePfSlot(s){
@@ -6063,7 +6145,7 @@ const getOutputSlots=()=>{
  const inc=slots.filter(s=>!s.excluded);
  return inc.length?inc:slots;
 };
-const syncCropModeGroup=(seg,flipBtn,s,o,missing)=>{
+const syncCropModeGroup=(seg,flipBtn,angWrap,angInp,angVal,s,o,missing)=>{
  const isFixed=!missing&&o.cropMode==='fixed';
  if(seg){
   seg.querySelectorAll('button[data-cm]').forEach(b=>{
@@ -6078,6 +6160,12 @@ const syncCropModeGroup=(seg,flipBtn,s,o,missing)=>{
   flipBtn.disabled=!canFlip;
   if(canFlip)flipBtn.title='Flip crop ('+(info.ori==='landscape'?'Landscape → Portrait':'Portrait → Landscape')+')';
  }
+ if(angWrap){
+  angWrap.hidden=!isFixed;
+  const deg=normAng180((o&&o.fixedAng)||0);
+  if(angInp){angInp.disabled=!isFixed;angInp.value=String(deg);}
+  if(angVal){angVal.disabled=!isFixed;angVal.textContent=(Math.round(deg*10)/10)+'°';}
+ }
 };
 const syncActiveTools=()=>{
  const pan=$('pf_active_tools');
@@ -6091,6 +6179,8 @@ const syncActiveTools=()=>{
  if($('pf_u_fs')&&window._setFsBtn)window._setFsBtn($('pf_u_fs'),pfFsSlot===s);
  if($('pf_u_up'))$('pf_u_up').disabled=(idx<=0);
  if($('pf_u_dn'))$('pf_u_dn').disabled=(idx>=slots.length-1);
+ if($('pf_u_rotl'))$('pf_u_rotl').disabled=missing;
+ if($('pf_u_rotr'))$('pf_u_rotr').disabled=missing;
  const uCrop=$('pf_u_crop'),uL=$('pf_u_loupe'),uLk=$('pf_u_lock'),uFit=$('pf_u_fit');
  if(uCrop){
   uCrop.disabled=missing;
@@ -6100,8 +6190,8 @@ const syncActiveTools=()=>{
   const et=locked?'Edit crop':'Done editing crop';
   uCrop.title=et;uCrop.setAttribute('aria-label',et);
  }
- syncCropModeGroup($('pf_u_cmode'),$('pf_u_cflip'),s,o,missing);
- if(s._cmSeg)syncCropModeGroup(s._cmSeg,s._cmFlip,s,o,missing);
+ syncCropModeGroup($('pf_u_cmode'),$('pf_u_cflip'),$('pf_u_ang_wrap'),$('pf_u_ang'),$('pf_u_ang_val'),s,o,missing);
+ if(s._cmSeg)syncCropModeGroup(s._cmSeg,s._cmFlip,s._angWrap,s._angInp,s._angVal,s,o,missing);
  if(uL){uL.classList.toggle('on',SET.loupe);const sp=uL.querySelector('.pf-u-lbl');if(sp)sp.textContent=SET.loupe?'Loupe: On':'Loupe: Off';}
  if(uLk){uLk.classList.toggle('on',SET.autolock);const sp=uLk.querySelector('.pf-u-lbl');if(sp)sp.textContent=SET.autolock?'Lock: On':'Lock: Off';}
  if(uFit){
@@ -6188,6 +6278,8 @@ const setSlotCropMode=(s,cm)=>{
  if(!s||(s.side==='back'&&!s.back))return;
  const o=cur(s);
  o.userFree=(cm==='free');
+ o._rotBase=null;
+ if(cm==='fixed'&&o.cropMode!=='fixed')o.fixedAng=0;
  applyPresetCropForSide(s,o,{forceMode:cm,unlock:true});
  if(s._apply)s._apply();else if(s.cv)draw(s);
  syncActiveTools();schedulePreview();
@@ -6196,17 +6288,65 @@ const flipSlotCropOri=(s)=>{
  if(!s||(s.side==='back'&&!s.back))return;
  const o=cur(s);if(o.cropMode!=='fixed')return;
  const info=getFixedTargetInfo(s,o);if(!info.reversible)return;
+ o._rotBase=null;
  o.fixedOri=(info.ori==='landscape')?'portrait':'landscape';
- applyPresetCropForSide(s,o,{forceMode:'fixed',fullFit:true,unlock:true});
+ applyPresetCropForSide(s,o,{forceMode:'fixed',fullFit:false,unlock:true});
+ if(s._apply)s._apply();else if(s.cv)draw(s);
+ syncActiveTools();schedulePreview();
+};
+const rotateSlotFixedAngle=(s,deg,live)=>{
+ if(!s||(s.side==='back'&&!s.back))return;
+ const o=cur(s);if(!o||!o.src||o.cropMode!=='fixed')return;
+ const info=getFixedTargetInfo(s,o);
+ const base=o._rotBase||getFixedBox(o,info.ar);
+ if(o.locked){o.locked=false;o._unlockTs=Date.now();}
+ setFixedBox(o,base.cx,base.cy,base.w,info.ar,deg,o.src.width,o.src.height);
+ if(s._apply)s._apply();else if(s.cv)draw(s);
+ if(!live){o._rotBase=null;schedulePreview();}
+};
+const rotateSlotSrc90=(s,delta)=>{
+ if(!s||(s.side==='back'&&!s.back))return;
+ const o=cur(s);if(!o||!o.src)return;
+ const W0=o.src.width,H0=o.src.height,d=((delta%360)+360)%360;
+ if(!d)return;
+ o.src=rotateCanvas90(o.src,d);
+ o.pts=(o.pts||[[0,0],[W0,0],[W0,H0],[0,H0]]).map(p=>{
+  if(d===90)return[H0-p[1],p[0]];
+  if(d===270)return[p[1],W0-p[0]];
+  return[W0-p[0],H0-p[1]];
+ });
+ o._rotBase=null;o.vx=0;o.vy=0;o.vz=1;
+ if(s.cv){
+  s.sc=Math.min(1,960/o.src.width);
+  s.cv.width=o.src.width*s.sc;
+  s.cv.height=o.src.height*s.sc;
+ }
+ if(o.cropMode==='fixed'){
+  const info=getFixedTargetInfo(s,o);
+  const cx=(o.pts[0][0]+o.pts[1][0]+o.pts[2][0]+o.pts[3][0])/4;
+  const cy=(o.pts[0][1]+o.pts[1][1]+o.pts[2][1]+o.pts[3][1])/4;
+  const edgeW=Math.hypot(o.pts[1][0]-o.pts[0][0],o.pts[1][1]-o.pts[0][1]);
+  const edgeH=Math.hypot(o.pts[3][0]-o.pts[0][0],o.pts[3][1]-o.pts[0][1]);
+  setFixedBox(o,cx,cy,Math.max(edgeW,edgeH),info.ar,o.fixedAng||0,o.src.width,o.src.height);
+ }
  if(s._apply)s._apply();else if(s.cv)draw(s);
  syncActiveTools();schedulePreview();
 };
 if($('pf_u_cmode'))$('pf_u_cmode').querySelectorAll('button[data-cm]').forEach(b=>{b.onclick=()=>setSlotCropMode(pfSelSlot,b.dataset.cm);});
 if($('pf_u_cflip'))$('pf_u_cflip').onclick=()=>flipSlotCropOri(pfSelSlot);
+if($('pf_u_rotl'))$('pf_u_rotl').onclick=()=>rotateSlotSrc90(pfSelSlot,-90);
+if($('pf_u_rotr'))$('pf_u_rotr').onclick=()=>rotateSlotSrc90(pfSelSlot,90);
+if($('pf_u_ang')){
+ const uAng=$('pf_u_ang');
+ uAng.onpointerdown=()=>{const s=pfSelSlot;if(!s)return;const o=cur(s);if(o&&o.cropMode==='fixed')o._rotBase=getFixedBox(o,getFixedTargetInfo(s,o).ar);};
+ uAng.oninput=()=>rotateSlotFixedAngle(pfSelSlot,+uAng.value||0,true);
+ uAng.onchange=()=>rotateSlotFixedAngle(pfSelSlot,+uAng.value||0,false);
+}
+if($('pf_u_ang_val'))$('pf_u_ang_val').onclick=()=>{if(pfSelSlot){const o=cur(pfSelSlot);if(o)o._rotBase=null;}rotateSlotFixedAngle(pfSelSlot,0,false);};
 if($('pf_u_loupe'))$('pf_u_loupe').onclick=togglePfLoupe;
 if($('pf_u_lock'))$('pf_u_lock').onclick=togglePfAutoLock;
 if($('pf_u_fit'))$('pf_u_fit').onclick=()=>toggleSlotFitPage(pfSelSlot);
-if($('pf_u_sw'))$('pf_u_sw').onclick=()=>{const s=pfSelSlot;if(!s||!s.back)return;const b=s.back;const f=cloneSideData(s);s.locked=b.locked;s.src=b.src;s.pts=b.pts;s.idx=b.idx;s.name=b.name;s.cropMode=b.cropMode||'free';s.fixedOri=b.fixedOri||null;s.userFree=!!b.userFree;s._pvRot=b._pvRot||0;s.back=f;s.side='front';render();};
+if($('pf_u_sw'))$('pf_u_sw').onclick=()=>{const s=pfSelSlot;if(!s||!s.back)return;const b=s.back;const f=cloneSideData(s);s.locked=b.locked;s.src=b.src;s.pts=b.pts;s.idx=b.idx;s.name=b.name;s.cropMode=b.cropMode||'free';s.fixedOri=b.fixedOri||null;s.fixedAng=b.fixedAng||0;s.userFree=!!b.userFree;s._pvRot=b._pvRot||0;s.back=f;s.side='front';render();};
 if($('pf_u_sp'))$('pf_u_sp').onclick=()=>{const s=pfSelSlot;if(!s||!s.back)return;const idx=slots.indexOf(s),b=s.back;s.back=null;s.side='front';const nb={...cloneSideData(b),kind:'default',side:'front'};delete nb._pgIdx;delete nb._pvPos;delete nb._pvPosOv;delete nb._pgManual;delete nb._autoFit;slots.splice(idx+1,0,nb);render();};
 if($('pf_u_rb'))$('pf_u_rb').onclick=()=>{const s=pfSelSlot;if(!s)return;s.back=null;s.side='front';if(s.kind==='auto')s.kind='default';render();};
 const closePfFs=()=>{
@@ -6293,7 +6433,7 @@ function render(){
     const shortNm=sn.length>18?(sn.slice(0,16)+'…'):sn;
     return '<option value="'+j+'"'+(j===idx?' selected':'')+'>Doc '+(j+1)+' ('+(j+1)+'/'+slots.length+') · '+shortNm.replace(/[<>&"]/g,'')+'</option>';
    }).join('');
-   fsLeftHtml='<div class="pf-fs-left"><div class="pf-fs-nav"><button type="button" class="g sm pf-fs-navbtn" data-a="fsprev" aria-label="Previous image" title="Previous image (←)">‹</button><select class="pf-fs-sel" data-a="fsjump" aria-label="Choose image to edit">'+optsHtml+'</select><button type="button" class="g sm pf-fs-navbtn" data-a="fsnext" aria-label="Next image" title="Next image (→)">›</button></div></div>';
+   fsLeftHtml='<div class="pf-fs-left"><div class="pf-fs-nav"><select class="pf-fs-sel" data-a="fsjump" aria-label="Choose image to edit">'+optsHtml+'</select></div></div>';
   }else{
    fsLeftHtml='<div class="pf-fs-left"><span>Document '+(idx+1)+'</span></div>';
   }
@@ -6305,6 +6445,7 @@ function render(){
   cv.style.userSelect='none';
   cv.title='Double-click to crop or edit in full screen';
   const stg=document.createElement('div');stg.className='pf-crop-stage';
+  const cvWrap=document.createElement('div');cvWrap.className='pf-cv-wrap';
   const badge=document.createElement('button');badge.type='button';badge.className='pf-slot-badge';
   badge.textContent=(s.excluded?'':'✓ ')+(idx+1);
   badge.title=s.excluded?'Excluded from output — click to include':'Included in output — click to exclude';
@@ -6333,15 +6474,28 @@ function render(){
    const addBackBtn=document.createElement('button');addBackBtn.type='button';addBackBtn.className='pf-cv-btn';
    addBackBtn.innerHTML=PF_ADD_IMG_SVG;addBackBtn.title='Add back document';addBackBtn.setAttribute('aria-label','Add back document');
    addBackBtn.onclick=e=>{e.stopPropagation();selectPfSlot(s);backInp.click();};
-   cvActs.append(addBackBtn,backInp);
+   cvActs.appendChild(addBackBtn,backInp);
   }
-  stg.append(badge,cvActs,cv);d.appendChild(stg);
+  cvWrap.append(badge,cvActs,cv);
+  if(multiDocs){
+   const fsPrevBtn=document.createElement('button');fsPrevBtn.type='button';fsPrevBtn.className='g sm pf-fs-side pf-fs-prev';
+   fsPrevBtn.dataset.a='fsprev';fsPrevBtn.setAttribute('aria-label','Previous image');fsPrevBtn.title='Previous image (←)';
+   fsPrevBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>';
+   const fsNextBtn=document.createElement('button');fsNextBtn.type='button';fsNextBtn.className='g sm pf-fs-side pf-fs-next';
+   fsNextBtn.dataset.a='fsnext';fsNextBtn.setAttribute('aria-label','Next image');fsNextBtn.title='Next image (→)';
+   fsNextBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>';
+   stg.append(fsPrevBtn,cvWrap,fsNextBtn);
+  }else{
+   stg.append(cvWrap);
+  }
+  d.appendChild(stg);
   const sc=Math.min(1,960/o.src.width);cv.width=o.src.width*sc;cv.height=o.src.height*sc;s.cv=cv;s.sc=sc;
   let drag=-1,last=null,pm=new Map(),pin=null,lastTapTs=0,lastTapPt=null;
   const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
-  const pos=e=>{const[cx,cy]=cpos(e),z=o.vz||1,vx=o.vx||0,vy=o.vy||0;return[(cx-vx)/(sc*z),(cy-vy)/(sc*z)];};
+  const pos=e=>{const[cx,cy]=cpos(e),z=o.vz||1,vx=o.vx||0,vy=o.vy||0;return[(cx-vx)/(s.sc*z),(cy-vy)/(s.sc*z)];};
   const hs=()=>[...o.pts,...[0,1,2,3].map(i=>{const a=o.pts[i],b=o.pts[(i+1)%4];return[(a[0]+b[0])/2,(a[1]+b[1])/2];})];
   const zAt=(nz,mx,my)=>{nz=Math.max(1,Math.min(5,nz));const oz=o.vz||1,f=nz/oz;o.vx=mx-(mx-(o.vx||0))*f;o.vy=my-(my-(o.vy||0))*f;o.vz=nz;o.vx=Math.min(0,Math.max(cv.width*(1-nz),o.vx));o.vy=Math.min(0,Math.max(cv.height*(1-nz),o.vy));};
+  const ptInPoly=(p,poly)=>{let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/((yj-yi)||1e-9)+xi))inside=!inside;}return inside;};
   cv.ondblclick=e=>{
    if(pfFsSlot===s)return;
    e.preventDefault();e.stopPropagation();
@@ -6365,53 +6519,82 @@ function render(){
    if(o.locked)return;
    pm.set(e.pointerId,cpos(e));cv.setPointerCapture(e.pointerId);
    if(pm.size>=2){drag=-1;s.lp=null;const[a,b]=[...pm.values()];pin={d:Math.hypot(b[0]-a[0],b[1]-a[1])||1,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};return;}
-   const p=pos(e),z=o.vz||1,hitR=26/(sc*z);let bd=1e9,bi=-1;
+   const p=pos(e),z=o.vz||1,hitR=26/(s.sc*z);let bd=1e9,bi=-1;
    hs().forEach((q,i)=>{const dd=Math.hypot(q[0]-p[0],q[1]-p[1]);if(dd<bd){bd=dd;bi=i;}});
    if(o.cropMode==='fixed'){
-    const x1=o.pts[0][0],y1=o.pts[0][1],x2=o.pts[2][0],y2=o.pts[2][1];
-    if(bd<=hitR)drag=bi;
-    else if(p[0]>=x1&&p[0]<=x2&&p[1]>=y1&&p[1]<=y2)drag=8;
-    else drag=bi;
+    const rk=getFixedRotKnob(o,s.sc,z);
+    const dk=Math.hypot(rk.knob[0]-p[0],rk.knob[1]-p[1]);
+    if(dk<=hitR*0.9){
+     drag=9;
+     o._rotBase=getFixedBox(o,getFixedTargetInfo(s,o).ar);
+    }else{
+     o._rotBase=null;
+     if(bd<=hitR)drag=bi;
+     else if(ptInPoly(p,o.pts))drag=8;
+     else drag=bi;
+    }
    }else{
     drag=bi;
    }
    last=[Math.max(0,Math.min(o.src.width,p[0])),Math.max(0,Math.min(o.src.height,p[1]))];
-   if(drag<4){cv.onpointermove(e);}
+   if(drag===9){s.lp=null;cv.onpointermove(e);}
+   else if(drag<4){cv.onpointermove(e);}
    else if(drag<8){s.lp=hs()[drag];draw(s);}
    else{s.lp=null;draw(s);}
   };
   cv.onpointermove=e=>{
    if(o.locked||!pm.has(e.pointerId))return;
    pm.set(e.pointerId,cpos(e));
-   if(pm.size>=2){const[a,b]=[...pm.values()],cur={d:Math.hypot(b[0]-a[0],b[1]-a[1])||1,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};if(pin){o.vx=(o.vx||0)+cur.mx-pin.mx;o.vy=(o.vy||0)+cur.my-pin.my;zAt((o.vz||1)*(cur.d/pin.d),cur.mx,cur.my);}pin=cur;draw(s);return;}
+   if(pm.size>=2){const[a,b]=[...pm.values()],curP={d:Math.hypot(b[0]-a[0],b[1]-a[1])||1,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};if(pin){o.vx=(o.vx||0)+curP.mx-pin.mx;o.vy=(o.vy||0)+curP.my-pin.my;zAt((o.vz||1)*(curP.d/pin.d),curP.mx,curP.my);}pin=curP;draw(s);return;}
    if(drag<0)return;
    const pRaw=pos(e),W=o.src.width,H=o.src.height,cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
    const p=[cl(pRaw[0],0,W),cl(pRaw[1],0,H)];
    if(o.cropMode==='fixed'){
-    const ar=getFixedTargetInfo(s,o).ar,minW=Math.max(24,Math.min(W,H)*0.06),minH=minW/ar;
-    const x1=o.pts[0][0],y1=o.pts[0][1],x2=o.pts[2][0],y2=o.pts[2][1];
+    const ar=getFixedTargetInfo(s,o).ar,minW=Math.max(24,Math.min(W,H)*0.06);
+    if(drag===9){
+     const base=o._rotBase||getFixedBox(o,ar);
+     let deg=Math.atan2(pRaw[0]-base.cx,-(pRaw[1]-base.cy))*180/Math.PI;
+     for(const snap of [-180,-90,0,90,180]){if(Math.abs(deg-snap)<1.8){deg=snap;break;}}
+     rotateSlotFixedAngle(s,deg,true);
+     syncActiveTools();
+     return;
+    }
+    const box=getFixedBox(o,ar),th=box.ang*Math.PI/180;
+    const ux=Math.cos(th),uy=Math.sin(th),vx=-uy,vy=ux;
+    const maxWFromOrigin=(ox,oy,corners)=>{
+     let lim=1e9;
+     for(const[ku,kv] of corners){
+      const dx=ku*ux+(kv*vx)/ar,dy=ku*uy+(kv*vy)/ar;
+      if(dx>1e-6)lim=Math.min(lim,(W-ox)/dx);else if(dx<-1e-6)lim=Math.min(lim,-ox/dx);
+      if(dy>1e-6)lim=Math.min(lim,(H-oy)/dy);else if(dy<-1e-6)lim=Math.min(lim,-oy/dy);
+     }
+     return Math.max(4,lim);
+    };
     if(drag===8){
-     const bw=x2-x1,bh=y2-y1,nx=cl(x1+(p[0]-last[0]),0,W-bw),ny=cl(y1+(p[1]-last[1]),0,H-bh);
-     o.pts=[[nx,ny],[nx+bw,ny],[nx+bw,ny+bh],[nx,ny+bh]];
+     setFixedBox(o,box.cx+(p[0]-last[0]),box.cy+(p[1]-last[1]),box.w,ar,box.ang,W,H);
     }else if(drag<4){
-     const leftSide=(drag===0||drag===3),topSide=(drag===0||drag===1);
-     const ax=leftSide?x2:x1,ay=topSide?y2:y1;
-     const maxW=leftSide?ax:(W-ax),maxH=topSide?ay:(H-ay);
-     const maxNw=Math.min(maxW,maxH*ar);
-     const dw=leftSide?(ax-p[0]):(p[0]-ax),dh=topSide?(ay-p[1]):(p[1]-ay);
-     const nw=cl(Math.max(dw,dh*ar),Math.min(minW,maxNw),maxNw),nh=nw/ar;
-     const nx1=leftSide?ax-nw:ax,nx2=leftSide?ax:ax+nw,ny1=topSide?ay-nh:ay,ny2=topSide?ay:ay+nh;
-     o.pts=[[nx1,ny1],[nx2,ny1],[nx2,ny2],[nx1,ny2]];
+     const A=o.pts[(drag+2)%4];
+     const sx=(drag===1||drag===2)?1:-1,sy=(drag===2||drag===3)?1:-1;
+     const du=((p[0]-A[0])*ux+(p[1]-A[1])*uy)*sx,dv=((p[0]-A[0])*vx+(p[1]-A[1])*vy)*sy;
+     const maxNw=maxWFromOrigin(A[0],A[1],[[sx,0],[0,sy],[sx,sy]]);
+     const nw=cl(Math.max(du,dv*ar),Math.min(minW,maxNw),maxNw),nh=nw/ar;
+     setFixedBox(o,A[0]+sx*(nw/2)*ux+sy*(nh/2)*vx,A[1]+sx*(nw/2)*uy+sy*(nh/2)*vy,nw,ar,box.ang,W,H);
     }else if(drag===4||drag===6){
-     const topEdge=drag===4,cx=(x1+x2)/2,maxH=topEdge?y2:(H-y1),maxNh=Math.min(maxH,W/ar);
-     const nh=cl(topEdge?(y2-p[1]):(p[1]-y1),Math.min(minH,maxNh),maxNh),nw=nh*ar;
-     const nx1=cl(cx-nw/2,0,W-nw),nx2=nx1+nw,ny1=topEdge?y2-nh:y1,ny2=topEdge?y2:y1+nh;
-     o.pts=[[nx1,ny1],[nx2,ny1],[nx2,ny2],[nx1,ny2]];
+     const topEdge=drag===4,sy=topEdge?-1:1;
+     const pA=o.pts[topEdge?3:0],pB=o.pts[topEdge?2:1];
+     const E=[(pA[0]+pB[0])/2,(pA[1]+pB[1])/2];
+     const dv=((p[0]-E[0])*vx+(p[1]-E[1])*vy)*sy;
+     const maxNw=maxWFromOrigin(E[0],E[1],[[-0.5,0],[0.5,0],[-0.5,sy],[0.5,sy]]);
+     const nw=cl(dv*ar,Math.min(minW,maxNw),maxNw),nh=nw/ar;
+     setFixedBox(o,E[0]+sy*(nh/2)*vx,E[1]+sy*(nh/2)*vy,nw,ar,box.ang,W,H);
     }else if(drag===5||drag===7){
-     const leftEdge=drag===7,cy=(y1+y2)/2,maxW=leftEdge?x2:(W-x1),maxNw=Math.min(maxW,H*ar);
-     const nw=cl(leftEdge?(x2-p[0]):(p[0]-x1),Math.min(minW,maxNw),maxNw),nh=nw/ar;
-     const ny1=cl(cy-nh/2,0,H-nh),ny2=ny1+nh,nx1=leftEdge?x2-nw:x1,nx2=leftEdge?x2:x1+nw;
-     o.pts=[[nx1,ny1],[nx2,ny1],[nx2,ny2],[nx1,ny2]];
+     const leftEdge=drag===7,sx=leftEdge?-1:1;
+     const pA=o.pts[leftEdge?1:0],pB=o.pts[leftEdge?2:3];
+     const E=[(pA[0]+pB[0])/2,(pA[1]+pB[1])/2];
+     const du=((p[0]-E[0])*ux+(p[1]-E[1])*uy)*sx;
+     const maxNw=maxWFromOrigin(E[0],E[1],[[0,-0.5],[0,0.5],[sx,-0.5],[sx,0.5]]);
+     const nw=cl(du,Math.min(minW,maxNw),maxNw),nh=nw/ar;
+     setFixedBox(o,E[0]+sx*(nw/2)*ux,E[1]+sx*(nw/2)*uy,nw,ar,box.ang,W,H);
     }
     last=p;s.lp=drag<8?hs()[drag]:null;draw(s);return;
    }
@@ -6426,7 +6609,7 @@ function render(){
    }
    last=p;s.lp=hs()[drag];draw(s);
   };
-  cv.onpointerup=cv.onpointercancel=e=>{pm.delete(e.pointerId);if(pm.size<2)pin=null;if(pm.size===0){if(drag>=0)schedulePreview();drag=-1;s.lp=null;draw(s);}};
+  cv.onpointerup=cv.onpointercancel=e=>{pm.delete(e.pointerId);if(pm.size<2)pin=null;if(pm.size===0){const wasDrag=drag;drag=-1;o._rotBase=null;s.lp=null;draw(s);if(wasDrag>=0){syncActiveTools();schedulePreview();}}};
   cv.addEventListener('wheel',e=>{if(o.locked)return;e.preventDefault();const[mx,my]=cpos(e);zAt((o.vz||1)*(e.deltaY<0?1.12:0.89),mx,my);draw(s);},{passive:false});
   const tl=document.createElement('div');tl.className='tools pf-fs-tools';
   const acts=document.createElement('div');acts.className='crop-acts';
@@ -6436,7 +6619,19 @@ function render(){
   cmSeg.querySelectorAll('button[data-cm]').forEach(b=>{b.onclick=()=>setSlotCropMode(s,b.dataset.cm);});
   const cmFlip=document.createElement('button');cmFlip.type='button';cmFlip.className='g sm pf-ic';cmFlip.title='Flip crop portrait / landscape';cmFlip.innerHTML='<svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
   cmFlip.onclick=()=>flipSlotCropOri(s);
-  s._cmSeg=cmSeg;s._cmFlip=cmFlip;
+  const rotlBtn=document.createElement('button');rotlBtn.type='button';rotlBtn.className='g sm pf-ic';rotlBtn.title='Rotate 90° left';rotlBtn.setAttribute('aria-label','Rotate image 90 degrees left');rotlBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+  rotlBtn.disabled=missing;rotlBtn.onclick=()=>rotateSlotSrc90(s,-90);
+  const rotrBtn=document.createElement('button');rotrBtn.type='button';rotrBtn.className='g sm pf-ic';rotrBtn.title='Rotate 90° right';rotrBtn.setAttribute('aria-label','Rotate image 90 degrees right');rotrBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+  rotrBtn.disabled=missing;rotrBtn.onclick=()=>rotateSlotSrc90(s,90);
+  const angWrap=document.createElement('div');angWrap.className='pf-rot-ctrl';angWrap.hidden=true;angWrap.title='Rotate fixed crop angle (or drag handle on image)';
+  const angInp=document.createElement('input');angInp.type='range';angInp.min='-180';angInp.max='180';angInp.step='0.5';angInp.value='0';angInp.setAttribute('aria-label','Rotate fixed crop angle');
+  const angVal=document.createElement('button');angVal.type='button';angVal.className='pf-rot-val';angVal.title='Reset crop rotation to 0°';angVal.textContent='0°';
+  angInp.onpointerdown=()=>{if(o.cropMode==='fixed')o._rotBase=getFixedBox(o,getFixedTargetInfo(s,o).ar);};
+  angInp.oninput=()=>rotateSlotFixedAngle(s,+angInp.value||0,true);
+  angInp.onchange=()=>rotateSlotFixedAngle(s,+angInp.value||0,false);
+  angVal.onclick=()=>{o._rotBase=null;rotateSlotFixedAngle(s,0,false);};
+  angWrap.append(angInp,angVal);
+  s._cmSeg=cmSeg;s._cmFlip=cmFlip;s._angWrap=angWrap;s._angInp=angInp;s._angVal=angVal;
   const opts=document.createElement('div');opts.className='crop-opts';
   const lbBtn=document.createElement('button');lbBtn.type='button';lbBtn.className='crop-chip'+(SET.loupe?' on':'');lbBtn.dataset.opt='loupe';lbBtn.title='Toggle 3x zoom magnifier while dragging corners';
   lbBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Loupe: '+(SET.loupe?'On':'Off')+'</span>';
@@ -6446,14 +6641,14 @@ function render(){
   const fpBtn=document.createElement('button');fpBtn.type='button';fpBtn.className='crop-chip'+(fpOn?' on':'');fpBtn.dataset.opt='fitpage';fpBtn.title='Fit the whole cropped document proportionally into the selected Paper size';
   fpBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>'+(fpOn?'Fitted to ':'Fit to ')+shortPaperName()+'</span>';
   s._fitBtn=fpBtn;
-  acts.appendChild(eb);acts.appendChild(cmSeg);acts.appendChild(cmFlip);opts.appendChild(lbBtn);opts.appendChild(alBtn);opts.appendChild(fpBtn);
+  acts.append(eb,cmSeg,cmFlip,rotlBtn,rotrBtn,angWrap);opts.appendChild(lbBtn);opts.appendChild(alBtn);opts.appendChild(fpBtn);
   const apply=()=>{
    cv.style.touchAction=o.locked?'auto':'none';cv.style.outline=o.locked?'none':'3px solid #2563eb';
    eb.innerHTML=o.locked?PF_CROP_SVG:PF_DONE_SVG;
    eb.className=o.locked?'g sm pf-ic':'sm pf-ic';
    const et=o.locked?'Edit crop':'Done editing crop';
    eb.title=et;eb.setAttribute('aria-label',et);
-   syncCropModeGroup(cmSeg,cmFlip,s,o,missing);
+   syncCropModeGroup(cmSeg,cmFlip,angWrap,angInp,angVal,s,o,missing);
    s.lp=null;draw(s);
    if(pfSelSlot===s)syncActiveTools();
   };
@@ -6510,7 +6705,7 @@ function render(){
    if(a==='x'){if(pfFsSlot===s)pfFsSlot=null;slots.splice(idx,1);if(pfSelSlot===s)pfSelSlot=slots[Math.min(idx,slots.length-1)]||null;}
    if(a==='e'){o.locked=!o.locked;s._apply();return;}
    if(a==='rb'){s.back=null;s.side='front';}
-   if(a==='sw'&&s.back){const b=s.back;const f=cloneSideData(s);s.locked=b.locked;s.src=b.src;s.pts=b.pts;s.idx=b.idx;s.name=b.name;s.cropMode=b.cropMode||'free';s.fixedOri=b.fixedOri||null;s.userFree=!!b.userFree;s._pvRot=b._pvRot||0;s.back=f;s.side='front';}
+   if(a==='sw'&&s.back){const b=s.back;const f=cloneSideData(s);s.locked=b.locked;s.src=b.src;s.pts=b.pts;s.idx=b.idx;s.name=b.name;s.cropMode=b.cropMode||'free';s.fixedOri=b.fixedOri||null;s.fixedAng=b.fixedAng||0;s.userFree=!!b.userFree;s._pvRot=b._pvRot||0;s.back=f;s.side='front';}
    if(a==='sp'&&s.back){const b=s.back;s.back=null;s.side='front';const nb={...cloneSideData(b),kind:'default',side:'front'};delete nb._pgIdx;delete nb._pvPos;delete nb._pvPosOv;delete nb._pgManual;delete nb._autoFit;slots.splice(idx+1,0,nb);}
    if(a==='u'&&idx>0)[slots[idx-1],slots[idx]]=[slots[idx],slots[idx-1]];
    if(a==='d'&&idx<slots.length-1)[slots[idx+1],slots[idx]]=[slots[idx],slots[idx+1]];
@@ -6531,10 +6726,14 @@ function draw(s){
   x.beginPath();o.pts.forEach((p,i)=>i?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k));x.closePath();
   x.lineWidth=2.5;x.strokeStyle='#60a5fa';x.stroke();
   if(!o.locked){
-   const bx=o.pts[0][0]*k,by=o.pts[0][1]*k,bw=(o.pts[2][0]-o.pts[0][0])*k,bh=(o.pts[2][1]-o.pts[0][1])*k;
+   const p0=o.pts[0],p1=o.pts[1],p2=o.pts[2],p3=o.pts[3];
    x.beginPath();
-   x.moveTo(bx+bw/3,by);x.lineTo(bx+bw/3,by+bh);x.moveTo(bx+bw*2/3,by);x.lineTo(bx+bw*2/3,by+bh);
-   x.moveTo(bx,by+bh/3);x.lineTo(bx+bw,by+bh/3);x.moveTo(bx,by+bh*2/3);x.lineTo(bx+bw,by+bh*2/3);
+   for(const f of [1/3,2/3]){
+    x.moveTo((p0[0]+(p1[0]-p0[0])*f)*k,(p0[1]+(p1[1]-p0[1])*f)*k);
+    x.lineTo((p3[0]+(p2[0]-p3[0])*f)*k,(p3[1]+(p2[1]-p3[1])*f)*k);
+    x.moveTo((p0[0]+(p3[0]-p0[0])*f)*k,(p0[1]+(p3[1]-p0[1])*f)*k);
+    x.lineTo((p1[0]+(p2[0]-p1[0])*f)*k,(p1[1]+(p2[1]-p1[1])*f)*k);
+   }
    x.lineWidth=1;x.strokeStyle='rgba(255,255,255,.45)';x.stroke();
   }
  }else{
@@ -6544,7 +6743,15 @@ function draw(s){
  if(!o.locked){
   o.pts.forEach(p=>{x.beginPath();x.arc(p[0]*k,p[1]*k,13,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=3;x.strokeStyle='#2563eb';x.stroke();});
   for(let i=0;i<4;i++){const a=o.pts[i],b=o.pts[(i+1)%4],mx=(a[0]+b[0])/2*k,my=(a[1]+b[1])/2*k;
-   x.beginPath();x.roundRect?x.roundRect(mx-10,my-10,20,20,5):x.rect(mx-10,my-10,20,20);x.fillStyle='#2563eb';x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke();}}
+   x.beginPath();x.roundRect?x.roundRect(mx-10,my-10,20,20,5):x.rect(mx-10,my-10,20,20);x.fillStyle='#2563eb';x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke();}
+  if(o.cropMode==='fixed'){
+   const rk=getFixedRotKnob(o,k,z),tx=rk.topMid[0]*k,ty=rk.topMid[1]*k,kx=rk.knob[0]*k,ky=rk.knob[1]*k;
+   x.beginPath();x.moveTo(tx,ty);x.lineTo(kx,ky);x.lineWidth=2;x.strokeStyle='#2563eb';x.stroke();
+   x.beginPath();x.arc(kx,ky,13,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=2.5;x.strokeStyle='#2563eb';x.stroke();
+   x.beginPath();x.arc(kx,ky,5.5,-Math.PI*0.65,Math.PI*0.85);x.lineWidth=1.8;x.strokeStyle='#2563eb';x.stroke();
+   x.beginPath();x.moveTo(kx+3.2,ky-6.5);x.lineTo(kx+5.8,ky-3.2);x.lineTo(kx+1.6,ky-2.8);x.closePath();x.fillStyle='#2563eb';x.fill();
+  }
+ }
  x.restore();
  if(s.lp&&SET.loupe)loupe(x,s,o);
  if(s.lab)s.lab.textContent=label(s);
@@ -6614,17 +6821,28 @@ function dims(s){
   const sc=Math.min(pw/ratio,ph);
   return[ratio*sc,sc,true,true];
  }
+ const fixedMode=!!(side&&side.cropMode==='fixed'&&side.fixedOri);
  const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],voterold:[54,85.6],ppphoto:[35,45],pp2x2:[50.8,50.8]};
- if(T[m])return[T[m][0],T[m][1],false];
+ if(T[m]){
+  const bw=T[m][0],bh=T[m][1];
+  if(fixedMode&&Math.abs(bw-bh)>0.5)return isLand?[Math.max(bw,bh),Math.min(bw,bh),false]:[Math.min(bw,bh),Math.max(bw,bh),false];
+  return[bw,bh,false];
+ }
  if(m==='photo2x3')return isLand?[76.2,50.8,false]:[50.8,76.2,false];
  if(m==='photo35x5')return isLand?[127,88.9,false]:[88.9,127,false];
  if(m==='photo4x6')return isLand?[152.4,101.6,false]:[101.6,152.4,false];
  if(m==='passbook')return isLand?[210,148,false]:[148,210,false];
  if(m==='passport')return isLand?[125,88,false]:[88,125,false];
  const uMul=()=>{const u=$('cunit')?$('cunit').value:'mm';return u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;};
- if(m==='csize'){const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul();return[cl((+$('cw').value||85.6)*k,10,297),cl((+$('ch').value||54)*k,10,420),false];}
- if(m==='card')return[85.6,54,false];
- if(m==='cardr')return[54,85.6,false];
+ if(m==='csize'){
+  const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul(),bw=cl((+$('cw').value||85.6)*k,10,297),bh=cl((+$('ch').value||54)*k,10,420);
+  if(fixedMode&&Math.abs(bw-bh)>0.5)return isLand?[Math.max(bw,bh),Math.min(bw,bh),false]:[Math.min(bw,bh),Math.max(bw,bh),false];
+  return[bw,bh,false];
+ }
+ if(m==='card'||m==='cardr'){
+  if(fixedMode)return isLand?[85.6,54,false]:[54,85.6,false];
+  return m==='card'?[85.6,54,false]:[54,85.6,false];
+ }
  if(m==='cw2')return[148,148/ratio,false];
  if(m==='a5'||m==='birthold')return isLand?[210,148,false]:[148,210,false];
  if(['a4','birth','st','prc'].includes(m))return isLand?[297,210,true]:[210,297,true];
@@ -7623,7 +7841,7 @@ async function updatePreview(){
  redraw();
  renderPvTray(true);
 }
-const BUILD=161;
+const BUILD=162;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const CFG=window.APPCFG||{};
 const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'system',lang:'en'};
