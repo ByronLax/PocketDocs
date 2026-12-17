@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2563eb">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:(sysD?"dark":"light");document.documentElement.setAttribute("data-theme",t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":"#2563eb";}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
+<script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:(sysD?"dark":"light");document.documentElement.setAttribute("data-theme",t);var accMap={blue:"#2563eb",rose:"#e11d48",sage:"#059669",violet:"#7c3aed",amber:"#d97706"};var ac=accMap[st.accent]?st.accent:"blue";document.documentElement.setAttribute("data-accent",ac);var sc=(st.scale==="large"||st.scale==="xlarge")?st.scale:"normal";document.documentElement.setAttribute("data-scale",sc);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":accMap[ac];}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,10 +19,10 @@
 <style>
 :root{
  color-scheme:light dark;--sys-scheme:light;box-sizing:border-box;--r:18px;
- --bg:#f6f8fc;--card:#ffffff;--soft:#eef2f8;--fg:#0f172a;--mut:#526077;
- --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#2563eb;--on:#ffffff;--bd:#e2e8f0;
+ --bg:#f7f8fc;--card:#ffffff;--soft:#eef2f8;--fg:#0f172a;--mut:#475569;
+ --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#2563eb;--acc-glow:rgba(37,99,235,.09);--on:#ffffff;--bd:#e2e8f0;
  --sh:0 1px 2px rgba(15,23,42,.04),0 10px 26px -14px rgba(15,23,42,.08);
- --sh-hv:0 10px 24px -8px rgba(37,99,235,.18),0 4px 12px -2px rgba(15,23,42,.06);
+ --sh-hv:0 10px 24px -8px color-mix(in srgb,var(--acc) 22%,transparent),0 4px 12px -2px rgba(15,23,42,.06);
  --nav-bg:rgba(255,255,255,.90);
  --font-disp:"Outfit","Inter",-apple-system,BlinkMacSystemFont,sans-serif;
  --app-dock-clear:env(safe-area-inset-bottom,0px);
@@ -32,21 +32,46 @@ html{scroll-padding-top:76px;scroll-behavior:smooth;overflow-x:clip}
 @media (prefers-color-scheme:dark){
  :root{--sys-scheme:dark}
  :root:not([data-theme="light"]){
-  color-scheme:dark;--bg:#080d18;--card:#111928;--soft:#182338;--fg:#f1f5f9;--mut:#94a3b8;
-  --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#60a5fa;--on:#ffffff;--bd:#223047;
+  color-scheme:dark;--bg:#080d18;--card:#111928;--soft:#182338;--fg:#f1f5f9;--mut:#9fb0c8;
+  --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#60a5fa;--acc-glow:rgba(37,99,235,.16);--on:#ffffff;--bd:#223047;
   --sh:0 2px 6px rgba(0,0,0,.35),0 14px 30px -14px rgba(0,0,0,.55);
-  --sh-hv:0 14px 32px -12px rgba(37,99,235,.28),0 4px 12px -2px rgba(0,0,0,.45);
+  --sh-hv:0 14px 32px -12px color-mix(in srgb,var(--acc) 30%,transparent),0 4px 12px -2px rgba(0,0,0,.45);
   --nav-bg:rgba(8,13,24,.88);
  }
 }
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
- color-scheme:dark;--bg:#080d18;--card:#111928;--soft:#182338;--fg:#f1f5f9;--mut:#94a3b8;
- --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#60a5fa;--on:#ffffff;--bd:#223047;
+ color-scheme:dark;--bg:#080d18;--card:#111928;--soft:#182338;--fg:#f1f5f9;--mut:#9fb0c8;
+ --acc:#2563eb;--acc-h:#1d4ed8;--acc-txt:#60a5fa;--acc-glow:rgba(37,99,235,.16);--on:#ffffff;--bd:#223047;
  --sh:0 2px 6px rgba(0,0,0,.35),0 14px 30px -14px rgba(0,0,0,.55);
- --sh-hv:0 14px 32px -12px rgba(37,99,235,.28),0 4px 12px -2px rgba(0,0,0,.45);
+ --sh-hv:0 14px 32px -12px color-mix(in srgb,var(--acc) 30%,transparent),0 4px 12px -2px rgba(0,0,0,.45);
  --nav-bg:rgba(8,13,24,.88);
 }
+/* Curated Color Mood Palettes (Ocean Blue, Rose Berry, Sage Green, Lavender Violet, Warm Amber) */
+:root[data-accent="rose"]{--bg:#fdf7f9;--soft:#f8edf1;--bd:#ebd8df;--acc:#e11d48;--acc-h:#be123c;--acc-txt:#be123c;--acc-glow:rgba(225,29,72,.10);--nav-bg:rgba(255,252,253,.91)}
+:root[data-theme="dark"][data-accent="rose"]{--bg:#120a10;--card:#1c1118;--soft:#281722;--bd:#3b2332;--acc:#e11d48;--acc-h:#be123c;--acc-txt:#fb7185;--acc-glow:rgba(244,63,94,.16);--nav-bg:rgba(18,10,16,.89)}
+:root[data-accent="sage"]{--bg:#f5faf7;--soft:#eaf4ee;--bd:#d4e6dc;--acc:#059669;--acc-h:#047857;--acc-txt:#047857;--acc-glow:rgba(5,150,105,.10);--nav-bg:rgba(251,254,252,.91)}
+:root[data-theme="dark"][data-accent="sage"]{--bg:#08120f;--card:#101d18;--soft:#162923;--bd:#223d34;--acc:#059669;--acc-h:#047857;--acc-txt:#34d399;--acc-glow:rgba(16,185,129,.16);--nav-bg:rgba(8,18,15,.89)}
+:root[data-accent="violet"]{--bg:#f8f6fe;--soft:#efeafd;--bd:#dfd6f5;--acc:#7c3aed;--acc-h:#6d28d9;--acc-txt:#6d28d9;--acc-glow:rgba(124,58,237,.10);--nav-bg:rgba(253,252,255,.91)}
+:root[data-theme="dark"][data-accent="violet"]{--bg:#0d0a18;--card:#161126;--soft:#201937;--bd:#312650;--acc:#7c3aed;--acc-h:#6d28d9;--acc-txt:#a78bfa;--acc-glow:rgba(139,92,246,.17);--nav-bg:rgba(13,10,24,.89)}
+:root[data-accent="amber"]{--bg:#fdfaf4;--soft:#f6efe1;--bd:#e7dbc4;--acc:#d97706;--acc-h:#b45309;--acc-txt:#b45309;--acc-glow:rgba(217,119,6,.10);--nav-bg:rgba(255,253,249,.91)}
+:root[data-theme="dark"][data-accent="amber"]{--bg:#130e08;--card:#1d160e;--soft:#2a2014;--bd:#3e301e;--acc:#d97706;--acc-h:#b45309;--acc-txt:#fbbf24;--acc-glow:rgba(245,158,11,.16);--nav-bg:rgba(19,14,8,.89)}
+
+/* Reading Comfort Text Scale (Normal / Large / Extra Large for seniors & visual comfort) */
+:root[data-scale="large"] body{font-size:16.5px}
+:root[data-scale="large"] label{font-size:14px}
+:root[data-scale="large"] .tcard b{font-size:18px}
+:root[data-scale="large"] .tcard small,:root[data-scale="large"] p.s,:root[data-scale="large"] .page-sub{font-size:15px}
+:root[data-scale="large"] .tcard .tcta,:root[data-scale="large"] .cat-bar button,:root[data-scale="large"] .goal-chip{font-size:14px}
+:root[data-scale="large"] select,:root[data-scale="large"] input[type=text],:root[data-scale="large"] input[type=number],:root[data-scale="large"] input[type=date],:root[data-scale="large"] input[type=password]{font-size:16px;padding-top:11px;padding-bottom:11px}
+:root[data-scale="large"] button{min-height:42px}
+:root[data-scale="xlarge"] body{font-size:18px;line-height:1.6}
+:root[data-scale="xlarge"] label{font-size:15.5px}
+:root[data-scale="xlarge"] .tcard b{font-size:19.5px}
+:root[data-scale="xlarge"] .tcard small,:root[data-scale="xlarge"] p.s,:root[data-scale="xlarge"] .page-sub{font-size:16.5px}
+:root[data-scale="xlarge"] .tcard .tcta,:root[data-scale="xlarge"] .cat-bar button,:root[data-scale="xlarge"] .goal-chip{font-size:15px}
+:root[data-scale="xlarge"] select,:root[data-scale="xlarge"] input[type=text],:root[data-scale="xlarge"] input[type=number],:root[data-scale="xlarge"] input[type=date],:root[data-scale="xlarge"] input[type=password]{font-size:17px;padding-top:12px;padding-bottom:12px}
+:root[data-scale="xlarge"] button{min-height:46px}
 #themeseg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #themeseg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:cubic-bezier(.4,0,.2,1);mix-blend-mode:normal}
@@ -64,17 +89,17 @@ html.theme-xfade,html.theme-xfade body,html.theme-xfade .site-nav,html.theme-xfa
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
  margin:0;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;
- background:radial-gradient(ellipse 95% 420px at 50% 0%,rgba(37,99,235,.08),transparent 72%),var(--bg);
+ background:radial-gradient(ellipse 95% 440px at 50% 0%,var(--acc-glow),transparent 72%),var(--bg);
  color:var(--fg);font:15px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
  font-feature-settings:"cv02","cv03","cv04","cv11";
  padding:0;-webkit-font-smoothing:antialiased;
 }
 :root[data-theme="dark"] body{
- background:radial-gradient(ellipse 65% 480px at 14% 6%,rgba(37,99,235,.15),transparent 70%),radial-gradient(ellipse 55% 420px at 88% 36%,rgba(99,102,241,.11),transparent 70%),var(--bg);
+ background:radial-gradient(ellipse 65% 480px at 14% 6%,var(--acc-glow),transparent 70%),radial-gradient(ellipse 55% 420px at 88% 36%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),var(--bg);
 }
 @media (prefers-color-scheme:dark){
  :root:not([data-theme="light"]) body{
-  background:radial-gradient(ellipse 65% 480px at 14% 6%,rgba(37,99,235,.15),transparent 70%),radial-gradient(ellipse 55% 420px at 88% 36%,rgba(99,102,241,.11),transparent 70%),var(--bg);
+  background:radial-gradient(ellipse 65% 480px at 14% 6%,var(--acc-glow),transparent 70%),radial-gradient(ellipse 55% 420px at 88% 36%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),var(--bg);
  }
 }
 .site-wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
@@ -112,26 +137,62 @@ body{
 .sn-links button:hover{background:transparent;color:var(--fg)}
 .sn-links button.on{color:var(--acc-txt);font-weight:600}
 .sn-links button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acc);border-radius:2px}
-.sn-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sn-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;position:relative}
 @media (min-width:640px){.sn-actions{gap:8px}}
-.sn-theme{
- width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;flex:none;
- background:var(--soft);color:var(--fg);border:1px solid var(--bd);transition:background .15s,border-color .15s;
+.sn-theme,.sn-util{
+ height:36px;min-width:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;flex:none;
+ background:var(--soft);color:var(--fg);border:1px solid var(--bd);font-size:12.5px;font-weight:700;transition:background .15s,border-color .15s;
 }
-.sn-theme:hover{background:color-mix(in srgb,var(--acc) 10%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn-util.sn-lang{width:auto;padding:0 9px}
+.sn-util.sn-style{width:auto;padding:0 9px}
+.sn-util svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sn-dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 26%,transparent);flex:none}
+.sn-theme{width:36px;display:grid;place-items:center}
+.sn-theme:hover,.sn-util:hover,.sn-util[aria-expanded="true"]{background:color-mix(in srgb,var(--acc) 10%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--fg)}
+.sn-pop{
+ position:fixed;top:66px;right:clamp(12px,3vw,40px);z-index:65;
+ width:min(312px,calc(100vw - 24px));padding:14px;border-radius:16px;
+ background:var(--card);border:1px solid var(--bd);box-shadow:0 18px 42px -12px rgba(15,23,42,.28);
+ display:flex;flex-direction:column;gap:12px;
+}
+.sn-pop[hidden]{display:none!important}
+.sn-pop-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sn-pop-hd b{font-family:var(--font-disp);font-size:14.5px;font-weight:700;color:var(--fg)}
+.sn-pop-hd button{width:28px;height:28px;min-height:28px;padding:0;border-radius:8px;background:var(--soft);color:var(--mut);font-size:13px;display:grid;place-items:center}
+.sn-pop-hd button:hover{color:var(--fg);background:color-mix(in srgb,var(--acc) 12%,var(--soft))}
+.sn-pop-sec{display:flex;flex-direction:column;gap:7px}
+.sn-pop-lbl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.mood-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mood-sw{
+ display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border-radius:10px;
+ background:var(--soft);border:1.5px solid transparent;color:var(--mut);font-size:11px;font-weight:650;width:100%;min-height:0!important;
+}
+.mood-sw:hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));color:var(--fg)}
+.mood-sw.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--fg)}
+.mood-sw i{width:20px;height:20px;border-radius:50%;display:block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 2px 5px rgba(15,23,42,.18)}
+.lang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lang-opt{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:10px;
+ background:var(--soft);border:1px solid var(--bd);color:var(--fg);font-size:13px;font-weight:600;text-align:left;width:100%;min-height:38px!important;
+}
+.lang-opt:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));background:color-mix(in srgb,var(--acc) 8%,var(--soft))}
+.lang-opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc-txt)}
+.lang-opt small{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.lang-opt.on small{color:var(--acc-txt)}
 .sn-cta{
  display:inline-flex;align-items:center;gap:8px;width:auto;padding:5px 12px 5px 6px;border-radius:10px;
  background:var(--soft);color:var(--fg);border:1px solid var(--bd);font-size:13.5px;font-weight:600;white-space:nowrap;flex-shrink:0;
 }
 .sn-cta:hover{background:color-mix(in srgb,var(--acc) 10%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--fg)}
 .bar-av{width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.bar-av svg,.av svg{width:60%;height:60%;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block}
 #menu{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;flex:none;background:transparent;color:var(--fg);border:1px solid var(--bd)}
 #menu:hover{background:var(--soft)}
 @media (max-width:500px){
- #nav_prof_lbl{display:none}
- .sn-cta{width:36px;height:36px;padding:0;justify-content:center}
+ #nav_prof_lbl,#nav_lang_lbl,#nav_style_lbl{display:none}
+ .sn-cta,.sn-util.sn-lang,.sn-util.sn-style{width:36px;height:36px;padding:0;justify-content:center}
 }
-@media (min-width:900px){#menu{display:none!important}.sn-theme,.sn-cta{height:38px}.sn-theme{width:38px}}
+@media (min-width:900px){#menu{display:none!important}.sn-theme,.sn-util,.sn-cta{height:38px}.sn-theme{width:38px}}
 
 /* Mobile Slide-Out Website Menu */
 #drawer{
@@ -187,10 +248,25 @@ p.s{color:var(--mut);margin:0 0 12px;font-size:14px}
 .hero-controls{display:flex;flex-direction:column;align-items:center;gap:11px;max-width:740px;margin:0 auto}
 .tsearch{position:relative;width:100%;max-width:560px}
 .tsearch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;z-index:1}
-.tsearch input[type=text]{width:100%;padding:11px 40px 11px 42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);font-size:14.5px;color:var(--fg)}
+.tsearch input[type=text]{width:100%;padding:11px 64px 11px 42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);font-size:14.5px;color:var(--fg)}
 .tsearch input[type=text]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
+.tsearch-kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--bd);color:var(--mut);font:600 11px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none}
+.tsearch:has(input:not(:placeholder-shown)) .tsearch-kbd{display:none}
+@media (hover:none) and (pointer:coarse){.tsearch-kbd{display:none}}
 .tsearch button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;padding:0;border-radius:8px;background:var(--soft);color:var(--mut);font-size:13px;display:grid;place-items:center}
 .tsearch button[hidden]{display:none}
+.goal-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;max-width:640px;margin-top:2px}
+.goal-chip{
+ display:inline-flex;align-items:center;gap:6px;width:auto!important;min-height:34px!important;padding:6px 12px;border-radius:999px;
+ background:var(--card);border:1px solid var(--bd);color:var(--fg);font-size:12.5px;font-weight:600;
+ box-shadow:0 1px 2px rgba(15,23,42,.04);white-space:nowrap;transition:transform .14s ease,border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.goal-chip:hover{background:color-mix(in srgb,var(--acc) 9%,var(--card));border-color:color-mix(in srgb,var(--acc) 50%,var(--bd));color:var(--acc-txt);transform:translateY(-1px)}
+.goal-chip span[aria-hidden]{font-size:14px;line-height:1}
+@media (max-width:520px){
+ .goal-strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
+ .goal-strip::-webkit-scrollbar{display:none}
+}
 .cat-bar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--soft);border:1px solid var(--bd);border-radius:11px}
 .cat-bar::-webkit-scrollbar{display:none}
 .cat-bar button{width:auto!important;min-width:0;min-height:36px;padding:7px 12px;border-radius:8px;background:transparent;color:var(--mut);font-size:13px;font-weight:650;white-space:nowrap;flex-shrink:0;border:0;transition:background .15s,color .15s,box-shadow .15s}
@@ -330,9 +406,13 @@ p.s{color:var(--mut);margin:0 0 12px;font-size:14px}
 button,select,input{font:inherit;color:var(--fg)}
 button{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:12px 18px;font-weight:650;width:100%;cursor:pointer;transition:transform .1s,background .15s,border-color .15s,box-shadow .15s,opacity .15s}
 button:hover{background:var(--acc-h)}button:active{transform:scale(.99)}
-button:disabled{opacity:.48;cursor:default}
+button:disabled{opacity:.68;cursor:not-allowed;filter:saturate(.55)}
 button.g{background:transparent;color:var(--acc-txt);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
 button.g:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+button.btn-danger{background:color-mix(in srgb,#dc2626 7%,transparent);color:#dc2626;border:1px solid color-mix(in srgb,#dc2626 38%,transparent)}
+button.btn-danger:hover{background:color-mix(in srgb,#dc2626 14%,transparent);border-color:#dc2626;color:#b91c1c}
+:root[data-theme="dark"] button.btn-danger{background:color-mix(in srgb,#f87171 10%,transparent);color:#fca5a5;border-color:color-mix(in srgb,#f87171 38%,transparent)}
+:root[data-theme="dark"] button.btn-danger:hover{background:color-mix(in srgb,#f87171 18%,transparent);border-color:#f87171;color:#fecaca}
 button.sm{width:auto;padding:7px 12px;font-size:13px;border-radius:9px;font-weight:600}
 .hd button.g.sm{background:var(--soft);color:var(--fg);border-color:var(--bd)}
 .hd button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));border-color:color-mix(in srgb,var(--acc) 42%,var(--bd));color:var(--acc-txt)}
@@ -340,10 +420,26 @@ button.sm{width:auto;padding:7px 12px;font-size:13px;border-radius:9px;font-weig
 :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 .field{margin-bottom:12px}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0 6px;letter-spacing:.01em}
-select,input[type=number],input[type=date],input[type=password]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);font-size:14.5px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+select,input[type=number],input[type=date],input[type=password]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--bd);background-color:var(--soft);font-size:14.5px;appearance:none;-webkit-appearance:none;-moz-appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
 select:hover,input[type=number]:hover,input[type=date]:hover,input[type=password]:hover{border-color:color-mix(in srgb,var(--acc) 38%,var(--bd))}
 select:focus,input[type=number]:focus,input[type=date]:focus,input[type=password]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px;text-overflow:ellipsis}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 11px center;background-size:16px 16px;background-repeat:no-repeat;padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239fb0c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+select::-ms-expand{display:none}
+select::picker-icon{display:none}
+.pf-opt-badge{margin-left:auto;font-size:11.5px;font-weight:650;color:var(--acc-txt);background:color-mix(in srgb,var(--acc) 11%,transparent);padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:56%;overflow:hidden;text-overflow:ellipsis}
+.pf-presets{margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)}
+.pf-presets-hd{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.pf-pre-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.pf-pre-chip{
+ display:flex;align-items:center;gap:8px;width:100%;padding:9px 11px;border-radius:11px;text-align:left;
+ background:var(--soft);border:1px solid var(--bd);color:var(--fg);font-size:12.5px;font-weight:650;
+ transition:border-color .15s,background-color .15s,transform .12s;
+}
+.pf-pre-chip:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));transform:translateY(-1px)}
+.pf-pre-chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc-txt)}
+.pf-pre-chip small{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:1px}
+@media (max-width:520px){#v-add .fold .two{grid-template-columns:1fr!important}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .three .pick{padding:11px 6px;font-size:13.5px;gap:6px}
@@ -367,9 +463,9 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),li
 .pick.alt:hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--fg)}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:200px}
 .pick svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.pick.big{flex-direction:column;gap:8px;padding:28px 20px;min-height:176px;max-width:540px;margin-inline:auto;background:radial-gradient(ellipse 85% 65% at 50% 0%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 72%),var(--soft);color:var(--fg);border:1.5px dashed color-mix(in srgb,var(--acc) 42%,var(--bd));border-radius:16px;box-shadow:none}
-.pick.big:hover{background:radial-gradient(ellipse 85% 65% at 50% 0%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 72%),var(--soft);border-color:var(--acc);transform:translateY(-1px)}
-.pick.big svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--bd);stroke:var(--acc-txt);margin-bottom:2px;box-shadow:0 4px 12px -4px rgba(15,23,42,.12)}
+.pick.big{flex-direction:column;gap:9px;padding:28px 20px;min-height:176px;max-width:540px;margin-inline:auto;background:radial-gradient(ellipse 90% 70% at 50% 0%,color-mix(in srgb,var(--acc) 11%,transparent),transparent 72%),var(--soft);color:var(--fg);border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--bd));border-radius:16px;box-shadow:none}
+.pick.big:hover{background:radial-gradient(ellipse 90% 70% at 50% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 72%),var(--soft);border-color:var(--acc);transform:translateY(-1px)}
+.pick.big svg{width:52px;height:52px;padding:12px;border-radius:15px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--acc) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--bd));stroke:var(--acc-txt);margin-bottom:2px;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 34%,transparent),0 2px 6px rgba(15,23,42,.06)}
 .pick.big b{font-family:var(--font-disp);font-size:16px;font-weight:700;letter-spacing:-.01em}.pick.big small{color:var(--mut);font-size:13px;font-weight:500;max-width:36ch;line-height:1.45}
 .pick.big.over,.dz-bar.over,#dz_done.over{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
 .dz-col{min-width:0;display:flex;flex-direction:column}
@@ -2355,7 +2451,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .cal-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
 .cal-nav{width:32px!important;min-width:32px;min-height:32px!important;padding:0!important;font-size:18px!important;line-height:1;display:grid;place-items:center;border-radius:8px!important;color:var(--fg)!important;border-color:var(--bd)!important}
 .cal-ym{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;min-width:0}
-.cal-ym select{width:auto;min-width:0;min-height:32px;padding:4px 22px 4px 8px;font-size:13px;font-weight:650;border-radius:8px;background-position:calc(100% - 10px) 52%,calc(100% - 5px) 52%;background-size:5px 5px;color:var(--fg)}
+.cal-ym select{width:auto;min-width:0;min-height:32px;padding:4px 24px 4px 8px;font-size:13px;font-weight:650;border-radius:8px;background-position:right 6px center;background-size:14px 14px;color:var(--fg)}
 .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
 .cal-dow span{padding:4px 0}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -2433,11 +2529,14 @@ html.pwa-app .sn-inner{height:max(54px,env(titlebar-area-height,54px));padding-l
 }
 .done-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .done-bar button{width:auto}
-.done-hero{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);margin-bottom:16px;opacity:1;transform:translateY(0) scale(1);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),border-color .45s ease,box-shadow .45s ease}
+.done-hero{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:linear-gradient(135deg,color-mix(in srgb,#16a34a 7%,var(--card)),var(--card) 58%);border:1px solid color-mix(in srgb,#16a34a 28%,var(--bd));border-radius:16px;box-shadow:var(--sh);margin-bottom:16px;opacity:1;transform:translateY(0) scale(1);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),border-color .45s ease,box-shadow .45s ease}
 .done-hero.is-entering{opacity:0;transform:translateY(14px) scale(.985);border-color:color-mix(in srgb,#16a34a 45%,var(--bd));box-shadow:0 12px 28px -12px rgba(22,163,74,.22)}
-.done-ok{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,#16a34a 14%,transparent);color:#16a34a;display:grid;place-items:center;flex:none;transform:scale(1);opacity:1;transition:transform .46s cubic-bezier(.34,1.56,.64,1) .08s,opacity .32s ease .06s,background-color .35s ease}
+.done-ok{position:relative;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,#16a34a 15%,transparent);color:#16a34a;display:grid;place-items:center;flex:none;transform:scale(1);opacity:1;transition:transform .46s cubic-bezier(.34,1.56,.64,1) .08s,opacity .32s ease .06s,background-color .35s ease}
+.done-ok::after{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid color-mix(in srgb,#16a34a 38%,transparent);opacity:0;transform:scale(.85);pointer-events:none}
+.done-hero:not(.is-entering) .done-ok::after{animation:donePop .85s cubic-bezier(.16,1,.3,1) .14s 1 forwards}
+@keyframes donePop{0%{opacity:.75;transform:scale(.85)}100%{opacity:0;transform:scale(1.38)}}
 .done-hero.is-entering .done-ok{transform:scale(.72);opacity:0}
-html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transparent);color:#4ade80}
+html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transparent);color:#4ade80}
 .done-ok svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .done-ok svg path{stroke-dasharray:26;stroke-dashoffset:0;transition:stroke-dashoffset .42s cubic-bezier(.22,1,.36,1) .16s}
 .done-hero.is-entering .done-ok svg path{stroke-dashoffset:26}
@@ -2445,7 +2544,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .done-hero.is-entering .done-hero-txt{opacity:0;transform:translateY(6px)}
 .done-hero-txt h2{margin:0 0 4px;font-size:clamp(19px,2.2vw,23px);letter-spacing:-.015em;text-wrap:balance}
 .done-meta{margin:0;font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.45;word-break:break-word}
-@media (prefers-reduced-motion:reduce){.done-hero,.done-ok,.done-ok svg path,.done-hero-txt{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.done-hero,.done-ok,.done-ok::after,.done-ok svg path,.done-hero-txt{transition:none!important;animation:none!important}}
 .done-grid{display:grid;gap:16px;align-items:start}
 @media (min-width:860px){.done-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px}}
 .done-name-row{display:flex;align-items:center;border:1px solid var(--bd);background:var(--soft);border-radius:10px;overflow:hidden}
@@ -2478,7 +2577,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .ed-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--bd);margin-bottom:10px}
 .ed-bar button,.ed-bar select{width:auto;min-height:36px;padding:6px 10px;font-size:12.5px;border-radius:8px}
 .ed-bar input,.ed-bar select{min-width:0;max-width:100%}
-.ed-bar select{padding-right:28px;background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%}
+.ed-bar select{padding-right:28px;background-position:right 7px center;background-size:14px 14px}
 .ed-seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px;padding:4px;border-radius:11px;background:var(--soft);border:1px solid var(--bd);margin-bottom:10px}
 .ed-seg::-webkit-scrollbar{display:none}
 .ed-seg button{flex:1 0 auto;width:auto!important;min-width:0;min-height:36px;padding:6px 11px;font-size:12.5px;font-weight:600;background:transparent;color:var(--mut);border-radius:8px;white-space:nowrap}
@@ -2537,7 +2636,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 .studio-top-meta>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .studio-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;margin-left:auto}
 .studio-top select+button,.ed-bar select+button,.hstrip select+button{margin-top:0!important}
-.studio-top-acts select{width:auto;height:36px;min-height:36px;padding:0 28px 0 11px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;line-height:34px;background-color:var(--card);border:1px solid var(--bd);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%}
+.studio-top-acts select{width:auto;height:36px;min-height:36px;padding:0 28px 0 11px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;line-height:34px;background-color:var(--card);border:1px solid var(--bd);background-position:right 7px center;background-size:14px 14px}
 .studio-top-acts button,.studio-top-meta button{flex:none;width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
 .studio-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .studio-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
@@ -2953,7 +3052,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
  height:var(--land-h);overflow:hidden;
 }
 :root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)) > section.card{
- grid-column:2;grid-row:1 / span 2;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ grid-column:2;grid-row:1 / span 2;align-self:start;height:auto;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
 :root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)) .dz-split{
  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start;
@@ -3893,15 +3992,61 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <button type="button" data-v="settings" id="nav_set" data-i18n="nav_set">Settings</button>
   </nav>
   <div class="sn-actions">
+   <button type="button" class="sn-util sn-lang" id="nav_lang_btn" aria-label="Change language" aria-haspopup="dialog" aria-expanded="false" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="nav_lang_lbl">EN</span></button>
+   <button type="button" class="sn-util sn-style" id="nav_style_btn" aria-label="Display, color mood and text size" aria-haspopup="dialog" aria-expanded="false" title="Colors &amp; text size"><span class="sn-dot" aria-hidden="true"></span><span id="nav_style_lbl">Aa</span></button>
    <button type="button" class="sn-theme" id="nav_theme" aria-label="Toggle theme" title="Toggle light or dark theme"><svg id="nav_theme_ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></svg></button>
-   <button type="button" class="sn-cta" id="nav_profile" aria-label="Profile"><span class="bar-av" id="bar_av">?</span><span id="nav_prof_lbl">Profile</span></button>
+   <button type="button" class="sn-cta" id="nav_profile" aria-label="Profile" title="Profile &amp; Sync"><span class="bar-av" id="bar_av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span id="nav_prof_lbl">Profile</span></button>
   </div>
  </div>
 </header>
 
+<div class="sn-pop" id="lang_pop" role="dialog" aria-label="Choose language" hidden>
+ <div class="sn-pop-hd"><b data-i18n="set_lang_lbl">App language</b><button type="button" class="sn-pop-x" aria-label="Close">✕</button></div>
+ <div class="lang-grid" id="nav_lang_grid">
+  <button type="button" class="lang-opt" data-lang="en"><span>English</span><small>EN</small></button>
+  <button type="button" class="lang-opt" data-lang="hi"><span>हिन्दी</span><small>HI</small></button>
+  <button type="button" class="lang-opt" data-lang="bn"><span>বাংলা</span><small>BN</small></button>
+  <button type="button" class="lang-opt" data-lang="ta"><span>தமிழ்</span><small>TA</small></button>
+  <button type="button" class="lang-opt" data-lang="es"><span>Español</span><small>ES</small></button>
+  <button type="button" class="lang-opt" data-lang="fr"><span>Français</span><small>FR</small></button>
+  <button type="button" class="lang-opt" data-lang="de"><span>Deutsch</span><small>DE</small></button>
+  <button type="button" class="lang-opt" data-lang="ar"><span>العربية</span><small>AR</small></button>
+ </div>
+</div>
+
+<div class="sn-pop" id="style_pop" role="dialog" aria-label="Display and comfort" hidden>
+ <div class="sn-pop-hd"><b data-i18n="set_comfort_title">Look &amp; Reading Comfort</b><button type="button" class="sn-pop-x" aria-label="Close">✕</button></div>
+ <div class="sn-pop-sec">
+  <span class="sn-pop-lbl" data-i18n="set_mood_lbl">Color mood</span>
+  <div class="mood-row" data-mood-group>
+   <button type="button" class="mood-sw on" data-accent="blue"><i style="background:#2563eb"></i><span>Ocean</span></button>
+   <button type="button" class="mood-sw" data-accent="rose"><i style="background:#e11d48"></i><span>Rose</span></button>
+   <button type="button" class="mood-sw" data-accent="sage"><i style="background:#059669"></i><span>Sage</span></button>
+   <button type="button" class="mood-sw" data-accent="violet"><i style="background:#7c3aed"></i><span>Violet</span></button>
+   <button type="button" class="mood-sw" data-accent="amber"><i style="background:#d97706"></i><span>Amber</span></button>
+  </div>
+ </div>
+ <div class="sn-pop-sec">
+  <span class="sn-pop-lbl" data-i18n="set_scale_lbl">Text size</span>
+  <div class="seg" data-scale-group style="margin-bottom:0">
+   <button type="button" class="on" data-scale="normal">A Normal</button>
+   <button type="button" data-scale="large">A+ Large</button>
+   <button type="button" data-scale="xlarge">A++ XL</button>
+  </div>
+ </div>
+ <div class="sn-pop-sec">
+  <span class="sn-pop-lbl" data-i18n="set_app">Theme</span>
+  <div class="seg" data-theme-group style="margin-bottom:0">
+   <button type="button" data-t="system" data-i18n="theme_system">System</button>
+   <button type="button" data-t="light" data-i18n="theme_light">Light</button>
+   <button type="button" data-t="dark" data-i18n="theme_dark">Dark</button>
+  </div>
+ </div>
+</div>
+
 <aside id="drawer" aria-label="Mobile Menu">
  <div class="brand"><div class="logo" style="background:#fff;padding:0;overflow:hidden;border:1px solid var(--bd)"><img src="icon-192.png" alt="PocketDocs logo" style="width:100%;height:100%;object-fit:cover;display:block"></div><b>PocketDocs</b><button class="g sm ic" id="dclose" aria-label="Close menu">✕</button></div>
- <button class="me" id="me" type="button"><span class="av" id="av">?</span><span class="mt"><b id="mename">Guest</b><small id="mesub">Tap to set up your profile</small></span></button>
+ <button class="me" id="me" type="button"><span class="av" id="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="mt"><b id="mename">Guest</b><small id="mesub">Tap to set up your profile</small></span></button>
  <nav class="nav" aria-label="Main">
   <button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span data-i18n="nav_all">All Tools</span></button>
   <button data-v="ms"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="t_ms">Merge &amp; Split</span></button>
@@ -3943,8 +4088,16 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
    <h1 class="hero-title" data-i18n="hero_title">Everything you need for everyday documents, made simple</h1>
    <p class="home-sub" id="home_sub" role="button" tabindex="0" title="Click to open featured tool"></p>
    <div class="hero-controls">
-    <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, resize…)" data-i18n-ph="search_ph"><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
-    <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all" data-i18n="cat_all">All</button><button type="button" data-cat="pdf" data-i18n="cat_pdf">PDF</button><button type="button" data-cat="id" data-i18n="cat_id">Photos &amp; ID</button><button type="button" data-cat="sec" data-i18n="cat_sec">Privacy</button><button type="button" data-cat="biz" data-i18n="cat_biz">Billing</button></div>
+    <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, collage, resize…)" data-i18n-ph="search_ph"><kbd class="tsearch-kbd" aria-hidden="true">/</kbd><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
+    <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all" data-i18n="cat_all">All</button><button type="button" data-cat="pdf" data-i18n="cat_pdf">PDF</button><button type="button" data-cat="creative" data-i18n="cat_creative">Photos &amp; Creative</button><button type="button" data-cat="id" data-i18n="cat_id">ID &amp; Print</button><button type="button" data-cat="sec" data-i18n="cat_sec">Privacy</button><button type="button" data-cat="biz" data-i18n="cat_biz">Billing</button></div>
+    <div class="goal-strip" id="goal_strip" aria-label="Quick start goals">
+     <button type="button" class="goal-chip" data-open="open_ms"><span aria-hidden="true">📄</span><span data-i18n="goal_merge">Combine PDFs</span></button>
+     <button type="button" class="goal-chip" data-open="open_collage"><span aria-hidden="true">🖼️</span><span data-i18n="goal_collage">Photo Collage</span></button>
+     <button type="button" class="goal-chip" data-open="open_bgrem"><span aria-hidden="true">✂️</span><span data-i18n="goal_bgrem">Remove Background</span></button>
+     <button type="button" class="goal-chip" data-open="open_prd"><span aria-hidden="true">🪪</span><span data-i18n="goal_id">Print ID Card</span></button>
+     <button type="button" class="goal-chip" data-open="open_pp"><span aria-hidden="true">📸</span><span data-i18n="goal_pp">Passport Photo</span></button>
+     <button type="button" class="goal-chip" data-open="open_qr"><span aria-hidden="true">📱</span><span data-i18n="goal_qr">Make QR Code</span></button>
+    </div>
    </div>
   </div>
   <aside class="qdrop" id="home_qdrop" aria-label="Quick drop and launch">
@@ -3964,24 +4117,24 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
   <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2 data-i18n="sec_pinned">Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
   <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">18 tools</span></div></div>
   <div class="tgrid">
-   <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b data-i18n="t_ms_full">Merge &amp; Split PDF</b></div><small data-i18n="d_ms">Combine multiple PDFs or images in any order, or extract and split specific pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_comp" data-cat="id pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b data-i18n="t_comp">Resize</b></div><small data-i18n="d_comp">Resize PDFs and photos to exact dimensions or KB/MB upload size limits.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_conv" data-cat="pdf" data-kw="convert pdf word docx powerpoint pptx excel xlsx xls ods photoshop psd psb affinity afphoto afdesign afpub svg bmp ico rtf odt epub ebook jpg png webp txt markdown html csv tsv json xml yaml format change"><div class="tcard-hd"><span class="tic" style="background:#0284c7"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg></span><b data-i18n="t_conv">File Converter</b></div><small data-i18n="d_conv">Convert PDF, Word, Excel, PowerPoint, Photoshop, Affinity, SVG, BMP, ICO, JPG, PNG, WebP, EPUB, CSV, JSON &amp; more.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_prd" data-cat="id" data-kw="aadhaar pan voter id card driving licence certificate passbook print size mm cm inches crop straighten"><div class="tcard-hd"><span class="tic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><b data-i18n="t_pf">PrintFit</b></div><small data-i18n="d_pf">Straighten ID cards, certificates, and photos to exact millimeter print sizes on A4.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_ocr" data-cat="pdf" data-kw="ocr text extract searchable pdf scan image read words copy hindi tamil"><div class="tcard-hd"><span class="tic" style="background:#4f46e5"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><b data-i18n="t_ocr">OCR Scanner</b></div><small data-i18n="d_ocr">Extract editable text from scanned PDFs and photos, or build searchable PDFs.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_sign" data-cat="pdf" data-kw="sign signature stamp draw pdf image document multiple"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b data-i18n="t_sign">Sign &amp; Stamp</b></div><small data-i18n="d_sign">Draw signatures in custom ink colors and place them anywhere on your PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_pp" data-cat="id" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi multiple people copies"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b data-i18n="t_pp">Passport Photo</b></div><small data-i18n="d_pp">Tile 1 or multiple people onto 4×6, 5×7, or A4 sheets with per-person copy counts and precision crop.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_red" data-cat="sec pdf" data-kw="redact mask hide blur pixelate checkered black out sensitive private"><div class="tcard-hd"><span class="tic" style="background:#e11d48"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><b data-i18n="t_red">Redact &amp; Mask</b></div><small data-i18n="d_red">Permanently black out, blur, or pixelate sensitive numbers across PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_lock" data-cat="sec pdf" data-kw="pdf lock unlock password protect encrypt decrypt security"><div class="tcard-hd"><span class="tic" style="background:#0f766e"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b data-i18n="t_lock">PDF Lock &amp; Unlock</b></div><small data-i18n="d_lock">Encrypt PDFs with password protection or remove passwords from PDFs you own.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_meta" data-cat="sec" data-kw="metadata exif gps strip edit author title remove privacy clean photo pdf"><div class="tcard-hd"><span class="tic" style="background:#334155"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b data-i18n="t_meta">Metadata Stripper</b></div><small data-i18n="d_meta">Inspect, edit PDF tags, or strip hidden EXIF GPS coordinates and camera info.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_qr" data-cat="biz" data-kw="qr code barcode generate scan wifi upi link"><div class="tcard-hd"><span class="tic" style="background:#0891b2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2"/></svg></span><b data-i18n="t_qr">QR Studio</b></div><small data-i18n="d_qr">Generate crisp QR codes for links, Wi-Fi, and UPI payments, or scan from files.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_inv" data-cat="biz" data-kw="invoice receipt bill payment pdf maker gst tax"><div class="tcard-hd"><span class="tic" style="background:#d97706"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><b data-i18n="t_inv">Invoice &amp; Receipt</b></div><small data-i18n="d_inv">Build itemized PDF invoices and payment receipts with tax, discounts, and signature.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_crop" data-cat="id pdf" data-kw="crop trim perspective circle round corner straighten angle cut photo pdf"><div class="tcard-hd"><span class="tic" style="background:#0d9488"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><b data-i18n="t_crop">Advanced Crop</b></div><small data-i18n="d_crop">Crop photos and PDF pages with ratio presets, rounded corners, straighten, and 4-corner warp.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_pdfed" data-cat="pdf" data-kw="pdf editor edit text annotate draw highlight whiteout shape stamp organize pages"><div class="tcard-hd"><span class="tic" style="background:#dc2626"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg></span><b data-i18n="t_pdfed">PDF Editor</b></div><small data-i18n="d_pdfed">Add text, whiteout boxes, highlights, shapes, stamps, and reorder or edit PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_collage" data-cat="id" data-kw="collage photo grid layout stitch combine pictures frame gallery"><div class="tcard-hd"><span class="tic" style="background:#ec4899"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><b data-i18n="t_collage">Image Collage</b></div><small data-i18n="d_collage">Combine multiple photos into customizable grids, strips, and print-ready frames.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_imgedit" data-cat="id" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Editor</b></div><small data-i18n="d_imgedit">Adjust brightness, contrast, color, filters, sharpness, orientation, and quick markup.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b data-i18n="t_zip">ZIP Compress &amp; Unzip</b></div><small data-i18n="d_zip">Compress large files into smaller ZIP archives or inspect and extract ZIP contents locally.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_bgrem" data-cat="id" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b data-i18n="t_bgrem">Background Remover</b></div><small data-i18n="d_bgrem">Cut out subjects, remove paper backgrounds from signatures, refine edges, and swap backdrops.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple homework notes"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b data-i18n="t_ms_full">Merge &amp; Split PDF</b></div><small data-i18n="d_ms">Combine PDFs or photos in any order, or split out just the pages you need.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_comp" data-cat="id creative pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b data-i18n="t_comp">Resize</b></div><small data-i18n="d_comp">Shrink PDFs or photos to fit form upload limits (KB/MB) or exact pixel sizes.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_conv" data-cat="pdf" data-kw="convert pdf word docx powerpoint pptx excel xlsx xls ods photoshop psd psb affinity afphoto afdesign afpub svg bmp ico rtf odt epub ebook jpg png webp txt markdown html csv tsv json xml yaml format change"><div class="tcard-hd"><span class="tic" style="background:#0284c7"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg></span><b data-i18n="t_conv">File Converter</b></div><small data-i18n="d_conv">Convert between PDF, Word, Excel, PowerPoint, photos, PSD, SVG, EPUB &amp; more.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_prd" data-cat="id" data-kw="aadhaar pan voter id card driving licence certificate passbook print size mm cm inches crop straighten"><div class="tcard-hd"><span class="tic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></span><b data-i18n="t_pf">PrintFit</b></div><small data-i18n="d_pf">Straighten ID cards, certificates &amp; photos to print at their exact real-life size.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_ocr" data-cat="pdf" data-kw="ocr text extract searchable pdf scan image read words copy hindi tamil"><div class="tcard-hd"><span class="tic" style="background:#4f46e5"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><b data-i18n="t_ocr">OCR Scanner</b></div><small data-i18n="d_ocr">Copy typed text out of any photo or scan, or create searchable PDFs.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_sign" data-cat="pdf" data-kw="sign signature stamp draw pdf image document multiple"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b data-i18n="t_sign">Sign &amp; Stamp</b></div><small data-i18n="d_sign">Draw your signature in any ink color and place it cleanly on any PDF or photo.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_pp" data-cat="id creative" data-kw="passport photo visa 35x45 2x2 sheet tile print crop dpi multiple people copies"><div class="tcard-hd"><span class="tic" style="background:#db2777"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b data-i18n="t_pp">Passport Photo</b></div><small data-i18n="d_pp">Arrange passport or visa photos onto ready-to-print 4×6, 5×7, or A4 sheets.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_red" data-cat="sec pdf" data-kw="redact mask hide blur pixelate checkered black out sensitive private"><div class="tcard-hd"><span class="tic" style="background:#e11d48"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span><b data-i18n="t_red">Redact &amp; Mask</b></div><small data-i18n="d_red">Permanently black out, blur, or hide private numbers and details on PDFs.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_lock" data-cat="sec pdf" data-kw="pdf lock unlock password protect encrypt decrypt security"><div class="tcard-hd"><span class="tic" style="background:#0f766e"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b data-i18n="t_lock">PDF Lock &amp; Unlock</b></div><small data-i18n="d_lock">Protect PDFs with a password or unlock password-protected files you own.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_meta" data-cat="sec" data-kw="metadata exif gps strip edit author title remove privacy clean photo pdf location"><div class="tcard-hd"><span class="tic" style="background:#334155"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b data-i18n="t_meta">Metadata Stripper</b></div><small data-i18n="d_meta">Remove hidden location (GPS) and camera details from photos before sharing.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_qr" data-cat="biz creative" data-kw="qr code barcode generate scan wifi upi link"><div class="tcard-hd"><span class="tic" style="background:#0891b2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2"/></svg></span><b data-i18n="t_qr">QR Studio</b></div><small data-i18n="d_qr">Create custom QR codes for links, Wi-Fi, and UPI payments, or scan any code.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_inv" data-cat="biz" data-kw="invoice receipt bill payment pdf maker gst tax"><div class="tcard-hd"><span class="tic" style="background:#d97706"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><b data-i18n="t_inv">Invoice &amp; Receipt</b></div><small data-i18n="d_inv">Make clean PDF bills and receipts with itemized totals, tax, and signature.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_crop" data-cat="creative id pdf" data-kw="crop trim perspective circle round corner straighten angle cut photo pdf"><div class="tcard-hd"><span class="tic" style="background:#0d9488"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><b data-i18n="t_crop">Advanced Crop</b></div><small data-i18n="d_crop">Trim photos and PDFs with ratio presets, rounded corners, or straighten edges.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_pdfed" data-cat="pdf" data-kw="pdf editor edit text annotate draw highlight whiteout shape stamp organize pages"><div class="tcard-hd"><span class="tic" style="background:#dc2626"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg></span><b data-i18n="t_pdfed">PDF Editor</b></div><small data-i18n="d_pdfed">Type text, highlight, cover mistakes with whiteout, draw, and reorder PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_collage" data-cat="creative" data-kw="collage photo grid layout stitch combine pictures frame gallery memories"><div class="tcard-hd"><span class="tic" style="background:#ec4899"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><b data-i18n="t_collage">Image Collage</b></div><small data-i18n="d_collage">Combine favorite photos into stylish grids, strips, and ready-to-share frames.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_imgedit" data-cat="creative" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Editor</b></div><small data-i18n="d_imgedit">Enhance photos with filters, brightness, color tuning, rotation, and quick text.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b data-i18n="t_zip">ZIP &amp; Unzip</b></div><small data-i18n="d_zip">Pack multiple files into one compact ZIP folder, or open and extract any ZIP.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_bgrem" data-cat="creative" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b data-i18n="t_bgrem">Background Cutout</b></div><small data-i18n="d_bgrem">Remove photo or signature backgrounds in seconds and swap in clean backdrops.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
   </div>
   <div class="fav-empty" id="tool_empty" hidden style="margin-top:14px;text-align:center" data-i18n="tool_empty">No matching tools found. Try searching "merge", "resize", "print", or "sign".</div>
  </div>
@@ -4018,7 +4171,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
     <p id="proof_sub">Every PDF edit, background cutout, image warp, OCR pass, archive extract, and redaction runs locally inside modern browser engines.</p>
    </div>
    <div class="proof-grid">
-    <div class="proof-stat"><b id="proof_tools_cnt">18 Tools</b><span id="proof_tools_sub">Complete PDF, photo &amp; utility suite</span><small id="proof_tools_list">Merge &amp; Split PDF, Resize, File Converter, PrintFit, OCR Scanner, Sign &amp; Stamp, Passport Photo, Redact &amp; Mask, PDF Lock &amp; Unlock, Metadata Stripper, QR Studio, Invoice &amp; Receipt, Advanced Crop, PDF Editor, Image Collage, Image Editor, ZIP Compress &amp; Unzip, and Background Remover.</small></div>
+    <div class="proof-stat"><b id="proof_tools_cnt">18 Tools</b><span id="proof_tools_sub">Complete PDF, photo &amp; utility suite</span><small id="proof_tools_list">PDF merging &amp; editing, real-size ID printing, passport sheets, background cutouts, collages, OCR, ZIP &amp; privacy tools.</small></div>
     <div class="proof-stat"><b>0 Bytes</b><span>Sent to external servers</span><small>Ideal for Aadhaar, PAN, passports, contracts, bank passbooks, and confidential receipts.</small></div>
     <div class="proof-stat"><b>300–600 DPI</b><span>Print-accurate scaling</span><small>Exact millimeter layout math for A4, Letter, Legal, and photo paper without distortion.</small></div>
     <div class="proof-stat"><b>Offline Ready</b><span>Local Document Vault</span><small>Save finished files in IndexedDB under My Documents, or optionally back up to your own Google Drive.</small></div>
@@ -4063,6 +4216,15 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Supports ID cards, certificates, JPG, PNG, WebP &amp; multi-page PDFs.</span></div>
 </div>
 </div>
+<div class="pf-presets" id="pf_quick_presets">
+ <div class="pf-presets-hd"><span>Popular quick presets</span><span>Tap to pre-select size</span></div>
+ <div class="pf-pre-grid">
+  <button type="button" class="pf-pre-chip" data-pf-mode="aadhaar" data-pf-paper="210,297"><span>🪪</span><span>ID / Aadhaar Card<small>85.6 × 54 mm on A4</small></span></button>
+  <button type="button" class="pf-pre-chip" data-pf-mode="ppphoto" data-pf-paper="101.6,152.4"><span>📸</span><span>Passport Photo<small>35 × 45 mm on 4×6</small></span></button>
+  <button type="button" class="pf-pre-chip" data-pf-mode="a4" data-pf-paper="210,297"><span>📄</span><span>Certificate / Page<small>Full A4 sheet</small></span></button>
+  <button type="button" class="pf-pre-chip" data-pf-mode="photo4x6" data-pf-paper="101.6,152.4"><span>🖼️</span><span>4 × 6 Photo Print<small>Standard photo paper</small></span></button>
+ </div>
+</div>
 </div>
 </section>
 <div class="pf-doc-col">
@@ -4101,7 +4263,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 <div class="main">
 <div class="mcol">
-<details class="card fold"><summary><span style="display:flex;align-items:center;gap:10px"><span class="step">2</span><span>Output options</span></span></summary><div style="padding-bottom:4px">
+<details class="card fold"><summary><span style="display:flex;align-items:center;gap:10px;min-width:0"><span class="step">2</span><span>Output options</span></span><span class="pf-opt-badge" id="pf_opt_badge">Free size · A4 · PDF</span></summary><div style="padding-bottom:4px">
 <div class="field"><label for="mode">Default document size</label>
 <select id="mode">
 <option value="fitpage" selected>Free size (fit to canvas)</option>
@@ -4158,7 +4320,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <div class="two">
 <div class="field"><label for="pf_mg">Page margin</label>
 <select id="pf_mg">
-<option value="auto" selected>Minimal (Auto: 2–5 mm)</option>
+<option value="auto" selected>Minimal (2–5mm)</option>
 <option value="0">Borderless (0 mm)</option>
 <option value="2">Narrow (2 mm)</option>
 <option value="4">Compact (4 mm)</option>
@@ -5347,20 +5509,39 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 </div>
 </div>
 <div class="card">
-<div class="phead"><span class="av big" id="av2">?</span><div><b id="pname2">Your profile</b><small>Saved only on this device. Nothing is uploaded.</small></div></div>
+<div class="phead"><span class="av big" id="av2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><div><b id="pname2">Your profile</b><small>Saved only on this device. Nothing is uploaded.</small></div></div>
 <div class="field"><label for="p_name">Name</label><input id="p_name" type="text" autocomplete="name" placeholder="Your name"></div>
 <div class="two"><div class="field"><label for="p_phone">Phone</label><input id="p_phone" type="tel" autocomplete="tel" placeholder="Optional"></div>
 <div class="field"><label for="p_mail">Email</label><input id="p_mail" type="email" autocomplete="email" placeholder="Optional"></div></div>
 <div class="field"><label for="p_org">Shop or organisation</label><input id="p_org" type="text" placeholder="Optional"></div>
-<div class="two"><button id="p_save">Save profile</button><button class="g" id="p_clear">Remove profile</button></div>
+<div class="two"><button id="p_save">Save profile</button><button class="g btn-danger" id="p_clear">Remove profile</button></div>
 <div class="hint" id="p_msg"></div>
 </div>
 </section>
 
 <section class="view" id="v-settings" hidden>
 <div class="card"><div class="hd"><h2 data-i18n="set_app">Appearance</h2><span id="theme_badge" class="tbadge" style="margin:0">System</span></div>
-<div class="seg" id="themeseg" style="margin-bottom:8px"><button type="button" data-t="system"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="theme_system">System</span></button><button type="button" data-t="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i18n="theme_light">Light</span></button><button type="button" data-t="dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i18n="theme_dark">Dark</span></button></div>
-<p class="hint set-foot" id="theme_hint" style="margin:0">Follows your device theme automatically, or pick Light / Dark.</p></div>
+<div class="seg" id="themeseg" data-theme-group style="margin-bottom:8px"><button type="button" data-t="system"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="theme_system">System</span></button><button type="button" data-t="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i18n="theme_light">Light</span></button><button type="button" data-t="dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i18n="theme_dark">Dark</span></button></div>
+<p class="hint set-foot" id="theme_hint" style="margin:0 0 14px">Follows your device theme automatically, or pick Light / Dark.</p>
+<div class="field" style="margin-bottom:14px">
+ <label data-i18n="set_mood_lbl">Color mood</label>
+ <div class="mood-row" data-mood-group>
+  <button type="button" class="mood-sw on" data-accent="blue"><i style="background:#2563eb"></i><span>Ocean</span></button>
+  <button type="button" class="mood-sw" data-accent="rose"><i style="background:#e11d48"></i><span>Rose</span></button>
+  <button type="button" class="mood-sw" data-accent="sage"><i style="background:#059669"></i><span>Sage</span></button>
+  <button type="button" class="mood-sw" data-accent="violet"><i style="background:#7c3aed"></i><span>Violet</span></button>
+  <button type="button" class="mood-sw" data-accent="amber"><i style="background:#d97706"></i><span>Amber</span></button>
+ </div>
+</div>
+<div class="field" style="margin-bottom:0">
+ <label data-i18n="set_scale_lbl">Text size &amp; reading comfort</label>
+ <div class="seg" data-scale-group style="margin-bottom:0">
+  <button type="button" class="on" data-scale="normal">A Normal</button>
+  <button type="button" data-scale="large">A+ Large</button>
+  <button type="button" data-scale="xlarge">A++ Extra Large</button>
+ </div>
+</div>
+</div>
 <div class="card" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_lang_def">Language &amp; Defaults</h2><span id="lang_badge" class="tbadge" style="margin:0">English</span></div>
 <div class="field" style="margin-bottom:10px"><label for="s_lang"><span data-i18n="set_lang_lbl">App language</span> <small style="display:inline;font-weight:500;color:var(--mut)" data-i18n="set_lang_sub">(UI &amp; default OCR)</small></label>
 <select id="s_lang">
@@ -5409,7 +5590,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 16%,transp
 <p class="s" style="margin:0 0 12px" data-i18n="set_offline_sub">Export your My Documents vault and QR History as a local ZIP file, or restore a backup on another device without signing in.</p>
 <div class="set-acts">
 <div class="two"><button type="button" class="g sm" id="s_exp_vault" data-i18n="set_exp">Export Vault (.zip)</button><button type="button" class="g sm" id="s_imp_vault" data-i18n="set_imp">Restore Vault (.zip)</button><input id="s_imp_file" type="file" accept=".zip,application/zip" hidden></div>
-<div class="two"><button class="g sm" id="s_clrdocs" data-i18n="set_del_docs">Delete documents</button><button class="g sm" id="s_reset" data-i18n="set_reset">Reset settings</button></div>
+<div class="two"><button class="g sm btn-danger" id="s_clrdocs" data-i18n="set_del_docs">Delete documents</button><button class="g sm btn-danger" id="s_reset" data-i18n="set_reset">Reset settings</button></div>
 </div>
 <div class="hint" id="s_msg"></div></div>
 <div class="card" id="updcard" style="margin-top:14px"><div class="hd"><h2 data-i18n="set_upd">App updates</h2></div>
@@ -7921,12 +8102,15 @@ async function updatePreview(){
  redraw();
  renderPvTray(true);
 }
-const BUILD=163;
+const BUILD=164;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const CFG=window.APPCFG||{};
-const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'system',lang:'en'};
+const DEF={autolock:true,loupe:true,remember:true,driveSync:false,lastSync:0,theme:'system',lang:'en',accent:'blue',scale:'normal'};
 const SET=Object.assign({},DEF,store.get('prd_settings')||{});
+const ACCENT_HEX={blue:'#2563eb',rose:'#e11d48',sage:'#059669',violet:'#7c3aed',amber:'#d97706'};
 if(SET.theme!=='dark'&&SET.theme!=='light'&&SET.theme!=='system')SET.theme='system';
+if(!ACCENT_HEX[SET.accent])SET.accent='blue';
+if(SET.scale!=='normal'&&SET.scale!=='large'&&SET.scale!=='xlarge')SET.scale='normal';
 const LANG_META={en:{name:'English',ocr:'eng'},hi:{name:'हिन्दी',ocr:'hin'},bn:{name:'বাংলা',ocr:'ben'},ta:{name:'தமிழ்',ocr:'tam'},es:{name:'Español',ocr:'spa'},fr:{name:'Français',ocr:'fra'},de:{name:'Deutsch',ocr:'deu'},ar:{name:'العربية',ocr:'ara'}};
 if(!LANG_META[SET.lang])SET.lang='en';
 const I18N={
@@ -7934,7 +8118,8 @@ const I18N={
  hi:{
   nav_all:'सभी टूल',nav_ms:'PDF मर्ज',nav_comp:'रीसाइज़',nav_conv:'कन्वर्टर',nav_docs:'मेरे दस्तावेज़',nav_docs_full:'मेरे दस्तावेज़',nav_docs_short:'दस्तावेज़',nav_set:'सेटिंग्स',nav_profile:'प्रोफ़ाइल',nav_help:'सहायता',crumb_tools:'सभी टूल',
   hero_helper:'आपका दैनिक दस्तावेज़ सहायक',welcome_back:'वापसी पर स्वागत है, ',hero_tail:'सरल, तेज़ और निजी',hero_title:'आपके रोज़मर्रा के दस्तावेज़ों के लिए सब कुछ, बेहद आसान',
-  search_ph:'टूल खोजें (मर्ज, प्रिंट, रीसाइज़…)',cat_all:'सभी',cat_pdf:'PDF',cat_id:'फ़ोटो और आईडी',cat_sec:'गोपनीयता',cat_biz:'बिलिंग',
+  search_ph:'टूल खोजें (मर्ज, प्रिंट, रीसाइज़…)',cat_all:'सभी',cat_pdf:'PDF',cat_creative:'फ़ोटो और क्रिएटिव',cat_id:'आईडी और प्रिंट',cat_sec:'गोपनीयता',cat_biz:'बिलिंग',
+  goal_merge:'PDF जोड़ें',goal_collage:'फ़ोटो कोलाज',goal_bgrem:'बैकग्राउंड हटाएँ',goal_id:'ID कार्ड प्रिंट',goal_pp:'पासपोर्ट फ़ोटो',goal_qr:'QR कोड बनाएँ',
   qdrop_title:'त्वरित ड्रॉप और लॉन्च',qdrop_badge:'लोकल और तुरंत',qdrop_cta:'PDF या फ़ोटो यहाँ छोड़ें',qdrop_sub:'खींचें और छोड़ें, पेस्ट करें (Ctrl+V), या किसी टूल में खोलने के लिए टैप करें',qdrop_chg:'बदलें',qdrop_foot:'फ़ाइलें आपके ब्राउज़र में ही रहती हैं और सीधे चुने हुए टूल में खुलती हैं।',
   sec_pinned:'पिन किए गए शॉर्टकट',sec_tools:'दस्तावेज़ और PDF टूल',open_tool:'टूल खोलें →',tool_empty:'कोई मिलता टूल नहीं मिला। "मर्ज", "रीसाइज़", "प्रिंट" या "साइन" खोजें।',
   doc_how:'इस टूल का उपयोग कैसे करें',doc_what:'यह क्या करता है',doc_steps:'3 त्वरित चरण',doc_fmt:'समर्थित फ़ॉर्मेट',
@@ -7949,7 +8134,8 @@ const I18N={
  bn:{
   nav_all:'সব টুল',nav_ms:'PDF মার্জ',nav_comp:'রিসাইজ',nav_conv:'কনভার্টার',nav_docs:'আমার ডকুমেন্ট',nav_docs_full:'আমার ডকুমেন্ট',nav_docs_short:'ডকুমেন্ট',nav_set:'সেটিংস',nav_profile:'প্রোফাইল',nav_help:'সাহায্য',crumb_tools:'সব টুল',
   hero_helper:'আপনার দৈনন্দিন ডকুমেন্ট সহায়ক',welcome_back:'স্বাগতম, ',hero_tail:'সহজ, দ্রুত ও ব্যক্তিগত',hero_title:'প্রতিদিনের ডকুমেন্টের সব কাজ, একদম সহজ',
-  search_ph:'টুল খুঁজুন (মার্জ, প্রিন্ট, রিসাইজ…)',cat_all:'সব',cat_pdf:'PDF',cat_id:'ফটো ও আইডি',cat_sec:'গোপনীয়তা',cat_biz:'বিলিং',
+  search_ph:'টুল খুঁজুন (মার্জ, প্রিন্ট, রিসাইজ…)',cat_all:'সব',cat_pdf:'PDF',cat_creative:'ফটো ও ক্রিয়েটিভ',cat_id:'আইডি ও প্রিন্ট',cat_sec:'গোপনীয়তা',cat_biz:'বিলিং',
+  goal_merge:'PDF যুক্ত করুন',goal_collage:'ফটো কোলাজ',goal_bgrem:'ব্যাকগ্রাউন্ড মুছুন',goal_id:'ID কার্ড প্রিন্ট',goal_pp:'পাসপোর্ট ফটো',goal_qr:'QR কোড বানান',
   qdrop_title:'দ্রুত ড্রপ ও লঞ্চ',qdrop_badge:'লোকাল ও তাৎক্ষণিক',qdrop_cta:'এখানে PDF বা ছবি ছাড়ুন',qdrop_sub:'টেনে আনুন, পেস্ট করুন (Ctrl+V), বা ট্যাপ করে যেকোনো টুলে খুলুন',qdrop_chg:'পরিবর্তন',qdrop_foot:'ফাইল আপনার ব্রাউজারেই থাকে এবং সরাসরি নির্বাচিত টুলে খোলে।',
   sec_pinned:'পিন করা শর্টকাট',sec_tools:'ডকুমেন্ট ও PDF টুল',open_tool:'টুল খুলুন →',tool_empty:'মিলছে এমন কোনো টুল পাওয়া যায়নি। "মার্জ", "রিসাইজ" বা "প্রিন্ট" লিখে খুঁজুন।',
   doc_how:'এই টুলটি কীভাবে ব্যবহার করবেন',doc_what:'এটি কী করে',doc_steps:'৩টি সহজ ধাপ',doc_fmt:'সমর্থিত ফরম্যাট',
@@ -7964,7 +8150,8 @@ const I18N={
  ta:{
   nav_all:'அனைத்து கருவிகள்',nav_ms:'PDF இணை',nav_comp:'அளவு மாற்று',nav_conv:'மாற்றி',nav_docs:'என் ஆவணங்கள்',nav_docs_full:'என் ஆவணங்கள்',nav_docs_short:'ஆவணங்கள்',nav_set:'அமைப்புகள்',nav_profile:'சுயவிவரம்',nav_help:'உதவி',crumb_tools:'அனைத்து கருவிகள்',
   hero_helper:'உங்கள் தினசரி ஆவண உதவியாளர்',welcome_back:'மீண்டும் வருக, ',hero_tail:'எளியது, வேகமானது & பாதுகாப்பானது',hero_title:'தினசரி ஆவணத் தேவைகள் அனைத்தும் எளிமையாக ஒரே இடத்தில்',
-  search_ph:'கருவிகளைத் தேடு (இணை, அச்சு, அளவு…)',cat_all:'அனைத்தும்',cat_pdf:'PDF',cat_id:'புகைப்படம் & ஐடி',cat_sec:'தனியுரிமை',cat_biz:'பில்லிங்',
+  search_ph:'கருவிகளைத் தேடு (இணை, அச்சு, அளவு…)',cat_all:'அனைத்தும்',cat_pdf:'PDF',cat_creative:'புகைப்படம் & படைப்பு',cat_id:'ஐடி & அச்சு',cat_sec:'தனியுரிமை',cat_biz:'பில்லிங்',
+  goal_merge:'PDF இணை',goal_collage:'படக் கொலாஜ்',goal_bgrem:'பின்னணி நீக்கு',goal_id:'ID அட்டை அச்சு',goal_pp:'பாஸ்போர்ட் படம்',goal_qr:'QR உருவாக்கு',
   qdrop_title:'விரைவு இழுத்து விடு & தொடங்கு',qdrop_badge:'உடனடி & உள்ளூர்',qdrop_cta:'PDF அல்லது புகைப்படத்தை இங்கே இடவும்',qdrop_sub:'இழுத்து விடவும், ஒட்டவும் (Ctrl+V), அல்லது கருவியில் திறக்க தட்டவும்',qdrop_chg:'மாற்று',qdrop_foot:'கோப்புகள் உங்கள் உலாவியிலேயே பாதுகாப்பாக இருக்கும்.',
   sec_pinned:'பொருத்தப்பட்ட குறுக்குவழிகள்',sec_tools:'ஆவணம் & PDF கருவிகள்',open_tool:'கருவியைத் திற →',tool_empty:'பொருந்தும் கருவி இல்லை.',
   doc_how:'பயன்படுத்தும் முறை',doc_what:'என்ன செய்கிறது',doc_steps:'3 எளிய படிகள்',doc_fmt:'ஆதரிக்கும் வடிவங்கள்',
@@ -7979,7 +8166,8 @@ const I18N={
  es:{
   nav_all:'Herramientas',nav_ms:'Unir PDF',nav_comp:'Redimensionar',nav_conv:'Convertir',nav_docs:'Mis Docs',nav_docs_full:'Mis Documentos',nav_docs_short:'Docs',nav_set:'Ajustes',nav_profile:'Perfil',nav_help:'Ayuda',crumb_tools:'Todas las herramientas',
   hero_helper:'Tu asistente diario de documentos',welcome_back:'Bienvenido de nuevo, ',hero_tail:'Simple, rápido y privado',hero_title:'Todo lo que necesitas para tus documentos diarios, hecho simple',
-  search_ph:'Buscar herramientas (unir, imprimir, tamaño…)',cat_all:'Todo',cat_pdf:'PDF',cat_id:'Fotos e ID',cat_sec:'Privacidad',cat_biz:'Facturas',
+  search_ph:'Buscar herramientas (unir, imprimir, tamaño…)',cat_all:'Todo',cat_pdf:'PDF',cat_creative:'Fotos y Creativo',cat_id:'ID e Impresión',cat_sec:'Privacidad',cat_biz:'Facturas',
+  goal_merge:'Unir PDFs',goal_collage:'Collage de Fotos',goal_bgrem:'Quitar Fondo',goal_id:'Imprimir ID',goal_pp:'Foto Carnet',goal_qr:'Crear Código QR',
   qdrop_title:'Soltar y abrir rápido',qdrop_badge:'Local e instantáneo',qdrop_cta:'Suelta un PDF o foto aquí',qdrop_sub:'Arrastra, pega (Ctrl+V) o toca para abrir en cualquier herramienta',qdrop_chg:'Cambiar',qdrop_foot:'Tus archivos permanecen en la memoria del navegador.',
   sec_pinned:'Accesos fijados',sec_tools:'Herramientas PDF y de Documentos',open_tool:'Abrir herramienta →',tool_empty:'No se encontraron herramientas.',
   doc_how:'Cómo usar esta herramienta',doc_what:'Qué hace',doc_steps:'3 pasos rápidos',doc_fmt:'Formatos compatibles',
@@ -7994,7 +8182,8 @@ const I18N={
  fr:{
   nav_all:'Outils',nav_ms:'Fusionner PDF',nav_comp:'Redimensionner',nav_conv:'Convertir',nav_docs:'Mes Docs',nav_docs_full:'Mes Documents',nav_docs_short:'Docs',nav_set:'Paramètres',nav_profile:'Profil',nav_help:'Aide',crumb_tools:'Tous les outils',
   hero_helper:'Votre assistant documents',welcome_back:'Bon retour, ',hero_tail:'Simple, rapide et privé',hero_title:'Tout ce dont vous avez besoin pour vos documents, en toute simplicité',
-  search_ph:'Rechercher un outil (fusionner, imprimer, recadrer…)',cat_all:'Tous',cat_pdf:'PDF',cat_id:'Photos & ID',cat_sec:'Confidentialité',cat_biz:'Facturation',
+  search_ph:'Rechercher un outil (fusionner, imprimer, recadrer…)',cat_all:'Tous',cat_pdf:'PDF',cat_creative:'Photos & Créatif',cat_id:'ID & Impression',cat_sec:'Confidentialité',cat_biz:'Facturation',
+  goal_merge:'Fusionner PDF',goal_collage:'Collage Photo',goal_bgrem:'Retirer le Fond',goal_id:'Imprimer ID',goal_pp:'Photo d’identité',goal_qr:'Créer un QR',
   qdrop_title:'Dépôt & Lancement rapide',qdrop_badge:'Local et instantané',qdrop_cta:'Déposez un PDF ou une photo ici',qdrop_sub:'Glissez-déposez, collez (Ctrl+V) ou cliquez pour ouvrir dans un outil',qdrop_chg:'Changer',qdrop_foot:'Vos fichiers restent dans la mémoire de votre navigateur.',
   sec_pinned:'Raccourcis épinglés',sec_tools:'Outils Documents & PDF',open_tool:'Ouvrir l’outil →',tool_empty:'Aucun outil trouvé.',
   doc_how:'Comment utiliser cet outil',doc_what:'Ce qu’il fait',doc_steps:'3 étapes rapides',doc_fmt:'Formats pris en charge',
@@ -8009,7 +8198,8 @@ const I18N={
  de:{
   nav_all:'Alle Tools',nav_ms:'PDF verbinden',nav_comp:'Größe ändern',nav_conv:'Konvertieren',nav_docs:'Dokumente',nav_docs_full:'Meine Dokumente',nav_docs_short:'Doks',nav_set:'Einstellungen',nav_profile:'Profil',nav_help:'Hilfe',crumb_tools:'Alle Tools',
   hero_helper:'Ihr täglicher Dokumentenhelfer',welcome_back:'Willkommen zurück, ',hero_tail:'Einfach, schnell & privat',hero_title:'Alles für Ihre täglichen Dokumente, einfach gemacht',
-  search_ph:'Tools suchen (zusammenführen, drucken, zuschneiden…)',cat_all:'Alle',cat_pdf:'PDF',cat_id:'Fotos & Ausweis',cat_sec:'Datenschutz',cat_biz:'Rechnungen',
+  search_ph:'Tools suchen (zusammenführen, drucken, zuschneiden…)',cat_all:'Alle',cat_pdf:'PDF',cat_creative:'Fotos & Kreativ',cat_id:'Ausweis & Druck',cat_sec:'Datenschutz',cat_biz:'Rechnungen',
+  goal_merge:'PDFs verbinden',goal_collage:'Fotocollage',goal_bgrem:'Hintergrund entfernen',goal_id:'Ausweis drucken',goal_pp:'Passfoto',goal_qr:'QR-Code erstellen',
   qdrop_title:'Schnell-Ablage & Start',qdrop_badge:'Lokal & sofort',qdrop_cta:'PDF oder Foto hier ablegen',qdrop_sub:'Ziehen, einfügen (Strg+V) oder antippen zum Öffnen in einem Tool',qdrop_chg:'Ändern',qdrop_foot:'Ihre Dateien bleiben lokal im Browser-Speicher.',
   sec_pinned:'Angeheftete Shortcuts',sec_tools:'Dokument- & PDF-Tools',open_tool:'Tool öffnen →',tool_empty:'Keine passenden Tools gefunden.',
   doc_how:'Anleitung',doc_what:'Funktion',doc_steps:'3 schnelle Schritte',doc_fmt:'Unterstützte Formate',
@@ -8024,7 +8214,8 @@ const I18N={
  ar:{
   nav_all:'كل الأدوات',nav_ms:'دمج PDF',nav_comp:'تغيير الحجم',nav_conv:'محول الملفات',nav_docs:'مستنداتي',nav_docs_full:'مستنداتي',nav_docs_short:'المستندات',nav_set:'الإعدادات',nav_profile:'الملف الشخصي',nav_help:'المساعدة',crumb_tools:'كل الأدوات',
   hero_helper:'مساعدك اليومي للمستندات',welcome_back:'مرحباً بعودتك، ',hero_tail:'بسيط وسريع وخاص',hero_title:'كل ما تحتاجه لمستنداتك اليومية بكل بساطة',
-  search_ph:'ابحث عن أداة (دمج، طباعة، قص…)',cat_all:'الكل',cat_pdf:'PDF',cat_id:'الصور والهوية',cat_sec:'الخصوصية',cat_biz:'الفواتير',
+  search_ph:'ابحث عن أداة (دمج، طباعة، قص…)',cat_all:'الكل',cat_pdf:'PDF',cat_creative:'الصور والإبداع',cat_id:'الهوية والطباعة',cat_sec:'الخصوصية',cat_biz:'الفواتير',
+  goal_merge:'دمج PDF',goal_collage:'تجميع الصور',goal_bgrem:'إزالة الخلفية',goal_id:'طباعة هوية',goal_pp:'صور جواز السفر',goal_qr:'إنشاء رمز QR',
   qdrop_title:'إفلات وتشغيل سريع',qdrop_badge:'محلي وفوري',qdrop_cta:'أفلت ملف PDF أو صورة هنا',qdrop_sub:'اسحب وأفلت أو الصق (Ctrl+V) أو انقر للفتح في أي أداة',qdrop_chg:'تغيير',qdrop_foot:'تبقى ملفاتك داخل ذاكرة المتصفح ولا تُرفع لأي خادم.',
   sec_pinned:'الاختصارات المثبتة',sec_tools:'أدوات المستندات و PDF',open_tool:'فتح الأداة ←',tool_empty:'لم يتم العثور على أدوات مطابقة.',
   doc_how:'كيفية استخدام هذه الأداة',doc_what:'ماذا تفعل',doc_steps:'3 خطوات سريعة',doc_fmt:'الصيغ المدعومة',
@@ -8051,7 +8242,7 @@ function applyTheme(animate){
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const commit=()=>{
   r.setAttribute('data-theme',dark?'dark':'light');
-  document.querySelectorAll('#themeseg button').forEach(b=>b.className=b.dataset.t===SET.theme?'on':'');
+  document.querySelectorAll('[data-theme-group] button').forEach(b=>b.className=b.dataset.t===SET.theme?'on':'');
   const tb=$('theme_badge'),th=$('theme_hint'),nti=$('nav_theme_ic'),ntb=$('nav_theme');
   const iconSvg=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
   const modeName=tr(dark?'theme_dark':'theme_light',dark?'Dark':'Light');
@@ -8059,7 +8250,7 @@ function applyTheme(animate){
   if(nti)nti.innerHTML=iconSvg;
   if(ntb)ntb.setAttribute('aria-label',dark?'Switch to Light theme':'Switch to Dark theme');
   if(th)th.textContent=SET.theme==='system'?('Following device theme ('+modeName+').'):tr(dark?'theme_dark_using':'theme_light_using',dark?'Using Dark theme.':'Using Light theme.');
-  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=dark?'#080d18':'#2563eb';
+  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=dark?'#080d18':(ACCENT_HEX[SET.accent]||'#2563eb');
  };
  if(animate&&prevDark!==dark&&!document.hidden&&!reduce){
   if(typeof document.startViewTransition==='function'){
@@ -8088,13 +8279,48 @@ function applyTheme(animate){
  }
  commit();
 }
-document.querySelectorAll('#themeseg button').forEach(b=>b.onclick=()=>{SET.theme=(b.dataset.t==='dark'||b.dataset.t==='light'||b.dataset.t==='system')?b.dataset.t:'system';saveSet();applyTheme(true);});
+function applyStyle(){
+ if(!ACCENT_HEX[SET.accent])SET.accent='blue';
+ if(SET.scale!=='normal'&&SET.scale!=='large'&&SET.scale!=='xlarge')SET.scale='normal';
+ const r=document.documentElement;
+ r.setAttribute('data-accent',SET.accent);
+ r.setAttribute('data-scale',SET.scale);
+ document.querySelectorAll('[data-mood-group] .mood-sw').forEach(b=>b.classList.toggle('on',b.dataset.accent===SET.accent));
+ document.querySelectorAll('[data-scale-group] button').forEach(b=>b.classList.toggle('on',b.dataset.scale===SET.scale));
+ const tc=document.querySelector('meta[name="theme-color"]');
+ if(tc)tc.content=resolveDark()?'#080d18':(ACCENT_HEX[SET.accent]||'#2563eb');
+ if(window._fitGrid)requestAnimationFrame(()=>window._fitGrid());
+}
+document.querySelectorAll('[data-theme-group] button').forEach(b=>b.onclick=()=>{SET.theme=(b.dataset.t==='dark'||b.dataset.t==='light'||b.dataset.t==='system')?b.dataset.t:'system';saveSet();applyTheme(true);});
+document.querySelectorAll('[data-mood-group] .mood-sw').forEach(b=>b.onclick=()=>{SET.accent=ACCENT_HEX[b.dataset.accent]?b.dataset.accent:'blue';saveSet();applyStyle();});
+document.querySelectorAll('[data-scale-group] button').forEach(b=>b.onclick=()=>{SET.scale=(b.dataset.scale==='large'||b.dataset.scale==='xlarge')?b.dataset.scale:'normal';saveSet();applyStyle();});
+const closeNavPops=()=>{
+ ['lang_pop','style_pop'].forEach(id=>{if($(id))$(id).hidden=true;});
+ if($('nav_lang_btn'))$('nav_lang_btn').setAttribute('aria-expanded','false');
+ if($('nav_style_btn'))$('nav_style_btn').setAttribute('aria-expanded','false');
+};
+const toggleNavPop=(popId,btnId)=>{
+ const pop=$(popId),btn=$(btnId);if(!pop||!btn)return;
+ const willOpen=pop.hidden;
+ closeNavPops();
+ if(willOpen){pop.hidden=false;btn.setAttribute('aria-expanded','true');}
+};
+if($('nav_lang_btn'))$('nav_lang_btn').onclick=e=>{e.stopPropagation();toggleNavPop('lang_pop','nav_lang_btn');};
+if($('nav_style_btn'))$('nav_style_btn').onclick=e=>{e.stopPropagation();toggleNavPop('style_pop','nav_style_btn');};
+document.querySelectorAll('.sn-pop .sn-pop-x').forEach(b=>b.onclick=closeNavPops);
+document.querySelectorAll('#nav_lang_grid .lang-opt').forEach(b=>b.onclick=()=>{
+ const l=b.dataset.lang;if(!LANG_META[l])return;
+ SET.lang=l;saveSet();applyLang(true);closeNavPops();
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.sn-pop')&&!e.target.closest('#nav_lang_btn')&&!e.target.closest('#nav_style_btn'))closeNavPops();
+});
 const flipTheme=()=>{SET.theme=resolveDark()?'light':'dark';saveSet();applyTheme(true);};
 const _navTheme=$('nav_theme');if(_navTheme)_navTheme.onclick=flipTheme;
 const _sysMql=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 if(_sysMql){const _onSys=()=>{if(SET.theme==='system')applyTheme(true);};if(_sysMql.addEventListener)_sysMql.addEventListener('change',_onSys);else if(_sysMql.addListener)_sysMql.addListener(_onSys);}
 window.addEventListener('focus',()=>applyTheme());window.addEventListener('pageshow',()=>applyTheme());document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyTheme();});
-applyTheme();
+applyTheme();applyStyle();
 const CH=['mode','paper','fmt','cw','ch','cunit','pf_mg','pf_gap'];
 let prevCU='mm';
 const resnapCsizeSlots=()=>{
@@ -8118,7 +8344,26 @@ $('cunit').addEventListener('change',()=>{
 function saveChoices(){if(SET.remember){const obj=Object.fromEntries(CH.map(id=>[id,$(id).value]));obj.pf_orient=pfOrient;store.set('prd_choices',obj);}}
 ['remember'].forEach(k=>{const el=$('s_'+k);if(!el)return;el.checked=!!SET[k];el.onchange=()=>{SET[k]=el.checked;saveSet();if(k==='remember'){if(el.checked)saveChoices();else store.del('prd_choices');}};});
 (function(){const c=SET.remember&&store.get('prd_choices');if(c){if(c.mode==='auto')c.mode='fitpage';CH.forEach(id=>{const el=$(id);if(!el||c[id]==null)return;if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===c[id]))el.value=c[id];}else el.value=c[id];});if(c.pf_orient==='landscape'||c.pf_orient==='portrait')setPfOrient(c.pf_orient,true);}$('mode').onchange();})();
-CH.forEach(id=>{const el=$(id);if(!el)return;const f=()=>{if(id==='paper'||id==='mode')syncFitChips();if(id==='cw'||id==='ch'||id==='cunit')resnapCsizeSlots();schedulePreview();saveChoices();};el.addEventListener('change',f);el.addEventListener('input',f);});
+const updPfOptBadge=()=>{
+ const b=$('pf_opt_badge');if(!b||!$('mode')||!$('paper')||!$('fmt'))return;
+ const mTxt=($('mode').selectedOptions[0]?.textContent||'Free size').split('·')[0].replace(/\s*\(.*\)/,'').trim();
+ const pTxt=($('paper').selectedOptions[0]?.textContent||'A4').replace(/^Photo\s*/i,'').trim();
+ const fTxt=($('fmt').selectedOptions[0]?.textContent||'PDF').split(' ')[0].toUpperCase();
+ b.textContent=mTxt+' · '+pTxt+' · '+fTxt;
+ document.querySelectorAll('#pf_quick_presets .pf-pre-chip').forEach(c=>{
+  c.classList.toggle('on',c.dataset.pfMode===$('mode').value&&c.dataset.pfPaper===$('paper').value);
+ });
+};
+document.querySelectorAll('#pf_quick_presets .pf-pre-chip').forEach(btn=>{
+ btn.onclick=()=>{
+  if($('mode')&&btn.dataset.pfMode){$('mode').value=btn.dataset.pfMode;$('mode').dispatchEvent(new Event('change'));}
+  if($('paper')&&btn.dataset.pfPaper){$('paper').value=btn.dataset.pfPaper;$('paper').dispatchEvent(new Event('change'));}
+  updPfOptBadge();
+  if(typeof showToast==='function')showToast('Preset selected: '+(btn.querySelector('span:nth-child(2)')?.firstChild?.textContent||'Ready')+' — now add your photo!');
+ };
+});
+CH.forEach(id=>{const el=$(id);if(!el)return;const f=()=>{if(id==='paper'||id==='mode')syncFitChips();if(id==='cw'||id==='ch'||id==='cunit')resnapCsizeSlots();updPfOptBadge();schedulePreview();saveChoices();};el.addEventListener('change',f);el.addEventListener('input',f);});
+updPfOptBadge();
 const dr=$('drawer'),scr=$('scrim');
 const openD=()=>{dr.classList.add('open');scr.classList.add('show');};
 const closeD=()=>{dr.classList.remove('open');scr.classList.remove('show');};
@@ -8130,7 +8375,7 @@ window._setFsBtn=(btn,on)=>{
  btn.setAttribute('aria-label',lbl);btn.title=lbl;
  btn.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNavPops();closeD();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}});
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
@@ -8171,6 +8416,8 @@ function applyLang(syncOcr,skipLate){
  document.documentElement.lang=SET.lang;
  if($('s_lang'))$('s_lang').value=SET.lang;
  if($('lang_badge'))$('lang_badge').textContent=LANG_META[SET.lang].name;
+ if($('nav_lang_lbl'))$('nav_lang_lbl').textContent=SET.lang.toUpperCase();
+ document.querySelectorAll('#nav_lang_grid .lang-opt').forEach(b=>b.classList.toggle('on',b.dataset.lang===SET.lang));
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(k)el.textContent=tr(k,el.textContent);});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(k)el.setAttribute('placeholder',tr(k,el.getAttribute('placeholder')||''));});
  const RST_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
@@ -8697,17 +8944,14 @@ syncPwaMode();
  fi.onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setQFile(f);};
  wireDropZone(qd,fs=>{if(fs&&fs[0])setQFile(fs[0]);},null,'hq_dz');
 })();
-const syncFootCols=()=>{const desk=matchMedia('(min-width:820px)').matches;document.querySelectorAll('#site_foot .sf-col').forEach(d=>{if(desk)d.open=true;});};
+const syncFootCols=()=>{const desk=matchMedia('(min-width:820px)').matches;document.querySelectorAll('#site_foot .sf-col').forEach(d=>{d.open=desk;});};
 const syncToolShowcase=()=>{
  const cards=[...document.querySelectorAll('#v-home .tgrid .tcard[id^="open_"]')];
  const n=cards.length;
  if($('proof_tools_cnt'))$('proof_tools_cnt').textContent=n+' Tool'+(n===1?'':'s');
  if($('wb_intro'))$('wb_intro').textContent='Instead of juggling dozens of single-purpose sites, PocketDocs brings '+n+' browser-local tools together—covering PDF editing, real-size PrintFit layouts, background removal, collage, cropping, OCR, ZIP archives, and privacy utilities.';
  if($('proof_tools_list')){
-  const names=cards.map(c=>(c.querySelector('b')?.textContent||'').trim()).filter(Boolean);
-  if(names.length<=1)$('proof_tools_list').textContent=(names[0]||'Browser-local document tools')+'.';
-  else if(names.length<=24)$('proof_tools_list').textContent=names.slice(0,-1).join(', ')+', and '+names[names.length-1]+'.';
-  else $('proof_tools_list').textContent=names.slice(0,22).join(', ')+', plus '+(names.length-22)+' more.';
+  $('proof_tools_list').textContent='PDF merging & editing, real-size ID printing, passport sheets, background cutouts, collages, OCR, ZIP & privacy tools.';
  }
 };
 const renderSiteFoot=()=>{
@@ -8718,7 +8962,7 @@ const renderSiteFoot=()=>{
  if(!box)return;
  const groups=[
   {title:'PDF Tools',match:c=>(c.dataset.cat||'').includes('pdf')},
-  {title:'ID & Photos',match:c=>(c.dataset.cat||'').includes('id')},
+  {title:'Photos & ID',match:c=>/(id|creative)/.test(c.dataset.cat||'')},
   {title:'Privacy & Billing',match:c=>/(sec|biz)/.test(c.dataset.cat||'')}
  ];
  const used=new Set();
@@ -8776,9 +9020,12 @@ if(_fGrid&&'MutationObserver'in window)new MutationObserver(renderSiteFoot).obse
   const w=grid.clientWidth;if(!w)return;
   if(!force&&w===lastGridW)return;
   lastGridW=w;
-  const isLand=document.documentElement.hasAttribute('data-land')||w>=540;
-  const maxC=w>=1680?7:6;
-  let cols=w<300?1:(isLand?Math.min(maxC,Math.max(2,Math.floor((w+14)/240))):2);
+  const visCnt=grid.querySelectorAll('.tcard:not([hidden])').length;
+  let cols=1;
+  if(w>=1680)cols=visCnt>=12?6:Math.min(6,Math.max(3,visCnt));
+  else if(w>=840)cols=3;
+  else if(w>=540)cols=2;
+  else cols=1;
   while(cols>=1){
    const tpl='repeat('+cols+',minmax(0,1fr))';
    if(grid.style.gridTemplateColumns!==tpl)grid.style.gridTemplateColumns=tpl;
@@ -8828,10 +9075,15 @@ if(_fGrid&&'MutationObserver'in window)new MutationObserver(renderSiteFoot).obse
  if($('tool_q_clr'))$('tool_q_clr').onclick=()=>{$('tool_q').value='';applyCat();$('tool_q').focus();};
  $('tool_q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tool_q').value){$('tool_q').value='';applyCat();}});
  document.addEventListener('keydown',e=>{
-  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
   if($('v-home').hidden)return;
-  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
-  e.preventDefault();$('tool_q').focus();
+  const isCmdK=(e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k';
+  const isSlash=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey;
+  if(!isCmdK&&!isSlash)return;
+  const t=e.target;if(isSlash&&t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  e.preventDefault();$('tool_q').focus();$('tool_q').select();
+ });
+ document.querySelectorAll('#goal_strip .goal-chip').forEach(btn=>{
+  btn.onclick=()=>{const target=$(btn.dataset.open);if(target)target.click();};
  });
  const buildSlideList=()=>[...document.querySelectorAll('#v-home .tgrid .tcard')].map(c=>({
   el:c,
@@ -9055,9 +9307,11 @@ $('go_get').onclick=()=>go('get');
 })();
 window.addEventListener('hashchange',()=>go((location.hash||'#home').slice(1)));
 document.querySelectorAll('#drawer .nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-function initials(n){const p=(n||'').trim().split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'?';}
+const USER_AV_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+function initials(n){const p=(n||'').trim().split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'';}
+function setAvEl(el,n){if(!el)return;const ini=initials(n);if(ini)el.textContent=ini;else el.innerHTML=USER_AV_SVG;}
 function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(),pv=p.provider||'';
- $('av').textContent=$('av2').textContent=$('bar_av').textContent=initials(n);$('mename').textContent=n||'Guest';
+ setAvEl($('av'),n);setAvEl($('av2'),n);setAvEl($('bar_av'),n);$('mename').textContent=n||'Guest';
  $('mesub').textContent=n?(p.org||p.mail||p.phone||'Tap to edit profile'):'Tap to set up your profile';
  $('pname2').textContent=n||'Your profile';$('hello').textContent=n?(tr('welcome_back','Welcome back, ')+n.split(/\s+/)[0]):tr('hero_helper','Your daily document helper');
  if($('nav_prof_lbl'))$('nav_prof_lbl').textContent=n?n.split(/\s+/)[0]:tr('nav_profile','Profile');
@@ -9845,7 +10099,7 @@ $('s_clrdocs').onclick=async()=>{
 $('s_reset').onclick=async()=>{
  const ok=await askConfirm({title:'Reset all settings?',body:'Restores appearance, defaults, and Cloud Sync preference to their default settings.',okLabel:'Reset settings'});
  if(!ok)return;
- Object.assign(SET,DEF);saveSet();store.del('prd_choices');applyTheme(true);applyLang(true);
+ Object.assign(SET,DEF);saveSet();store.del('prd_choices');applyTheme(true);applyStyle();applyLang(true);
  ['remember','drive_sync'].forEach(k=>{const el=$('s_'+k);if(el)el.checked=!!SET[k==='drive_sync'?'driveSync':k];});
  updSyncUI();if(slots.length)render();$('s_msg').textContent='Settings reset.';
 };
