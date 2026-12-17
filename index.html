@@ -1420,10 +1420,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-done #done_pv .pdf-stage{padding:3px;border:0;background:transparent;min-height:0;margin-bottom:4px}
  #v-done #done_pv .pdf-stage img{max-height:clamp(195px,calc(100dvh - 455px),375px);width:auto;max-width:100%;height:auto}
  #v-done #done_pv:not(:has(.pdf-pg:nth-child(2),.pdf-more)) .pdf-stage img{max-height:clamp(225px,calc(100dvh - 405px),425px)}
- #v-done:not([data-done-tab="tools"]) .done-grid>.card:nth-child(2)>.hd,
- #v-done:not([data-done-tab="tools"]) .done-grid>.card:nth-child(2)>.field,
- #v-done:not([data-done-tab="tools"]) #done_next_wrap{display:none!important}
- #v-done[data-done-tab="tools"] .done-grid>.card:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-done:not([data-done-tab="tools"]) .done-grid>.card:nth-child(2)>.hd,
+ :root:not([data-land="1"]) #v-done:not([data-done-tab="tools"]) .done-grid>.card:nth-child(2)>.field,
+ :root:not([data-land="1"]) #v-done:not([data-done-tab="tools"]) #done_next_wrap{display:none!important}
+ :root:not([data-land="1"]) #v-done[data-done-tab="tools"] .done-grid>.card:first-child{display:none!important}
  #v-done .done-dl{min-height:42px;font-size:14.5px;padding:8px 12px}
  #v-done .done-sec{margin-top:6px;gap:6px;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
  #v-done .done-sec button{min-height:38px;padding:6px 8px;font-size:12.5px}
@@ -1559,34 +1559,41 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace[style*="none"]) #pp_go{margin-top:8px!important;min-height:40px}
 
  /* Sign & Stamp on Phones: 2-tab workspace when file is loaded */
- #v-sign .card:not(:has(#sig_pvwrap:not([style*="none"]))) #sign_mob_tabs{display:none!important}
- #v-sign .card:has(#sig_pvwrap:not([style*="none"])):not([data-sign-tab="place"]) #sig_pvwrap{display:none!important}
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))[data-sign-tab="place"]>.tool-split,
- #v-sign .card:has(#sig_pvwrap:not([style*="none"]))[data-sign-tab="place"]>details.typ:not(#sig_list_det){display:none!important}
+ :root:not([data-land="1"]) #v-sign .card:not(:has(#sig_pvwrap:not([style*="none"]))) #sign_mob_tabs{display:none!important}
+ :root:not([data-land="1"]) #v-sign .card:has(#sig_pvwrap:not([style*="none"])):not([data-sign-tab="place"]) #sig_pvwrap{display:none!important}
+ :root:not([data-land="1"]) #v-sign .card:has(#sig_pvwrap:not([style*="none"]))[data-sign-tab="place"]>.tool-split,
+ :root:not([data-land="1"]) #v-sign .card:has(#sig_pvwrap:not([style*="none"]))[data-sign-tab="place"]>details.typ:not(#sig_list_det){display:none!important}
  #v-sign #sig_pad{max-height:132px;width:100%}
  #v-sign #sig_pv{max-height:clamp(220px,calc(100dvh - 340px),440px);width:auto;max-width:100%;margin-inline:auto}
  #v-sign .card:has(#sig_pvwrap:not([style*="none"])) #sign_go{min-height:40px;padding:9px 14px;margin-top:4px}
 
  /* OCR on Phones: 2-tab (Input & Scan vs Text & PDF) */
- #v-ocr:not([data-ocr-tab="text"]) .tool-grid>.card:nth-child(2){display:none!important}
- #v-ocr[data-ocr-tab="text"] .tool-grid>.card:first-child{display:none!important}
- #v-ocr[data-ocr-tab="text"] .tool-grid>.card:nth-child(2){margin-top:0!important}
+ :root:not([data-land="1"]) #v-ocr:not([data-ocr-tab="text"]) .tool-grid>.card:nth-child(2){display:none!important}
+ :root:not([data-land="1"]) #v-ocr[data-ocr-tab="text"] .tool-grid>.card:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-ocr[data-ocr-tab="text"] .tool-grid>.card:nth-child(2){margin-top:0!important}
  #v-ocr .ocr-area{min-height:150px;height:clamp(180px,calc(100dvh - 360px),410px)}
 
  /* Invoice on Phones: 2-tab (Edit Details vs Live Preview & PDF) */
  #v-inv .seg{margin-bottom:8px!important}
- #v-inv:not([data-iv-tab="preview"]) .tool-grid>.tool-col:nth-child(2){display:none!important}
- #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-inv:not([data-iv-tab="preview"]) .tool-grid>.tool-col:nth-child(2){display:none!important}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid{display:flex;flex-direction:column;gap:8px}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:first-child{display:contents!important;max-height:none;overflow:visible}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:first-child>:not(.inv-tot):not(#iv_go):not(#iv_st){display:none!important}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:nth-child(2){order:1}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .inv-tot{order:2;margin:0}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] #iv_go{order:3}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] #iv_st{order:4;margin-top:0!important}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] #iv_st:empty{display:none}
  #v-inv .tool-grid>.tool-col:first-child{max-height:calc(100dvh - 205px);overflow-y:auto;padding-right:1px}
  #v-inv .typ{margin-bottom:6px!important}
  #v-inv #iv_items{max-height:120px;overflow-y:auto}
  #v-inv .inv-tot{padding:7px 11px;margin:4px 0 6px}
  #v-inv #iv_go{min-height:40px;padding:9px 14px}
- #v-inv #iv_live_pv{max-height:calc(100dvh - 245px);overflow-y:auto}
+ #v-inv #iv_live_pv{max-height:calc(100dvh - 320px);overflow-y:auto}
 
  /* QR Studio on Phones: 2-tab (QR Studio vs QR History) + compact preview */
- #v-qr:not([data-qr-tab="history"])>#qr_hist_card{display:none!important}
- #v-qr[data-qr-tab="history"]>section.card:first-of-type{display:none!important}
+ :root:not([data-land="1"]) #v-qr:not([data-qr-tab="history"])>#qr_hist_card{display:none!important}
+ :root:not([data-land="1"]) #v-qr[data-qr-tab="history"]>section.card:first-of-type{display:none!important}
  #v-qr>#qr_hist_card{margin-top:0!important;max-height:calc(100dvh - 145px);display:flex;flex-direction:column}
  #v-qr #qr_hist_list{overflow-y:auto;flex:1;min-height:0}
  #v-qr #qr_seg{margin-bottom:8px}
@@ -1599,23 +1606,32 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Merge & Split on Phones */
  #v-ms #ms_seg{margin-bottom:8px}
  #v-ms #ms_list:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:clamp(190px,calc(100dvh - 365px),340px);overflow-y:auto}
- #v-ms #ms_merge_box:not(:has(#ms_m_pv:not([hidden]))) #ms_m_tabs{display:none!important}
- #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden]))>.tool-split>.tool-col:first-child,
- #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden])) #ms_list,
- #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden])) #ms_m_sum{display:none!important}
- #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_m_pv{display:none!important}
- #v-ms #ms_split_box:not(:has(#ms_sp_pv:not([hidden]))) #ms_s_tabs{display:none!important}
- #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden])):not([data-ms-s-tab="export"])>.tool-split>.tool-col:first-child{display:none!important}
- #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden]))[data-ms-s-tab="export"] #ms_sp_pv{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"])>.tool-split{display:flex;flex-direction:column;gap:8px}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"])>.tool-split>.tool-col{display:contents}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .dz-col{order:1}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .dz-tips{order:2}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_m_sum{order:3}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_list{order:4}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_list:empty{display:none}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .field{order:5;margin-top:0!important}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_go_merge{order:6;margin-top:0!important}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not(:has(#ms_m_pv:not([hidden]))) #ms_m_tabs{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden]))>.tool-split>.tool-col:first-child,
+ :root:not([data-land="1"]) #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden])) #ms_list,
+ :root:not([data-land="1"]) #v-ms #ms_merge_box[data-ms-m-tab="preview"]:has(#ms_m_pv:not([hidden])) #ms_m_sum{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_m_pv{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_split_box:not(:has(#ms_sp_pv:not([hidden]))) #ms_s_tabs{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden])):not([data-ms-s-tab="export"])>.tool-split>.tool-col:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden]))[data-ms-s-tab="export"] #ms_sp_pv{display:none!important}
  #v-ms #ms_sp_pv .org-grid{max-height:calc(100dvh - 285px);overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 
  /* ZIP Pack & Unzip on Phones */
  #v-zip .seg{margin-bottom:8px!important}
- #v-zip #zp_pack_pane:not([data-zp-tab="options"])>.tool-grid>.tool-col:nth-child(2){display:none!important}
- #v-zip #zp_pack_pane[data-zp-tab="options"]>.tool-grid>.tool-col:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-zip #zp_pack_pane:not([data-zp-tab="options"])>.tool-grid>.tool-col:nth-child(2){display:none!important}
+ :root:not([data-land="1"]) #v-zip #zp_pack_pane[data-zp-tab="options"]>.tool-grid>.tool-col:first-child{display:none!important}
  #v-zip #zp_list{max-height:clamp(150px,calc(100dvh - 335px),320px);overflow-y:auto}
- #v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_pv,#v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_empty{display:none!important}
- #v-zip #zu_ws[data-zu-tab="preview"] .zu-grid>div:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_pv,:root:not([data-land="1"]) #v-zip #zu_ws:not([data-zu-tab="preview"]) #zu_empty{display:none!important}
+ :root:not([data-land="1"]) #v-zip #zu_ws[data-zu-tab="preview"] .zu-grid>div:first-child{display:none!important}
  #v-zip #zu_list{max-height:clamp(180px,calc(100dvh - 305px),400px);overflow-y:auto}
 
  /* Metadata Stripper on Phones */
@@ -4034,20 +4050,43 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
   grid-template-rows:auto!important;
  }
  :root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>*,
+ :root[data-land="1"] .studio-land-left,
+ :root[data-land="1"] .studio-land-right,
+ :root[data-land="1"] .studio-top-acts,
  :root[data-land="1"] .card:has(#pe_ws:not([style*="none"]))>*,
  :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"]):not(.full))>*,
  :root[data-land="1"] #red_wrap.full .red-grid>*,
  :root[data-land="1"] #v-add:not([hidden])>*,
+ :root[data-land="1"] #v-add .pv-main-pane,
  :root[data-land="1"] #v-sign .card>*,
  :root[data-land="1"] #v-pp .card>*,
+ :root[data-land="1"] #v-pp .pp-panel:first-child:not(.full),
+ :root[data-land="1"] #v-pp .pp-panel:nth-child(2),
  :root[data-land="1"] #v-ms>section.card>*,
  :root[data-land="1"] #v-ms .tool-split>*,
+ :root[data-land="1"] #v-ms #ms_merge_box>.tool-split>.tool-col,
+ :root[data-land="1"] #v-ms #ms_split_box>.tool-split>.tool-col,
  :root[data-land="1"] #v-comp>section.card>*,
  :root[data-land="1"] #v-comp .tool-split>*,
+ :root[data-land="1"] #v-comp .dz-col,
+ :root[data-land="1"] #v-comp #comp_land_hd,
+ :root[data-land="1"] #v-comp #comp_pv,
  :root[data-land="1"] #v-lock>section.card>*,
  :root[data-land="1"] #v-lock .tool-split>*,
+ :root[data-land="1"] #v-lock .dz-col,
+ :root[data-land="1"] #v-lock #lk_land_hd,
+ :root[data-land="1"] #v-lock #lk_pv,
  :root[data-land="1"] #v-meta>section.card>*,
  :root[data-land="1"] #v-meta .tool-split>*,
+ :root[data-land="1"] #v-meta .dz-col,
+ :root[data-land="1"] #v-meta #mt_tips,
+ :root[data-land="1"] #v-meta #mt_empty,
+ :root[data-land="1"] #v-meta #mt_land_scroll,
+ :root[data-land="1"] #v-meta #mt_go,
+ :root[data-land="1"] #v-meta #mt_st,
+ :root[data-land="1"] #v-meta #mt_out,
+ :root[data-land="1"] #v-meta #mt_land_hd,
+ :root[data-land="1"] #v-meta #mt_pv,
  :root[data-land="1"] #v-conv .tool-grid>*,
  :root[data-land="1"] #v-ocr .tool-grid>*,
  :root[data-land="1"] #v-inv>section.card>*,
@@ -4065,6 +4104,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  :root[data-land="1"] #v-zip #zu_land_right:not([hidden]){
   grid-column:1!important;grid-row:auto!important;
  }
+ :root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.hd{order:1}
+ :root[data-land="1"] .card:has(.studio-shell:not([style*="none"]))>.dz-bar{order:2}
+ :root[data-land="1"] .studio-land-right{order:3}
+ :root[data-land="1"] .studio-land-left{order:4}
+ :root[data-land="1"] .studio-top-acts{order:5}
 }
 
 /* TV, Ultrawide Desktop & 4K Displays (>=1680px / >=2400px) */
