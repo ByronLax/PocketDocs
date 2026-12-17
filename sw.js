@@ -1,4 +1,4 @@
-const C = 'docscan-v276';
+const C = 'docscan-v278';
 
 const CORE = [
   '/',
@@ -19,7 +19,10 @@ const CORE = [
   '/vendor/jszip.min.js',
   '/vendor/jsQR.js',
   '/vendor/ocr/tesseract.min.js',
-  '/vendor/ocr/worker.min.js',
+  '/vendor/ocr/worker.min.js'
+];
+
+const OCR_CORE = [
   '/vendor/ocr/tesseract-core-simd-lstm.wasm.js',
   '/vendor/ocr/tesseract-core-lstm.wasm.js',
   '/vendor/ocr/eng.traineddata.gz'
@@ -32,9 +35,19 @@ const EXTRA = [
   '/src/assets/images/offline_devices_blue_1795527582249.jpg'
 ];
 
-async function fetchForCache(url) {
+const CDN_LOCAL_FALLBACK = [
+  { match: u => u.includes('/tesseract.min.js'), local: '/vendor/ocr/tesseract.min.js' },
+  { match: u => u.includes('/pdf.min.js'), local: '/vendor/pdf.min.js' },
+  { match: u => u.includes('/pdf.worker.min.js'), local: '/vendor/pdf.worker.min.js' },
+  { match: u => u.includes('/pdf-lib.min.js'), local: '/vendor/pdf-lib.min.js' },
+  { match: u => u.includes('/jspdf.umd.min.js'), local: '/vendor/jspdf.umd.min.js' },
+  { match: u => u.includes('/jszip.min.js'), local: '/vendor/jszip.min.js' },
+  { match: u => u.includes('/jsQR.js'), local: '/vendor/jsQR.js' }
+];
+
+async function fetchForCache(url, attempts = 2) {
   let lastErr;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     try {
       const req = new Request(url, { cache: 'reload', credentials: 'same-origin' });
       const res = await fetch(req);
@@ -44,16 +57,18 @@ async function fetchForCache(url) {
       lastErr = err;
     }
   }
+  const existing = await caches.match(url, { ignoreSearch: true });
+  if (existing && existing.ok) return existing;
   throw lastErr || new Error('Failed to cache ' + url);
 }
 
-async function precacheList(cache, urls, { concurrency = 4, required = true } = {}) {
+async function precacheList(cache, urls, { concurrency = 4, required = true, attempts = 2 } = {}) {
   let idx = 0;
   async function worker() {
     while (idx < urls.length) {
       const u = urls[idx++];
       try {
-        const res = await fetchForCache(u);
+        const res = await fetchForCache(u, attempts);
         await cache.put(u, res);
       } catch (err) {
         if (required) throw err;
@@ -86,8 +101,9 @@ self.addEventListener('install', e => {
   e.waitUntil(
     (async () => {
       const cache = await caches.open(C);
-      await precacheList(cache, CORE, { concurrency: 4, required: true });
-      await precacheList(cache, EXTRA, { concurrency: 2, required: false });
+      await precacheList(cache, CORE, { concurrency: 4, required: true, attempts: 2 });
+      await precacheList(cache, OCR_CORE, { concurrency: 2, required: false, attempts: 3 });
+      await precacheList(cache, EXTRA, { concurrency: 2, required: false, attempts: 2 });
       await self.skipWaiting();
     })()
   );
@@ -148,7 +164,7 @@ self.addEventListener('fetch', e => {
           const r = await fetchWithTimeout(
             req.url,
             { cache: 'no-store', credentials: 'same-origin' },
-            cached ? 5000 : 12000
+            cached ? 3500 : 10000
           );
           if (r && r.ok) {
             const cleanRes = r.redirected
@@ -156,10 +172,12 @@ self.addEventListener('fetch', e => {
               : r;
             const cl1 = cleanRes.clone();
             const cl2 = cleanRes.clone();
+            const cl3 = cleanRes.clone();
             caches.open(C).then(c => {
               c.put(req, cl1).catch(() => {});
               if (parsed.pathname === '/' || parsed.pathname === '/index.html') {
-                c.put(parsed.pathname, cl2).catch(() => {});
+                c.put('/', cl2).catch(() => {});
+                c.put('/index.html', cl3).catch(() => {});
               }
             });
             return cleanRes;
@@ -181,7 +199,7 @@ self.addEventListener('fetch', e => {
         const cached = await caches.match('/downloads.js', { ignoreSearch: true });
         if (cached && self.navigator && self.navigator.onLine === false) return cached;
         try {
-          const r = await fetch(req);
+          const r = await fetchWithTimeout(req.url, { cache: 'no-store', credentials: 'same-origin' }, cached ? 3500 : 10000);
           if (r && r.ok) {
             const cl = r.clone();
             caches.open(C).then(c => c.put('/downloads.js', cl).catch(() => {}));
@@ -222,11 +240,26 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  const cdnFallback = CDN_LOCAL_FALLBACK.find(x => x.match(u));
+  if (cdnFallback) {
+    e.respondWith(
+      caches.match(cdnFallback.local, { ignoreSearch: true }).then(cached => cached || fetch(cdnFallback.local).catch(() => fetch(req)))
+    );
+    return;
+  }
+
   if (isRuntimeCacheableCrossOrigin(u)) {
     e.respondWith(
       caches.match(req).then(cached => {
         if (cached) return cached;
-        return fetch(req)
+        if (self.navigator && self.navigator.onLine === false) {
+          if (req.destination === 'style' || u.startsWith('https://fonts.googleapis.com/')) {
+            return new Response('', { status: 200, headers: { 'Content-Type': 'text/css' } });
+          }
+          return Response.error();
+        }
+        const timeoutMs = (u.includes('@tesseract.js-data/') || u.includes('mediapipe')) ? 15000 : 4000;
+        return fetchWithTimeout(req, undefined, timeoutMs)
           .then(r => {
             if (r && r.ok) {
               const cl = r.clone();

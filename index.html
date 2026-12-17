@@ -10,11 +10,15 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:(sysD?"dark":"light");document.documentElement.setAttribute("data-theme",t);var accMap={blue:"#2563eb",rose:"#e11d48",sage:"#059669",violet:"#7c3aed",amber:"#d97706"};var ac=accMap[st.accent]?st.accent:"blue";document.documentElement.setAttribute("data-accent",ac);var sc=(st.scale==="large"||st.scale==="xlarge")?st.scale:"normal";document.documentElement.setAttribute("data-scale",sc);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":accMap[ac];}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PocketDocs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"></noscript>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
@@ -5951,18 +5955,18 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 </div>
 <style id="pst"></style>
 <script src="downloads.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="vendor/ocr/tesseract.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/qrcode.min.js"></script>
 <script src="vendor/flexsearch.bundle.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/ag-psd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="vendor/jsQR.js"></script>
 <script>
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.js',location.href).href;
 const slots=[],$=id=>document.getElementById(id);
 const isImgFile=f=>!!f&&(/^image\//i.test(f.type||'')||/\.(png|jpe?g|webp|bmp|gif|avif|ico|svg)$/i.test(f.name||''));
 const isPdfFile=f=>!!f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
@@ -9853,7 +9857,7 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
  if(pv){$('auth_user').textContent=n||'Signed in';$('auth_email').textContent=p.mail||pv;}if(typeof updSyncUI==='function')updSyncUI();
 }
 (function(){
- if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.js',location.href).href;
  const setSt=(msg,pct)=>{$('ocr_st').textContent=msg;if(pct==null){$('ocr_bar').hidden=true;}else{$('ocr_bar').hidden=false;$('ocr_prog').style.width=Math.max(4,Math.min(100,pct))+'%';}};
  let ocrPdfBlob=null,ocrPageMeta=[],ocrSrcKind='',ocrSrcExt='txt';
  const pdfEsc=s=>String(s||'').replace(/[\\()]/g,m=>'\\'+m).replace(/[^\x20-\x7E]/g,' ');
@@ -9899,7 +9903,25 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
  async function runOCR(src,label,tok){
   if(!window.Tesseract)throw new Error('OCR engine is unavailable offline until cached.');
   const lang=$('ocr_lang').value||'eng';
-  const res=await Tesseract.recognize(src,lang,{logger:m=>{if(tok&&tok!==ocrRunTok)return;if(m.status==='recognizing text')setSt((label?label+': ':'')+'Reading text… '+Math.round((m.progress||0)*100)+'%',(m.progress||0)*100);}},{text:true,blocks:true});
+  const ocrBase=new URL('vendor/ocr/',location.href).href;
+  const opts={
+   workerPath:ocrBase+'worker.min.js',
+   corePath:ocrBase,
+   workerBlobURL:false,
+   gzip:true,
+   logger:m=>{if(tok&&tok!==ocrRunTok)return;if(m.status==='recognizing text')setSt((label?label+': ':'')+'Reading text… '+Math.round((m.progress||0)*100)+'%',(m.progress||0)*100);}
+  };
+  if(lang==='eng')opts.langPath=ocrBase.replace(/\/$/,'');
+  let worker=null,res;
+  try{
+   worker=await Tesseract.createWorker(lang,1,opts);
+   res=await worker.recognize(src,{},{text:true,blocks:true});
+  }catch(err){
+   if(lang!=='eng'&&navigator.onLine===false)throw new Error('This OCR language needs a one-time download while online. Switch to English for instant offline OCR.');
+   throw err;
+  }finally{
+   if(worker){try{await worker.terminate();}catch(_e){}}
+  }
   const d=(res&&res.data)||{};let raw=d.words||[];
   if(!raw.length&&d.blocks){raw=[];d.blocks.forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>raw.push(w)))));}
   const words=raw.filter(w=>w&&w.bbox&&w.text).map(w=>({text:w.text,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}));
@@ -11649,21 +11671,39 @@ $('upd_ver').textContent='Version '+(CFG.version||'1.0')+' · build '+BUILD;
 $('upd_now').onclick=applyUpdate;$('upd_later').onclick=()=>{$('upd').hidden=true;};
 $('upd_btn').onclick=async()=>{const m=$('upd_msg');
  if($('upd_btn').dataset.ready){applyUpdate();return;}
- if(!swReg){m.textContent='Updates work when the app is opened from its website address, not from a file on your device.';return;}
+ if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http')){m.textContent='Updates work when the app is opened from its website address, not from a file on your device.';return;}
  m.textContent='Checking…';
+ if(!swReg){try{swReg=await registerSW();}catch(e){}}
+ if(!swReg){m.textContent='Could not check. Make sure you are online and try again.';return;}
  try{await swReg.update();}catch(e){m.textContent='Could not check. Make sure you are online and try again.';return;}
  await new Promise(r=>setTimeout(r,2500));
  if($('upd_btn').dataset.ready){}
  else if(swReg.waiting){updReady(true);}
- else if(swReg.installing){m.textContent='Downloading the new version…';swReg.installing.addEventListener('statechange',()=>{if(swReg.waiting)updReady(true);});}
+ else if(swReg.installing){m.textContent='Downloading the new version…';const w=swReg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'||w.state==='activated'||swReg.waiting)updReady(true);});}
  else m.textContent='You are using the latest version.';};
+let registerSW=async()=>null;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const isPreviewSession=new URLSearchParams(location.search).has('__session_index');
- navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;watchSW(r);r.update().catch(()=>{});}).catch(()=>{});
- const hadCtl=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating||(hadCtl&&isPreviewSession))location.reload();else if(hadCtl)updReady(true);});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{});});
- setInterval(()=>{if(swReg)swReg.update().catch(()=>{});},30*60*1000);
+ let hadCtl=!!navigator.serviceWorker.controller;
+ registerSW=async()=>{
+  if(swReg)return swReg;
+  const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+  swReg=r;watchSW(r);return r;
+ };
+ const checkSWUpdate=()=>{
+  if(navigator.onLine===false)return;
+  if(!swReg){registerSW().then(r=>r&&r.update().catch(()=>{})).catch(()=>{});return;}
+  swReg.update().catch(()=>{});
+ };
+ registerSW().then(r=>{if(r)r.update().catch(()=>{});}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(updating||(hadCtl&&isPreviewSession)){location.reload();return;}
+  if(hadCtl)updReady(true);
+  else hadCtl=true;
+ });
+ window.addEventListener('online',()=>checkSWUpdate());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSWUpdate();});
+ setInterval(checkSWUpdate,30*60*1000);
 }
 
 (function(){
