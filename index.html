@@ -1586,7 +1586,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Invoice on Phones: 2-tab (Edit Details vs Live Preview & PDF) */
  #v-inv .seg{margin-bottom:8px!important}
  :root:not([data-land="1"]) #v-inv:not([data-iv-tab="preview"]) .tool-grid>.tool-col:nth-child(2){display:none!important}
- :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid{display:flex;flex-direction:column;gap:8px}
+ :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid{display:flex;flex-direction:column;align-items:stretch!important;gap:8px}
  :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:first-child{display:contents!important;max-height:none;overflow:visible}
  :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:first-child>:not(.inv-tot):not(#iv_go):not(#iv_st){display:none!important}
  :root:not([data-land="1"]) #v-inv[data-iv-tab="preview"] .tool-grid>.tool-col:nth-child(2){order:1}
@@ -1616,10 +1616,10 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  /* Merge & Split on Phones */
  #v-ms #ms_seg{margin-bottom:8px}
  #v-ms #ms_list:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:clamp(190px,calc(100dvh - 365px),340px);overflow-y:auto}
- :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"])>.tool-split{display:flex;flex-direction:column;gap:8px}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"])>.tool-split{display:flex;flex-direction:column;align-items:stretch;gap:8px}
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"])>.tool-split>.tool-col{display:contents}
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .dz-col{order:1}
- :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .dz-tips{order:2}
+ :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) .dz-tips{order:2;margin-top:0}
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_m_sum{order:3}
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_list{order:4}
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_list:empty{display:none}
