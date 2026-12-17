@@ -11656,7 +11656,7 @@ document.addEventListener('dragleave',e=>{if(!e.relatedTarget){$('dz').classList
   else{el=document.createElement('button');el.className='g sm';el.textContent='Coming soon';el.disabled=true;el.style.opacity='.5';}
   r.appendChild(el);box.appendChild(r);});
  let dp=null;
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!matchMedia('(display-mode: standalone)').matches)$('inst').style.display='block';});
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!isStandaloneApp())$('inst').style.display='block';});
  $('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;$('inst').style.display='none';};
  window.addEventListener('appinstalled',()=>{$('inst').style.display='none';});
 })();
@@ -11685,21 +11685,31 @@ let registerSW=async()=>null;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const isPreviewSession=new URLSearchParams(location.search).has('__session_index');
  let hadCtl=!!navigator.serviceWorker.controller;
+ const warmOfflineCache=reg=>{
+  if(navigator.onLine===false)return;
+  const target=(reg&&reg.active)||navigator.serviceWorker.controller;
+  if(target){try{target.postMessage('WARM_OFFLINE');}catch(_){}}
+ };
  registerSW=async()=>{
   if(swReg)return swReg;
-  const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+  let r;
+  try{r=await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'});}
+  catch(_){r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});}
   swReg=r;watchSW(r);return r;
  };
  const checkSWUpdate=()=>{
   if(navigator.onLine===false)return;
-  if(!swReg){registerSW().then(r=>r&&r.update().catch(()=>{})).catch(()=>{});return;}
+  if(!swReg){registerSW().then(r=>{if(r){r.update().catch(()=>{});warmOfflineCache(r);}}).catch(()=>{});return;}
   swReg.update().catch(()=>{});
+  warmOfflineCache(swReg);
  };
- registerSW().then(r=>{if(r)r.update().catch(()=>{});}).catch(()=>{});
+ registerSW().then(r=>{if(r){r.update().catch(()=>{});warmOfflineCache(r);}}).catch(()=>{});
+ navigator.serviceWorker.ready.then(r=>warmOfflineCache(r)).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(updating||(hadCtl&&isPreviewSession)){location.reload();return;}
   if(hadCtl)updReady(true);
   else hadCtl=true;
+  warmOfflineCache(swReg);
  });
  window.addEventListener('online',()=>checkSWUpdate());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSWUpdate();});

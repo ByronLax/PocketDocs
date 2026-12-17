@@ -1,13 +1,17 @@
-const C = 'docscan-v279';
+const SHELL_CACHE = 'pocketdocs-shell-v280';
+const ASSETS_CACHE = 'pocketdocs-assets-v1';
+const RUNTIME_CACHE = 'pocketdocs-runtime-v1';
+const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
 
-const CORE = [
-  '/',
-  '/index.html',
+const SHELL_FILES = [
   '/manifest.webmanifest',
   '/downloads.js',
   '/icon-192.png',
   '/icon-512.png',
-  '/apple-touch-icon.png',
+  '/apple-touch-icon.png'
+];
+
+const VENDOR_CORE = [
   '/vendor/qrcode.min.js',
   '/vendor/flexsearch.bundle.min.js',
   '/vendor/xlsx.full.min.js',
@@ -28,7 +32,7 @@ const OCR_CORE = [
   '/vendor/ocr/eng.traineddata.gz'
 ];
 
-const EXTRA = [
+const EXTRA_ASSETS = [
   '/icon-maskable-512.png',
   '/logo.png',
   '/src/assets/images/workflow_showcase_1795526221943.jpg',
@@ -45,30 +49,80 @@ const CDN_LOCAL_FALLBACK = [
   { match: u => u.includes('/jsQR.js'), local: '/vendor/jsQR.js' }
 ];
 
-async function fetchForCache(url, attempts = 2) {
+async function cleanResponse(res) {
+  if (!res || !res.redirected) return res;
+  const body = await res.arrayBuffer();
+  const headers = new Headers(res.headers);
+  return new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers
+  });
+}
+
+function fetchWithTimeout(url, opts, ms) {
+  const hasAbort = typeof AbortController !== 'undefined';
+  const ctrl = hasAbort ? new AbortController() : null;
+  const fetchOpts = ctrl ? Object.assign({}, opts, { signal: ctrl.signal }) : opts;
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => {
+      if (ctrl) {
+        try { ctrl.abort(); } catch (_) {}
+      }
+      reject(new Error('network_timeout'));
+    }, ms);
+    fetch(url, fetchOpts).then(
+      res => { clearTimeout(t); resolve(res); },
+      err => { clearTimeout(t); reject(err); }
+    );
+  });
+}
+
+async function fetchForCache(url, { attempts = 2, cacheMode = 'reload', timeoutMs = 15000 } = {}) {
   let lastErr;
   for (let attempt = 0; attempt < attempts; attempt++) {
     try {
-      const req = new Request(url, { cache: 'reload', credentials: 'same-origin' });
-      const res = await fetch(req);
-      if (res && res.ok) return res;
+      const res = await fetchWithTimeout(
+        url,
+        { cache: cacheMode, credentials: 'same-origin' },
+        timeoutMs
+      );
+      if (res && res.ok) return await cleanResponse(res);
       lastErr = new Error('HTTP ' + (res ? res.status : 0) + ' for ' + url);
     } catch (err) {
       lastErr = err;
     }
   }
   const existing = await caches.match(url, { ignoreSearch: true });
-  if (existing && existing.ok) return existing;
+  if (existing && existing.ok) return await cleanResponse(existing);
   throw lastErr || new Error('Failed to cache ' + url);
 }
 
-async function precacheList(cache, urls, { concurrency = 4, required = true, attempts = 2 } = {}) {
+async function cacheShellDocument(shellCache) {
+  let res = null;
+  try {
+    res = await fetchForCache('/', { attempts: 2, cacheMode: 'reload', timeoutMs: 12000 });
+  } catch (_) {
+    res = await fetchForCache('/index.html', { attempts: 2, cacheMode: 'reload', timeoutMs: 12000 });
+  }
+  const clean = await cleanResponse(res);
+  await Promise.all([
+    shellCache.put('/', clean.clone()),
+    shellCache.put('/index.html', clean.clone())
+  ]);
+}
+
+async function cacheMissingList(cache, urls, { concurrency = 4, required = false, attempts = 2, forceRefresh = false } = {}) {
   let idx = 0;
   async function worker() {
     while (idx < urls.length) {
       const u = urls[idx++];
       try {
-        const res = await fetchForCache(u, attempts);
+        if (!forceRefresh) {
+          const hit = await cache.match(u, { ignoreSearch: true });
+          if (hit && hit.ok && !hit.redirected) continue;
+        }
+        const res = await fetchForCache(u, { attempts, cacheMode: forceRefresh ? 'reload' : 'default' });
         await cache.put(u, res);
       } catch (err) {
         if (required) throw err;
@@ -79,31 +133,70 @@ async function precacheList(cache, urls, { concurrency = 4, required = true, att
   await Promise.all(Array.from({ length: n }, () => worker()));
 }
 
-async function matchDocCache(req) {
-  return (
-    (await caches.match(req, { ignoreSearch: true })) ||
-    (await caches.match('/index.html')) ||
-    (await caches.match('/'))
-  );
+let warmingPromise = null;
+function warmMissingAssets() {
+  if (warmingPromise) return warmingPromise;
+  warmingPromise = (async () => {
+    try {
+      const [shellCache, assetsCache] = await Promise.all([
+        caches.open(SHELL_CACHE),
+        caches.open(ASSETS_CACHE)
+      ]);
+      const hasDoc = await shellCache.match('/');
+      if (!hasDoc) {
+        try { await cacheShellDocument(shellCache); } catch (_) {}
+      }
+      await cacheMissingList(shellCache, SHELL_FILES, { concurrency: 3, required: false, attempts: 2 });
+      await cacheMissingList(assetsCache, VENDOR_CORE, { concurrency: 4, required: false, attempts: 2 });
+      await cacheMissingList(assetsCache, OCR_CORE, { concurrency: 2, required: false, attempts: 3 });
+      await cacheMissingList(assetsCache, EXTRA_ASSETS, { concurrency: 2, required: false, attempts: 2 });
+    } catch (_) {
+      // Non-fatal; retried on next online session
+    } finally {
+      warmingPromise = null;
+    }
+  })();
+  return warmingPromise;
 }
 
-function fetchWithTimeout(url, opts, ms) {
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('network_timeout')), ms);
-    fetch(url, opts).then(
-      res => { clearTimeout(t); resolve(res); },
-      err => { clearTimeout(t); reject(err); }
-    );
-  });
+async function matchDocCache(req) {
+  const shellCache = await caches.open(SHELL_CACHE);
+  const hit =
+    (await shellCache.match('/', { ignoreSearch: true })) ||
+    (await shellCache.match('/index.html', { ignoreSearch: true })) ||
+    (await caches.match(req, { ignoreSearch: true })) ||
+    (await caches.match('/', { ignoreSearch: true })) ||
+    (await caches.match('/index.html', { ignoreSearch: true }));
+  return hit ? cleanResponse(hit) : null;
+}
+
+async function matchStaticCache(req, pathname) {
+  const hit =
+    (await caches.match(req, { ignoreSearch: true })) ||
+    (pathname ? await caches.match(pathname, { ignoreSearch: true }) : null);
+  return hit ? cleanResponse(hit) : null;
 }
 
 self.addEventListener('install', e => {
   e.waitUntil(
     (async () => {
-      const cache = await caches.open(C);
-      await precacheList(cache, CORE, { concurrency: 4, required: true, attempts: 2 });
-      await precacheList(cache, OCR_CORE, { concurrency: 2, required: false, attempts: 3 });
-      await precacheList(cache, EXTRA, { concurrency: 2, required: false, attempts: 2 });
+      const [shellCache, assetsCache] = await Promise.all([
+        caches.open(SHELL_CACHE),
+        caches.open(ASSETS_CACHE)
+      ]);
+      await cacheShellDocument(shellCache);
+      await cacheMissingList(shellCache, SHELL_FILES, {
+        concurrency: 4,
+        required: false,
+        attempts: 2,
+        forceRefresh: true
+      });
+      await cacheMissingList(assetsCache, VENDOR_CORE, {
+        concurrency: 4,
+        required: false,
+        attempts: 2,
+        forceRefresh: false
+      });
       await self.skipWaiting();
     })()
   );
@@ -111,14 +204,21 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const ks = await caches.keys();
+      await Promise.all(ks.filter(k => !KEEP_CACHES.has(k)).map(k => caches.delete(k)));
+      await self.clients.claim();
+      warmMissingAssets();
+    })()
   );
 });
 
 self.addEventListener('message', e => {
-  if (e.data === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  } else if (e.data === 'WARM_OFFLINE') {
+    e.waitUntil(warmMissingAssets());
+  }
 });
 
 const isRuntimeCacheableCrossOrigin = url => (
@@ -130,9 +230,15 @@ const isRuntimeCacheableCrossOrigin = url => (
   url.startsWith('https://storage.googleapis.com/mediapipe-models/')
 );
 
+const isImmutableAssetPath = pathname => (
+  pathname.startsWith('/vendor/') ||
+  pathname.startsWith('/src/assets/')
+);
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
 
   const u = req.url;
   let parsed;
@@ -162,28 +268,23 @@ self.addEventListener('fetch', e => {
         }
         try {
           const r = await fetchWithTimeout(
-            req.url,
+            parsed.pathname === '/index.html' ? '/' : req.url,
             { cache: 'no-store', credentials: 'same-origin' },
-            cached ? 3500 : 10000
+            cached ? 2500 : 10000
           );
-          if (r && r.ok) {
-            const cleanRes = r.redirected
-              ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers })
-              : r;
+          const ct = (r && r.headers && r.headers.get('content-type')) || '';
+          if (r && r.ok && ct.includes('text/html')) {
+            const cleanRes = await cleanResponse(r);
             const cl1 = cleanRes.clone();
             const cl2 = cleanRes.clone();
-            const cl3 = cleanRes.clone();
-            caches.open(C).then(c => {
-              c.put(req, cl1).catch(() => {});
-              if (parsed.pathname === '/' || parsed.pathname === '/index.html') {
-                c.put('/', cl2).catch(() => {});
-                c.put('/index.html', cl3).catch(() => {});
-              }
+            caches.open(SHELL_CACHE).then(c => {
+              c.put('/', cl1).catch(() => {});
+              c.put('/index.html', cl2).catch(() => {});
             });
             return cleanRes;
           }
           if (cached) return cached;
-          return r || fetch(req).catch(() => Response.error());
+          return r ? cleanResponse(r) : Response.error();
         } catch (_) {
           if (cached) return cached;
           return fetch(req).catch(() => Response.error());
@@ -193,18 +294,24 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (sameOrigin && parsed.pathname === '/downloads.js') {
+  if (sameOrigin && (parsed.pathname === '/downloads.js' || parsed.pathname === '/manifest.webmanifest')) {
     e.respondWith(
       (async () => {
-        const cached = await caches.match('/downloads.js', { ignoreSearch: true });
+        const cached = await matchStaticCache(req, parsed.pathname);
         if (cached && self.navigator && self.navigator.onLine === false) return cached;
         try {
-          const r = await fetchWithTimeout(req.url, { cache: 'no-store', credentials: 'same-origin' }, cached ? 3500 : 10000);
+          const r = await fetchWithTimeout(
+            parsed.pathname,
+            { cache: 'no-store', credentials: 'same-origin' },
+            cached ? 2500 : 10000
+          );
           if (r && r.ok) {
-            const cl = r.clone();
-            caches.open(C).then(c => c.put('/downloads.js', cl).catch(() => {}));
+            const cleanRes = await cleanResponse(r);
+            const cl = cleanRes.clone();
+            caches.open(SHELL_CACHE).then(c => c.put(parsed.pathname, cl).catch(() => {}));
+            return cleanRes;
           }
-          return (r && r.ok) ? r : (cached || r);
+          return cached || r;
         } catch (_) {
           return cached || Response.error();
         }
@@ -215,27 +322,29 @@ self.addEventListener('fetch', e => {
 
   if (sameOrigin) {
     e.respondWith(
-      caches.match(req, { ignoreSearch: true }).then(cached => {
+      (async () => {
+        const cached = await matchStaticCache(req, parsed.pathname);
         if (cached) return cached;
-        return fetch(req)
-          .then(r => {
-            if (r && r.ok) {
-              const cl = r.clone();
-              caches.open(C).then(c => c.put(req, cl).catch(() => {}));
-              return r;
-            }
-            if (parsed.pathname === '/favicon.ico') {
-              return caches.match('/icon-192.png').then(ico => ico || r);
-            }
-            return r;
-          })
-          .catch(() => {
-            if (parsed.pathname === '/favicon.ico') {
-              return caches.match('/icon-192.png').then(ico => ico || new Response('', { status: 404 }));
-            }
-            return Response.error();
-          });
-      })
+        try {
+          const r = await fetch(req);
+          if (r && r.ok) {
+            const cleanRes = await cleanResponse(r);
+            const cl = cleanRes.clone();
+            const target = isImmutableAssetPath(parsed.pathname) ? ASSETS_CACHE : SHELL_CACHE;
+            caches.open(target).then(c => c.put(parsed.pathname, cl).catch(() => {}));
+            return cleanRes;
+          }
+          if (parsed.pathname === '/favicon.ico') {
+            return (await matchStaticCache('/icon-192.png', '/icon-192.png')) || r;
+          }
+          return r;
+        } catch (_) {
+          if (parsed.pathname === '/favicon.ico') {
+            return (await matchStaticCache('/icon-192.png', '/icon-192.png')) || new Response('', { status: 404 });
+          }
+          return Response.error();
+        }
+      })()
     );
     return;
   }
@@ -243,14 +352,17 @@ self.addEventListener('fetch', e => {
   const cdnFallback = CDN_LOCAL_FALLBACK.find(x => x.match(u));
   if (cdnFallback) {
     e.respondWith(
-      caches.match(cdnFallback.local, { ignoreSearch: true }).then(cached => cached || fetch(cdnFallback.local).catch(() => fetch(req)))
+      matchStaticCache(cdnFallback.local, cdnFallback.local).then(
+        cached => cached || fetch(cdnFallback.local).catch(() => fetch(req))
+      )
     );
     return;
   }
 
   if (isRuntimeCacheableCrossOrigin(u)) {
     e.respondWith(
-      caches.match(req).then(cached => {
+      (async () => {
+        const cached = await caches.match(req);
         if (cached) return cached;
         if (self.navigator && self.navigator.onLine === false) {
           if (req.destination === 'style' || u.startsWith('https://fonts.googleapis.com/')) {
@@ -259,21 +371,20 @@ self.addEventListener('fetch', e => {
           return Response.error();
         }
         const timeoutMs = (u.includes('@tesseract.js-data/') || u.includes('mediapipe')) ? 15000 : 4000;
-        return fetchWithTimeout(req, undefined, timeoutMs)
-          .then(r => {
-            if (r && r.ok) {
-              const cl = r.clone();
-              caches.open(C).then(c => c.put(req, cl).catch(() => {}));
-            }
-            return r;
-          })
-          .catch(() => {
-            if (req.destination === 'style' || u.startsWith('https://fonts.googleapis.com/')) {
-              return new Response('', { status: 200, headers: { 'Content-Type': 'text/css' } });
-            }
-            return Response.error();
-          });
-      })
+        try {
+          const r = await fetchWithTimeout(req, undefined, timeoutMs);
+          if (r && r.ok) {
+            const cl = r.clone();
+            caches.open(RUNTIME_CACHE).then(c => c.put(req, cl).catch(() => {}));
+          }
+          return r;
+        } catch (_) {
+          if (req.destination === 'style' || u.startsWith('https://fonts.googleapis.com/')) {
+            return new Response('', { status: 200, headers: { 'Content-Type': 'text/css' } });
+          }
+          return Response.error();
+        }
+      })()
     );
   }
 });
