@@ -1503,6 +1503,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  }
  #v-add:has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:10px 12px;min-height:0;font-size:13px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview{min-height:38px;padding:7px 12px;font-size:13.5px;margin-top:0!important}
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .main>.mcol:nth-child(2){display:none!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .pf-doc-col,
  #v-add[data-pf-step="preview"]:has(#list > .card) #pf_active_tools{display:none!important}
  #v-add[data-pf-step="preview"]:has(#list > .card) .main{order:4;gap:7px}
@@ -1532,6 +1533,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-col{order:2}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .dz-bar{margin-bottom:0}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] details.typ{display:none!important}
+ :root:not([data-land="1"]) #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] .pp-panel:nth-child(2){display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_workspace{order:3;margin-top:0!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="crop"] #pp_to_preview{order:4;display:block!important;margin-top:0!important;min-height:40px;padding:9px 14px;font-size:14px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] details.typ{order:2}
@@ -1543,8 +1545,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_crop_box:not(.full) #pp_crop_cv{max-height:clamp(145px,calc(100dvh - 545px),260px)!important;width:auto!important;max-width:100%!important;height:auto!important;align-self:center!important;margin-bottom:4px!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_people_box{display:none!important}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .dz-col{display:none!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .typ{margin-bottom:6px!important}
- #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .typ>summary{padding:5px 10px;font-size:12.5px}
+ :root:not([data-land="1"]) #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .typ{margin:0!important}
+ :root:not([data-land="1"]) #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .typ>summary{padding:9px 12px;min-height:38px;box-sizing:border-box;font-size:13.5px;border:1px solid var(--bd)}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-panel-hd{margin-bottom:4px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] .pp-pv-frame{padding:4px}
  #v-pp .card:has(#pp_workspace:not([style*="none"]))[data-pp-step="preview"] #pp_pv_cv{max-height:clamp(170px,calc(100dvh - 495px),275px)!important;width:auto!important;height:auto!important;max-width:100%!important;align-self:center!important}
@@ -1622,6 +1624,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  :root:not([data-land="1"]) #v-ms #ms_merge_box:not([data-ms-m-tab="preview"]) #ms_m_pv{display:none!important}
  :root:not([data-land="1"]) #v-ms #ms_split_box:not(:has(#ms_sp_pv:not([hidden]))) #ms_s_tabs{display:none!important}
  :root:not([data-land="1"]) #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden])):not([data-ms-s-tab="export"])>.tool-split>.tool-col:first-child{display:none!important}
+ :root:not([data-land="1"]) #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden]))[data-ms-s-tab="export"]>.tool-split>.tool-col:nth-child(2),
  :root:not([data-land="1"]) #v-ms #ms_split_box:has(#ms_sp_pv:not([hidden]))[data-ms-s-tab="export"] #ms_sp_pv{display:none!important}
  #v-ms #ms_sp_pv .org-grid{max-height:calc(100dvh - 285px);overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 
