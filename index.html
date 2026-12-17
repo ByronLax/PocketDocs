@@ -6433,13 +6433,9 @@ let pickMode='add';
 const CONV_ACCEPT='.pdf,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml,image/*';
 const openChooser=(mode)=>{
  pickMode=mode||'add';
- if(isDesktopOS()){
-  if(pickMode==='ocr'){$('ocr_f').accept='application/pdf,.pdf,.txt,.md,.csv,.json,image/*';$('ocr_f').click();}
-  else if(pickMode==='conv'){$('conv_f').accept=CONV_ACCEPT;$('conv_f').click();}
-  else $('f').click();
-  return;
- }
- $('pick_modal').hidden=false;
+ if(pickMode==='ocr'){$('ocr_f').accept='application/pdf,.pdf,.txt,.md,.csv,.json,image/*';$('ocr_f').click();}
+ else if(pickMode==='conv'){$('conv_f').accept=CONV_ACCEPT;$('conv_f').click();}
+ else $('f').click();
 };
 const closeChooser=()=>{$('pick_modal').hidden=true;};
 $('dz').onclick=()=>openChooser('add');
