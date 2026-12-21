@@ -942,7 +942,7 @@ select,input[type=number]{min-width:0;max-width:100%}
 .pf-cv-btn{
  height:28px!important;min-height:28px!important;min-width:28px!important;width:auto!important;
  padding:0 6px!important;border-radius:7px!important;font-size:11px!important;font-weight:700!important;
- display:inline-flex!important;align-items:center;justify-content:center;gap:4px;
+ display:inline-flex!important;align-items:center;justify-content:center;gap:4px;white-space:nowrap!important;
  background:color-mix(in srgb,var(--card) 90%,transparent)!important;
  color:var(--fg)!important;border:1px solid var(--bd)!important;backdrop-filter:blur(6px);
  box-shadow:0 2px 6px rgba(0,0,0,.12);
@@ -4280,12 +4280,30 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  }
 }
 /* Global text & vertical alignment polish across all tools */
-.ed-bar select+button,.hstrip select+button,.studio-top select+button,.pf-at-bar select+button,.pf-fs-tools select+button,.crop-acts select+button,.two select+button,.three select+button{margin-top:0!important}
+.ed-bar select+button,.hstrip select+button,.studio-top select+button,.pf-at-bar select+button,.pf-fs-tools select+button,.crop-acts select+button,.qrh-hd-acts select+button,.qrh-bar select+button,.two select+button,.three select+button{margin-top:0!important}
 .seg button,.ed-seg button,.ws-steps button,.mob-ws-tabs button,.studio-chip,.studio-tab,.sl-tabs button,.pp-sl-tabs button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
 .hd h2,.land-pv-hd label,.pp-panel-hd label,.pp-crop-hd label,.pf-doc-hd h2{margin:0;line-height:1.25}
 details.typ>summary,details.card.fold>summary{align-items:center;line-height:1.25}
 .pdf-pg-ind,.pf-at-cnt{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}
 select{vertical-align:middle}
+select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9px center!important}
+.pf-slot-badge{white-space:nowrap!important}
+#v-add #list .card.full .pf-crop-stage{min-height:124px;overflow:hidden}
+#v-add #list .card.full .pf-cv-wrap{min-height:112px}
+:root[data-land="1"] .land-side-scroll{overflow-x:hidden!important}
+#conv_qchips{flex-wrap:wrap!important;overflow:visible!important}
+@media (max-width:520px){
+ .studio-dock .ed-seg{flex-wrap:wrap!important;overflow:visible!important;gap:3px!important}
+ .studio-dock .ed-seg button{flex:1 1 auto!important;min-height:30px!important;padding:5px 8px!important;font-size:11.5px!important}
+}
+@media (max-width:440px){
+ .sn-inner{padding-left:10px!important;padding-right:10px!important;gap:6px!important}
+ .sn-left{gap:6px!important}
+ .sn-brand{font-size:15.5px!important;gap:6px!important}
+ .sn-brand img{width:24px!important;height:24px!important}
+ .sn-actions{gap:4px!important}
+ .sn-theme,.sn-util,.sn-menu,.sn-prof{height:32px!important;min-width:32px!important;width:32px!important;padding:0!important;border-radius:9px!important}
+}
 </style></head><body>
 
 <header class="site-nav" id="site_nav">
@@ -4930,7 +4948,7 @@ select{vertical-align:middle}
 </div>
 </div>
 <div class="tool-col">
-<details class="typ" open style="margin:0 0 12px"><summary>Resize &amp; compression options</summary><div class="typ-body">
+<details class="typ" open style="margin:0 0 12px"><summary>Resize &amp; quality</summary><div class="typ-body">
 <div class="seg" id="comp_mode" style="margin-bottom:10px"><button type="button" class="on" data-cm="target">Target size</button><button type="button" data-cm="quality">Quality slider</button></div>
 <div id="comp_target_pane">
 <div class="hstrip" id="comp_presets" style="margin-bottom:8px">

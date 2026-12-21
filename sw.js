@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pocketdocs-shell-v301';
+const SHELL_CACHE = 'pocketdocs-shell-v302';
 const ASSETS_CACHE = 'pocketdocs-assets-v1';
 const RUNTIME_CACHE = 'pocketdocs-runtime-v1';
 const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
