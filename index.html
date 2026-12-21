@@ -2513,15 +2513,16 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pf-fs-tools [hidden]{display:none!important}
 .pf-fs-tools button,.pf-fs-tools select{margin:0!important}
 .pf-fs-tools .crop-acts{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;min-width:0}
+.pf-fs-tools .crop-acts button{flex:0 0 auto!important}
 .pf-fs-tools .crop-acts:has(.pf-rot-ctrl:not([hidden])){flex-wrap:wrap}
 .pf-fs-tools .pf-cmode-seg{height:28px;box-sizing:border-box;padding:2px;gap:1px;border-radius:7px;flex:none}
 .pf-fs-tools .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 6px!important;font-size:11px!important;border-radius:5px!important}
 @media (max-width:440px){
  #v-add #list .card.full>.tools.pf-fs-tools{width:100%!important;padding:4px 5px!important}
- .pf-fs-tools .crop-acts{gap:2px!important}
- .pf-fs-tools .crop-acts button.pf-ic{width:clamp(24px,7.2vw,28px)!important;min-width:clamp(24px,7.2vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important}
- .pf-fs-tools .pf-cmode-seg button{padding:0 4px!important;font-size:10px!important}
- .pf-fs-tools .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:1 1 44px!important;min-width:44px!important;max-width:70px!important;padding:0 14px 0 4px!important;font-size:10px!important}
+ .pf-fs-tools .crop-acts{gap:3px!important;flex-wrap:wrap!important}
+ .pf-fs-tools .crop-acts button.pf-ic{width:clamp(26px,7.4vw,28px)!important;min-width:clamp(26px,7.4vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important;flex:0 0 auto!important}
+ .pf-fs-tools .pf-cmode-seg button{padding:0 5px!important;font-size:10.5px!important}
+ .pf-fs-tools .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:0 1 64px!important;min-width:48px!important;max-width:72px!important;padding:0 15px 0 5px!important;font-size:10.5px!important}
 }
 .pf-at-bar{
  position:sticky;bottom:var(--app-dock-sticky,calc(10px + env(safe-area-inset-bottom,0px)));z-index:22;
@@ -2584,15 +2585,14 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 }
 @media (max-width:520px){
  .pf-at-bar{width:100%!important;max-width:100%!important;padding:4px 5px!important;box-sizing:border-box!important}
- .pf-at-row{gap:2px!important;justify-content:center!important;width:100%!important;min-width:0!important}
- .pf-at-row:has(#pf_u_ang_wrap:not([hidden])){flex-wrap:wrap!important}
- .pf-at-grp{gap:2px!important;flex:0 1 auto!important;min-width:0!important}
+ .pf-at-row{gap:3px!important;justify-content:center!important;width:100%!important;min-width:0!important;flex-wrap:wrap!important}
+ .pf-at-grp{display:contents!important}
  .pf-at-sep{display:none!important}
- .pf-at-bar button.pf-lbl-btn,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:clamp(24px,7.2vw,28px)!important;min-width:clamp(24px,7.2vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important}
- .pf-at-bar button.pf-lbl-btn svg,.pf-at-bar button.pf-ic svg,.pf-at-bar button.fs-btn svg{width:13.5px;height:13.5px}
- .pf-at-bar .pf-cmode-seg{height:28px!important;padding:2px;flex:none}
- .pf-at-bar .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 4px!important;font-size:10px!important}
- .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:1 1 44px!important;min-width:44px!important;max-width:70px!important;padding:0 14px 0 4px!important;font-size:10px!important;background-position:right 2px center!important;background-size:10px 10px!important}
+ .pf-at-bar button.pf-lbl-btn,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:clamp(26px,7.4vw,28px)!important;min-width:clamp(26px,7.4vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important;flex:0 0 auto!important}
+ .pf-at-bar button.pf-lbl-btn svg,.pf-at-bar button.pf-ic svg,.pf-at-bar button.fs-btn svg{width:14px;height:14px}
+ .pf-at-bar .pf-cmode-seg{height:28px!important;padding:2px;flex:0 0 auto!important}
+ .pf-at-bar .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 5px!important;font-size:10.5px!important}
+ .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:0 1 64px!important;min-width:48px!important;max-width:72px!important;padding:0 15px 0 5px!important;font-size:10.5px!important;background-position:right 3px center!important;background-size:10px 10px!important}
 }
 .pf-at-more-pop{
  position:absolute;right:0;bottom:calc(100% + 8px);z-index:60;
