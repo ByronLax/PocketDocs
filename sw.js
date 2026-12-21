@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pocketdocs-shell-v280';
+const SHELL_CACHE = 'pocketdocs-shell-v281';
 const ASSETS_CACHE = 'pocketdocs-assets-v1';
 const RUNTIME_CACHE = 'pocketdocs-runtime-v1';
 const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
@@ -6,6 +6,7 @@ const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
 const SHELL_FILES = [
   '/manifest.webmanifest',
   '/downloads.js',
+  '/usb-print.js',
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png'

@@ -2239,6 +2239,48 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .conf-acts a.conf-link[hidden]{display:none}
 .conf-acts button.conf-danger{background:#dc2626;color:#fff}
 .conf-acts button.conf-danger:hover{background:#b91c1c}
+#print_modal{position:fixed;inset:0;z-index:85;background:rgba(15,23,42,.56);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#print_modal[hidden]{display:none}
+@media (min-width:600px){#print_modal{align-items:center;padding:20px}}
+.pm-card{width:min(480px,100%);max-height:min(90dvh,760px);overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh-hv);display:flex;flex-direction:column;gap:12px}
+.pm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pm-hd h3{margin:0;font-family:var(--font-disp);font-size:17px;line-height:1.25;color:var(--fg)}
+.pm-hd small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.pm-x{width:34px;min-width:34px;min-height:34px;padding:0;border-radius:10px;background:var(--soft);color:var(--fg);font-size:18px;line-height:1;display:grid;place-items:center}
+.pm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.pm-tab{min-height:38px;padding:7px 10px;border-radius:9px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pm-tab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pm-tab.on{background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+.pm-usb-bar{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.pdot{width:10px;height:10px;border-radius:99px;flex:none;background:#94a3b8}
+.pdot.on{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+.pdot.wait{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+.pdot.off{background:#94a3b8}
+.pm-usb-info{flex:1;min-width:0}
+.pm-usb-info b{display:block;font-size:13.5px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-usb-info small{display:block;font-size:12px;color:var(--mut);line-height:1.35;margin-top:2px}
+.pm-usb-bar button{width:auto;min-height:36px;padding:6px 12px;font-size:13px;flex:none}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pm-field{display:flex;flex-direction:column;gap:4px}
+.pm-field.full{grid-column:1 / -1}
+.pm-field label{font-size:12px;font-weight:650;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.pm-field select,.pm-field input[type="number"]{margin:0;min-height:38px;padding:6px 10px;font-size:13.5px}
+.pm-adv{border:1px solid var(--bd);border-radius:12px;padding:8px 12px;background:var(--soft)}
+.pm-adv summary{font-size:13px;font-weight:650;color:var(--fg);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.pm-adv summary::-webkit-details-marker{display:none}
+.pm-adv[open] summary{margin-bottom:10px}
+.pm-prog{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.pm-prog[hidden]{display:none}
+.pm-prog-bar{height:7px;border-radius:99px;background:color-mix(in srgb,var(--bd) 80%,transparent);overflow:hidden}
+.pm-prog-fill{height:100%;width:0%;background:var(--acc);transition:width .15s ease}
+.pm-prog-txt{font-size:12.5px;font-weight:600;color:var(--fg)}
+.pm-prog-txt.err{color:#dc2626}
+.pm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pm-acts button{flex:1 1 130px;min-height:42px}
+.pm-net-card{padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--bd);display:flex;flex-direction:column;gap:8px}
+.pm-net-card p{margin:0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.vp-usb-dot{width:8px;height:8px;border-radius:99px;background:#34d399;box-shadow:0 0 0 2px rgba(255,255,255,.85);margin-left:2px;flex:none}
+.vp-usb-dot[hidden]{display:none}
 #app_toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--app-dock-h,calc(66px + env(safe-area-inset-bottom,0px))) + 14px);z-index:70;display:flex;align-items:center;gap:10px;width:min(420px,calc(100% - 28px));padding:11px 12px 11px 15px;border-radius:14px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-left:4px solid var(--acc);box-shadow:0 14px 32px -8px rgba(15,23,42,.34);font-size:13.5px;font-weight:500;line-height:1.4}
 #app_toast[hidden]{display:none}
 #app_toast.err{border-left-color:#dc2626}
@@ -5940,12 +5982,133 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div id="upd" hidden><span>A new version is ready</span><button class="g2" id="upd_later">Later</button><button id="upd_now">Update</button></div>
 <div id="pick_modal" hidden><div class="psheet" role="dialog" aria-label="Choose source"><h3>Choose where to add from</h3><div class="psheet-opts"><button type="button" class="popt" id="pm_photos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg><span>Photos<small>Google Photos or device gallery</small></span></button><button type="button" class="popt" id="pm_files"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span>Files<small>Device files and documents</small></span></button><button type="button" class="popt" id="pm_cam"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h5L14.5 6H16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" transform="translate(1 0)"/><circle cx="12" cy="12.5" r="3"/></svg><span>Camera<small>Take a new photo</small></span></button></div><button type="button" class="g sm" id="pm_cancel" style="margin-top:4px;width:100%">Cancel</button></div></div>
 <div id="conf_modal" hidden><div class="conf-card" role="dialog" aria-modal="true" aria-labelledby="conf_title"><div class="conf-hd"><span class="conf-ico" id="conf_ico" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></svg></span><h3 id="conf_title">Confirm action</h3></div><p id="conf_body"></p><div class="conf-detail" id="conf_detail" hidden></div><div class="conf-acts"><a class="conf-link" id="conf_open" hidden target="_blank" rel="noopener noreferrer">Open in browser tab</a><button type="button" class="g sm" id="conf_cancel">Cancel</button><button type="button" class="sm" id="conf_ok">Confirm</button></div></div></div>
+<div id="print_modal" hidden>
+ <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pm_title">
+  <div class="pm-hd">
+   <div><h3 id="pm_title">Print Document</h3><small id="pm_doc_meta">Ready to print</small></div>
+   <button type="button" class="pm-x" id="pm_close" aria-label="Close print options">×</button>
+  </div>
+  <div class="pm-tabs" role="tablist" aria-label="Printer connection type">
+   <button type="button" class="pm-tab on" id="pm_tab_usb" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3v14m0 0-3-3m3 3 3-3"/><circle cx="12" cy="20" r="1.5"/><path d="M7 9v2a3 3 0 0 0 3 3h2m5-6v3a3 3 0 0 1-3 3h-2"/><circle cx="7" cy="7.5" r="1.5"/><rect x="15.5" y="6" width="3" height="3" rx=".5"/></svg>Wired USB</button>
+   <button type="button" class="pm-tab" id="pm_tab_net" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M2 8.82a15 15 0 0 1 20 0"/></svg>Wireless / System</button>
+  </div>
+  <div id="pm_pane_usb">
+   <div class="pm-usb-bar">
+    <span class="pdot wait" id="pm_usb_dot" aria-hidden="true"></span>
+    <div class="pm-usb-info"><b id="pm_usb_title">No USB printer connected</b><small id="pm_usb_sub">Plug your Epson L3212 into your USB hub, then tap Connect.</small></div>
+    <button type="button" class="g sm" id="pm_usb_conn">Connect USB</button>
+   </div>
+   <div class="pm-grid" style="margin-top:10px">
+    <div class="pm-field">
+     <label for="pm_paper">Paper size</label>
+     <select id="pm_paper">
+      <option value="a4">A4 (210 × 297 mm)</option>
+      <option value="letter">Letter (216 × 279 mm)</option>
+      <option value="legal">Legal (216 × 356 mm)</option>
+      <option value="a5">A5 (148 × 210 mm)</option>
+      <option value="a6">A6 (105 × 148 mm)</option>
+      <option value="b5">B5 (176 × 250 mm)</option>
+      <option value="4x6">4×6" / 4R Photo</option>
+      <option value="5x7">5×7" / 2L Photo</option>
+     </select>
+    </div>
+    <div class="pm-field">
+     <label for="pm_media">Paper type</label>
+     <select id="pm_media">
+      <option value="plain">Plain Paper</option>
+      <option value="matte">Matte Paper</option>
+      <option value="glossy">Glossy Photo Paper</option>
+      <option value="pgphoto">Premium Glossy Photo</option>
+      <option value="ultragloss">Ultra Glossy Photo</option>
+      <option value="thick">Thick / Cardstock</option>
+      <option value="envelope">Envelope</option>
+     </select>
+    </div>
+    <div class="pm-field">
+     <label for="pm_quality">Print clarity / quality</label>
+     <select id="pm_quality">
+      <option value="draft">Draft (Fast, 360 DPI)</option>
+      <option value="normal" selected>Standard (360 DPI)</option>
+      <option value="high">High (Sharp, 360 DPI)</option>
+      <option value="photo720">Ultra / Photo (720 DPI)</option>
+     </select>
+    </div>
+    <div class="pm-field">
+     <label for="pm_color">Color mode</label>
+     <select id="pm_color">
+      <option value="color">Full Color</option>
+      <option value="mono">Black &amp; White</option>
+     </select>
+    </div>
+    <div class="pm-field">
+     <label for="pm_margins">Margins</label>
+     <select id="pm_margins">
+      <option value="standard">Standard (3 mm)</option>
+      <option value="borderless">Borderless (Photo)</option>
+     </select>
+    </div>
+    <div class="pm-field">
+     <label for="pm_copies">Copies</label>
+     <input id="pm_copies" type="number" min="1" max="20" value="1">
+    </div>
+   </div>
+   <details class="pm-adv" style="margin-top:10px">
+    <summary>Advanced layout &amp; tone ▾</summary>
+    <div class="pm-grid">
+     <div class="pm-field">
+      <label for="pm_scale">Scaling</label>
+      <select id="pm_scale">
+       <option value="true">True real-life size (mm)</option>
+       <option value="fit">Fit to printable page</option>
+      </select>
+     </div>
+     <div class="pm-field">
+      <label for="pm_orient">Orientation</label>
+      <select id="pm_orient">
+       <option value="auto">Auto (match document)</option>
+       <option value="portrait">Portrait</option>
+       <option value="landscape">Landscape</option>
+      </select>
+     </div>
+     <div class="pm-field">
+      <label for="pm_bright">Brightness <span id="pm_bright_v">0</span></label>
+      <input id="pm_bright" type="range" min="-25" max="25" value="0">
+     </div>
+     <div class="pm-field">
+      <label for="pm_contrast">Contrast <span id="pm_contrast_v">0</span></label>
+      <input id="pm_contrast" type="range" min="-25" max="25" value="0">
+     </div>
+    </div>
+   </details>
+   <div class="pm-prog" id="pm_prog_box" hidden style="margin-top:10px">
+    <div class="pm-prog-bar"><div class="pm-prog-fill" id="pm_prog_fill"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+     <span class="pm-prog-txt" id="pm_prog_txt">Preparing…</span>
+     <button type="button" class="g sm" id="pm_usb_cancel" hidden style="width:auto;min-height:30px;padding:4px 10px;font-size:12px">Cancel</button>
+    </div>
+   </div>
+   <div class="pm-acts" style="margin-top:12px">
+    <button type="button" class="g" id="pm_usb_test" disabled style="flex:0 1 auto">Test Page</button>
+    <button type="button" id="pm_usb_go" disabled>Print via USB</button>
+   </div>
+  </div>
+  <div id="pm_pane_net" hidden>
+   <div class="pm-net-card">
+    <p><b>Wireless / System Print</b> opens your phone or computer’s built-in print dialog for Wi-Fi printers (Mopria / AirPrint / network printers) or any installed Android print service.</p>
+    <div class="pm-acts" style="margin-top:4px">
+     <button type="button" id="pm_net_go">Open Wireless / System Print</button>
+     <button type="button" class="g" id="pm_net_share" hidden>Share PDF to Print App</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
 <div id="app_toast" hidden role="status" aria-live="polite"><span id="app_toast_msg"></span><button type="button" id="app_toast_x" aria-label="Dismiss notification">×</button></div>
 <div id="viewer" hidden>
  <div class="bar">
   <div class="vbar-meta"><b id="vdoc_title">Document Preview</b><span id="vdoc_meta">Ready to print or save</span></div>
   <div class="vbar-acts">
-   <button type="button" id="vp" class="vbtn pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg><span data-i18n="v_print">Print</span></button>
+   <button type="button" id="vp" class="vbtn pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg><span data-i18n="v_print">Print</span><span id="vp_usb_dot" class="vp-usb-dot" hidden title="USB printer connected"></span></button>
    <a id="vd" class="vbtn sec" download="print-ready-docs.pdf" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-i18n="v_dl">Download</span></a>
    <button type="button" class="vbtn sec" id="vs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg><span data-i18n="v_share">Share</span></button>
    <button type="button" class="vbtn vclose" id="vc" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="v_close">Close</span></button>
@@ -5955,6 +6118,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 </div>
 <style id="pst"></style>
 <script src="downloads.js"></script>
+<script src="usb-print.js"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -10869,7 +11033,7 @@ $('pv_print').onclick=async()=>{
     pages:pages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
    openDoc(rec);
    await new Promise(r=>setTimeout(r,120));
-   window.print();
+   if(window.PocketPrint)window.PocketPrint.open(rec);else window.print();
   }catch(e){st('Print failed: '+(e.message||e));}
   btn.disabled=false;btn.innerHTML=orig;
  };
@@ -11324,6 +11488,8 @@ function shareDocBlob(blob,fname,ext,preFile){
  notifyShareUnavailable(blob,fname,ext,null);
 }
 function openDoc(r){
+ window._curViewerDoc=r;
+ window.shareDocBlob=shareDocBlob;
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
  const box=$('pages');box.innerHTML='';const names={};let css='';
  if(r.text!=null){const pre=document.createElement('div');pre.className='pg-txt';pre.textContent=r.text;box.appendChild(pre);}
@@ -11363,7 +11529,7 @@ function openDoc(r){
  $('vs').onclick=()=>shareDocBlob(r.pdf,fname,ext,pre&&pre.get());
  $('viewer').hidden=false;$('viewer').scrollTop=0;
 }
-$('vp').onclick=()=>window.print();
+$('vp').onclick=()=>{if(window.PocketPrint)window.PocketPrint.open(window._curViewerDoc);else window.print();};
 $('vc').onclick=()=>{$('viewer').hidden=true;};
 (function(){
  let doneUrl=null,curRes=null,saving=false,preDoneShare=null;
@@ -11586,8 +11752,9 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
     pages=[{w:pw,h:ph,items:[{blob:curRes.blob,x:(pw-dw)/2,y:(ph-dh)/2,w:dw,h:dh,line:false}]}];
    }
    if(pages&&pages.length){
-    openDoc({id:Date.now(),ts:Date.now(),n:pages.length,ext:curRes.ext,tool:curRes.toolName,paper:'',pdf:curRes.blob,pages});
-    await new Promise(r=>setTimeout(r,140));window.print();
+    const rec={id:Date.now(),ts:Date.now(),n:pages.length,ext:curRes.ext,tool:curRes.toolName,paper:'',pdf:curRes.blob,pages};
+    openDoc(rec);
+    await new Promise(r=>setTimeout(r,140));if(window.PocketPrint)window.PocketPrint.open(rec);else window.print();
    }else{$('done_st').textContent='Print preview is available for PDFs and images.';}
   }catch(e){$('done_st').textContent='Print failed: '+(e&&e.message||'error');}
   btn.disabled=false;btn.innerHTML=orig;
@@ -14429,7 +14596,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    if(!res){$('pp_st').textContent='Set at least 1 copy to print.';btn.disabled=false;btn.innerHTML=orig;return;}
    pPages=res.pages;pBlob=pdfBuild(pPages);
    const rec={id:Date.now(),ts:Date.now(),n:pPages.length,ext:'pdf',tool:'Passport Photo',paper:'Print Sheet',pdf:pBlob,pages:pPages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:new Blob([it.bytes],{type:'image/jpeg'}),x:it.x,y:it.y,w:it.w,h:it.h,line:it.line}))}))};
-   openDoc(rec);await new Promise(r=>setTimeout(r,120));window.print();
+   openDoc(rec);await new Promise(r=>setTimeout(r,120));if(window.PocketPrint)window.PocketPrint.open(rec);else window.print();
   }catch(err){$('pp_st').textContent='Print failed: '+(err.message||err);}
   btn.disabled=false;btn.innerHTML=orig;
  };
@@ -15635,7 +15802,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   try{
    if(!ivBlob)await buildInvoicePdf();
    const rec={id:Date.now(),ts:Date.now(),n:Math.max(1,ivPages.length),ext:'pdf',tool:'Invoice & Receipt',paper:($('iv_num').value||ivType),pdf:ivBlob,text:null,pages:ivPages};
-   openDoc(rec);await new Promise(r=>setTimeout(r,140));window.print();
+   openDoc(rec);await new Promise(r=>setTimeout(r,140));if(window.PocketPrint)window.PocketPrint.open(rec);else window.print();
   }catch(err){$('iv_st').textContent='Print failed: '+(err.message||err);}
   btn.disabled=false;btn.textContent=orig;
  };
