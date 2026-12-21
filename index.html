@@ -471,7 +471,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0
 select,input[type=number],input[type=date],input[type=password]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--bd);background-color:var(--soft);font-size:14.5px;appearance:none;-webkit-appearance:none;-moz-appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
 select:hover,input[type=number]:hover,input[type=date]:hover,input[type=password]:hover{border-color:color-mix(in srgb,var(--acc) 38%,var(--bd))}
 select:focus,input[type=number]:focus,input[type=date]:focus,input[type=password]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 11px center;background-size:16px 16px;background-repeat:no-repeat;padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 11px center;background-size:16px 16px;background-repeat:no-repeat!important;padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239fb0c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 select::-ms-expand{display:none}
 select::picker-icon{display:none}
@@ -733,7 +733,9 @@ body>*:not(#viewer){display:none!important}
 .fold[open]>summary::after,.typ[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .fold>:not(summary){margin-left:16px;margin-right:16px}.fold>:last-child{margin-bottom:14px}
 #v-add details.card.fold{padding:0!important;width:100%;max-width:100%;box-sizing:border-box}
-#v-add details.card.fold>summary{padding:11px 14px;font-size:14px}
+#v-add details.card.fold>summary{padding:8px 12px;min-height:38px;font-size:13.5px;gap:8px}
+#v-add details.card.fold>summary>span:first-child{white-space:nowrap;flex:none}
+#v-add details.card.fold>summary .pf-opt-badge{font-size:11px;padding:2px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-add details.card.fold>:not(summary){margin:0 14px 12px}
 #v-add details.card.fold .two,
 #v-add details.card.fold #cwb.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:8px}
@@ -784,10 +786,29 @@ body>*:not(#viewer){display:none!important}
 .dz-bar button:not(.dz-x){width:auto!important;flex:none;white-space:nowrap;padding:8px 12px!important;min-height:34px!important}
 #dz_done{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--bd);border-radius:12px;min-width:0}
 #dz_done .dz-top{display:flex;align-items:center;gap:10px;min-width:0}
-#dz_done .dz-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#dz_done .dz-acts button{width:100%!important;min-height:36px!important;padding:8px 10px!important}
+#dz_done .dz-acts{display:flex;align-items:center;gap:8px;width:100%}
+#dz_done .dz-acts #dz_more{flex:1 1 auto;min-height:36px!important;padding:8px 10px!important}
 .rst-btn,.tool-rst,#dz_clr,#done_new{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-.rst-btn svg,.tool-rst svg,#dz_clr svg,#done_new svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rst-btn svg,.tool-rst svg,#dz_clr svg,#done_new svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-btn,.tool-rst,#dz_clr{width:32px!important;min-width:32px;height:32px!important;min-height:32px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:0;border-radius:9px;flex:none;position:relative;line-height:1}
+.ico-btn svg,.tool-rst svg,#dz_clr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.ico-btn.danger{color:#dc2626}
+.ico-btn.danger:hover:not(:disabled){background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.35);color:#b91c1c}
+.ico-btn:disabled{opacity:.42;cursor:not-allowed}
+.ico-resp{width:auto!important;min-width:32px;height:32px!important;min-height:32px!important;padding:0 10px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;border-radius:9px;flex:none;white-space:nowrap;position:relative}
+.ico-resp svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+@media (hover:hover) and (pointer:fine){
+ .ico-btn[data-tip]::after,.tool-rst[data-tip]::after,#dz_clr[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(3px);background:var(--fg);color:var(--bg);font-size:11px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .14s ease,transform .14s ease;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+ .ico-btn[data-tip]:hover::after,.ico-btn[data-tip]:focus-visible::after,.tool-rst[data-tip]:hover::after,.tool-rst[data-tip]:focus-visible::after,#dz_clr[data-tip]:hover::after,#dz_clr[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+ .hd .tool-rst[data-tip]::after,.land-pv-hd .tool-rst[data-tip]::after,.studio-top .ico-btn[data-tip]::after,.studio-top .tool-rst[data-tip]::after{bottom:auto;top:calc(100% + 6px);transform:translateX(-50%) translateY(-3px)}
+ .hd .tool-rst[data-tip]:hover::after,.hd .tool-rst[data-tip]:focus-visible::after,.land-pv-hd .tool-rst[data-tip]:hover::after,.studio-top .ico-btn[data-tip]:hover::after,.studio-top .tool-rst[data-tip]:hover::after{transform:translateX(-50%) translateY(0)}
+}
+@media (max-width:640px),(pointer:coarse){
+ .ico-btn,.tool-rst,#dz_clr{width:36px!important;min-width:36px;height:36px!important;min-height:36px!important;border-radius:10px}
+ .ico-btn svg,.tool-rst svg,#dz_clr svg{width:17px;height:17px}
+ .ico-resp{width:36px!important;min-width:36px;height:36px!important;min-height:36px!important;padding:0!important;border-radius:10px}
+ .ico-resp span{display:none!important}
+}
 .pick[hidden],.dz-bar[hidden],#dz_box[hidden],#dz_done[hidden],.dz-av [hidden]{display:none!important}
 .dz-av{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%}
 .dz-av svg.dz-ring{grid-area:1/1;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;display:block}
@@ -974,12 +995,13 @@ select,input[type=number]{min-width:0;max-width:100%}
 .pf-card-kind{
  width:100%;height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;
  font-size:12px!important;font-weight:600;border-radius:8px!important;
- background:var(--soft);color:var(--fg);border:1px solid var(--bd);
+ background-color:var(--soft);background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:13px 13px!important;
+ color:var(--fg);border:1px solid var(--bd);
  text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin:0!important;cursor:pointer;
 }
 #v-add #list .card.active .pf-card-kind{
  border-color:color-mix(in srgb,var(--acc) 55%,var(--bd));
- background:color-mix(in srgb,var(--acc) 7%,var(--card));
+ background-color:color-mix(in srgb,var(--acc) 7%,var(--card));
 }
 #v-add #list .card.full canvas{
  width:auto!important;height:auto!important;
@@ -1080,8 +1102,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 #pp_crop_cv{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:clamp(210px,46dvh,440px);margin:0 auto!important;align-self:center!important;object-fit:contain;border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move;background:var(--card)}
 #pp_crop_cv.has-alpha{background:repeating-conic-gradient(#e2e8f0 0% 25%,#ffffff 0% 50%) 50% / 14px 14px}
 :root[data-theme="dark"] #pp_crop_cv.has-alpha{background:repeating-conic-gradient(#1e293b 0% 25%,#0f172a 0% 50%) 50% / 14px 14px}
-.pp-crop-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
-.pp-crop-bar button{width:100%;min-height:36px!important;padding:6px 8px!important;font-size:12px!important;line-height:1.2;white-space:normal;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.pp-crop-bar{display:flex;align-items:center;gap:6px;margin-top:2px}
+.pp-crop-bar button:not(.ico-btn){flex:1 1 auto;width:auto;min-height:36px!important;padding:6px 10px!important;font-size:12px!important;line-height:1.2;white-space:nowrap;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 .pp-bg-opts{margin-top:8px;padding:9px 10px;border-radius:11px;border:1px solid var(--bd);background:var(--card);display:flex;flex-direction:column;gap:8px}
 .pp-bg-opts[hidden]{display:none!important}
 .pp-bg-top{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
@@ -1130,7 +1152,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 /* Passport Photo Sheet header parity: hide step pills in tool card headers */
 #tab_stage>.view:not(#v-home):not(#v-done) .card>.hd>.step,
 #tab_stage>.view:not(#v-home):not(#v-done) .pf-doc-hd .step,
-#tab_stage>.view:not(#v-home):not(#v-done) .pv-main-pane>.hd .step{display:none!important}
+#tab_stage>.view:not(#v-home):not(#v-done) .pv-main-pane>.hd .step,
+#tab_stage>.view:not(#v-home):not(#v-done) details.card.fold>summary .step{display:none!important}
 
 /* Never show Start over / + Add more / + Add person before a file is uploaded */
 #v-add:not(:has(#list > .card)) .pf-doc-col,
@@ -1325,7 +1348,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #dz_done .dz-av{width:34px;height:34px}
  #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:260px}
  #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:flex;justify-content:flex-end;gap:6px}
- #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:30px!important;padding:4px 10px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #dz_done .dz-acts #dz_more{width:auto!important;min-height:32px!important;padding:4px 10px!important;font-size:12px!important;display:inline-flex;align-items:center;justify-content:center;gap:5px}
  #v-add:has(#list > .card):not([data-pf-step="preview"]){grid-template-rows:auto auto 1fr;align-items:start}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col{grid-column:1;grid-row:2 / span 2;display:flex;flex-direction:column;gap:8px;min-width:0}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{display:grid;grid-template-columns:1fr;gap:8px;margin:0!important;max-height:none;overflow:visible;padding-right:0}
@@ -1469,7 +1492,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  .pe-grid{display:flex;flex-direction:column;gap:7px}
  .pe-main{display:flex;flex-direction:column;gap:6px}
  .pe-main>.ed-bar{padding:5px 7px;gap:4px;margin:0}
- .pe-main>.ed-bar button{min-height:28px!important;padding:4px 8px!important;font-size:11.5px!important}
+ .pe-main>.ed-bar button:not(.ico-btn):not(.tool-rst){min-height:28px!important;padding:4px 8px!important;font-size:11.5px!important}
  #pe_stage{height:clamp(195px,calc(100dvh - 465px),340px);max-height:none;padding:6px;display:flex;align-items:center;justify-content:center}
  #pe_stage:not(.pe-zoomed) canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain}
  .pe-side{display:flex;flex-direction:column;gap:6px}
@@ -1493,8 +1516,8 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px}
  #v-add:has(#list > .card) #pf_ws_tabs{width:100%}
  #v-add:has(#list > .card) #pf_ws_tabs button{flex:1 1 0!important}
- #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
- #v-add:has(#list > .card) #dz_done .dz-acts button{min-height:30px!important;padding:4px 8px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #dz_done .dz-acts{width:100%;display:flex;align-items:center;gap:8px}
+ #v-add:has(#list > .card) #dz_done .dz-acts #dz_more{flex:1 1 auto;width:auto!important;min-height:36px!important;padding:6px 12px!important;font-size:13px!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
  #v-add:has(#list > .card)>section.card{order:1}
  #v-add:has(#list > .card) .pf-doc-col{display:contents!important}
  #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{order:2;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;overflow:visible}
@@ -1795,7 +1818,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  #v-add:has(#list > .card) #dz_done .dz-meta b{font-size:13px}
  #v-add:has(#list > .card) #dz_done .dz-meta .dz-nm{font-size:11.5px;max-width:280px}
  #v-add:has(#list > .card) #dz_done .dz-acts{order:4;width:auto;display:flex;justify-content:flex-end;gap:8px}
- #v-add:has(#list > .card) #dz_done .dz-acts button{width:auto!important;min-height:32px!important;padding:5px 11px!important;font-size:12px!important}
+ #v-add:has(#list > .card) #dz_done .dz-acts #dz_more{width:auto!important;min-height:32px!important;padding:5px 11px!important;font-size:12px!important;display:inline-flex;align-items:center;justify-content:center;gap:5px}
  #v-add:has(#list > .card) #dz_box{order:5}
 
  /* PrintFit Step 1 ("crop"): responsive multi-column/row pure canvas grid + sticky floating bottom bar */
@@ -2474,29 +2497,52 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
  font-size:12.5px!important;font-weight:600!important;line-height:1!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;
  white-space:nowrap;box-sizing:border-box;
 }
-.tools .crop-acts button.pf-ic,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.tools .crop-acts button.pf-ic,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border-radius:7px!important;display:inline-flex!important;align-items:center;justify-content:center;position:relative}
 .tools .crop-acts button.pf-ic svg,.pf-at-bar button.pf-ic svg,.pf-at-bar button.fs-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tools .crop-acts button.g,.crop-chip{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
 .tools .crop-acts button.g:hover,.crop-chip:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--bd));color:var(--fg)}
 .crop-chip{color:var(--mut)}
 .crop-chip.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc-txt);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .crop-chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf-fs-loupe{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;margin:0!important}
+.pf-fs-loupe svg{width:15px;height:15px}
+#v-add #list .card.full>.tools.pf-fs-tools{
+ width:fit-content!important;max-width:100%!important;margin:6px auto 0!important;
+ padding:4px 6px!important;border-radius:11px!important;box-sizing:border-box!important;
+}
+.pf-fs-tools [hidden]{display:none!important}
+.pf-fs-tools button,.pf-fs-tools select{margin:0!important}
+.pf-fs-tools .crop-acts{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;min-width:0}
+.pf-fs-tools .crop-acts:has(.pf-rot-ctrl:not([hidden])){flex-wrap:wrap}
+.pf-fs-tools .pf-cmode-seg{height:28px;box-sizing:border-box;padding:2px;gap:1px;border-radius:7px;flex:none}
+.pf-fs-tools .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 6px!important;font-size:11px!important;border-radius:5px!important}
+@media (max-width:440px){
+ #v-add #list .card.full>.tools.pf-fs-tools{width:100%!important;padding:4px 5px!important}
+ .pf-fs-tools .crop-acts{gap:2px!important}
+ .pf-fs-tools .crop-acts button.pf-ic{width:clamp(24px,7.2vw,28px)!important;min-width:clamp(24px,7.2vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important}
+ .pf-fs-tools .pf-cmode-seg button{padding:0 4px!important;font-size:10px!important}
+ .pf-fs-tools .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:1 1 44px!important;min-width:44px!important;max-width:70px!important;padding:0 14px 0 4px!important;font-size:10px!important}
+}
 .pf-at-bar{
  position:sticky;bottom:var(--app-dock-sticky,calc(10px + env(safe-area-inset-bottom,0px)));z-index:22;
- padding:7px 10px!important;margin:0!important;
+ width:fit-content;max-width:100%;margin:0 auto!important;
+ padding:4px 6px!important;border-radius:11px!important;
  background:color-mix(in srgb,var(--card) 92%,transparent)!important;
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
  border-color:color-mix(in srgb,var(--acc) 26%,var(--bd))!important;
  box-shadow:0 8px 28px rgba(15,23,42,.22)!important;
 }
-.pf-at-bar[hidden]{display:none!important}
-.pf-at-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
-.pf-at-grp{display:inline-flex;align-items:center;gap:4px;flex:none}
-.pf-at-nav{display:inline-flex;align-items:center;gap:4px;flex:none}
+.pf-at-bar[hidden],.pf-at-bar [hidden]{display:none!important}
+.pf-at-bar button,.pf-at-bar select{margin:0!important}
+.pf-at-row{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;min-width:0}
+.pf-at-grp{display:inline-flex;align-items:center;gap:3px;flex:none}
+.pf-at-nav{display:inline-flex;align-items:center;gap:2px;flex:none}
 .pf-at-nav[hidden]{display:none!important}
-.pf-at-nav button{width:26px!important;min-width:26px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:7px!important;font-size:14px!important}
-.pf-at-cnt{font-size:12px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;padding:0 3px;white-space:nowrap}
-.pf-at-sep{width:1px;height:20px;background:var(--bd);margin:0 2px;flex:none}
+.pf-at-nav button{width:22px!important;min-width:22px!important;height:28px!important;min-height:28px!important;padding:0!important;border-radius:7px!important;font-size:14px!important;line-height:1!important;display:inline-flex!important;align-items:center;justify-content:center}
+.pf-at-cnt{font-size:11px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;padding:0 2px;white-space:nowrap;line-height:1}
+.pf-at-sep{width:1px;height:16px;background:var(--bd);margin:0 1px;flex:none}
+.pf-at-bar .pf-cmode-seg{height:28px;box-sizing:border-box;padding:2px;gap:1px;border-radius:7px}
+.pf-at-bar .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 6px!important;font-size:11px!important;border-radius:5px!important}
 .pf-at-bar .crop-chip{height:30px!important;min-height:30px!important;padding:0 8px!important;font-size:12px!important;gap:4px}
 .pf-at-back{display:inline-flex;align-items:center;gap:4px;flex:none}
 .pf-at-back[hidden]{display:none!important}
@@ -2519,11 +2565,35 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 }
 /* PrintFit Enhanced UX: labeled buttons, More popover, Enhance pills, Quick layout bar, Copies & Cut marks */
 .pf-at-bar{overflow:visible!important}
-.pf-at-bar button.pf-lbl-btn{width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 9px!important;border-radius:8px!important;font-size:12px!important;font-weight:650!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-.pf-at-bar button.pf-lbl-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.pf-enh-sel{width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;margin:0!important;border-radius:8px!important;font-size:12px!important;font-weight:650!important;line-height:28px!important;background-color:var(--soft)!important;background-position:right 7px center!important;background-size:13px 13px!important;border:1px solid var(--bd)!important;color:var(--fg)!important;cursor:pointer;flex:none}
+.pf-at-bar button.pf-lbl-btn{width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border-radius:7px!important;font-size:12px!important;font-weight:650!important;display:inline-flex!important;align-items:center;justify-content:center;gap:0;white-space:nowrap;position:relative}
+.pf-at-bar button.pf-lbl-btn .pf-btn-txt{display:none!important}
+.pf-at-bar button.pf-lbl-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf-enh-sel{width:auto!important;min-width:56px!important;max-width:84px;height:28px!important;min-height:28px!important;padding:0 18px 0 6px!important;margin:0!important;border-radius:7px!important;font-size:11px!important;font-weight:650!important;line-height:26px!important;background-color:var(--soft)!important;background-position:right 4px center!important;background-size:12px 12px!important;border:1px solid var(--bd)!important;color:var(--fg)!important;cursor:pointer;flex:0 1 auto}
 .pf-enh-sel.on{background-color:color-mix(in srgb,var(--acc) 14%,var(--card))!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;color:var(--acc-txt)!important}
-.pf-at-more-wrap{position:relative;display:inline-flex;align-items:center;margin-left:auto;flex:none}
+.pf-at-more-wrap{position:relative;display:inline-flex;align-items:center;margin-left:0;flex:none}
+@media (hover:hover) and (pointer:fine){
+ .pf-at-bar button[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(3px);background:var(--fg);color:var(--bg);font-size:11px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .14s ease,transform .14s ease;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+ .pf-at-bar button[data-tip]:hover::after,.pf-at-bar button[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+}
+@media (max-width:640px),(pointer:coarse){
+ .pf-at-bar button.pf-lbl-btn,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;border-radius:8px!important}
+ .pf-at-nav button{width:24px!important;min-width:24px!important;height:30px!important;min-height:30px!important}
+ .pf-enh-sel{height:30px!important;min-height:30px!important;line-height:28px!important}
+ .pf-at-bar .pf-cmode-seg{height:30px}
+ .pf-at-bar .pf-cmode-seg button{height:24px!important;min-height:24px!important}
+}
+@media (max-width:520px){
+ .pf-at-bar{width:100%!important;max-width:100%!important;padding:4px 5px!important;box-sizing:border-box!important}
+ .pf-at-row{gap:2px!important;justify-content:center!important;width:100%!important;min-width:0!important}
+ .pf-at-row:has(#pf_u_ang_wrap:not([hidden])){flex-wrap:wrap!important}
+ .pf-at-grp{gap:2px!important;flex:0 1 auto!important;min-width:0!important}
+ .pf-at-sep{display:none!important}
+ .pf-at-bar button.pf-lbl-btn,.pf-at-bar button.pf-ic,.pf-at-bar button.fs-btn{width:clamp(24px,7.2vw,28px)!important;min-width:clamp(24px,7.2vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important}
+ .pf-at-bar button.pf-lbl-btn svg,.pf-at-bar button.pf-ic svg,.pf-at-bar button.fs-btn svg{width:13.5px;height:13.5px}
+ .pf-at-bar .pf-cmode-seg{height:28px!important;padding:2px;flex:none}
+ .pf-at-bar .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 4px!important;font-size:10px!important}
+ .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:1 1 44px!important;min-width:44px!important;max-width:70px!important;padding:0 14px 0 4px!important;font-size:10px!important;background-position:right 2px center!important;background-size:10px 10px!important}
+}
 .pf-at-more-pop{
  position:absolute;right:0;bottom:calc(100% + 8px);z-index:60;
  min-width:215px;max-width:min(280px,92vw);padding:6px;
@@ -2596,11 +2666,6 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pv-align-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--fg)}
 .pv-align-hd small{font-size:11px;font-weight:500;color:var(--mut)}
 .pf-at-more-pop button[hidden]{display:none!important}
-@media (max-width:699.98px){
- .pf-at-bar button.pf-lbl-btn .pf-btn-txt{display:none}
- .pf-at-bar button.pf-lbl-btn{padding:0 7px!important}
- .pf-at-bar button#pf_u_crop .pf-btn-txt,.pf-at-bar button#pf_u_auto .pf-btn-txt,.pf-at-bar button#pf_u_more_btn .pf-btn-txt{display:inline}
-}
 
 /* Output & Invoice Previews */
 .pv-txt-box{
@@ -2782,7 +2847,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 .ed-seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .hstrip{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
 .hstrip::-webkit-scrollbar{display:none}
-.hstrip button{flex:none;width:auto!important;white-space:nowrap}
+.hstrip button:not(.ico-btn):not(.tool-rst){flex:none;width:auto!important;white-space:nowrap}
 .ed-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:14px;border:1px solid var(--bd);background-color:var(--soft);background-image:radial-gradient(color-mix(in srgb,var(--mut) 22%,transparent) 1px,transparent 1px);background-size:16px 16px;overflow:auto;max-height:min(68dvh,680px);-webkit-overflow-scrolling:touch}
 .ed-stage canvas{width:auto;max-width:100%;max-height:min(64dvh,640px);height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.18);background:transparent;touch-action:none}
 .ed-sw-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -2834,7 +2899,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 .studio-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;margin-left:auto}
 .studio-top select+button,.ed-bar select+button,.hstrip select+button{margin-top:0!important}
 .studio-top-acts select{width:auto;height:36px;min-height:36px;padding:0 28px 0 11px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;line-height:34px;background-color:var(--card);border:1px solid var(--bd);background-position:right 7px center;background-size:14px 14px}
-.studio-top-acts button,.studio-top-meta button{flex:none;width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
+.studio-top-acts button:not(.ico-btn):not(.tool-rst),.studio-top-meta button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
 .studio-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .studio-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
 .studio-top button.g.sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
@@ -2990,7 +3055,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  display:flex!important;flex-direction:column;gap:10px;min-width:0;
  height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;
 }
-:root[data-land="1"] .land-side-scroll>*{flex-shrink:0;margin:0}
+:root[data-land="1"] .land-side-scroll>*{flex-shrink:0;margin:0;order:unset!important}
 :root[data-land="1"] .land-side-scroll>[hidden],
 :root[data-land="1"] .land-side-scroll>[style*="none"]{display:none!important}
 :root[data-land="1"] #pp_new,
@@ -3321,7 +3386,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
  position:static!important;flex:0 0 auto!important;z-index:5!important;
  margin:0 auto!important;align-self:center;width:fit-content;max-width:100%;
- padding:7px 12px!important;border-radius:16px!important;
+ padding:4px 6px!important;border-radius:11px!important;
  background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
@@ -3337,7 +3402,10 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .main .mcol:first-child>*{flex-shrink:0;width:100%;box-sizing:border-box}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .main .mcol:nth-child(2){display:none!important}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) details.card.fold{padding:0!important;margin:0!important;width:100%;box-sizing:border-box}
-:root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:11px 14px;font-size:14px}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) details.card.fold>summary{padding:8px 12px;min-height:38px;font-size:13.5px;gap:8px}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold>summary .step{display:none!important}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold>summary>span:first-child{white-space:nowrap;flex:none}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold>summary .pf-opt-badge{font-size:11px;padding:2px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview:not([hidden]){display:block!important;width:100%;box-sizing:border-box;margin-top:0!important;min-height:40px;padding:9px 12px;flex-shrink:0}
 :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .dock{
  grid-column:1;grid-row:3;align-self:end;order:unset!important;width:100%;box-sizing:border-box;
@@ -3504,6 +3572,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 }
 :root[data-land="1"] #v-pp .card:has(#pp_workspace:not([style*="none"]))>.tool-split{display:none!important}
 :root[data-land="1"] #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_land_scroll{grid-column:1;grid-row:2}
+:root[data-land="1"] #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_land_scroll .dz-col{order:0!important}
 :root[data-land="1"] #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_land_scroll .dz-bar{margin-bottom:0}
 :root[data-land="1"] #v-pp .card:has(#pp_workspace:not([style*="none"])) #pp_land_scroll details.typ{
  background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:7px 10px;max-height:none;overflow:visible;
@@ -3923,8 +3992,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  max-height:clamp(200px,calc(100dvh - 280px),680px);
 }
 
- /* Short & Narrow Landscape (Rotated phones, split-screen, compact tablets): release locked heights & scroll naturally */
-@media (max-height:559.98px),(max-width:739.98px){
+ /* Short & Narrow Landscape (Rotated phones only): release locked heights & scroll naturally */
+@media (max-height:439.98px),(max-width:579.98px){
  :root[data-land="1"] .card:has(.studio-shell:not([style*="none"])),
  :root[data-land="1"] .card:has(#pe_ws:not([style*="none"])),
  :root[data-land="1"] #v-red:not([hidden])>section.card:has(#red_wrap:not([style*="none"])),
@@ -3989,6 +4058,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  :root[data-land="1"] .red-stage{
   min-height:220px;height:clamp(220px,64dvh,420px)!important;max-height:none!important;
  }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{flex:0 0 auto!important}
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  position:sticky!important;bottom:10px!important;z-index:24!important;
+  background:color-mix(in srgb,var(--card) 94%,transparent)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+ }
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column;height:auto;flex:0 0 auto}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
@@ -4043,6 +4117,11 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"][data-land-scroll="1"] #v-zip #zp_pack_pane,:root[data-land="1"][data-land-scroll="1"] #v-zip #zp_unpack_pane,:root[data-land="1"][data-land-scroll="1"] #v-zip #zu_ws,:root[data-land="1"][data-land-scroll="1"] #v-zip .tool-grid,:root[data-land="1"][data-land-scroll="1"] #v-zip .zu-grid,:root[data-land="1"][data-land-scroll="1"] #v-zip .tool-col,:root[data-land="1"][data-land-scroll="1"] #v-zip .zu-grid>div,:root[data-land="1"][data-land-scroll="1"] #v-zip #zu_land_right:not([hidden]),
 :root[data-land="1"][data-land-scroll="1"] #v-done>.done-grid,:root[data-land="1"][data-land-scroll="1"] #v-done .done-grid>.card{
  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list{flex:0 0 auto!important}
+:root[data-land="1"][data-land-scroll="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+ position:sticky!important;bottom:10px!important;z-index:24!important;
+ background:color-mix(in srgb,var(--card) 94%,transparent)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
 }
 :root[data-land="1"][data-land-scroll="1"] #pe_go,
 :root[data-land="1"][data-land-scroll="1"] #red_go,
@@ -4200,6 +4279,13 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
   max-height:clamp(420px,calc(100dvh - 240px),1600px);
  }
 }
+/* Global text & vertical alignment polish across all tools */
+.ed-bar select+button,.hstrip select+button,.studio-top select+button,.pf-at-bar select+button,.pf-fs-tools select+button,.crop-acts select+button,.two select+button,.three select+button{margin-top:0!important}
+.seg button,.ed-seg button,.ws-steps button,.mob-ws-tabs button,.studio-chip,.studio-tab,.sl-tabs button,.pp-sl-tabs button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.hd h2,.land-pv-hd label,.pp-panel-hd label,.pp-crop-hd label,.pf-doc-hd h2{margin:0;line-height:1.25}
+details.typ>summary,details.card.fold>summary{align-items:center;line-height:1.25}
+.pdf-pg-ind,.pf-at-cnt{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+select{vertical-align:middle}
 </style></head><body>
 
 <header class="site-nav" id="site_nav">
@@ -4553,7 +4639,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div id="dz_done" hidden>
 <div class="dz-top"><div class="dz-av" id="dz_av"><svg class="dz-ring" viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/></svg><img id="dz_thumb" alt="" hidden><span class="dz-ic" id="dz_ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></span></div><div class="dz-meta"><b id="dz_cnt">1 document ready</b><span class="dz-nm" id="dz_sub">Tap + Add more to include another page</span></div></div>
 <div class="ws-steps desk-ws" id="pf_ws_tabs" role="tablist" aria-label="Workspace step"><button type="button" role="tab" class="on" data-pfstep="crop" aria-selected="true">1. Crop &amp; Options</button><button type="button" role="tab" data-pfstep="preview" aria-selected="false">2. Page Preview &amp; Print</button></div>
-<div class="dz-acts"><button type="button" class="g sm" id="dz_more">+ Add more</button><button type="button" class="g sm rst-btn" id="dz_clr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div>
+<div class="dz-acts"><button type="button" class="g sm" id="dz_more" title="Add more files" aria-label="Add more files"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add more</span></button><button type="button" class="g sm rst-btn" id="dz_clr" title="Start over" aria-label="Start over" data-tip="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
 </div>
 <div id="dz_box">
 <div class="dz-split">
@@ -4584,27 +4670,26 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div id="list" class="col" style="margin-top:14px;margin-bottom:14px"></div>
 <section class="card pf-at-bar" id="pf_active_tools" hidden aria-label="Active document tools">
 <div class="pf-at-row">
-<div class="pf-at-nav" id="pf_at_nav"><button type="button" class="g sm" id="pf_u_prev" aria-label="Previous document" title="Previous document">‹</button><span class="pf-at-cnt" id="pf_at_title">1/1</span><button type="button" class="g sm" id="pf_u_next" aria-label="Next document" title="Next document">›</button></div>
 <div class="pf-at-grp">
-<button type="button" class="g sm pf-lbl-btn" id="pf_u_crop" aria-label="Edit crop corners" title="Edit crop corners"></button>
-<button type="button" class="g sm pf-lbl-btn" id="pf_u_auto" aria-label="Auto-detect document corners" title="Auto-detect document corners"><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg><span class="pf-btn-txt">Auto</span></button>
+<button type="button" class="g sm pf-lbl-btn" id="pf_u_crop" aria-label="Edit crop corners" title="Edit crop corners" data-tip="Edit crop"></button>
+<button type="button" class="g sm pf-lbl-btn" id="pf_u_auto" aria-label="Auto-detect document corners" title="Auto-detect document corners" data-tip="Auto crop"><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg><span class="pf-btn-txt">Auto</span></button>
 <div class="pf-cmode-seg" id="pf_u_cmode" role="group" aria-label="Crop mode"><button type="button" data-cm="free" class="on" title="Free 4-corner perspective crop">Free</button><button type="button" data-cm="fixed" title="Fixed aspect-ratio crop">Fixed</button></div>
-<button type="button" class="g sm pf-ic" id="pf_u_cflip" aria-label="Swap crop orientation" title="Flip crop portrait / landscape" hidden><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+<button type="button" class="g sm pf-ic" id="pf_u_cflip" aria-label="Swap crop orientation" title="Flip crop portrait / landscape" data-tip="Flip crop" hidden><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
 <div class="pf-rot-ctrl" id="pf_u_ang_wrap" hidden title="Rotate fixed crop angle (or drag handle on image)"><input type="range" id="pf_u_ang" min="-180" max="180" step="0.5" value="0" aria-label="Rotate fixed crop angle"><button type="button" class="pf-rot-val" id="pf_u_ang_val" title="Reset crop rotation to 0°">0°</button></div>
 </div>
 <span class="pf-at-sep" aria-hidden="true"></span>
 <div class="pf-at-grp">
-<button type="button" class="g sm pf-lbl-btn" id="pf_u_rotr" aria-label="Rotate image 90 degrees right" title="Rotate 90° right"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="pf-btn-txt">Rotate</span></button>
+<button type="button" class="g sm pf-lbl-btn" id="pf_u_rotr" aria-label="Rotate image 90 degrees right" title="Rotate 90° right" data-tip="Rotate 90°"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="pf-btn-txt">Rotate</span></button>
 <select class="pf-enh-sel" id="pf_u_enh" aria-label="Document enhance filter" title="Clean up background &amp; enhance readability">
-<option value="orig">Filter: Original</option>
-<option value="scan">Filter: Magic Scan</option>
-<option value="bw">Filter: Crisp B&amp;W</option>
-<option value="gray">Filter: Grayscale</option>
+<option value="orig">Original</option>
+<option value="scan">Magic Scan</option>
+<option value="bw">Crisp B&amp;W</option>
+<option value="gray">Grayscale</option>
 </select>
-<button type="button" class="g sm pf-ic fs-btn" id="pf_u_fs" aria-label="Full screen" title="Full screen"></button>
+<button type="button" class="g sm pf-ic fs-btn" id="pf_u_fs" aria-label="Full screen" title="Full screen" data-tip="Full screen"></button>
 </div>
 <div class="pf-at-more-wrap">
-<button type="button" class="g sm pf-lbl-btn" id="pf_u_more_btn" aria-haspopup="menu" aria-expanded="false" title="More document tools"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="pf-btn-txt">More</span></button>
+<button type="button" class="g sm pf-lbl-btn" id="pf_u_more_btn" aria-haspopup="menu" aria-expanded="false" title="More document tools" aria-label="More document tools" data-tip="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="pf-btn-txt">More</span></button>
 <div class="pf-at-more-pop" id="pf_u_more_pop" role="menu" hidden>
 <button type="button" id="pf_u_reset_crop" role="menuitem"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset crop corners</span></button>
 <button type="button" id="pf_u_dup" role="menuitem"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Crop another from same photo</span></button>
@@ -4768,6 +4853,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <section class="card" style="margin-top:14px">
 <div class="hd"><span class="step">2</span><h2>Convert &amp; export</h2></div>
 <div class="field"><label for="conv_fmt">Convert to</label><div class="studio-chips" id="conv_qchips" style="margin-bottom:8px" hidden></div><select id="conv_fmt"><option value="">Add a file above first</option></select></div>
+<div class="field" id="conv_pdf_mode_wrap" hidden><label for="conv_pdf_mode">Conversion mode</label><select id="conv_pdf_mode"><option value="auto" selected>Editable document — Auto (OCR if scanned)</option><option value="no-ocr">Editable document — Fast (No OCR)</option><option value="ocr">Editable document — Force OCR (Scanned PDF)</option><option value="image">Exact visual layout (Image pages, non-editable)</option></select><div class="hint" id="conv_pdf_mode_hint" style="margin-top:6px">Extracts real editable text, headings, tables, formatting &amp; images. Automatically runs offline OCR on scanned pages.</div></div>
 <button type="button" id="conv_go" disabled>Convert file</button>
 <div class="hint" id="conv_st" style="margin-top:10px"></div>
 <div id="conv_out" style="margin-top:12px;display:none"><div id="conv_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="two"><a class="pick" id="conv_dl" download="converted" href="#">Download file</a><button type="button" class="g" id="conv_save">Save to My documents</button></div></div>
@@ -4796,7 +4882,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div class="tool-col">
 <div class="land-pv-hd ms-m-hd" hidden><label>Merge queue &amp; preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="ms">Start over</button></div>
 <div class="pv-empty-box" id="ms_m_empty"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><b>Merge queue is empty</b><small>Added PDFs and images appear in a grid. Drag cards to place them at exact pages, or tap the lock icon to lock order.</small></div>
-<div id="ms_m_sum" class="ms-sum" hidden><span id="ms_m_sum_txt"></span><span class="ms-sum-acts"><button type="button" class="g sm ms-lock-btn" id="ms_m_lock" aria-label="Lock page order" title="Unlocked — drag cards to reorder. Click to lock order."><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg></button><button type="button" class="g sm" id="ms_m_clr">Clear all</button></span></div>
+<div id="ms_m_sum" class="ms-sum" hidden><span id="ms_m_sum_txt"></span><span class="ms-sum-acts"><button type="button" class="g sm ms-lock-btn ico-btn" id="ms_m_lock" aria-label="Lock page order" title="Unlocked — drag cards to reorder. Click to lock order." data-tip="Lock order"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg></button><button type="button" class="g sm ico-btn danger" id="ms_m_clr" aria-label="Clear all" title="Clear all" data-tip="Clear all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></div>
 <div id="ms_list"></div>
 <div id="ms_m_pv" class="pdf-pv" hidden></div>
 </div>
@@ -4895,8 +4981,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 </div>
 </div>
 <details class="typ" style="margin-bottom:10px"><summary>Signature color &amp; size</summary><div class="typ-body"><div class="field" style="margin:0 0 10px"><label>Ink color</label><div class="sig-cols" id="sig_cols"><button type="button" class="sig-sw on" data-col="#111827" title="Black" aria-label="Black" style="background:#111827"></button><button type="button" class="sig-sw" data-col="#1d4ed8" title="Royal Blue" aria-label="Royal Blue" style="background:#1d4ed8"></button><button type="button" class="sig-sw" data-col="#2563eb" title="Cobalt Blue" aria-label="Cobalt Blue" style="background:#2563eb"></button><button type="button" class="sig-sw" data-col="#dc2626" title="Red" aria-label="Red" style="background:#dc2626"></button><button type="button" class="sig-sw" data-col="#15803d" title="Green" aria-label="Green" style="background:#15803d"></button><button type="button" class="sig-sw" data-col="#7c3aed" title="Purple" aria-label="Purple" style="background:#7c3aed"></button><label class="sig-cust" title="Custom color"><input id="sig_col" type="color" value="#111827"><span>Custom</span></label></div></div><div class="field" style="margin:0"><label for="sig_sz">Selected size (<b id="sig_szlab">28%</b>)</label><input id="sig_sz" type="range" min="10" max="70" value="28"><input id="sig_pg" type="hidden" value="1"></div></div></details>
-<details class="typ" id="sig_list_det" style="margin-bottom:10px" hidden><summary>Created signatures (<b id="sig_cnt">0</b>)</summary><div class="typ-body"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="g sm" id="sig_all_pg" style="width:auto;flex:1">Bring all to this page</button><button type="button" class="g sm" id="sig_clr_all" style="width:auto">Delete all</button></div><div class="sig-list" id="sig_list"></div></div></details>
-<div class="field fs-box" id="sig_pvwrap" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px"><label id="sig_pvlab" style="margin:0">Drag signatures anywhere on the page</label><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto"><span id="sig_pv_nav" hidden style="display:inline-flex;align-items:center;gap:4px"><button type="button" class="g sm" id="sig_pg_prev">← Prev</button><span id="sig_pg_ind" style="font-size:12.5px;font-weight:700;padding:0 4px;white-space:nowrap">1/1</span><button type="button" class="g sm" id="sig_pg_next">Next →</button></span><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="sign">Start over</button><button type="button" class="g fs-btn" id="sig_pv_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div></div><canvas id="sig_pv" style="border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas></div>
+<details class="typ" id="sig_list_det" style="margin-bottom:10px" hidden><summary>Created signatures (<b id="sig_cnt">0</b>)</summary><div class="typ-body"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="g sm" id="sig_all_pg" style="width:auto;flex:1">Bring all to this page</button><button type="button" class="g sm ico-btn danger" id="sig_clr_all" aria-label="Delete all signatures" title="Delete all signatures" data-tip="Delete all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div><div class="sig-list" id="sig_list"></div></div></details>
+<div class="field fs-box" id="sig_pvwrap" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px"><label id="sig_pvlab" style="margin:0">Drag signatures anywhere on the page</label><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto"><span id="sig_pv_nav" hidden style="display:inline-flex;align-items:center;gap:4px"><button type="button" class="g sm ico-btn" id="sig_pg_prev" aria-label="Previous page" title="Previous page" data-tip="Prev page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="sig_pg_ind" style="font-size:12.5px;font-weight:700;padding:0 4px;white-space:nowrap">1/1</span><button type="button" class="g sm ico-btn" id="sig_pg_next" aria-label="Next page" title="Next page" data-tip="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></span><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="sign">Start over</button><button type="button" class="g fs-btn" id="sig_pv_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div></div><canvas id="sig_pv" style="border:1px solid var(--bd);border-radius:12px;touch-action:none;cursor:move"></canvas></div>
 <button type="button" id="sign_go" disabled>Apply signature &amp; create PDF</button>
 <div class="hint" id="sign_st" style="margin-top:10px"></div>
 <div id="sign_out" style="margin-top:12px;display:none"><div id="sign_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="two"><a class="pick" id="sign_dl" download="signed-document.pdf" href="#">Download PDF</a><button type="button" class="g" id="sign_save">Save to My documents</button></div></div>
@@ -4944,14 +5030,14 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  <div class="pp-people-list" id="pp_people_list"></div>
 </div>
 <div class="pp-editors">
-<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm" id="pp_undo" disabled title="Undo last crop or background change">↶ Undo</button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm" id="pp_rot90" style="width:auto;flex:none;padding:6px 10px">90°</button></div><div class="pp-crop-bar"><button type="button" class="g sm" id="pp_bg_rm" title="Remove background &amp; apply passport backdrop">✦ Passport BG</button><button type="button" class="g sm" id="pp_creset">Reset crop</button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-top"><span class="pp-bg-lbl">Passport background</span></div><div class="pp-bg-row"><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="Passport background color"><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Pick custom background color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
+<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm ico-btn" id="pp_undo" disabled title="Undo last crop or background change" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm ico-btn" id="pp_rot90" title="Rotate 90°" aria-label="Rotate 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div><div class="pp-crop-bar"><button type="button" class="g sm" id="pp_bg_rm" title="Remove background &amp; apply passport backdrop">✦ Passport BG</button><button type="button" class="g sm ico-btn" id="pp_creset" title="Reset crop" aria-label="Reset crop" data-tip="Reset crop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-top"><span class="pp-bg-lbl">Passport background</span></div><div class="pp-bg-row"><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="Passport background color"><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Pick custom background color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
 <div class="pp-panel">
 <div class="pp-panel-hd"><label id="pp_pvlab">Sheet preview</label><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px;width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div>
 <div class="pp-sheet-body">
 <div class="pp-pv-col">
 <div class="pp-pv-frame"><canvas id="pp_pv_cv"></canvas><button type="button" class="pv-ori-btn" id="pp_orient" aria-label="Sheet orientation: Vertical. Switch to Horizontal" title="Vertical sheet — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div>
 <div class="pp-pv-tip">Drag directly on sheet or use sliders</div>
-<div class="pp-pv-nav" id="pp_pv_nav" hidden style="margin:2px 0 0"><button type="button" class="g sm" id="pp_pv_prev">← Prev</button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm" id="pp_pv_next">Next →</button></div>
+<div class="pp-pv-nav" id="pp_pv_nav" hidden style="margin:2px 0 0"><button type="button" class="g sm ico-btn" id="pp_pv_prev" aria-label="Previous sheet" title="Previous sheet" data-tip="Prev sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="pp_pv_pg">Sheet 1 of 1</span><button type="button" class="g sm ico-btn" id="pp_pv_next" aria-label="Next sheet" title="Next sheet" data-tip="Next sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
 </div>
 <div id="pp_layout_sl">
 <div class="pp-sl-tabs" id="pp_sl_tabs" role="tablist" aria-label="Sheet spacing sliders">
@@ -4967,7 +5053,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <button type="button" class="g sm" id="pp_al_tl">Top-left</button>
 <button type="button" class="g sm" id="pp_al_tc">Top-centre</button>
 <button type="button" class="g sm" id="pp_al_mid">Centre</button>
-<button type="button" class="g sm" id="pp_lreset">Reset</button>
+<button type="button" class="g sm ico-btn" id="pp_lreset" title="Reset layout" aria-label="Reset layout" data-tip="Reset layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
 </div>
 </div>
 </div>
@@ -5072,7 +5158,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div class="red-grid">
 <div class="red-main">
 <div class="land-pv-hd red-land-hd" hidden><label>Document preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="red">Start over</button></div>
-<div class="pdf-nav" id="red_pgnav" hidden style="margin-bottom:4px"><button type="button" class="g sm" id="red_prev">← Prev</button><span class="pdf-pg-ind" id="red_pgind">Page 1 of 1</span><button type="button" class="g sm" id="red_next">Next →</button></div>
+<div class="pdf-nav" id="red_pgnav" hidden style="margin-bottom:4px"><button type="button" class="g sm ico-btn" id="red_prev" aria-label="Previous page" title="Previous page" data-tip="Prev page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="pdf-pg-ind" id="red_pgind">Page 1 of 1</span><button type="button" class="g sm ico-btn" id="red_next" aria-label="Next page" title="Next page" data-tip="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
 <div class="red-stage" id="red_stage" data-noswipe="1"><canvas id="red_cv" style="touch-action:none;cursor:crosshair"></canvas></div>
 </div>
 <div class="red-side">
@@ -5082,7 +5168,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <div class="field" style="margin:0"><label for="red_str">Strength (<b id="red_slab">14</b>)</label><input id="red_str" type="range" min="4" max="32" value="14"></div>
 </div></details>
 <div class="red-ctrl" id="red_ctrl"><span class="red-mode-txt"><b>Drag on page to draw masks</b></span><div class="red-zoom" role="group" aria-label="Document zoom"><button type="button" class="g sm" id="red_zout" aria-label="Zoom out">−</button><button type="button" class="g sm" id="red_zreset" title="Reset zoom"><span id="red_zlab">100%</span></button><button type="button" class="g sm" id="red_zin" aria-label="Zoom in">+</button></div></div>
-<div id="red_tools"><button type="button" class="g sm" id="red_undo">Undo box</button><button type="button" class="g sm" id="red_clr">Clear all</button><button type="button" class="g fs-btn" id="red_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
+<div id="red_tools"><button type="button" class="g sm ico-btn" id="red_undo" aria-label="Undo box" title="Undo last box" data-tip="Undo box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button><button type="button" class="g sm ico-btn danger" id="red_clr" aria-label="Clear all" title="Clear all boxes" data-tip="Clear all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button><button type="button" class="g fs-btn" id="red_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
 <button type="button" id="red_go" style="margin-top:4px" disabled>Export Redacted PDF</button>
 <div class="hint" id="red_st" style="margin-top:4px"></div>
 <div id="red_out" style="margin-top:6px;display:none"><div id="red_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:8px" hidden></div><div class="two"><a class="pick" id="red_dl" download="redacted.pdf" href="#">Download PDF</a><button type="button" class="g" id="red_save">Save to My documents</button></div></div>
@@ -5193,24 +5279,24 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
   <div class="studio-top-meta">
    <span id="cp_dim_lbl">Crop ready</span>
    <div id="cp_pgnav" class="pdf-nav" hidden style="margin:0;padding:0;background:transparent;border:0">
-    <button type="button" class="g sm" id="cp_pg_prev">←</button>
-    <span class="pdf-pg-ind" id="cp_pg_ind" style="min-width:68px">1 / 1</span>
-    <button type="button" class="g sm" id="cp_pg_next">→</button>
+    <button type="button" class="g sm ico-btn" id="cp_pg_prev" aria-label="Previous page" title="Previous page" data-tip="Prev page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="pdf-pg-ind" id="cp_pg_ind" style="min-width:56px">1 / 1</span>
+    <button type="button" class="g sm ico-btn" id="cp_pg_next" aria-label="Next page" title="Next page" data-tip="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
    </div>
    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="crop">Start over</button>
   </div>
   <div class="studio-top-acts">
    <select id="cp_fmt" aria-label="Output format"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="pdf">PDF</option></select>
-   <button type="button" class="g sm" id="cp_rst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+   <button type="button" class="g sm ico-btn" id="cp_rst" aria-label="Reset crop" title="Reset crop" data-tip="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
    <button type="button" class="studio-save" id="cp_go">Apply Crop</button>
   </div>
  </div>
  <div class="studio-canvas-wrap alpha-bg" id="cp_stage"><canvas id="cp_cv"></canvas></div>
  <div class="cp-straighten" id="cp_ang_row">
-  <div style="display:flex;gap:4px;flex:none">
-   <button type="button" class="g sm" id="cp_rotr" title="Rotate 90°">↻ 90°</button>
-   <button type="button" class="g sm" id="cp_fliph" title="Flip horizontal">Flip H</button>
-   <button type="button" class="g sm" id="cp_flipv" title="Flip vertical">Flip V</button>
+  <div style="display:flex;gap:5px;flex:none">
+   <button type="button" class="g sm ico-btn" id="cp_rotr" title="Rotate 90°" aria-label="Rotate 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="cp_fliph" title="Flip horizontal" aria-label="Flip horizontal" data-tip="Flip H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5z"/><path d="M16 7l5 5-5 5z"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="cp_flipv" title="Flip vertical" aria-label="Flip vertical" data-tip="Flip V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path d="M7 8l5-5 5 5z"/><path d="M7 16l5 5 5-5z"/></svg></button>
   </div>
   <div class="cp-straighten-sl">
    <span style="font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap">Tilt</span>
@@ -5286,25 +5372,25 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  <div class="pe-grid">
  <div class="pe-main">
   <div class="ed-bar" style="justify-content:space-between;margin-bottom:0">
-   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-    <button type="button" class="g sm" id="pe_pg_prev">← Prev</button>
-    <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:86px">Page 1 of 1</span>
-    <button type="button" class="g sm" id="pe_pg_next">Next →</button>
+   <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap">
+    <button type="button" class="g sm ico-btn" id="pe_pg_prev" aria-label="Previous page" title="Previous page" data-tip="Prev page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:74px">Page 1 of 1</span>
+    <button type="button" class="g sm ico-btn" id="pe_pg_next" aria-label="Next page" title="Next page" data-tip="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
    </div>
-   <div class="hstrip" style="flex:1 1 220px">
-    <button type="button" class="g sm" id="pe_pg_rot" title="Rotate current page 90°">↻ Rotate</button>
-    <button type="button" class="g sm" id="pe_pg_left" title="Move page earlier">Move ◀</button>
-    <button type="button" class="g sm" id="pe_pg_right" title="Move page later">Move ▶</button>
-    <button type="button" class="g sm" id="pe_pg_dup" title="Duplicate page">Duplicate</button>
-    <button type="button" class="g sm" id="pe_pg_blank" title="Insert blank page">+ Blank</button>
-    <button type="button" class="g sm" id="pe_pg_ins" title="Append PDF or image">+ File</button>
-    <button type="button" class="g sm" id="pe_pg_del" title="Remove current page" style="color:#dc2626">Delete</button>
+   <div class="hstrip" style="flex:1 1 200px;gap:5px">
+    <button type="button" class="g sm ico-btn" id="pe_pg_rot" title="Rotate current page 90°" aria-label="Rotate page 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_left" title="Move page earlier" aria-label="Move page earlier" data-tip="Move earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_right" title="Move page later" aria-label="Move page later" data-tip="Move later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_dup" title="Duplicate page" aria-label="Duplicate page" data-tip="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_blank" title="Insert blank page" aria-label="Insert blank page" data-tip="Add blank page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14h6"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_ins" title="Append PDF or image" aria-label="Append PDF or image" data-tip="Append file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></button>
+    <button type="button" class="g sm ico-btn danger" id="pe_pg_del" title="Remove current page" aria-label="Remove current page" data-tip="Delete page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
    </div>
    <div style="display:flex;align-items:center;gap:4px">
-    <button type="button" class="g sm" id="pe_zm_out">−</button>
-    <span id="pe_zm_val" title="Click to reset zoom to 100%" style="font-size:12.5px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer">100%</span>
-    <button type="button" class="g sm" id="pe_zm_in">+</button>
-    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pdfed" style="margin-left:4px">Start over</button>
+    <button type="button" class="g sm ico-btn" id="pe_zm_out" aria-label="Zoom out" title="Zoom out" data-tip="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <span id="pe_zm_val" title="Click to reset zoom to 100%" style="font-size:12.5px;font-weight:700;min-width:40px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer">100%</span>
+    <button type="button" class="g sm ico-btn" id="pe_zm_in" aria-label="Zoom in" title="Zoom in" data-tip="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pdfed" style="margin-left:2px">Start over</button>
    </div>
   </div>
   <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
@@ -5326,8 +5412,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
    <button type="button" class="g sm" id="pe_et_bold" title="Bold"><b>B</b></button>
    <input id="pe_et_col" type="color" value="#111827" title="Text ink color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
    <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
-   <button type="button" class="g sm" id="pe_et_erase">Erase text</button>
-   <button type="button" class="g sm" id="pe_et_rst">Restore</button>
+   <button type="button" class="g sm ico-btn danger" id="pe_et_erase" title="Erase selected PDF text" aria-label="Erase text" data-tip="Erase text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="pe_et_rst" title="Restore original text" aria-label="Restore" data-tip="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
    <span id="pe_et_hint" style="font-size:12px;color:var(--mut);flex-basis:100%"></span>
   </div>
   <div class="ed-bar" id="pe_sub_text" hidden>
@@ -5372,9 +5458,9 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <label style="margin:0;font-size:12px">Size <b id="pe_lw_val">3px</b></label>
     <input id="pe_lw" type="range" min="1" max="32" value="3" style="width:92px;margin:0">
-    <button type="button" class="g sm" id="pe_undo">Undo</button>
-    <button type="button" class="g sm" id="pe_del" disabled>Delete selected</button>
-    <button type="button" class="g sm" id="pe_clr_pg">Clear page edits</button>
+    <button type="button" class="g sm ico-btn" id="pe_undo" title="Undo" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+    <button type="button" class="g sm ico-btn danger" id="pe_del" disabled title="Delete selected" aria-label="Delete selected" data-tip="Delete selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+    <button type="button" class="g sm ico-btn danger" id="pe_clr_pg" title="Clear page edits" aria-label="Clear page edits" data-tip="Clear edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button>
    </div>
   </div>
   <button type="button" id="pe_go">Export Edited PDF</button>
@@ -5395,8 +5481,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  <div class="studio-top">
   <div class="studio-top-meta">
    <b id="cg_cnt" style="color:var(--fg)">0 photos</b>
-   <button type="button" class="g sm" id="cg_add_btn" style="min-height:30px;padding:4px 9px">+ Add</button>
-   <button type="button" class="g sm" id="cg_shuffle" style="min-height:30px;padding:4px 9px" title="Shuffle photo order">Shuffle</button>
+   <button type="button" class="g sm ico-btn" id="cg_add_btn" title="Add photos" aria-label="Add photos" data-tip="Add photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="cg_shuffle" title="Shuffle photo order" aria-label="Shuffle photo order" data-tip="Shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="collage">Start over</button>
   </div>
   <div class="studio-top-acts">
@@ -5409,10 +5495,10 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  </div>
  <div class="cg-float-bar" id="cg_slot_bar">
   <span id="cg_slot_lbl" style="font-size:12.5px;color:var(--mut);font-weight:600">Tap any tile to drag, rotate, or swap</span>
-  <div style="display:flex;gap:5px;flex-wrap:wrap">
-   <button type="button" class="g sm" id="cg_slot_fit" disabled>Fill / Fit</button>
-   <button type="button" class="g sm" id="cg_slot_rot" disabled>↻ 90°</button>
-   <button type="button" class="g sm" id="cg_slot_swap" disabled>Swap next</button>
+  <div style="display:flex;gap:5px;flex-wrap:nowrap">
+   <button type="button" class="g sm ico-btn" id="cg_slot_fit" disabled title="Toggle Fill / Fit" aria-label="Toggle Fill or Fit" data-tip="Fill / Fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="cg_slot_rot" disabled title="Rotate tile 90°" aria-label="Rotate tile 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="cg_slot_swap" disabled title="Swap with next tile" aria-label="Swap with next tile" data-tip="Swap next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16l-4-4 4-4"/><path d="M3 12h18"/><path d="M17 8l4 4-4 4"/></svg></button>
   </div>
  </div>
  <div class="studio-dock">
@@ -5478,9 +5564,9 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
  <div class="studio-top">
   <div class="studio-top-meta">
    <span id="ie_info">Photo</span>
-   <button type="button" class="g sm" id="ie_auto" title="Auto-enhance brightness, contrast &amp; vibrancy">✦ Auto</button>
-   <button type="button" class="g sm" id="ie_crop_go" title="Open current edited photo in Advanced Crop">Crop →</button>
-   <button type="button" class="g sm" id="ie_rst_adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+   <button type="button" class="g sm ico-btn" id="ie_auto" title="Auto-enhance brightness, contrast &amp; vibrancy" aria-label="Auto enhance" data-tip="Auto enhance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="ie_crop_go" title="Open current edited photo in Advanced Crop" aria-label="Open in Crop Studio" data-tip="Crop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="ie_rst_adj" title="Reset adjustments" aria-label="Reset adjustments" data-tip="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="imgedit">Start over</button>
   </div>
   <div class="studio-top-acts">
@@ -5572,7 +5658,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
    <div id="zp_queue_wrap" style="display:none;margin-top:12px">
     <div class="ed-bar" style="justify-content:space-between">
      <span id="zp_sum" style="font-size:13px;font-weight:650;color:var(--fg);font-variant-numeric:tabular-nums"></span>
-     <div style="display:flex;gap:6px"><button type="button" class="g sm" id="zp_add_btn">+ Add files</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="zip">Start over</button></div>
+     <div style="display:flex;gap:6px"><button type="button" class="g sm ico-btn" id="zp_add_btn" title="Add more files" aria-label="Add more files" data-tip="Add files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="zip">Start over</button></div>
     </div>
     <div class="zip-list" id="zp_list"></div>
    </div>
@@ -5641,8 +5727,8 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
   <div class="studio-top-meta">
    <span id="bg_info">Photo</span>
    <button type="button" class="g sm" id="bg_zoom">1× Zoom</button>
-   <button type="button" class="g sm" id="bg_undo" disabled>Undo</button>
-   <button type="button" class="g sm" id="bg_rst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+   <button type="button" class="g sm ico-btn" id="bg_undo" disabled title="Undo" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="bg_rst" title="Reset cutout" aria-label="Reset cutout" data-tip="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="bgrem">Start over</button>
   </div>
   <div class="studio-top-acts">
@@ -6119,6 +6205,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 <style id="pst"></style>
 <script src="downloads.js"></script>
 <script src="usb-print.js"></script>
+<script src="converter-engine.js"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -7089,7 +7176,7 @@ const syncActiveTools=()=>{
   uCrop.innerHTML=(locked?PF_CROP_SVG:PF_DONE_SVG)+'<span class="pf-btn-txt">'+(locked?'Crop':'Done')+'</span>';
   uCrop.className=locked?'g sm pf-lbl-btn':'sm pf-lbl-btn';
   const et=locked?'Edit crop corners':'Done editing crop';
-  uCrop.title=et;uCrop.setAttribute('aria-label',et);
+  uCrop.title=et;uCrop.setAttribute('aria-label',et);uCrop.setAttribute('data-tip',locked?'Edit crop':'Done');
  }
  syncCropModeGroup($('pf_u_cmode'),$('pf_u_cflip'),$('pf_u_ang_wrap'),$('pf_u_ang'),$('pf_u_ang_val'),s,o,missing);
  if(s._cmSeg)syncCropModeGroup(s._cmSeg,s._cmFlip,s._angWrap,s._angInp,s._angVal,s,o,missing);
@@ -7108,7 +7195,7 @@ const selectPfSlot=s=>{
 };
 const togglePfLoupe=()=>{
  SET.loupe=!SET.loupe;saveSet();
- document.querySelectorAll('.crop-chip[data-opt="loupe"]').forEach(c=>{c.classList.toggle('on',SET.loupe);const sp=c.querySelector('span');if(sp)sp.textContent=c.classList.contains('pf-u-ic-chip')?(SET.loupe?'Loupe: On':'Loupe: Off'):('Loupe: '+(SET.loupe?'On':'Off'));});
+ document.querySelectorAll('.crop-chip[data-opt="loupe"]').forEach(c=>{c.classList.toggle('on',SET.loupe);const lbl='Loupe: '+(SET.loupe?'On':'Off');c.title=lbl;c.setAttribute('aria-label',lbl);const sp=c.querySelector('span');if(sp)sp.textContent=lbl;});
  slots.forEach(sl=>{const isM=sl.side==='back'&&!sl.back;if(!isM&&sl.cv)draw(sl);});
 };
 const togglePfAutoLock=()=>{
@@ -7276,7 +7363,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();
  stepPfFs(e.key==='ArrowLeft'?-1:1);
 });
-const syncPfMoreBtns=()=>{const lbl=dzOpen?'Hide upload box':'+ Add more';if($('dz_more'))$('dz_more').textContent=lbl;document.querySelectorAll('.pf-more-btn').forEach(b=>{b.textContent=lbl;});};
+const syncPfMoreBtns=()=>{const lbl=dzOpen?'Hide upload box':'Add more';const dm=$('dz_more');if(dm){const sp=dm.querySelector('span');if(sp)sp.textContent=lbl;else dm.textContent=lbl;}document.querySelectorAll('.pf-more-btn').forEach(b=>{b.textContent=dzOpen?'Hide upload box':'+ Add more';});};
 $('dz_more').onclick=()=>{dzOpen=!dzOpen;$('dz_box').hidden=!dzOpen;syncPfMoreBtns();if(dzOpen){const card=document.querySelector('#v-add > section.card');if(card)card.scrollTop=0;}};
 document.querySelectorAll('.pf-more-btn').forEach(b=>{b.onclick=()=>$('dz_more').click();});
 const setPfStep=step=>{
@@ -7550,19 +7637,20 @@ function render(){
   angVal.onclick=()=>{o._rotBase=null;rotateSlotFixedAngle(s,0,false);};
   angWrap.append(angInp,angVal);
   s._cmSeg=cmSeg;s._cmFlip=cmFlip;s._angWrap=angWrap;s._angInp=angInp;s._angVal=angVal;
-  const opts=document.createElement('div');opts.className='crop-opts';
-  const lbBtn=document.createElement('button');lbBtn.type='button';lbBtn.className='crop-chip'+(SET.loupe?' on':'');lbBtn.dataset.opt='loupe';lbBtn.title='Toggle 3x zoom magnifier while dragging corners';
-  lbBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Loupe: '+(SET.loupe?'On':'Off')+'</span>';
-  const autoBtn=document.createElement('button');autoBtn.type='button';autoBtn.className='g sm';autoBtn.title='Auto-detect document corners';autoBtn.innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg><span>Auto</span>';
+  const lbBtn=document.createElement('button');lbBtn.type='button';lbBtn.className='crop-chip pf-fs-loupe'+(SET.loupe?' on':'');lbBtn.dataset.opt='loupe';lbBtn.title='Loupe: '+(SET.loupe?'On':'Off');lbBtn.setAttribute('aria-label','Loupe: '+(SET.loupe?'On':'Off'));
+  lbBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+  const fsRight=d.querySelector('.pf-fs-right'),fsDone=d.querySelector('[data-a="fsdone"]');
+  if(fsRight)fsRight.insertBefore(lbBtn,fsDone||null);
+  const autoBtn=document.createElement('button');autoBtn.type='button';autoBtn.className='g sm pf-ic';autoBtn.title='Auto-detect document corners';autoBtn.setAttribute('aria-label','Auto-detect corners');autoBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg>';
   autoBtn.disabled=missing;autoBtn.onclick=()=>autoCropSlot(s);
-  const rstCropBtn=document.createElement('button');rstCropBtn.type='button';rstCropBtn.className='g sm';rstCropBtn.title='Reset crop to full image';rstCropBtn.textContent='Reset';
+  const rstCropBtn=document.createElement('button');rstCropBtn.type='button';rstCropBtn.className='g sm pf-ic';rstCropBtn.title='Reset crop to full image';rstCropBtn.setAttribute('aria-label','Reset crop');rstCropBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
   rstCropBtn.disabled=missing;rstCropBtn.onclick=()=>resetSlotCrop(s);
   const enhSel=document.createElement('select');enhSel.className='pf-enh-sel'+((o.enhance&&o.enhance!=='orig')?' on':'');enhSel.setAttribute('aria-label','Document enhance filter');
   enhSel.innerHTML='<option value="orig">Original</option><option value="scan">Magic Scan</option><option value="bw">Crisp B&amp;W</option><option value="gray">Grayscale</option>';
   enhSel.value=o.enhance||'orig';enhSel.disabled=missing;
   enhSel.onchange=()=>setSlotEnhance(s,enhSel.value);
   s._enhSel=enhSel;
-  acts.append(eb,autoBtn,rstCropBtn,cmSeg,cmFlip,rotrBtn,angWrap,enhSel);opts.appendChild(lbBtn);
+  acts.append(eb,autoBtn,rstCropBtn,cmSeg,cmFlip,rotrBtn,angWrap,enhSel);
   const apply=()=>{
    cv.style.touchAction=o.locked?'auto':'none';cv.style.outline=o.locked?'none':'3px solid #2563eb';
    eb.innerHTML=o.locked?PF_CROP_SVG:PF_DONE_SVG;
@@ -7575,7 +7663,7 @@ function render(){
    if(pfSelSlot===s)syncActiveTools();
   };
   s._apply=apply;apply();
-  tl.appendChild(acts);tl.appendChild(opts);d.appendChild(tl);
+  tl.appendChild(acts);d.appendChild(tl);
   if('IntersectionObserver' in window){let wasIn=false;const io=new IntersectionObserver(es=>{const inV=es[0].isIntersecting;if(SET.autolock&&wasIn&&!inV&&!o.locked&&Date.now()-(o._unlockTs||0)>900){o.locked=true;apply();}wasIn=inV;});io.observe(cv);IOS.push(io);}
   const foot=document.createElement('div');foot.className='pf-card-foot';
   const ks=document.createElement('select');ks.className='pf-card-kind';
@@ -9118,7 +9206,9 @@ function applyLang(syncOcr,skipLate){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(k)el.textContent=tr(k,el.textContent);});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh;if(k)el.setAttribute('placeholder',tr(k,el.getAttribute('placeholder')||''));});
  const RST_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
- document.querySelectorAll('.tool-rst,#dz_clr,.pf-rst-btn,#done_new,#ocr_clr,#conv_new,#ms_new,#comp_new,#sign_new,#pp_new,#qr_new,#qr_scan_new,#red_new,#lk_new,#mt_new,#iv_new').forEach(el=>{el.classList.add('rst-btn');el.innerHTML=RST_SVG+'<span>'+tr('tool_rst','Start over')+'</span>';});
+ const rstLbl=tr('tool_rst','Start over');
+ document.querySelectorAll('.tool-rst,#dz_clr,.pf-rst-btn,#ocr_clr,#conv_new,#ms_new,#comp_new,#sign_new,#pp_new,#qr_new,#qr_scan_new,#red_new,#lk_new,#mt_new,#iv_new').forEach(el=>{el.classList.add('rst-btn');el.innerHTML=RST_SVG;el.setAttribute('aria-label',rstLbl);el.setAttribute('title',rstLbl);el.setAttribute('data-tip',rstLbl);});
+ if($('done_new')){$('done_new').classList.add('rst-btn');$('done_new').innerHTML=RST_SVG+'<span>'+rstLbl+'</span>';}
  Object.keys(BASE_VIEWS).forEach(k=>{
   const mk=VIEW_I18N_MAP[k];
   VIEWS[k]=SET.lang==='en'?BASE_VIEWS[k]:(mk?tr(mk,BASE_VIEWS[k]):BASE_VIEWS[k]);
@@ -11942,7 +12032,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   ico:VIS_OPTS,
   psd:VIS_OPTS,
   af:VIS_OPTS,
-  pdf:[['png','PNG images (.png / .zip)'],['jpg','JPG images (.jpg / .zip)'],['webp','WebP images (.webp / .zip)'],['bmp','BMP bitmap (.bmp / .zip)'],['svg','SVG graphic (.svg / .zip)'],['psd','Photoshop PSD (.psd / .zip)'],['docx','Word document (.docx)'],['pptx','PowerPoint slides (.pptx)'],['rtf','Rich Text (.rtf)'],['odt','OpenDocument Text (.odt)'],['epub','EPUB eBook (.epub)'],['txt','Plain text (.txt)'],['md','Markdown (.md)'],['html','HTML webpage (.html)']],
+  pdf:[['docx','Word document (.docx)'],['pptx','PowerPoint slides (.pptx)'],['xlsx','Excel Workbook (.xlsx)'],['csv','CSV spreadsheet (.csv)'],['png','PNG images (.png / .zip)'],['jpg','JPG images (.jpg / .zip)'],['webp','WebP images (.webp / .zip)'],['bmp','BMP bitmap (.bmp / .zip)'],['svg','SVG graphic (.svg / .zip)'],['psd','Photoshop PSD (.psd / .zip)'],['rtf','Rich Text (.rtf)'],['odt','OpenDocument Text (.odt)'],['epub','EPUB eBook (.epub)'],['txt','Plain text (.txt)'],['md','Markdown (.md)'],['html','HTML webpage (.html)']],
   docx:DOC_OPTS,
   pptx:DOC_OPTS,
   rtf:DOC_OPTS,
@@ -12604,12 +12694,31 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }
  }
  let convDlUrl=null;
+ const EDITABLE_PDF_OUTS=new Set(['docx','pptx','xlsx','csv','rtf','odt','epub','txt','md','html']);
+ const syncConvModeUi=()=>{
+  const wrap=$('conv_pdf_mode_wrap'),sel=$('conv_pdf_mode'),hint=$('conv_pdf_mode_hint');
+  if(!wrap||!sel)return;
+  const to=$('conv_fmt').value;
+  const show=cKind==='pdf'&&EDITABLE_PDF_OUTS.has(to);
+  wrap.hidden=!show;
+  if(!show)return;
+  const imgOpt=sel.querySelector('option[value="image"]');
+  const allowImg=(to==='docx'||to==='pptx');
+  if(imgOpt)imgOpt.hidden=!allowImg;
+  if(!allowImg&&sel.value==='image')sel.value='auto';
+  if(hint){
+   const m=sel.value;
+   hint.textContent=m==='auto'?'Extracts real editable text, headings, tables, formatting & images. Automatically runs offline OCR on scanned pages.':(m==='no-ocr'?'Fast native extraction for digital PDFs with selectable text, tables & images.':(m==='ocr'?'Runs offline Tesseract OCR on every page to turn scanned PDFs into editable text.':'Renders each PDF page as a high-res image inside the file (1:1 look, not editable).'));
+  }
+ };
  const syncConvChips=()=>{
-  const box=$('conv_qchips');if(!box)return;
+  const box=$('conv_qchips');
   const cur=$('conv_fmt').value;
-  box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.fmt===cur));
+  if(box)box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.fmt===cur));
+  syncConvModeUi();
  };
  $('conv_fmt').addEventListener('change',syncConvChips);
+ if($('conv_pdf_mode'))$('conv_pdf_mode').addEventListener('change',syncConvModeUi);
  function pickFiles(fs){
   if(!fs||!fs.length)return;
   cFiles=[...fs];cKind=detectKind(cFiles[0]);
@@ -12689,7 +12798,42 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    }else if(cKind==='pdf'){
     if(!window.pdfjsLib)throw new Error('PDF engine is unavailable offline.');
     const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
-    if(to==='txt'||to==='md'||to==='html'||to==='rtf'||to==='odt'||to==='epub'){
+    const pdfMode=($('conv_pdf_mode')&&$('conv_pdf_mode').value)||'auto';
+    const isRasterTarget=(to==='png'||to==='jpg'||to==='webp'||to==='bmp'||to==='svg'||to==='psd')||((to==='docx'||to==='pptx')&&pdfMode==='image');
+    if(!isRasterTarget&&window.PocketConverter){
+     const docModel=await window.PocketConverter.analyzePdfDocument(pdf,{
+      mode:pdfMode,
+      onProgress:msg=>{$('conv_st').textContent=msg;}
+     });
+     const ocrNote=docModel.ocrPagesCount?(' · OCR applied to '+docModel.ocrPagesCount+' scanned page'+(docModel.ocrPagesCount>1?'s':'')):'';
+     if(to==='docx'){
+      $('conv_st').textContent='Building editable Word document…';
+      cBlob=window.PocketConverter.buildEditableDocx(docModel,zipBuild);
+      cText=window.PocketConverter.docModelToPlainText(docModel);
+     }else if(to==='pptx'){
+      $('conv_st').textContent='Building editable PowerPoint slides…';
+      cBlob=window.PocketConverter.buildEditablePptx(docModel,pptxShellFiles,zipBuild);
+      cText=window.PocketConverter.docModelToPlainText(docModel);
+     }else if(to==='xlsx'||to==='csv'){
+      $('conv_st').textContent='Extracting tables to '+to.toUpperCase()+'…';
+      const spOut=window.PocketConverter.buildSpreadsheetFromPdf(docModel,to);
+      cBlob=spOut.blob;cText=spOut.text;
+     }else if(to==='md'){
+      cText=window.PocketConverter.docModelToMarkdown(docModel);
+      cBlob=new Blob([cText],{type:'text/markdown'});
+     }else if(to==='html'){
+      cText=window.PocketConverter.docModelToHtml(docModel,base);
+      cBlob=new Blob([cText],{type:'text/html'});
+     }else{
+      const rawTxt=window.PocketConverter.docModelToPlainText(docModel);
+      cText=rawTxt;
+      if(to==='txt')cBlob=new Blob([rawTxt],{type:'text/plain'});
+      else if(to==='rtf')cBlob=textToRtf(rawTxt);
+      else if(to==='odt')cBlob=textToOdt(rawTxt);
+      else if(to==='epub')cBlob=textToEpub(rawTxt,base);
+     }
+     cBlob._convSummary='Editable '+to.toUpperCase()+' ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+ocrNote+')';
+    }else if(to==='txt'||to==='md'||to==='html'||to==='rtf'||to==='odt'||to==='epub'){
      const chunks=[];
      for(let i=1;i<=pdf.numPages;i++){
       $('conv_st').textContent='Extracting page '+i+' of '+pdf.numPages+'…';
@@ -12751,7 +12895,27 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
      if(cKind==='yaml')return yamlToJson(raw);
      return null;
     };
-    if(to==='pdf'){cBlob=textToPdf(raw);cText=raw;}
+    if(to==='pdf'){
+     if(window.PocketConverter){
+      if(cKind==='docx'){
+       const dm=await window.PocketConverter.parseDocxToModel(f);
+       cBlob=await window.PocketConverter.buildFormattedPdfFromModel(dm);
+       cText=window.PocketConverter.docModelToPlainText(dm);
+      }else if(spData||cKind==='csv'||cKind==='tsv'){
+       const st=getStructured();
+       cBlob=await window.PocketConverter.buildFormattedPdfFromSheets(st.sheets);
+       cText=raw;
+      }else if(cKind==='md'){
+       const dm=window.PocketConverter.parseMarkdownToModel(raw);
+       cBlob=await window.PocketConverter.buildFormattedPdfFromModel(dm);
+       cText=raw;
+      }else{
+       cBlob=textToPdf(raw);cText=raw;
+      }
+     }else{
+      cBlob=textToPdf(raw);cText=raw;
+     }
+    }
     else if(to==='docx'){cBlob=textToDocx(raw);cText=raw;}
     else if(to==='pptx'){cBlob=textToPptx(raw,base);cText=raw;}
     else if(to==='rtf'){cBlob=textToRtf(raw);cText=raw;}
@@ -12782,7 +12946,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    if(convDlUrl)URL.revokeObjectURL(convDlUrl);
    convDlUrl=URL.createObjectURL(cBlob);
    $('conv_dl').href=convDlUrl;$('conv_dl').download=fn;$('conv_dl').textContent='Download '+fn;
-   $('conv_out').style.display='block';$('conv_st').textContent='Converted successfully to '+cExt.toUpperCase()+'.';
+   $('conv_out').style.display='block';$('conv_st').textContent=(cBlob&&cBlob._convSummary)?('Converted successfully · '+cBlob._convSummary):('Converted successfully to '+cExt.toUpperCase()+'.');
    renderBlobPreview($('conv_out_pv'),cBlob,fn,{textSnippet:cText,title:'Output · '+fn});
    const convPages=cPages.map(p=>({w:p.w,h:p.h,items:p.items.map(it=>({blob:it.blob,x:it.x,y:it.y,w:it.w,h:it.h,line:false}))}));
    showToolResult({
@@ -12800,7 +12964,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   }catch(e){$('conv_st').textContent='Conversion failed: '+(e.message||e);}
   $('conv_go').disabled=false;
  };
- const resetConv=()=>{if(convDlUrl){URL.revokeObjectURL(convDlUrl);convDlUrl=null;}convPvTok++;cFiles=[];cKind='';cBlob=null;cExt='';cText=null;cPages=[];if($('conv_f'))$('conv_f').value='';if($('conv_cam'))$('conv_cam').value='';$('conv_info').textContent='';$('conv_pv').hidden=true;$('conv_pv').innerHTML='';if($('conv_out_pv')){$('conv_out_pv').hidden=true;$('conv_out_pv').innerHTML='';}if($('conv_tips'))$('conv_tips').hidden=false;$('conv_fmt').innerHTML='<option value="">Add a file above first</option>';if($('conv_qchips')){$('conv_qchips').innerHTML='';$('conv_qchips').hidden=true;}$('conv_out').style.display='none';$('conv_st').textContent='';$('conv_go').disabled=true;expandDz('conv_dz');};
+ const resetConv=()=>{if(convDlUrl){URL.revokeObjectURL(convDlUrl);convDlUrl=null;}convPvTok++;cFiles=[];cKind='';cBlob=null;cExt='';cText=null;cPages=[];if($('conv_f'))$('conv_f').value='';if($('conv_cam'))$('conv_cam').value='';$('conv_info').textContent='';$('conv_pv').hidden=true;$('conv_pv').innerHTML='';if($('conv_out_pv')){$('conv_out_pv').hidden=true;$('conv_out_pv').innerHTML='';}if($('conv_tips'))$('conv_tips').hidden=false;$('conv_fmt').innerHTML='<option value="">Add a file above first</option>';if($('conv_qchips')){$('conv_qchips').innerHTML='';$('conv_qchips').hidden=true;}if($('conv_pdf_mode_wrap'))$('conv_pdf_mode_wrap').hidden=true;if($('conv_pdf_mode'))$('conv_pdf_mode').value='auto';$('conv_out').style.display='none';$('conv_st').textContent='';$('conv_go').disabled=true;expandDz('conv_dz');};
  window._toolResets.conv=resetConv;
  if($('conv_new'))$('conv_new').onclick=()=>{resetConv();window.scrollTo({top:0,behavior:'smooth'});};
  $('conv_save').onclick=async()=>{

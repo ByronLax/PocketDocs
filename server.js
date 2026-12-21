@@ -30,7 +30,7 @@ app.use(
       } else if (filePath.endsWith('.traineddata.gz')) {
         res.setHeader('Content-Type', 'application/octet-stream');
         res.removeHeader('Content-Encoding');
-      } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js') || filePath.endsWith('.html')) {
+      } else if (filePath.endsWith('sw.js') || filePath.endsWith('downloads.js') || filePath.endsWith('converter-engine.js') || filePath.endsWith('.html')) {
         res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       }
     },
