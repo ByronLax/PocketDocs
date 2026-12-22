@@ -955,25 +955,25 @@ select,input[type=number]{min-width:0;max-width:100%}
 #v-add #list .card.full{
  position:fixed!important;inset:0!important;z-index:55!important;background:var(--bg)!important;
  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
- padding:calc(12px + env(safe-area-inset-top,0px)) clamp(12px,3vw,28px) calc(16px + env(safe-area-inset-bottom,0px))!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;
+ padding:calc(10px + env(safe-area-inset-top,0px)) clamp(10px,3vw,28px) calc(10px + env(safe-area-inset-bottom,0px))!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;
  overflow:auto!important;max-height:none!important;cursor:default!important;
 }
-#v-add #list .card.full>.hd{flex-wrap:wrap;gap:6px 8px}
-#v-add #list .card.full>.hd .pf-fs-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+#v-add #list .card.full>.hd{flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding-bottom:8px!important;margin-bottom:0!important}
+#v-add #list .card.full>.hd .pf-fs-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 0%}
+#v-add #list .card.full>.hd .pf-fs-left>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-add #list .card.full>.hd .pf-fs-right{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
-#v-add #list .card.full>.hd .pf-fs-nav{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;flex:1 1 auto}
-#v-add #list .card.full>.hd .pf-fs-sel{flex:0 1 auto;min-width:0;width:auto!important;max-width:min(260px,100%);height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;margin:0!important;font-size:12.5px!important;font-weight:700!important;border-radius:8px!important}
+#v-add #list .card.full>.hd .pf-fs-nav{display:inline-flex;align-items:center;gap:4px;min-width:0;width:100%;max-width:100%;flex:1 1 0%}
+#v-add #list .card.full>.hd .pf-fs-sel{flex:0 1 auto;min-width:0;width:auto!important;max-width:min(280px,100%);height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;margin:0!important;font-size:12.5px!important;font-weight:700!important;border-radius:8px!important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 #v-add #list .card.full .pf-slot-badge{display:none}
-#v-add #list .card.full>.hd .pf-fs-done{width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 11px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:12px!important;font-weight:700!important}
+#v-add #list .card.full>.hd .pf-fs-done{width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;padding:0 11px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:12px!important;font-weight:700!important;white-space:nowrap!important}
 #v-add #list .card.full>.hd .pf-fs-done svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#v-add #list .card.full::before,#v-add #list .card.full::after{content:"";flex:1 0 0}
 #v-add #list .card.full>.hd,
 #v-add #list .card.full>.note{width:min(1080px,100%)!important;margin-inline:auto!important;flex:none}
 #v-add #list .card.full>.pf-crop-stage{
  aspect-ratio:auto!important;width:min(1160px,100%)!important;height:auto!important;max-height:none!important;
  background:transparent!important;border:0!important;padding:0!important;overflow:visible!important;
- margin-inline:auto!important;flex:none;display:flex!important;align-items:center!important;justify-content:center!important;
+ margin-inline:auto!important;flex:1 1 auto!important;min-height:140px!important;display:flex!important;align-items:center!important;justify-content:center!important;
  gap:clamp(6px,1.8vw,18px)!important;
 }
 #v-add #list .card.full .pf-cv-wrap{width:auto;height:auto;flex:0 1 auto;min-width:0;max-width:100%}
@@ -1003,20 +1003,24 @@ select,input[type=number]{min-width:0;max-width:100%}
  border-color:color-mix(in srgb,var(--acc) 55%,var(--bd));
  background-color:color-mix(in srgb,var(--acc) 7%,var(--card));
 }
+#v-add #list .card.full>.pf-card-foot{margin:0 auto!important}
 #v-add #list .card.full canvas{
  width:auto!important;height:auto!important;
- max-width:min(100%,1060px)!important;max-height:clamp(210px,calc(100dvh - 300px),720px)!important;
+ max-width:min(100%,1060px)!important;max-height:clamp(220px,calc(100dvh - 190px),820px)!important;
  margin:0 auto!important;flex:none;
 }
 @media (max-width:599.98px){
+ #v-add #list .card.full>.hd{gap:6px!important;padding-bottom:6px!important}
+ #v-add #list .card.full>.hd .pf-fs-right{gap:5px!important}
  #v-add #list .card.full>.hd .pf-fs-right [data-a="fs"],
  #v-add #list .card.full>.hd .pf-fs-right [data-a="u"],
  #v-add #list .card.full>.hd .pf-fs-right [data-a="d"]{display:none!important}
- #v-add #list .card.full>.hd .pf-fs-sel{flex:1 1 auto;width:100%!important;max-width:none}
+ #v-add #list .card.full>.hd .pf-fs-sel{flex:1 1 0%;width:100%!important;max-width:100%!important;font-size:12px!important;padding:0 26px 0 8px!important}
+ #v-add #list .card.full>.hd .pf-fs-done{padding:0 9px!important;font-size:12px!important}
  #v-add #list .card.full .pf-fs-side{width:32px!important;min-width:32px!important;height:44px!important;min-height:44px!important}
  #v-add #list .card.full .pf-fs-side svg{width:18px;height:18px}
  #v-add #list .card.full .pf-crop-stage:has(.pf-fs-side) .pf-cv-wrap{max-width:calc(100% - 76px)}
- #v-add #list .card.full canvas{max-height:clamp(175px,calc(100dvh - 255px),640px)!important}
+ #v-add #list .card.full canvas{max-height:clamp(180px,calc(100dvh - 180px),760px)!important}
 }
 @media (max-height:559.98px){
  #v-add #list .card.full{
@@ -2507,8 +2511,9 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pf-fs-loupe{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;margin:0!important}
 .pf-fs-loupe svg{width:15px;height:15px}
 #v-add #list .card.full>.tools.pf-fs-tools{
- width:fit-content!important;max-width:100%!important;margin:6px auto 0!important;
+ width:fit-content!important;max-width:100%!important;margin:0 auto!important;
  padding:4px 6px!important;border-radius:11px!important;box-sizing:border-box!important;
+ justify-content:center!important;
 }
 .pf-fs-tools [hidden]{display:none!important}
 .pf-fs-tools button,.pf-fs-tools select{margin:0!important}
@@ -2517,12 +2522,13 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pf-fs-tools .crop-acts:has(.pf-rot-ctrl:not([hidden])){flex-wrap:wrap}
 .pf-fs-tools .pf-cmode-seg{height:28px;box-sizing:border-box;padding:2px;gap:1px;border-radius:7px;flex:none}
 .pf-fs-tools .pf-cmode-seg button{height:22px!important;min-height:22px!important;padding:0 6px!important;font-size:11px!important;border-radius:5px!important}
-@media (max-width:440px){
+@media (max-width:480px){
  #v-add #list .card.full>.tools.pf-fs-tools{width:100%!important;padding:4px 5px!important}
- .pf-fs-tools .crop-acts{gap:3px!important;flex-wrap:wrap!important}
- .pf-fs-tools .crop-acts button.pf-ic{width:clamp(26px,7.4vw,28px)!important;min-width:clamp(26px,7.4vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important;flex:0 0 auto!important}
+ .pf-fs-tools .crop-acts{gap:3px!important;flex-wrap:nowrap!important}
+ .pf-fs-tools .crop-acts:has(.pf-rot-ctrl:not([hidden])){flex-wrap:wrap!important}
+ .pf-fs-tools .crop-acts button.pf-ic{width:clamp(26px,7.2vw,28px)!important;min-width:clamp(26px,7.2vw,28px)!important;height:28px!important;min-height:28px!important;border-radius:7px!important;flex:0 0 auto!important}
  .pf-fs-tools .pf-cmode-seg button{padding:0 5px!important;font-size:10.5px!important}
- .pf-fs-tools .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;flex:0 1 64px!important;min-width:48px!important;max-width:72px!important;padding:0 15px 0 5px!important;font-size:10.5px!important}
+ .pf-fs-tools .pf-enh-sel{height:28px!important;min-height:28px!important;line-height:26px!important;width:68px!important;flex:0 1 68px!important;min-width:52px!important;max-width:76px!important;padding:0 15px 0 5px!important;font-size:10.5px!important;background-position:right 3px center!important;background-size:10px 10px!important}
 }
 .pf-at-bar{
  position:sticky;bottom:var(--app-dock-sticky,calc(10px + env(safe-area-inset-bottom,0px)));z-index:22;
@@ -3469,14 +3475,14 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
  display:flex!important;flex-direction:column;gap:8px;
  grid-column:2;grid-row:1 / span 3;align-self:stretch;
- height:100%;min-height:0;overflow:hidden;
+ height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
  background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);
  width:100%;max-width:none;min-width:0;box-sizing:border-box;
 }
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{padding-bottom:8px;margin-bottom:0;flex-shrink:0;flex-wrap:wrap;gap:8px}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{margin:0!important;font-size:12.5px;flex-shrink:0}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
- display:grid;grid-template-columns:clamp(146px,24%,206px) minmax(0,1fr);gap:10px;flex:1 1 0;min-height:0;align-items:stretch;
+ display:grid;grid-template-columns:clamp(146px,24%,206px) minmax(0,1fr);gap:10px;flex:1 1 0;min-height:260px;align-items:stretch;
 }
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:100%;max-height:none;min-height:0}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:column;overflow-y:auto;overflow-x:hidden;flex:1 1 0;min-height:0}
@@ -3484,7 +3490,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{min-height:0;height:100%}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
- flex:1 1 0;min-height:0;max-height:none;padding:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ flex:1 1 0;min-height:170px;max-height:none;padding:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
  max-height:clamp(200px,calc(100dvh - 285px),800px)!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
@@ -4141,12 +4147,21 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 :root[data-land="1"][data-land-scroll="1"] .studio-top-acts{
  position:static!important;box-shadow:none!important;
 }
-@media (max-width:859.98px){
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column}
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none;flex:none}
+@media (min-width:720px) and (max-width:959.98px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{grid-template-columns:clamp(118px,28%,150px) minmax(0,1fr);gap:8px}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{padding:5px;gap:5px}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{padding:5px;gap:4px}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{height:50px}
+}
+@media (max-width:719.98px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{overflow-y:auto!important;overflow-x:hidden!important}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{display:flex;flex-direction:column;height:auto;flex:0 0 auto;min-height:0}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{height:auto;max-height:none;flex:none;padding:5px;gap:4px}
  :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:none}
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:112px;touch-action:pan-x}
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{flex:1 1 0;min-height:0;height:auto}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{width:104px;padding:5px;gap:4px;touch-action:pan-x}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{height:46px}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{flex:0 0 auto;min-height:0;height:auto}
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{min-height:clamp(200px,36dvh,340px)!important;max-height:clamp(260px,48dvh,440px)!important}
 }
 
 @media (max-width:639.98px){
