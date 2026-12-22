@@ -4319,6 +4319,20 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
  .sn-actions{gap:4px!important}
  .sn-theme,.sn-util,.sn-menu,.sn-prof{height:32px!important;min-width:32px!important;width:32px!important;padding:0!important;border-radius:9px!important}
 }
+.conv-pills{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+.conv-pills span{font-size:11px;font-weight:650;padding:2px 7px;border-radius:999px;background:var(--card);border:1px solid var(--bd);color:var(--mut)}
+.red-cnt-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc-txt);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));white-space:nowrap}
+.lk-pw-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:600;margin:-4px 0 10px;padding:6px 9px;border-radius:9px;background:var(--soft);border:1px solid var(--bd)}
+.lk-pw-meta .ok{color:#059669}
+.lk-pw-meta .warn{color:#d97706}
+.lk-pw-meta .bad{color:#dc2626}
+:root[data-theme="dark"] .lk-pw-meta .ok{color:#34d399}
+:root[data-theme="dark"] .lk-pw-meta .warn{color:#fbbf24}
+:root[data-theme="dark"] .lk-pw-meta .bad{color:#f87171}
+.conv-dz-sub{display:block;margin-top:2px}
+#v-red .typ-body.three{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+#qr_mode{flex-wrap:wrap!important;gap:3px!important}
+#qr_mode button{flex:1 1 auto!important;min-width:0!important;padding:6px 8px!important;font-size:12px!important;white-space:nowrap}
 </style></head><body>
 
 <header class="site-nav" id="site_nav">
@@ -4871,7 +4885,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <section class="card">
 <div class="hd"><span class="step">1</span><h2 data-i18n="t_conv">File Converter</h2><button type="button" class="g sm tool-rst" data-rst="conv">Start over</button></div>
 <div class="dz-col">
-<button type="button" class="pick big" id="conv_dz"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg><b>Add document, spreadsheet, design or image</b><small>Drag &amp; drop, paste (Ctrl+V), or tap · PDF, DOCX, XLSX/XLS/ODS, PPTX, PSD, Affinity, SVG, BMP, ICO, Images, EPUB, CSV, JSON, XML, YAML</small></button>
+<button type="button" class="pick big" id="conv_dz"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg><b>Add document, spreadsheet, design or image</b><small class="conv-dz-sub">Drag &amp; drop, paste (Ctrl+V), or tap to convert offline</small><span class="conv-pills" aria-hidden="true"><span>PDF</span><span>DOCX · XLSX · PPTX</span><span>Images</span><span>PSD · SVG</span><span>EPUB · JSON · CSV</span></span></button>
 <input id="conv_f" type="file" accept=".pdf,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml,image/*" multiple hidden>
 <input id="conv_cam" type="file" accept="image/*" capture="environment" hidden>
 </div>
@@ -4915,7 +4929,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div class="tool-col">
 <div class="land-pv-hd ms-m-hd" hidden><label>Merge queue &amp; preview</label><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="ms">Start over</button></div>
 <div class="pv-empty-box" id="ms_m_empty"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><b>Merge queue is empty</b><small>Added PDFs and images appear in a grid. Drag cards to place them at exact pages, or tap the lock icon to lock order.</small></div>
-<div id="ms_m_sum" class="ms-sum" hidden><span id="ms_m_sum_txt"></span><span class="ms-sum-acts"><button type="button" class="g sm ms-lock-btn ico-btn" id="ms_m_lock" aria-label="Lock page order" title="Unlocked — drag cards to reorder. Click to lock order." data-tip="Lock order"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg></button><button type="button" class="g sm ico-btn danger" id="ms_m_clr" aria-label="Clear all" title="Clear all" data-tip="Clear all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></div>
+<div id="ms_m_sum" class="ms-sum" hidden><span id="ms_m_sum_txt"></span><span class="ms-sum-acts"><button type="button" class="g sm ico-btn" id="ms_m_sort" aria-label="Sort A to Z" title="Sort files A–Z" data-tip="Sort A–Z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 12h7M4 18h4"/><path d="M17 6v12m0 0-3-3m3 3 3-3"/></svg></button><button type="button" class="g sm ico-btn" id="ms_m_rev" aria-label="Reverse order" title="Reverse file order" data-tip="Reverse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3"/><path d="M17 20V4m0 0-3 3m3-3 3 3"/></svg></button><button type="button" class="g sm ms-lock-btn ico-btn" id="ms_m_lock" aria-label="Lock page order" title="Unlocked — drag cards to reorder. Click to lock order." data-tip="Lock order"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg></button><button type="button" class="g sm ico-btn danger" id="ms_m_clr" aria-label="Clear all" title="Clear all" data-tip="Clear all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></div>
 <div id="ms_list"></div>
 <div id="ms_m_pv" class="pdf-pv" hidden></div>
 </div>
@@ -4948,7 +4962,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-comp" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Resize</h2><button type="button" class="g sm tool-rst" data-rst="comp">Start over</button></div>
+<div class="hd"><h2>Resize</h2><button type="button" class="g sm tool-rst" data-rst="comp">Start over</button></div>
 <div class="tool-split">
 <div class="tool-col">
 <div class="dz-col">
@@ -4997,7 +5011,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-sign" hidden>
 <section class="card" data-sign-tab="draw">
-<div class="hd"><span class="step">1</span><h2 data-i18n="t_sign">Sign &amp; Stamp</h2><button type="button" class="g sm tool-rst" data-rst="sign">Start over</button></div>
+<div class="hd"><h2 data-i18n="t_sign">Sign &amp; Stamp</h2><button type="button" class="g sm tool-rst" data-rst="sign">Start over</button></div>
 <div class="mob-ws-tabs" id="sign_mob_tabs" role="tablist" aria-label="Signature steps"><button type="button" role="tab" class="on" data-wtab="draw" aria-selected="true">1. Draw Signature</button><button type="button" role="tab" data-wtab="place" aria-selected="false">2. Place &amp; Export</button></div>
 <div class="tool-split">
 <div class="tool-col">
@@ -5010,7 +5024,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 </div>
 </div>
 <div class="tool-col">
-<div class="field fs-box" id="sig_pad_box" style="margin:0 0 12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">Draw your signature</label><button type="button" class="g fs-btn" id="sig_pad_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div><canvas id="sig_pad" width="560" height="200" style="border:1px solid var(--bd);background:#fff;border-radius:14px;touch-action:none"></canvas><div style="display:flex;gap:6px;margin-top:6px"><input id="sig_type_inp" type="text" placeholder="Or type signature text…" style="margin:0;flex:1;padding:6px 10px;font-size:13px"><button type="button" class="g sm" id="sig_type_btn" style="width:auto;flex:none">Render</button></div><div class="three" style="margin-top:8px"><button type="button" class="g sm" id="sig_clr">Clear pad</button><button type="button" class="sm" id="sig_add">+ Add to page</button><button type="button" class="g sm" id="sig_del" disabled>Remove selected</button></div><div class="two" style="margin-top:6px"><button type="button" class="g sm" id="sig_save_tpl">Save signature</button><button type="button" class="g sm" id="sig_use_tpl" hidden>Use saved signature</button></div></div>
+<div class="field fs-box" id="sig_pad_box" style="margin:0 0 12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">Draw your signature</label><button type="button" class="g fs-btn" id="sig_pad_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div><canvas id="sig_pad" width="560" height="200" style="border:1px solid var(--bd);background:#fff;border-radius:14px;touch-action:none"></canvas><div style="display:flex;gap:6px;margin-top:6px"><input id="sig_type_inp" type="text" placeholder="Or type signature text…" style="margin:0;flex:1;padding:6px 10px;font-size:13px"><button type="button" class="g sm" id="sig_type_btn" style="width:auto;flex:none">Render</button></div><div class="three" style="margin-top:8px"><button type="button" class="g sm" id="sig_clr">Clear pad</button><button type="button" class="sm" id="sig_add">+ Add to page</button><button type="button" class="g sm" id="sig_del" disabled>Remove selected</button></div><div class="two" style="margin-top:6px"><button type="button" class="g sm" id="sig_save_tpl">Save signature</button><button type="button" class="g sm" id="sig_use_tpl" hidden>Use saved signature</button></div><div class="two" style="margin-top:6px"><button type="button" class="g sm" id="sig_date_btn" title="Render today's date onto pad">+ Today's date</button><button type="button" class="g sm" id="sig_dl_png" title="Download drawn signature as transparent PNG">Download PNG</button></div></div>
 </div>
 </div>
 <details class="typ" style="margin-bottom:10px"><summary>Signature color &amp; size</summary><div class="typ-body"><div class="field" style="margin:0 0 10px"><label>Ink color</label><div class="sig-cols" id="sig_cols"><button type="button" class="sig-sw on" data-col="#111827" title="Black" aria-label="Black" style="background:#111827"></button><button type="button" class="sig-sw" data-col="#1d4ed8" title="Royal Blue" aria-label="Royal Blue" style="background:#1d4ed8"></button><button type="button" class="sig-sw" data-col="#2563eb" title="Cobalt Blue" aria-label="Cobalt Blue" style="background:#2563eb"></button><button type="button" class="sig-sw" data-col="#dc2626" title="Red" aria-label="Red" style="background:#dc2626"></button><button type="button" class="sig-sw" data-col="#15803d" title="Green" aria-label="Green" style="background:#15803d"></button><button type="button" class="sig-sw" data-col="#7c3aed" title="Purple" aria-label="Purple" style="background:#7c3aed"></button><label class="sig-cust" title="Custom color"><input id="sig_col" type="color" value="#111827"><span>Custom</span></label></div></div><div class="field" style="margin:0"><label for="sig_sz">Selected size (<b id="sig_szlab">28%</b>)</label><input id="sig_sz" type="range" min="10" max="70" value="28"><input id="sig_pg" type="hidden" value="1"></div></div></details>
@@ -5024,7 +5038,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-pp" hidden>
 <section class="card" data-pp-step="crop">
-<div class="hd"><span class="step">1</span><h2>Passport Photo Sheet</h2><div class="ws-steps desk-ws" id="pp_ws_tabs" hidden role="tablist" aria-label="Passport workspace step"><button type="button" role="tab" class="on" data-ppstep="crop" aria-selected="true">1. Crop Faces &amp; People</button><button type="button" role="tab" data-ppstep="preview" aria-selected="false">2. Sheet Preview &amp; Print</button></div><button type="button" class="g sm tool-rst" data-rst="pp">Start over</button></div>
+<div class="hd"><h2>Passport Photo Sheet</h2><div class="ws-steps desk-ws" id="pp_ws_tabs" hidden role="tablist" aria-label="Passport workspace step"><button type="button" role="tab" class="on" data-ppstep="crop" aria-selected="true">1. Crop Faces &amp; People</button><button type="button" role="tab" data-ppstep="preview" aria-selected="false">2. Sheet Preview &amp; Print</button></div><button type="button" class="g sm tool-rst" data-rst="pp">Start over</button></div>
 <div class="tool-split">
 <div class="tool-col">
 <div class="dz-col">
@@ -5039,7 +5053,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div class="tool-col">
 <details class="typ" open style="margin:0"><summary>Photo size, paper &amp; copies</summary><div class="typ-body">
 <div class="two">
-<div class="field"><label for="pp_sz">Photo size</label><select id="pp_sz"><option value="35,45">35 × 45 mm (India / EU / UK)</option><option value="50.8,50.8">2 × 2 in (US / Visa)</option><option value="35,35">35 × 35 mm (Square)</option><option value="custom">Custom width × height (mm)</option></select></div>
+<div class="field"><label for="pp_sz">Photo size</label><select id="pp_sz"><option value="35,45">35 × 45 mm (India / EU / UK)</option><option value="50.8,50.8">2 × 2 in (US / Visa)</option><option value="25,35">25 × 35 mm (PAN Card)</option><option value="20,25">20 × 25 mm (Stamp Size)</option><option value="50,70">50 × 70 mm (Canada)</option><option value="35,35">35 × 35 mm (Square)</option><option value="custom">Custom width × height (mm)</option></select></div>
 <div class="field"><label for="pp_paper">Sheet paper</label><select id="pp_paper"><option value="101.6,152.4">Photo 4 × 6 in</option><option value="127,177.8">Photo 5 × 7 in</option><option value="210,297">A4</option></select></div>
 </div>
 <div class="three" id="pp_cbox" style="display:none"><div class="field"><label for="pp_w">Width</label><input id="pp_w" type="number" min="1" max="4000" step="0.1" value="35"></div><div class="field"><label for="pp_h">Height</label><input id="pp_h" type="number" min="1" max="4000" step="0.1" value="45"></div><div class="field"><label for="pp_unit">Unit</label><select id="pp_unit"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="in">inches</option><option value="px">px</option></select></div></div>
@@ -5063,7 +5077,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
  <div class="pp-people-list" id="pp_people_list"></div>
 </div>
 <div class="pp-editors">
-<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm ico-btn" id="pp_undo" disabled title="Undo last crop or background change" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm ico-btn" id="pp_rot90" title="Rotate 90°" aria-label="Rotate 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div><div class="pp-crop-bar"><button type="button" class="g sm" id="pp_bg_rm" title="Remove background &amp; apply passport backdrop">✦ Passport BG</button><button type="button" class="g sm ico-btn" id="pp_creset" title="Reset crop" aria-label="Reset crop" data-tip="Reset crop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-top"><span class="pp-bg-lbl">Passport background</span></div><div class="pp-bg-row"><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="Passport background color"><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Pick custom background color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
+<div class="pp-panel fs-box" id="pp_crop_box"><div class="pp-crop-hd"><label id="pp_crop_who">Manual crop (double-tap for full screen)</label><div class="pp-crop-acts"><button type="button" class="g sm ico-btn" id="pp_undo" disabled title="Undo last crop or background change" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button><button type="button" class="g sm fs-btn" id="pp_crop_full" title="Full screen" aria-label="Full screen"></button><button type="button" class="sm pp-fs-done" id="pp_crop_done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Done</span></button></div><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button></div></div><div class="pp-crop-stage"><canvas id="pp_crop_cv"></canvas></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12.5px;color:var(--mut);white-space:nowrap">Tilt <b id="pp_rotlab">0°</b></span><input id="pp_rot" type="range" min="-45" max="45" step="0.5" value="0" style="flex:1;margin:0"><button type="button" class="g sm ico-btn" id="pp_rot90" title="Rotate 90°" aria-label="Rotate 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div><div class="pp-crop-bar"><button type="button" class="g sm" id="pp_bg_rm" title="Remove background &amp; apply passport backdrop">✦ Passport BG</button><button type="button" class="g sm on" id="pp_guide_btn" aria-pressed="true" title="Toggle face &amp; eye-line alignment guide">Face guide</button><button type="button" class="g sm ico-btn" id="pp_creset" title="Reset crop" aria-label="Reset crop" data-tip="Reset crop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div><div class="pp-bg-opts" id="pp_bg_opts" hidden><div class="pp-bg-top"><span class="pp-bg-lbl">Passport background</span></div><div class="pp-bg-row"><div class="pp-bg-swatches" id="pp_bg_sw" role="group" aria-label="Passport background color"><button type="button" class="pp-bg-sw on" data-bg="#ffffff" style="background:#ffffff" title="White"></button><button type="button" class="pp-bg-sw" data-bg="#2563eb" style="background:#2563eb" title="Passport Blue"></button><button type="button" class="pp-bg-sw" data-bg="#dbeafe" style="background:#dbeafe" title="Sky Blue"></button><button type="button" class="pp-bg-sw" data-bg="#e2e8f0" style="background:#e2e8f0" title="Soft Gray"></button><input id="pp_bg_col" type="color" value="#ffffff" title="Pick custom background color" style="width:26px;height:24px;padding:1px;border-radius:7px;border:1px solid var(--bd);background:var(--card)"></div><label class="pp-bg-tol"><span>Edge</span><input id="pp_bg_tol" type="range" min="10" max="80" step="1" value="36"><b id="pp_bg_tol_v">36</b></label></div></div><div class="hint" id="pp_crop_st" style="margin-top:6px"></div></div>
 <div class="pp-panel">
 <div class="pp-panel-hd"><label id="pp_pvlab">Sheet preview</label><div class="pp-pv-acts"><button type="button" class="g sm pp-more-btn land-only-act">+ Add person</button><button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="pp">Start over</button><button type="button" class="sm" id="pp_pv_print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12.5px;width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div>
 <div class="pp-sheet-body">
@@ -5107,7 +5121,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div id="qr_gen_box">
 <div class="tool-split">
 <div class="tool-col">
-<div class="seg" id="qr_mode" style="margin-bottom:10px"><button type="button" class="on" data-qt="text">Link / Text</button><button type="button" data-qt="wifi">Wi-Fi</button><button type="button" data-qt="upi">UPI Pay</button></div>
+<div class="seg" id="qr_mode" style="margin-bottom:10px"><button type="button" class="on" data-qt="text">Link / Text</button><button type="button" data-qt="wifi">Wi-Fi</button><button type="button" data-qt="upi">UPI Pay</button><button type="button" data-qt="vcard">Contact</button><button type="button" data-qt="wa">WhatsApp</button></div>
 <div id="qr_wifi_box" hidden style="margin-bottom:10px">
 <div class="two"><div class="field" style="margin:0"><label for="qr_w_ssid">Wi-Fi Name (SSID)</label><input id="qr_w_ssid" type="text" placeholder="MyHomeWiFi"></div><div class="field" style="margin:0"><label for="qr_w_sec">Security</label><select id="qr_w_sec"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">None (Open)</option></select></div></div>
 <div class="field" style="margin-top:8px;margin-bottom:0"><label for="qr_w_pw">Password</label><input id="qr_w_pw" type="text" placeholder="Network password"></div>
@@ -5116,15 +5130,22 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div class="two"><div class="field" style="margin:0"><label for="qr_u_id">UPI ID</label><input id="qr_u_id" type="text" placeholder="name@upi"></div><div class="field" style="margin:0"><label for="qr_u_nm">Payee Name</label><input id="qr_u_nm" type="text" placeholder="Shop or Name"></div></div>
 <div class="field" style="margin-top:8px;margin-bottom:0"><label for="qr_u_amt">Amount (optional)</label><input id="qr_u_amt" type="number" min="0" step="0.01" placeholder="e.g. 250"></div>
 </div>
+<div id="qr_vc_box" hidden style="margin-bottom:10px">
+<div class="two"><div class="field" style="margin:0"><label for="qr_v_nm">Full Name</label><input id="qr_v_nm" type="text" placeholder="Jane Doe"></div><div class="field" style="margin:0"><label for="qr_v_ph">Phone</label><input id="qr_v_ph" type="tel" placeholder="+91 98765 43210"></div></div>
+<div class="two" style="margin-top:8px"><div class="field" style="margin:0"><label for="qr_v_em">Email (optional)</label><input id="qr_v_em" type="email" placeholder="jane@example.com"></div><div class="field" style="margin:0"><label for="qr_v_org">Company (optional)</label><input id="qr_v_org" type="text" placeholder="Studio / Business"></div></div>
+</div>
+<div id="qr_wa_box" hidden style="margin-bottom:10px">
+<div class="two"><div class="field" style="margin:0"><label for="qr_wa_ph">Phone (with country code)</label><input id="qr_wa_ph" type="tel" placeholder="919876543210"></div><div class="field" style="margin:0"><label for="qr_wa_msg">Prefilled message (optional)</label><input id="qr_wa_msg" type="text" placeholder="Hi! I saw your QR code"></div></div>
+</div>
 <div class="field" id="qr_txt_wrap"><label for="qr_txt">Link or text</label><input id="qr_txt" type="text" placeholder="https://example.com or any text"></div>
-<details class="typ" open style="margin-bottom:12px"><summary>QR size &amp; color</summary><div class="typ-body two"><div class="field"><label for="qr_sz">Size (px)</label><select id="qr_sz"><option value="320">320 × 320</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select></div><div class="field"><label for="qr_col">Color</label><select id="qr_col"><option value="#111827">Black</option><option value="#2563eb">Cobalt Blue</option><option value="#0f766e">Teal</option></select></div></div></details>
+<details class="typ" open style="margin-bottom:12px"><summary>QR size &amp; color</summary><div class="typ-body two"><div class="field"><label for="qr_sz">Size (px)</label><select id="qr_sz"><option value="320">320 × 320</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select></div><div class="field"><label for="qr_col">Color</label><div style="display:flex;gap:6px;align-items:center"><select id="qr_col" style="margin:0;flex:1"><option value="#111827">Black</option><option value="#2563eb">Cobalt Blue</option><option value="#0f766e">Teal</option><option value="#7c3aed">Purple</option><option value="custom">Custom</option></select><input id="qr_col_cust" type="color" value="#111827" title="Pick custom QR color" aria-label="Custom QR color" style="width:36px;height:36px;padding:2px;border-radius:8px;border:1px solid var(--bd);background:var(--soft);flex:none;margin:0"></div></div></div></details>
 <button type="button" id="qr_go">Generate QR Code</button>
 </div>
 <div class="tool-col">
 <div class="pv-empty-box" id="qr_empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14v7M14 19h3"/></svg><b>Live QR Preview</b><small>Type a link, Wi-Fi code, or text on the left to generate a downloadable PNG instantly.</small></div>
 <div id="qr_pvbox" style="text-align:center;display:none"><label style="margin-bottom:8px">Live QR Preview</label><canvas id="qr_cv" width="320" height="320" style="max-width:260px;height:auto;margin:0 auto;background:#fff;border-radius:14px;border:1px solid var(--bd);box-shadow:var(--sh)"></canvas></div>
 <div class="hint" id="qr_st" style="margin-top:8px"></div>
-<div id="qr_out" style="margin-top:10px;display:none"><div class="three"><a class="pick" id="qr_dl" download="qr-code.png" href="#">Download PNG</a><button type="button" class="g" id="qr_copy_img">Copy image</button><button type="button" class="g" id="qr_save">Save</button></div></div>
+<div id="qr_out" style="margin-top:10px;display:none"><div class="two" style="margin-bottom:6px"><a class="pick" id="qr_dl" download="qr-code.png" href="#">Download PNG</a><button type="button" class="g" id="qr_dl_svg">Download SVG</button></div><div class="two"><button type="button" class="g" id="qr_copy_img">Copy image</button><button type="button" class="g" id="qr_save">Save</button></div></div>
 </div>
 </div>
 </div>
@@ -5176,7 +5197,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-red" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Redact &amp; Mask</h2><button type="button" class="g sm tool-rst" data-rst="red">Start over</button></div>
+<div class="hd"><h2>Redact &amp; Mask</h2><button type="button" class="g sm tool-rst" data-rst="red">Start over</button></div>
 <div class="dz-split">
 <div class="dz-col">
 <button type="button" class="pick big" id="red_dz"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg><b>Choose image or PDF</b><small id="red_info">Drag &amp; drop, paste (Ctrl+V), or select a file</small></button>
@@ -5195,13 +5216,14 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div class="red-stage" id="red_stage" data-noswipe="1"><canvas id="red_cv" style="touch-action:none;cursor:crosshair"></canvas></div>
 </div>
 <div class="red-side">
-<details class="typ" open style="margin-bottom:8px"><summary>Redaction style, color &amp; strength</summary><div class="typ-body three">
+<details class="typ" open style="margin-bottom:8px"><summary>Redaction style &amp; options</summary><div class="typ-body three">
 <div class="field" style="margin:0"><label for="red_style">Style</label><select id="red_style"><option value="solid">Solid color</option><option value="blur">Blur effect</option><option value="pixel">Pixelate</option><option value="stamp">REDACTED stamp</option></select></div>
-<div class="field" style="margin:0"><label for="red_col">Color</label><input id="red_col" type="color" value="#111827" style="width:100%;height:40px;padding:4px;border-radius:10px;border:1px solid var(--bd);background:var(--soft)"></div>
-<div class="field" style="margin:0"><label for="red_str">Strength (<b id="red_slab">14</b>)</label><input id="red_str" type="range" min="4" max="32" value="14"></div>
+<div class="field" id="red_col_wrap" style="margin:0"><label for="red_col">Color</label><input id="red_col" type="color" value="#111827" style="width:100%;height:40px;padding:4px;border-radius:10px;border:1px solid var(--bd);background:var(--soft)"></div>
+<div class="field" id="red_str_wrap" hidden style="margin:0"><label for="red_str">Strength (<b id="red_slab">14</b>)</label><input id="red_str" type="range" min="4" max="32" value="14"></div>
 </div></details>
-<div class="red-ctrl" id="red_ctrl"><span class="red-mode-txt"><b>Drag on page to draw masks</b></span><div class="red-zoom" role="group" aria-label="Document zoom"><button type="button" class="g sm" id="red_zout" aria-label="Zoom out">−</button><button type="button" class="g sm" id="red_zreset" title="Reset zoom"><span id="red_zlab">100%</span></button><button type="button" class="g sm" id="red_zin" aria-label="Zoom in">+</button></div></div>
+<div class="red-ctrl" id="red_ctrl"><span class="red-mode-txt"><b>Drag on page to draw masks</b></span><span class="red-cnt-pill" id="red_cnt" hidden>0 masks</span><div class="red-zoom" role="group" aria-label="Document zoom"><button type="button" class="g sm" id="red_zout" aria-label="Zoom out">−</button><button type="button" class="g sm" id="red_zreset" title="Reset zoom"><span id="red_zlab">100%</span></button><button type="button" class="g sm" id="red_zin" aria-label="Zoom in">+</button></div></div>
 <div id="red_tools"><button type="button" class="g sm ico-btn" id="red_undo" aria-label="Undo box" title="Undo last box" data-tip="Undo box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button><button type="button" class="g sm ico-btn danger" id="red_clr" aria-label="Clear all" title="Clear all boxes" data-tip="Clear all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button><button type="button" class="g fs-btn" id="red_full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button></div>
+<button type="button" class="g sm" id="red_auto_pii" hidden style="margin-top:6px;width:100%" title="Auto-detect and mask emails, phone numbers, and ID numbers on this PDF page">✦ Auto-mask Emails, Phones &amp; IDs</button>
 <button type="button" id="red_go" style="margin-top:4px" disabled>Export Redacted PDF</button>
 <div class="hint" id="red_st" style="margin-top:4px"></div>
 <div id="red_out" style="margin-top:6px;display:none"><div id="red_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:8px" hidden></div><div class="two"><a class="pick" id="red_dl" download="redacted.pdf" href="#">Download PDF</a><button type="button" class="g" id="red_save">Save to My documents</button></div></div>
@@ -5213,7 +5235,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-lock" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>PDF Lock &amp; Unlock</h2><button type="button" class="g sm tool-rst" data-rst="lock">Start over</button></div>
+<div class="hd"><h2>PDF Lock &amp; Unlock</h2><button type="button" class="g sm tool-rst" data-rst="lock">Start over</button></div>
 <div class="seg" style="margin-bottom:12px"><button type="button" class="on" id="lk_m_lock">Lock PDF</button><button type="button" id="lk_m_unlk">Unlock PDF</button></div>
 <div class="tool-split">
 <div class="tool-col">
@@ -5230,6 +5252,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <div class="tool-col">
 <div class="field"><label for="lk_pw" id="lk_pwlab">Set password</label><div style="display:flex;gap:8px"><input id="lk_pw" type="password" placeholder="Enter password" style="margin:0"><button type="button" class="g sm" id="lk_eye" style="width:auto;flex:none">Show</button></div></div>
 <div class="field" id="lk_pw2_wrap"><label for="lk_pw2">Confirm password</label><input id="lk_pw2" type="password" placeholder="Re-enter password" style="margin:0"></div>
+<div class="lk-pw-meta" id="lk_pw_meta" hidden></div>
 <details class="typ" open id="lk_opts" style="margin:0 0 10px"><summary>Protection options</summary><div class="typ-body"><label class="lock" style="margin:0"><input id="lk_print" type="checkbox" checked><span>Allow printing</span></label></div></details>
 <div class="hint" style="margin:0 0 10px">Note: Offline locking/unlocking flattens PDF pages as high-resolution images.</div>
 <button type="button" id="lk_go" disabled>Lock PDF</button>
@@ -5242,7 +5265,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-meta" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2 data-i18n="t_meta">Metadata Stripper</h2><button type="button" class="g sm tool-rst" data-rst="meta">Start over</button></div>
+<div class="hd"><h2 data-i18n="t_meta">Metadata Stripper</h2><button type="button" class="g sm tool-rst" data-rst="meta">Start over</button></div>
 <div class="seg" id="mt_seg" hidden style="margin-bottom:12px"><button type="button" class="on" data-m="strip">Strip all metadata</button><button type="button" data-m="edit">Edit PDF fields</button></div>
 <div class="tool-split">
 <div class="tool-col">
@@ -5277,17 +5300,17 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-inv" hidden data-iv-tab="edit">
 <section class="card">
-<div class="hd"><span class="step">1</span><h2 data-i18n="t_inv">Invoice &amp; Receipt</h2><button type="button" class="g sm tool-rst" data-rst="inv">Start over</button></div>
+<div class="hd"><h2 data-i18n="t_inv">Invoice &amp; Receipt</h2><button type="button" class="g sm tool-rst" data-rst="inv">Start over</button></div>
 <div class="mob-ws-tabs" id="iv_mob_tabs" role="tablist" aria-label="Invoice workflow"><button type="button" role="tab" class="on" data-wtab="edit" aria-selected="true">1. Edit Details</button><button type="button" role="tab" data-wtab="preview" aria-selected="false">2. Live Preview &amp; PDF</button></div>
 <div class="tool-grid" style="align-items:start">
 <div class="tool-col">
 <div class="seg" style="margin-bottom:12px"><button type="button" class="on" id="iv_t_inv">Invoice</button><button type="button" id="iv_t_rec">Receipt</button></div>
 <div class="two"><div class="field"><label for="iv_num">Number</label><input id="iv_num" type="text"></div><div class="field"><label for="iv_date_btn">Date</label><div class="cal-wrap" id="iv_date_wrap"><input id="iv_date" type="hidden"><button type="button" class="cal-btn" id="iv_date_btn" aria-haspopup="dialog" aria-expanded="false"><span id="iv_date_lbl"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button><div class="cal-pop" id="iv_date_pop" role="dialog" aria-label="Select invoice date" hidden><div class="cal-hd"><button type="button" class="g sm cal-nav" id="iv_cal_prev" aria-label="Previous month">‹</button><div class="cal-ym"><select id="iv_cal_mo" aria-label="Month"></select><select id="iv_cal_yr" aria-label="Year"></select></div><button type="button" class="g sm cal-nav" id="iv_cal_next" aria-label="Next month">›</button></div><div class="cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="cal-grid" id="iv_cal_grid"></div><div class="cal-ft"><button type="button" class="g sm" id="iv_cal_today">Today</button><button type="button" class="g sm" id="iv_cal_close">Close</button></div></div></div></div></div>
 <div class="two"><div class="field"><label for="iv_cur">Currency</label><select id="iv_cur"><option value="INR">INR (Rs.)</option><option value="USD">USD ($)</option><option value="EUR">EUR (EUR)</option><option value="GBP">GBP (GBP)</option></select></div><div class="field"><label for="iv_due">Due / Payment mode</label><input id="iv_due" type="text" placeholder="e.g. UPI / Paid / Net 7"></div></div>
-<details class="typ" style="margin-top:0;margin-bottom:10px"><summary>From (Your business / details)</summary><div class="typ-body"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="g sm" id="iv_fill_prof" style="width:auto">Fill from Profile</button></div><div class="field"><label for="iv_fn">Name / Business</label><input id="iv_fn" type="text" placeholder="Your name or company"></div><div class="field" style="margin:0"><label for="iv_fc">Phone / Email / Address</label><input id="iv_fc" type="text" placeholder="Phone, email, or city"></div></div></details>
+<details class="typ" id="iv_from_det" style="margin-top:0;margin-bottom:10px"><summary>From (Your business / details)</summary><div class="typ-body"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="g sm" id="iv_fill_prof" style="width:auto">Fill from Profile</button></div><div class="field"><label for="iv_fn">Name / Business</label><input id="iv_fn" type="text" placeholder="Your name or company"></div><div class="field" style="margin:0"><label for="iv_fc">Phone / Email / Address</label><input id="iv_fc" type="text" placeholder="Phone, email, or city"></div></div></details>
 <details class="typ" open style="margin-top:0;margin-bottom:10px"><summary>Bill to (Client / Recipient)</summary><div class="typ-body two"><div class="field" style="margin:0"><label for="iv_tn">Client name</label><input id="iv_tn" type="text" placeholder="Client or customer name"></div><div class="field" style="margin:0"><label for="iv_tc">Client contact / address</label><input id="iv_tc" type="text" placeholder="Optional phone, email, or address"></div></div></details>
 <div class="field"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><label style="margin:0">Items</label><button type="button" class="g sm" id="iv_add" style="width:auto">+ Add item</button></div><div id="iv_items"></div></div>
-<details class="typ" style="margin-top:0;margin-bottom:10px"><summary>Tax, discount &amp; notes</summary><div class="typ-body"><div class="two"><div class="field"><label for="iv_tax">Tax / GST (%)</label><input id="iv_tax" type="number" min="0" max="100" step="0.5" value="0"></div><div class="field"><label for="iv_disc">Discount</label><input id="iv_disc" type="number" min="0" step="0.01" value="0"></div></div><div class="field" style="margin:0"><label for="iv_note">Notes / Terms</label><input id="iv_note" type="text" placeholder="Thank you for your business!"></div></div></details>
+<details class="typ" style="margin-top:0;margin-bottom:10px"><summary>Tax, discount, UPI QR &amp; notes</summary><div class="typ-body"><div class="two"><div class="field"><label for="iv_tax">Tax / GST (%)</label><input id="iv_tax" type="number" min="0" max="100" step="0.5" value="0"></div><div class="field"><label for="iv_disc">Discount</label><div style="display:flex;gap:5px"><input id="iv_disc" type="number" min="0" step="0.01" value="0" style="margin:0;flex:1;min-width:0"><select id="iv_disc_type" aria-label="Discount type" style="margin:0;width:62px;flex:none;padding:0 18px 0 6px"><option value="flat" selected>Flat</option><option value="pct">%</option></select></div></div></div><div class="field"><label for="iv_upi">UPI ID for payment QR (optional)</label><input id="iv_upi" type="text" placeholder="e.g. yourshop@upi (adds Scan &amp; Pay QR)"></div><div class="field" style="margin:0"><label for="iv_note">Notes / Terms</label><input id="iv_note" type="text" placeholder="Thank you for your business!"></div></div></details>
 <details class="typ" style="margin-top:0;margin-bottom:10px"><summary>Signature (optional)</summary><div class="typ-body"><label class="lock" style="margin:0 0 8px"><input id="iv_usesig" type="checkbox"><span>Include signature on PDF</span></label><canvas id="iv_sig" width="420" height="120" style="max-width:420px;border:1px solid var(--bd);background:#fff;border-radius:12px;touch-action:none"></canvas><button type="button" class="g sm" id="iv_sigclr" style="margin-top:6px">Clear signature</button></div></details>
 <div class="inv-tot" style="margin-top:0"><span>Total</span><b id="iv_tot">Rs. 0.00</b></div>
 <button type="button" id="iv_go">Create PDF</button>
@@ -5304,7 +5327,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-crop" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Advanced Crop Studio</h2><button type="button" class="g sm tool-rst" data-rst="crop">Start over</button></div>
+<div class="hd"><h2>Advanced Crop Studio</h2><button type="button" class="g sm tool-rst" data-rst="crop">Start over</button></div>
 <input id="cp_f" type="file" accept="image/*,.pdf,application/pdf" hidden>
 <button type="button" class="pick big" id="cp_dz"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg><b>Drop or select an image or PDF</b><small>Drag &amp; drop, paste (Ctrl+V), or select JPG, PNG, WebP, or PDF</small></button>
 <div id="cp_ws" class="studio-shell" style="display:none;margin-top:12px">
@@ -5396,7 +5419,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-pdfed" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>PDF Editor</h2><button type="button" class="g sm tool-rst" data-rst="pdfed">Start over</button></div>
+<div class="hd"><h2>PDF Editor</h2><button type="button" class="g sm tool-rst" data-rst="pdfed">Start over</button></div>
 <input id="pe_f" type="file" accept=".pdf,application/pdf,image/*" hidden>
 <input id="pe_add_f" type="file" accept=".pdf,application/pdf,image/*" hidden>
 <input id="pe_stamp_f" type="file" accept="image/*" hidden>
@@ -5408,6 +5431,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
    <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap">
     <button type="button" class="g sm ico-btn" id="pe_pg_prev" aria-label="Previous page" title="Previous page" data-tip="Prev page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <span class="pdf-pg-ind" id="pe_pg_ind" style="min-width:74px">Page 1 of 1</span>
+    <select id="pe_pg_jump" hidden aria-label="Jump to page" title="Jump to page" style="width:auto;min-width:68px;height:30px;min-height:30px;padding:0 22px 0 8px;margin:0;font-size:12px;font-weight:700;border-radius:8px"></select>
     <button type="button" class="g sm ico-btn" id="pe_pg_next" aria-label="Next page" title="Next page" data-tip="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
    </div>
    <div class="hstrip" style="flex:1 1 200px;gap:5px">
@@ -5477,6 +5501,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
     <option value="COPY">COPY</option>
    </select>
    <button type="button" class="g sm" id="pe_stamp_img_btn">Insert image / logo…</button>
+   <button type="button" class="g sm" id="pe_stamp_sig_btn" title="Insert your saved signature from Sign &amp; Stamp">Insert saved signature</button>
    <span style="font-size:12.5px;color:var(--mut)">Tap page to place stamp.</span>
   </div>
   <div class="ed-bar" style="justify-content:space-between">
@@ -5491,7 +5516,8 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <label style="margin:0;font-size:12px">Size <b id="pe_lw_val">3px</b></label>
     <input id="pe_lw" type="range" min="1" max="32" value="3" style="width:92px;margin:0">
-    <button type="button" class="g sm ico-btn" id="pe_undo" title="Undo" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_redo" disabled title="Redo (Ctrl+Y)" aria-label="Redo" data-tip="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
     <button type="button" class="g sm ico-btn danger" id="pe_del" disabled title="Delete selected" aria-label="Delete selected" data-tip="Delete selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
     <button type="button" class="g sm ico-btn danger" id="pe_clr_pg" title="Clear page edits" aria-label="Clear page edits" data-tip="Clear edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button>
    </div>
@@ -5507,7 +5533,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-collage" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Collage Studio</h2><button type="button" class="g sm tool-rst" data-rst="collage">Start over</button></div>
+<div class="hd"><h2>Collage Studio</h2><button type="button" class="g sm tool-rst" data-rst="collage">Start over</button></div>
 <input id="cg_f" type="file" accept="image/*" multiple hidden>
 <button type="button" class="pick big" id="cg_dz"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg><b>Drop or select 2 or more photos</b><small>Arrange photos into grids and strips, swap tiles, pan frames, and customize borders</small></button>
 <div id="cg_ws" class="studio-shell" style="display:none;margin-top:12px">
@@ -5590,7 +5616,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-imgedit" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2 data-i18n="t_imgedit">Image Editor</h2><button type="button" class="g sm tool-rst" data-rst="imgedit">Start over</button></div>
+<div class="hd"><h2 data-i18n="t_imgedit">Image Editor</h2><button type="button" class="g sm tool-rst" data-rst="imgedit">Start over</button></div>
 <input id="ie_f" type="file" accept="image/*" hidden>
 <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select a photo to edit</b><small>Gallery-style photo editor with live filter previews, fine dials, rotation, and markup</small></button>
 <div id="ie_ws" class="studio-shell" style="display:none;margin-top:12px">
@@ -5679,7 +5705,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-zip" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>ZIP Compress &amp; Unzip</h2><button type="button" class="g sm tool-rst" data-rst="zip">Start over</button></div>
+<div class="hd"><h2>ZIP Compress &amp; Unzip</h2><button type="button" class="g sm tool-rst" data-rst="zip">Start over</button></div>
 <div class="seg" style="margin-bottom:14px"><button type="button" class="on" id="zp_m_pack">Compress to ZIP</button><button type="button" id="zp_m_unpack">Unzip / Extract</button></div>
 
 <div id="zp_pack_pane" data-zp-tab="files">
@@ -5752,7 +5778,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
 <section class="view" id="v-bgrem" hidden>
 <section class="card">
-<div class="hd"><span class="step">1</span><h2>Background Remover</h2><button type="button" class="g sm tool-rst" data-rst="bgrem">Start over</button></div>
+<div class="hd"><h2>Background Remover</h2><button type="button" class="g sm tool-rst" data-rst="bgrem">Start over</button></div>
 <input id="bg_f" type="file" accept="image/*" hidden>
 <button type="button" class="pick big" id="bg_dz"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg><b>Drop or select a photo, product, or signature</b><small>Remove backgrounds offline with smart cutout, touch-up brush, and custom backdrops</small></button>
 <div id="bg_ws" class="studio-shell" style="display:none;margin-top:12px">
@@ -13024,6 +13050,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    :'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg>';
  };
  if($('ms_m_lock'))$('ms_m_lock').onclick=()=>{msLocked=!msLocked;syncMsLockBtn();renderMList();};
+ if($('ms_m_sort'))$('ms_m_sort').onclick=()=>{if(mFiles.length<2)return;mFiles.sort((a,b)=>(a.name||'').localeCompare(b.name||'',undefined,{numeric:true,sensitivity:'base'}));resetOut();renderMList();setSt('Sorted files A–Z.');};
+ if($('ms_m_rev'))$('ms_m_rev').onclick=()=>{if(mFiles.length<2)return;mFiles.reverse();resetOut();renderMList();setSt('Reversed file order.');};
  document.querySelectorAll('#ms_seg button').forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   document.querySelectorAll('#ms_seg button').forEach(x=>x.className=x===b?'on':'');
@@ -13752,6 +13780,27 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   };
   im.src=sv.dataUrl;
  };
+ if($('sig_date_btn'))$('sig_date_btn').onclick=()=>{
+  const dt=new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+  cx.clearRect(0,0,pad.width,pad.height);
+  cx.save();cx.fillStyle=sigCol;cx.textAlign='center';cx.textBaseline='middle';
+  cx.font='600 48px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  cx.fillText(dt,pad.width/2,pad.height/2+2);
+  cx.restore();
+  hasSig=true;if(editIdx<0)sel=-1;updGoLabel();drawPv();
+  $('sign_st').textContent='Today\u2019s date ('+dt+') added to pad. Tap "+ Add to page" to place it.';
+ };
+ if($('sig_dl_png'))$('sig_dl_png').onclick=()=>{
+  const srcCv=hasSig?pad:(sel>=0&&placed[sel]?placed[sel].cv:null);
+  if(!srcCv){$('sign_st').textContent='Draw or select a signature first to download PNG.';return;}
+  srcCv.toBlob(b=>{
+   if(!b)return;
+   const u=URL.createObjectURL(b),a=document.createElement('a');
+   a.href=u;a.download='signature.png';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(u),4000);
+   $('sign_st').textContent='Downloaded transparent signature PNG.';
+  },'image/png');
+ };
  $('sig_pad_full').onclick=()=>{const on=$('sig_pad_box').classList.toggle('full');window._setFsBtn($('sig_pad_full'),on);};
  $('sig_pv_full').onclick=()=>{const on=$('sig_pvwrap').classList.toggle('full');window._setFsBtn($('sig_pv_full'),on);};
  $('sig_add').onclick=()=>{
@@ -14057,6 +14106,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  window._onPpFsClose=()=>{if(people.length)renderPreview();};
  if($('pp_crop_full'))$('pp_crop_full').onclick=()=>togglePpFs();
  if($('pp_crop_done'))$('pp_crop_done').onclick=()=>togglePpFs(false);
+ if($('pp_guide_btn'))$('pp_guide_btn').onclick=()=>{const b=$('pp_guide_btn'),on=b.classList.toggle('on');b.setAttribute('aria-pressed',on?'true':'false');if(people.length)renderPreview();};
  const loadPresets=()=>{
   const saved=store.get(PP_KEY)||[];
   const sel=$('pp_sz'),curVal=sel.value;
@@ -14345,6 +14395,16 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const iz=1/view.z;
   cCtx.strokeStyle='#2563eb';cCtx.lineWidth=2*iz;
   cCtx.beginPath();cCtx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(q=>cCtx.lineTo(q[0],q[1]));cCtx.closePath();cCtx.stroke();
+  if($('pp_guide_btn')&&$('pp_guide_btn').classList.contains('on')){
+   const gcx=(pts[0][0]+pts[2][0])/2,gcy=(pts[0][1]+pts[2][1])/2;
+   const gw=Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1]),gh=Math.hypot(pts[3][0]-pts[0][0],pts[3][1]-pts[0][1]);
+   const gang=Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0]);
+   cCtx.save();cCtx.translate(gcx,gcy);cCtx.rotate(gang);
+   cCtx.strokeStyle='rgba(255,255,255,0.72)';cCtx.lineWidth=1.35*iz;cCtx.setLineDash([4*iz,4*iz]);
+   cCtx.beginPath();cCtx.ellipse(0,-gh*0.07,gw*0.26,gh*0.30,0,0,Math.PI*2);cCtx.stroke();
+   cCtx.beginPath();cCtx.moveTo(-gw*0.34,-gh*0.10);cCtx.lineTo(gw*0.34,-gh*0.10);cCtx.stroke();
+   cCtx.restore();
+  }
   cCtx.beginPath();cCtx.moveTo(topMid[0],topMid[1]);cCtx.lineTo(rotPt[0],rotPt[1]);cCtx.stroke();
   cCtx.beginPath();cCtx.arc(rotPt[0],rotPt[1],8*iz,0,7);cCtx.fillStyle='#2563eb';cCtx.fill();cCtx.lineWidth=2*iz;cCtx.strokeStyle='#fff';cCtx.stroke();
   pts.forEach(([hx,hy])=>{
@@ -15015,6 +15075,21 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     if(amt&&+amt>0)u+='&am='+encodeURIComponent((+amt).toFixed(2));
     $('qr_txt').value=u+'&cu=INR';
    }
+  }else if(qrType==='vcard'){
+   const nm=($('qr_v_nm')?$('qr_v_nm').value.trim():''),ph=($('qr_v_ph')?$('qr_v_ph').value.trim():''),em=($('qr_v_em')?$('qr_v_em').value.trim():''),org=($('qr_v_org')?$('qr_v_org').value.trim():'');
+   if(!nm&&!ph&&!em){$('qr_txt').value='';}
+   else{
+    const lines=['BEGIN:VCARD','VERSION:3.0'];
+    if(nm)lines.push('FN:'+nm);
+    if(org)lines.push('ORG:'+org);
+    if(ph)lines.push('TEL:'+ph);
+    if(em)lines.push('EMAIL:'+em);
+    lines.push('END:VCARD');
+    $('qr_txt').value=lines.join('\n');
+   }
+  }else if(qrType==='wa'){
+   const ph=($('qr_wa_ph')?$('qr_wa_ph').value.replace(/[^\d]/g,''):''),msg=($('qr_wa_msg')?$('qr_wa_msg').value.trim():'');
+   $('qr_txt').value=ph?('https://wa.me/'+ph+(msg?'?text='+encodeURIComponent(msg):'')):'';
   }
   renderQR(true);
  };
@@ -15024,17 +15099,20 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   document.querySelectorAll('#qr_mode button').forEach(x=>x.className=x===b?'on':'');
   $('qr_wifi_box').hidden=qrType!=='wifi';
   $('qr_upi_box').hidden=qrType!=='upi';
+  if($('qr_vc_box'))$('qr_vc_box').hidden=qrType!=='vcard';
+  if($('qr_wa_box'))$('qr_wa_box').hidden=qrType!=='wa';
   if($('qr_txt_wrap'))$('qr_txt_wrap').hidden=qrType!=='text';
   if(qrType!=='text')syncQrPreset();
  });
- ['qr_w_ssid','qr_w_pw','qr_u_id','qr_u_nm','qr_u_amt'].forEach(id=>$(id).addEventListener('input',syncQrPreset));
+ ['qr_w_ssid','qr_w_pw','qr_u_id','qr_u_nm','qr_u_amt','qr_v_nm','qr_v_ph','qr_v_em','qr_v_org','qr_wa_ph','qr_wa_msg'].forEach(id=>{if($(id))$(id).addEventListener('input',syncQrPreset);});
  $('qr_w_sec').addEventListener('change',syncQrPreset);
+ const getQrColor=()=>($('qr_col').value==='custom'&&$('qr_col_cust'))?$('qr_col_cust').value:($('qr_col').value||'#111827');
  const renderQR=async(fromTyping=false)=>{
   const txt=$('qr_txt').value.trim();
   if(!txt){clearTimeout(qrLogTimer);$('qr_pvbox').style.display='none';$('qr_out').style.display='none';$('qr_st').textContent='';if($('qr_empty'))$('qr_empty').hidden=false;qBlob=null;return false;}
   if(!window.QRCode){$('qr_st').textContent='QR generator failed to load. Please refresh the page.';return false;}
   try{
-   const sz=+$('qr_sz').value||512,col=$('qr_col').value||'#111827',cv=$('qr_cv');
+   const sz=+$('qr_sz').value||512,col=getQrColor(),cv=$('qr_cv');
    await QRCode.toCanvas(cv,txt,{width:sz,margin:2,color:{dark:col,light:'#ffffff'}});
    cv.style.width='100%';cv.style.height='auto';
    if($('qr_empty'))$('qr_empty').hidden=true;
@@ -15068,7 +15146,18 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  $('qr_dl').addEventListener('click',()=>flushGenLog());
  $('qr_txt').addEventListener('input',()=>renderQR(true));
  $('qr_sz').addEventListener('change',()=>renderQR(false));
- $('qr_col').addEventListener('change',()=>renderQR(false));
+ $('qr_col').addEventListener('change',()=>{if($('qr_col').value!=='custom'&&$('qr_col_cust'))$('qr_col_cust').value=$('qr_col').value;renderQR(false);});
+ if($('qr_col_cust'))$('qr_col_cust').addEventListener('input',()=>{$('qr_col').value='custom';renderQR(false);});
+ if($('qr_dl_svg'))$('qr_dl_svg').onclick=async()=>{
+  const txt=$('qr_txt').value.trim();if(!txt||!window.QRCode)return;
+  try{
+   const svg=await QRCode.toString(txt,{type:'svg',margin:2,color:{dark:getQrColor(),light:'#ffffff'}});
+   const b=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+   a.href=u;a.download='qr-code.svg';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(u),4000);
+   flushGenLog();$('qr_st').textContent='Downloaded vector SVG QR code.';
+  }catch(e){$('qr_st').textContent='Could not export SVG.';}
+ };
  const resetQr=()=>{clearTimeout(qrLogTimer);$('qr_txt').value='';$('qr_w_ssid').value='';$('qr_w_pw').value='';$('qr_u_id').value='';$('qr_u_nm').value='';$('qr_u_amt').value='';qBlob=null;$('qr_pvbox').style.display='none';$('qr_out').style.display='none';$('qr_st').textContent='';if($('qr_empty'))$('qr_empty').hidden=false;stopQrCam();if($('qr_sf'))$('qr_sf').value='';if($('qr_res'))$('qr_res').value='';if($('qr_sst'))$('qr_sst').textContent='';if($('qr_open'))$('qr_open').style.display='none';if($('qr_scan_pv')){$('qr_scan_pv').hidden=true;$('qr_scan_pv').innerHTML='';}expandDz('qr_sdz');};
  window._toolResets.qr=resetQr;
  window._dzClears.qr_sdz=()=>{
@@ -15295,7 +15384,22 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(rImg,0,0,cv.width,cv.height);
   rBoxes.forEach(b=>paintBox(cx,rImg,cv.width,cv.height,b));
   if(drag){const r=cv.getBoundingClientRect(),sr=cv.width/Math.max(1,r.width||cv.width);cx.save();cx.strokeStyle='#2563eb';cx.lineWidth=Math.max(1.5,2*sr);cx.setLineDash([5*sr,4*sr]);cx.strokeRect(drag.x,drag.y,drag.w,drag.h);cx.restore();}
+  const rc=$('red_cnt');
+  if(rc){
+   const total=Object.values(rBoxesByPage).reduce((a,b)=>a+b.length,0);
+   rc.hidden=total===0;
+   rc.textContent=rNumPages>1?(rBoxes.length+' on pg · '+total+' total'):(total+' mask'+(total===1?'':'s'));
+  }
  };
+ const syncRedStyleUI=()=>{
+  const st=$('red_style')?$('red_style').value:'solid';
+  const needCol=(st==='solid'||st==='stamp');
+  const needStr=(st==='blur'||st==='pixel');
+  if($('red_col_wrap'))$('red_col_wrap').hidden=!needCol;
+  if($('red_str_wrap'))$('red_str_wrap').hidden=!needStr;
+ };
+ if($('red_style'))$('red_style').addEventListener('change',syncRedStyleUI);
+ syncRedStyleUI();
  const renderRedPdfPage=async p=>{
   const pg=await rPdf.getPage(p),vp=pg.getViewport({scale:2});
   const tmp=document.createElement('canvas');tmp.width=Math.round(vp.width);tmp.height=Math.round(vp.height);
@@ -15353,6 +15457,27 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  $('red_undo').onclick=()=>{rBoxes.pop();draw();};
  $('red_clr').onclick=()=>{rBoxes.length=0;draw();};
+ if($('red_auto_pii'))$('red_auto_pii').onclick=async()=>{
+  if(!rPdf)return;
+  $('red_st').textContent='Scanning page '+rPage+' for emails, phones & IDs…';
+  try{
+   const pg=await rPdf.getPage(rPage),vp=pg.getViewport({scale:2}),tc=await pg.getTextContent();
+   const piiRe=/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?:\+?\d[\d\s\-()]{8,}\d)|\b[A-Z]{5}\d{4}[A-Z]\b|\b\d{4}[\s\-]?\d{4}[\s\-]?\d{4}(?:[\s\-]?\d{4})?\b)/;
+   const st=$('red_style').value,col=$('red_col').value,str=+$('red_str').value||14;
+   let added=0;
+   (tc.items||[]).forEach(it=>{
+    const s=(it.str||'').trim();if(!s||!piiRe.test(s))return;
+    const tx=pdfjsLib.Util.transform(vp.transform,it.transform);
+    const h=Math.max(10,Math.hypot(tx[2],tx[3])||Math.abs(tx[3])||14);
+    const w=Math.max(18,(it.width||0)*vp.scale);
+    const x=Math.max(0,tx[4]-3),y=Math.max(0,tx[5]-h*0.85-3);
+    rBoxes.push({x,y,w:Math.min(cv.width-x,w+6),h:Math.min(cv.height-y,h+6),st,col,str});
+    added++;
+   });
+   draw();
+   $('red_st').textContent=added?('Auto-masked '+added+' sensitive item'+(added===1?'':'s')+' on Page '+rPage+'. Use Undo if needed.'):'No emails, phone numbers, or ID numbers found in selectable text on Page '+rPage+'.';
+  }catch(err){$('red_st').textContent='Auto-scan failed: '+(err.message||err);}
+ };
  const handleRedFile=async f=>{
   if(!f)return;
   if(rPdf){rPdf.destroy().catch(()=>{});rPdf=null;}
@@ -15363,9 +15488,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     rPdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
     rNumPages=rPdf.numPages;
     $('red_pgnav').hidden=rNumPages<=1;
+    if($('red_auto_pii'))$('red_auto_pii').hidden=false;
     await loadRedPage(1);
    }else{
-    $('red_pgnav').hidden=true;syncPageBoxes(1);
+    $('red_pgnav').hidden=true;if($('red_auto_pii'))$('red_auto_pii').hidden=true;syncPageBoxes(1);
     const u=URL.createObjectURL(f);
     try{rImg=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}
     finally{URL.revokeObjectURL(u);}
@@ -15460,8 +15586,23 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   $('lk_go').textContent=m==='lock'?'Lock PDF':'Unlock PDF';
   $('lk_out').style.display='none';if($('lk_out_pv')){$('lk_out_pv').hidden=true;$('lk_out_pv').innerHTML='';}$('lk_st').textContent='';
  };
- $('lk_m_lock').onclick=()=>setMode('lock');
- $('lk_m_unlk').onclick=()=>setMode('unlock');
+ const syncLkPwMeta=()=>{
+  const m=$('lk_pw_meta');if(!m)return;
+  const pw=$('lk_pw')?$('lk_pw').value:'';
+  const pw2=$('lk_pw2')?$('lk_pw2').value:'';
+  if(lkMode!=='lock'||(!pw&&!pw2)){m.hidden=true;return;}
+  m.hidden=false;
+  const sc=(pw.length>=8?1:0)+(pw.length>=12?1:0)+(/[A-Z]/.test(pw)&&/[a-z]/.test(pw)?1:0)+(/\d/.test(pw)?1:0)+(/[^A-Za-z0-9]/.test(pw)?1:0);
+  const strCls=sc>=4?'ok':sc>=2?'warn':'bad';
+  const strLbl=sc>=4?'Strong password':sc>=2?'Fair password':'Weak password';
+  let matchHtml='';
+  if(pw2){matchHtml=pw===pw2?'<span class="ok">✓ Passwords match</span>':'<span class="bad">✕ Passwords do not match</span>';}
+  m.innerHTML='<span class="'+strCls+'">'+strLbl+'</span>'+matchHtml;
+ };
+ $('lk_m_lock').onclick=()=>{setMode('lock');syncLkPwMeta();};
+ $('lk_m_unlk').onclick=()=>{setMode('unlock');syncLkPwMeta();};
+ $('lk_pw').addEventListener('input',syncLkPwMeta);
+ if($('lk_pw2'))$('lk_pw2').addEventListener('input',syncLkPwMeta);
  $('lk_eye').onclick=()=>{const i=$('lk_pw');const s=i.type==='password';i.type=s?'text':'password';if($('lk_pw2'))$('lk_pw2').type=s?'text':'password';$('lk_eye').textContent=s?'Hide':'Show';};
  $('lk_pw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lk_go').disabled){e.preventDefault();$('lk_go').click();}});
  if($('lk_pw2'))$('lk_pw2').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lk_go').disabled){e.preventDefault();$('lk_go').click();}});
@@ -15819,6 +15960,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const setNum=()=>{const sq=getSeq();const n=Math.max(1,+(sq[ivType]||1));const d=today.replace(/-/g,'').slice(2);$('iv_num').value=(ivType==='Invoice'?'INV-':'REC-')+d+'-'+String(n).padStart(2,'0');};
  const bumpSeq=()=>{const sq=getSeq();sq[ivType]=(Math.max(1,+(sq[ivType]||1)))+1;store.set(INV_SEQ_KEY,sq);};
  setNum();
+ if($('iv_from_det')&&!$('iv_fn').value.trim())$('iv_from_det').open=true;
  if($('iv_fill_prof'))$('iv_fill_prof').onclick=()=>{
   const p=store.get('prd_profile')||{};
   if(!p.org&&!p.name&&!p.phone&&!p.mail){$('iv_st').textContent='No profile saved yet — add your details in Profile first.';return;}
@@ -15840,27 +15982,50 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    const q=+r.querySelector('.iq').value||0,rt=+r.querySelector('.ir').value||0;
    sub+=q*rt;
   });
-  const tax=sub*((+$('iv_tax').value||0)/100),disc=+$('iv_disc').value||0;
+  const tax=sub*((+$('iv_tax').value||0)/100),rawDisc=+$('iv_disc').value||0;
+  const discType=$('iv_disc_type')?$('iv_disc_type').value:'flat';
+  const disc=discType==='pct'?(sub*(Math.min(100,Math.max(0,rawDisc))/100)):rawDisc;
   const tot=Math.max(0,sub+tax-disc);
   $('iv_tot').textContent=curSym($('iv_cur').value)+tot.toFixed(2);
-  return{sub,tax,disc,tot};
+  return{sub,tax,disc,tot,discType,rawDisc};
  };
+ const buildIvUpiUri=(tot)=>{
+  const upi=$('iv_upi')?$('iv_upi').value.trim():'';
+  if(!upi)return '';
+  const fn=($('iv_fn').value||'').trim(),num=($('iv_num').value||'').trim();
+  let u='upi://pay?pa='+encodeURIComponent(upi);
+  if(fn)u+='&pn='+encodeURIComponent(fn);
+  if(tot>0)u+='&am='+encodeURIComponent(tot.toFixed(2));
+  if(num)u+='&tn='+encodeURIComponent(ivType+' '+num);
+  return u+'&cu=INR';
+ };
+ let ivQrDataUrl='',ivQrTok=0;
  const scv=$('iv_sig'),scx=scv.getContext('2d');
  scx.lineWidth=2.6;scx.lineCap='round';scx.lineJoin='round';scx.strokeStyle='#111827';
  const renderIvLivePreview=()=>{
   const box=$('iv_live_pv');if(!box)return;
-  const sym=curSym($('iv_cur').value),{sub,tax,disc,tot}=calcTot();
+  const sym=curSym($('iv_cur').value),{sub,tax,disc,tot,discType,rawDisc}=calcTot();
   const num=($('iv_num').value||'001').trim(),dt=$('iv_date').value||today,due=$('iv_due').value.trim();
   const fn=$('iv_fn').value.trim()||'Sender / Business',fc=$('iv_fc').value.trim();
   const tn=$('iv_tn').value.trim()||'Client / Recipient',tc=$('iv_tc').value.trim();
   const note=$('iv_note').value.trim();
+  const upiUri=buildIvUpiUri(tot);
+  if(upiUri&&window.QRCode){
+   const tk=++ivQrTok;
+   QRCode.toDataURL(upiUri,{width:128,margin:1,color:{dark:'#111827',light:'#ffffff'}}).then(u=>{
+    if(tk!==ivQrTok)return;ivQrDataUrl=u;
+    const im=box.querySelector('.iv-qr-img');if(im)im.src=u;
+   }).catch(()=>{});
+  }else{ivQrDataUrl='';}
   const rowsHtml=[...itemsBox.querySelectorAll('.inv-row')].map(r=>{
    const d=(r.querySelector('.id').value||'Item').trim()||'Item',q=+r.querySelector('.iq').value||0,rt=+r.querySelector('.ir').value||0;
    return '<tr><td>'+escHtml(d)+'</td><td class="num">'+q+'</td><td class="num">'+escHtml(sym)+rt.toFixed(2)+'</td><td class="num"><b>'+escHtml(sym)+(q*rt).toFixed(2)+'</b></td></tr>';
   }).join('');
   const hasSigOn=$('iv_usesig').checked&&ivHasSig;
   const sigImg=hasSigOn?('<div class="iv-sh-sig"><img src="'+scv.toDataURL('image/png')+'" alt="Signature"><span>Authorized Signature</span></div>'):'';
-  box.innerHTML='<div class="iv-sheet"><div class="iv-sh-top"><div><b>'+escHtml(ivType.toUpperCase())+'</b><small>#'+escHtml(num)+' · Date: '+escHtml(dt)+'</small></div>'+(due?'<small style="font-weight:700">'+escHtml(due)+'</small>':'')+'</div><div class="iv-sh-body"><div class="iv-sh-parties"><div><small>From</small><b>'+escHtml(fn)+'</b>'+(fc?'<span>'+escHtml(fc)+'</span>':'')+'</div><div><small>Bill To</small><b>'+escHtml(tn)+'</b>'+(tc?'<span>'+escHtml(tc)+'</span>':'')+'</div></div><table class="iv-sh-tbl"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>'+rowsHtml+'</tbody></table><div class="iv-sh-sum"><div><span>Subtotal</span><span>'+escHtml(sym)+sub.toFixed(2)+'</span></div>'+(tax>0?'<div><span>Tax ('+escHtml($('iv_tax').value)+'%)</span><span>'+escHtml(sym)+tax.toFixed(2)+'</span></div>':'')+(disc>0?'<div><span>Discount</span><span>-'+escHtml(sym)+disc.toFixed(2)+'</span></div>':'')+'<div class="iv-gt"><span>Total</span><span>'+escHtml(sym)+tot.toFixed(2)+'</span></div></div>'+(note||sigImg?('<div class="iv-sh-foot"><div class="iv-sh-note">'+escHtml(note)+'</div>'+sigImg+'</div>'):'')+'</div></div>';
+  const qrHtml=upiUri?('<div class="iv-sh-sig" style="text-align:center"><img class="iv-qr-img" src="'+escHtml(ivQrDataUrl)+'" alt="UPI QR" style="width:68px;height:68px;border:1px solid #e2e8f0;border-radius:6px;background:#fff"><span>Scan &amp; Pay (UPI)</span></div>'):'';
+  const discLbl=discType==='pct'?('Discount ('+escHtml(rawDisc)+'%)'):'Discount';
+  box.innerHTML='<div class="iv-sheet"><div class="iv-sh-top"><div><b>'+escHtml(ivType.toUpperCase())+'</b><small>#'+escHtml(num)+' · Date: '+escHtml(dt)+'</small></div>'+(due?'<small style="font-weight:700">'+escHtml(due)+'</small>':'')+'</div><div class="iv-sh-body"><div class="iv-sh-parties"><div><small>From</small><b>'+escHtml(fn)+'</b>'+(fc?'<span>'+escHtml(fc)+'</span>':'')+'</div><div><small>Bill To</small><b>'+escHtml(tn)+'</b>'+(tc?'<span>'+escHtml(tc)+'</span>':'')+'</div></div><table class="iv-sh-tbl"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>'+rowsHtml+'</tbody></table><div class="iv-sh-sum"><div><span>Subtotal</span><span>'+escHtml(sym)+sub.toFixed(2)+'</span></div>'+(tax>0?'<div><span>Tax ('+escHtml($('iv_tax').value)+'%)</span><span>'+escHtml(sym)+tax.toFixed(2)+'</span></div>':'')+(disc>0?'<div><span>'+discLbl+'</span><span>-'+escHtml(sym)+disc.toFixed(2)+'</span></div>':'')+'<div class="iv-gt"><span>Total</span><span>'+escHtml(sym)+tot.toFixed(2)+'</span></div></div>'+(note||sigImg||qrHtml?('<div class="iv-sh-foot" style="align-items:flex-end;gap:12px">'+qrHtml+'<div class="iv-sh-note" style="flex:1">'+escHtml(note)+'</div>'+sigImg+'</div>'):'')+'</div></div>';
  };
  const addRow=(desc='',qty=1,rate=0)=>{
   const row=document.createElement('div');row.className='inv-row';
@@ -15872,7 +16037,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  };
  addRow('Consulting / Service',1,500);
  $('iv_add').onclick=()=>addRow('',1,0);
- ['iv_num','iv_date','iv_due','iv_fn','iv_fc','iv_tn','iv_tc','iv_tax','iv_disc','iv_note','iv_cur','iv_usesig'].forEach(id=>{
+ ['iv_num','iv_date','iv_due','iv_fn','iv_fc','iv_tn','iv_tc','iv_tax','iv_disc','iv_disc_type','iv_upi','iv_note','iv_cur','iv_usesig'].forEach(id=>{
   const el=$(id);if(!el)return;
   el.addEventListener('input',renderIvLivePreview);
   el.addEventListener('change',renderIvLivePreview);
@@ -15951,14 +16116,25 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
    pg.drawText(ivSafe(ivType.toUpperCase()+' #'+($('iv_num').value||'001')+' (summary)'),{x:M,y:H-28,size:12,font:fBold,color:rgb(1,1,1)});
    y=H-84;
   }
-  const{sub,tax,disc,tot}=calcTot();
+  const{sub,tax,disc,tot,discType,rawDisc}=calcTot();
   y-=10;
   const sumRow=(lbl,val,bold)=>{pg.drawText(ivSafe(lbl),{x:W-220,y,size:bold?12:10,font:bold?fBold:fReg,color:rgb(0.07,0.09,0.15)});pg.drawText(val,{x:W-M-70,y,size:bold?12:10,font:bold?fBold:fReg,color:bold?rgb(0.145,0.388,0.922):rgb(0.07,0.09,0.15)});y-=18;};
   sumRow('Subtotal',sym+sub.toFixed(2),false);
   if(tax>0)sumRow('Tax ('+ivSafe($('iv_tax').value)+'%)',sym+tax.toFixed(2),false);
-  if(disc>0)sumRow('Discount','-'+sym+disc.toFixed(2),false);
+  if(disc>0)sumRow(discType==='pct'?('Discount ('+rawDisc+'%)'):'Discount','-'+sym+disc.toFixed(2),false);
   sumRow('Total',sym+tot.toFixed(2),true);
   if($('iv_note').value.trim()){y-=14;pg.drawText(ivSafe($('iv_note').value.trim()).slice(0,85),{x:M,y,size:10,font:fReg,color:rgb(0.35,0.4,0.5)});}
+  const upiUri=buildIvUpiUri(tot);
+  if(upiUri&&window.QRCode){
+   try{
+    const qcv=document.createElement('canvas');
+    await QRCode.toCanvas(qcv,upiUri,{width:240,margin:1,color:{dark:'#111827',light:'#ffffff'}});
+    const qb=await (await new Promise(r=>qcv.toBlob(r,'image/png'))).arrayBuffer();
+    const qim=await doc.embedPng(qb);
+    pg.drawImage(qim,{x:M,y:68,width:74,height:74});
+    pg.drawText('Scan & Pay (UPI)',{x:M,y:54,size:8.5,font:fBold,color:rgb(0.3,0.35,0.45)});
+   }catch(_){}
+  }
   if(hasSigOn){
    const sb=await (await new Promise(r=>scv.toBlob(r,'image/png'))).arrayBuffer();
    const sim=await doc.embedPng(sb);
@@ -16813,7 +16989,19 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   });
   if(peTool==='edittext')syncEditTextBar();
   $('pe_del').disabled=peSel<0||peSel>=pg.annots.length;
+  if($('pe_redo'))$('pe_redo').disabled=!(pg._redo&&pg._redo.length);
   $('pe_pg_ind').textContent=`Page ${peCur+1} of ${pePages.length}`;
+  const pj=$('pe_pg_jump');
+  if(pj){
+   pj.hidden=pePages.length<=1;
+   $('pe_pg_ind').hidden=pePages.length>1;
+   if(pePages.length>1){
+    if(pj.options.length!==pePages.length){
+     pj.innerHTML=pePages.map((_,i)=>'<option value="'+i+'">Page '+(i+1)+' / '+pePages.length+'</option>').join('');
+    }
+    pj.value=String(peCur);
+   }
+  }
   $('pe_pg_prev').disabled=peCur<=0;$('pe_pg_next').disabled=peCur>=pePages.length-1;
   $('pe_pg_del').disabled=pePages.length<=1;
   $('pe_zm_val').textContent=Math.round(peZoom*100)+'%';
@@ -16896,6 +17084,19 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  cv.onpointerup=cv.onpointercancel=()=>{peDrag=null;};
 
  $('pe_stamp_img_btn').onclick=()=>$('pe_stamp_f').click();
+ if($('pe_stamp_sig_btn'))$('pe_stamp_sig_btn').onclick=async()=>{
+  const pg=curPage();if(!pg)return;
+  const sv=store.get('prd_saved_sig');
+  if(!sv||!sv.dataUrl){$('pe_st').textContent='No saved signature yet — draw & save one in Sign & Stamp first.';return;}
+  try{
+   const resp=await fetch(sv.dataUrl),bytes=new Uint8Array(await resp.arrayBuffer());
+   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=sv.dataUrl;});
+   const wN=0.28,hN=wN*((im.naturalHeight||im.height)/Math.max(1,im.naturalWidth||im.width))*(pg.wPt/Math.max(1,pg.hPt));
+   pg.annots.push({type:'img',x:0.36,y:0.72,w:wN,h:hN,imgEl:im,bytes,mime:'image/png'});
+   pg._redo=[];peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();
+   $('pe_st').textContent='Inserted saved signature — drag or resize it on the page.';
+  }catch(e){$('pe_st').textContent='Could not insert saved signature.';}
+ };
  $('pe_stamp_f').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';
   if(!f||!curPage())return;
@@ -16903,9 +17104,17 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
   const pg=curPage(),wN=0.28,hN=wN*((im.naturalHeight||im.height)/Math.max(1,im.naturalWidth||im.width))*(pg.wPt/Math.max(1,pg.hPt));
   pg.annots.push({type:'img',x:0.36,y:0.38,w:wN,h:hN,imgEl:im,bytes:new Uint8Array(await f.arrayBuffer()),mime:f.type||'image/png'});
-  peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();
+  pg._redo=[];peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();
  };
- $('pe_undo').onclick=()=>{const pg=curPage();if(pg&&pg.annots.length){pg.annots.pop();peSel=-1;renderPeCanvas();}};
+ $('pe_undo').onclick=()=>{const pg=curPage();if(pg&&pg.annots.length){pg._redo=pg._redo||[];pg._redo.push(pg.annots.pop());peSel=-1;renderPeCanvas();}};
+ if($('pe_redo'))$('pe_redo').onclick=()=>{const pg=curPage();if(pg&&pg._redo&&pg._redo.length){pg.annots.push(pg._redo.pop());peSel=pg.annots.length-1;renderPeCanvas();}};
+ document.addEventListener('keydown',e=>{
+  const v=$('v-pdfed');if(!v||v.hidden||!curPage())return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)$('pe_redo')?.click();else $('pe_undo')?.click();}
+  else if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='y'){e.preventDefault();$('pe_redo')?.click();}
+ });
+ if($('pe_pg_jump'))$('pe_pg_jump').onchange=e=>{const idx=+e.target.value;if(!isNaN(idx)&&idx>=0&&idx<pePages.length){peCur=idx;peSel=-1;peEditIdx=-1;renderPeCanvas();}};
  $('pe_del').onclick=()=>{const pg=curPage();if(pg&&peSel>=0){pg.annots.splice(peSel,1);peSel=-1;renderPeCanvas();}};
  $('pe_clr_pg').onclick=()=>{
   const pg=curPage();if(!pg)return;
