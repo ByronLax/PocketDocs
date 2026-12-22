@@ -4333,8 +4333,12 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 #v-red .typ-body.three{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 #qr_mode{flex-wrap:wrap!important;gap:3px!important}
 #qr_mode button{flex:1 1 auto!important;min-width:0!important;padding:6px 8px!important;font-size:12px!important;white-space:nowrap}
+.net-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid color-mix(in srgb,#f59e0b 45%,var(--bd));color:var(--fg);font-size:12px;font-weight:650;box-shadow:0 8px 24px rgba(15,23,42,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
+.net-pill[hidden]{display:none!important}
+.net-pill i{width:8px;height:8px;border-radius:999px;background:#f59e0b;flex:none}
 </style></head><body>
 
+<div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
 <header class="site-nav" id="site_nav">
  <div class="sn-inner">
   <div class="sn-left">
@@ -12013,23 +12017,41 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   catch(_){r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});}
   swReg=r;watchSW(r);return r;
  };
- const checkSWUpdate=()=>{
+ const syncNetPill=()=>{const p=$('net_pill');if(p)p.hidden=navigator.onLine!==false;};
+ syncNetPill();
+ window.addEventListener('offline',syncNetPill);
+ let lastRefreshTs=0;
+ const refreshShell=reg=>{
   if(navigator.onLine===false)return;
-  if(!swReg){registerSW().then(r=>{if(r){r.update().catch(()=>{});warmOfflineCache(r);}}).catch(()=>{});return;}
+  const now=Date.now();
+  if(now-lastRefreshTs<15000)return;
+  lastRefreshTs=now;
+  const target=(reg&&reg.active)||navigator.serviceWorker.controller;
+  if(target){try{target.postMessage('REFRESH_SHELL');}catch(_){}}
+ };
+ const checkSWUpdate=(force=false)=>{
+  syncNetPill();
+  if(navigator.onLine===false)return;
+  if(force)lastRefreshTs=0;
+  if(!swReg){registerSW().then(r=>{if(r){r.update().catch(()=>{});warmOfflineCache(r);refreshShell(r);}}).catch(()=>{});return;}
   swReg.update().catch(()=>{});
   warmOfflineCache(swReg);
+  refreshShell(swReg);
  };
  registerSW().then(r=>{if(r){r.update().catch(()=>{});warmOfflineCache(r);}}).catch(()=>{});
  navigator.serviceWorker.ready.then(r=>warmOfflineCache(r)).catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data&&e.data.type==='APP_UPDATE_AVAILABLE')updReady(true);
+ });
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(updating||(hadCtl&&isPreviewSession)){location.reload();return;}
   if(hadCtl)updReady(true);
   else hadCtl=true;
   warmOfflineCache(swReg);
  });
- window.addEventListener('online',()=>checkSWUpdate());
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSWUpdate();});
- setInterval(checkSWUpdate,30*60*1000);
+ window.addEventListener('online',()=>checkSWUpdate(true));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSWUpdate(false);});
+ setInterval(()=>checkSWUpdate(false),30*60*1000);
 }
 
 (function(){

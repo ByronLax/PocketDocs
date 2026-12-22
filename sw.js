@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pocketdocs-shell-v302';
+const SHELL_CACHE = 'pocketdocs-shell-v303';
 const ASSETS_CACHE = 'pocketdocs-assets-v1';
 const RUNTIME_CACHE = 'pocketdocs-runtime-v1';
 const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
@@ -215,11 +215,54 @@ self.addEventListener('activate', e => {
   );
 });
 
+let refreshPromise = null;
+function refreshShellOnline() {
+  if (refreshPromise) return refreshPromise;
+  if (self.navigator && self.navigator.onLine === false) return Promise.resolve(false);
+  refreshPromise = (async () => {
+    try {
+      const shellCache = await caches.open(SHELL_CACHE);
+      const prevRes = await shellCache.match('/', { ignoreSearch: true });
+      const prevText = prevRes ? await prevRes.clone().text().catch(() => '') : '';
+      const freshRes = await fetchWithTimeout('/', { cache: 'no-store', credentials: 'same-origin' }, 6000);
+      const ct = (freshRes && freshRes.headers && freshRes.headers.get('content-type')) || '';
+      let changed = false;
+      if (freshRes && freshRes.ok && ct.includes('text/html')) {
+        const clean = await cleanResponse(freshRes);
+        const freshText = await clean.clone().text().catch(() => '');
+        if (prevText && freshText && prevText !== freshText) changed = true;
+        await Promise.all([
+          shellCache.put('/', clean.clone()),
+          shellCache.put('/index.html', clean.clone())
+        ]);
+      }
+      await cacheMissingList(shellCache, ['/downloads.js', '/converter-engine.js', '/usb-print.js', '/manifest.webmanifest'], {
+        concurrency: 3,
+        required: false,
+        attempts: 1,
+        forceRefresh: true
+      });
+      if (changed) {
+        const clis = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        clis.forEach(c => { try { c.postMessage({ type: 'APP_UPDATE_AVAILABLE' }); } catch (_) {} });
+      }
+      return changed;
+    } catch (_) {
+      return false;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
+
 self.addEventListener('message', e => {
   if (e.data === 'SKIP_WAITING') {
     self.skipWaiting();
   } else if (e.data === 'WARM_OFFLINE') {
     e.waitUntil(warmMissingAssets());
+  } else if (e.data === 'REFRESH_SHELL') {
+    e.waitUntil(refreshShellOnline());
   }
 });
 
@@ -296,7 +339,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (sameOrigin && (parsed.pathname === '/downloads.js' || parsed.pathname === '/manifest.webmanifest')) {
+  const NETWORK_FIRST_SHELL = new Set(['/downloads.js', '/converter-engine.js', '/usb-print.js', '/manifest.webmanifest']);
+  if (sameOrigin && NETWORK_FIRST_SHELL.has(parsed.pathname)) {
     e.respondWith(
       (async () => {
         const cached = await matchStaticCache(req, parsed.pathname);
