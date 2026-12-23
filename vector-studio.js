@@ -2842,8 +2842,8 @@
    window.wireDropZone(host, fs => { if (fs && fs[0]) importFileToCanvas(fs[0]); }, null, null);
   }
 
-  // Start with a clean starter emblem or blank canvas? Start with a crisp ready-to-edit emblem so users immediately see how vector editing works, with 1-tap Blank Canvas / Start Over!
-  loadTemplate('emblem');
+  // Start with a clean blank canvas on first open (starter templates remain 1-tap under Icons & Kit)
+  loadTemplate('blank');
   window.addEventListener('resize', () => { if (!host.hidden) render(); });
  }
 
