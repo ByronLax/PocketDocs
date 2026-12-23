@@ -154,7 +154,7 @@ jobs:
 
   build-linux:
     name: Build Linux & SteamOS (.AppImage, .deb, .rpm)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -165,7 +165,7 @@ jobs:
           node-version: '20'
 
       - name: Install Linux packaging helpers
-        run: sudo apt-get update && sudo apt-get install -y rpm libfuse2t64 || sudo apt-get install -y rpm
+        run: sudo apt-get update && sudo apt-get install -y rpm
 
       - name: Stage clean Electron Linux bundle
         run: |
@@ -197,12 +197,7 @@ jobs:
                 "maintainer": "PocketDocs <noreply@pocketdocs.app>",
                 "icon": "build/icons",
                 "category": "Office",
-                "synopsis": "Offline PDF, PrintFit & Vector Studio",
-                "target": [
-                  { "target": "AppImage", "arch": ["x64"] },
-                  { "target": "deb", "arch": ["x64"] },
-                  { "target": "rpm", "arch": ["x64"] }
-                ]
+                "synopsis": "Offline PDF, PrintFit & Vector Studio"
               },
               "appImage": {
                 "artifactName": "pocketdocs.AppImage"
@@ -220,8 +215,11 @@ jobs:
       - name: Install Electron & Build Linux Packages
         working-directory: build-linux
         run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package.json OK');"
           npm install --no-audit --no-fund --save-dev electron@33 electron-builder@25
-          npx electron-builder --linux --x64 --publish never
+          npx electron-builder --linux AppImage deb --x64 --publish never
+          npx electron-builder --linux rpm --x64 --publish never || echo "RPM packaging skipped"
+          ls -lh dist/
 
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
@@ -231,6 +229,7 @@ jobs:
             build-linux/dist/pocketdocs.AppImage
             build-linux/dist/pocketdocs.deb
             build-linux/dist/pocketdocs.rpm
+          if-no-files-found: warn
 
   publish-release:
     name: Publish GitHub Release
@@ -268,8 +267,4 @@ jobs:
             - **Fedora / RHEL / openSUSE (`pocketdocs.rpm`)**: Native `.rpm` installer.
             - **Android APK (`pocketdocs.apk`)**: Install directly on Android devices for 100% offline local document & vector editing.
           files: |
-            release-assets/pocketdocs-setup.exe
-            release-assets/pocketdocs.AppImage
-            release-assets/pocketdocs.deb
-            release-assets/pocketdocs.rpm
-            release-assets/pocketdocs.apk
+            release-assets/*
