@@ -4336,6 +4336,116 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 .net-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid color-mix(in srgb,#f59e0b 45%,var(--bd));color:var(--fg);font-size:12px;font-weight:650;box-shadow:0 8px 24px rgba(15,23,42,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
 .net-pill[hidden]{display:none!important}
 .net-pill i{width:8px;height:8px;border-radius:999px;background:#f59e0b;flex:none}
+/* Vector Studio & Universal Tool Bridge */
+.vs-shell{display:flex;flex-direction:column;gap:10px}
+.vs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:13px;background:var(--soft);border:1px solid var(--bd)}
+.vs-top-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:12.5px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.vs-top-meta>span{white-space:nowrap;margin-right:2px}
+.vs-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.vs-top select{width:auto;height:36px;min-height:36px;padding:0 26px 0 10px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;background-color:var(--card);border:1px solid var(--bd)}
+.vs-top button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:36px;min-height:36px!important;padding:0 11px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap}
+.vs-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
+.vs-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
+.vs-top button.g.sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vs-body{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:960px){.vs-body{grid-template-columns:minmax(0,1.45fr) minmax(320px,390px);gap:14px}}
+.vs-canvas-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vs-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.vs-tbtn{flex:none;width:auto!important;min-height:34px!important;height:34px;padding:0 10px!important;border-radius:9px!important;border:1px solid var(--bd)!important;background:var(--card)!important;color:var(--fg)!important;font-size:12px!important;font-weight:600!important;display:inline-flex;align-items:center;gap:5px;margin:0!important;transition:background .15s,border-color .15s,color .15s}
+.vs-tbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vs-tbtn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--bd))!important;color:var(--acc-txt)!important}
+.vs-tbtn.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.vs-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border-radius:16px;background:repeating-conic-gradient(#1b2232 0% 25%,#111724 0% 50%) 50% / 16px 16px #090d16;border:1px solid color-mix(in srgb,var(--bd) 85%,#000);min-height:clamp(340px,54dvh,560px)!important;height:auto!important;overflow:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.vs-stage.stage-light,.studio-canvas-wrap.stage-light{background-image:none!important;background:repeating-conic-gradient(#e2e8f0 0% 25%,#f8fafc 0% 50%) 50% / 16px 16px #f1f5f9!important;border-color:#cbd5e1!important}
+.stage-bg-tog{position:absolute;top:10px;left:10px;z-index:4;width:auto!important;min-height:30px!important;height:30px!important;padding:0 10px!important;border-radius:9px!important;background:rgba(15,23,42,.78)!important;color:#f8fafc!important;border:1px solid rgba(255,255,255,.22)!important;font-size:11.5px!important;font-weight:650!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0!important;cursor:pointer}
+.stage-light .stage-bg-tog{background:rgba(255,255,255,.88)!important;color:#0f172a!important;border-color:rgba(15,23,42,.18)!important}
+.vs-stage svg{display:block;border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.vs-dock{border-radius:16px;border:1px solid var(--bd);background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);min-width:0}
+.vs-pen-bar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(15,23,42,.88);color:#f8fafc;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:12px;white-space:nowrap}
+.vs-pen-bar[hidden]{display:none!important}
+.vs-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.vs-row:last-child{margin-bottom:0}
+.vs-row label{margin:0;font-size:12px;font-weight:650;color:var(--mut);white-space:nowrap}
+.vs-row input[type=color]{width:34px;height:32px;padding:2px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+.vs-row input[type=range]{flex:1 1 90px;margin:0}
+.vs-row input[type=number],.vs-row input[type=text],.vs-row select{height:34px;padding:4px 9px;font-size:12.5px;border-radius:9px;margin:0}
+.vs-swatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vs-sw{width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;border-radius:999px!important;border:1.5px solid color-mix(in srgb,var(--fg) 22%,transparent)!important;cursor:pointer;margin:0!important;flex:none}
+.vs-sw:hover{transform:scale(1.12)}
+.vs-ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:240px;overflow-y:auto;padding:2px}
+.vs-ic-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px!important;min-height:58px!important;border-radius:10px!important;border:1px solid var(--bd)!important;background:var(--soft)!important;color:var(--fg)!important;font-size:11px!important;font-weight:600!important;margin:0!important}
+.vs-ic-btn svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.vs-ic-btn:hover{border-color:var(--acc)!important;color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important}
+.vs-layers{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto}
+.vs-layer{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);cursor:pointer;font-size:12.5px;font-weight:600}
+.vs-layer.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.vs-layer.is-hid{opacity:.52}
+.vs-lsw{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(15,23,42,.18)}
+.vs-lname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-lacts{display:inline-flex;gap:4px;flex:none}
+.vs-lacts button{min-height:26px!important;height:26px!important;padding:0 6px!important;font-size:11.5px!important;border-radius:7px!important;margin:0!important;width:auto!important}
+.vs-pill-tog.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.pb-send-btn{border-color:color-mix(in srgb,var(--acc) 40%,var(--bd))!important;color:var(--acc-txt)!important}
+.pb-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.pb-modal[hidden]{display:none!important}
+.pb-backdrop{position:absolute;inset:0;background:rgba(8,13,24,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.pb-sheet{position:relative;z-index:1;width:min(580px,100%);max-height:min(82dvh,640px);display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:0 24px 56px -12px rgba(0,0,0,.42)}
+.pb-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pb-hd h3{margin:0;font-size:16.5px;font-weight:750;color:var(--fg)}
+.pb-hd p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;overflow-y:auto;padding:2px}
+.pb-item{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:9px 11px!important;border-radius:12px!important;border:1px solid var(--bd)!important;background:var(--soft)!important;color:var(--fg)!important;text-align:left;margin:0!important;transition:border-color .15s,background .15s,transform .1s}
+.pb-item:hover{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;transform:translateY(-1px)}
+.pb-ic{width:34px;height:34px;border-radius:9px;color:#fff;display:grid;place-items:center;flex:none}
+.pb-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb-txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.pb-txt b{font-size:13.5px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-txt small{font-size:11.5px;font-weight:500;color:var(--mut);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-arr{color:var(--mut);font-size:15px;font-weight:700;flex:none}
+
+/* Universal Responsive Stage & Preview Box Safeguards (prevents flex:1 1 0 collapse & clipped scrollboxes across all tools) */
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
+ flex:1 1 auto!important;min-height:clamp(320px,54dvh,640px)!important;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace.pv-single-item{
+ display:flex!important;flex-direction:column!important;height:auto!important;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{
+ display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage{
+ flex:1 1 auto!important;min-height:clamp(300px,50dvh,600px)!important;display:flex!important;flex-direction:column!important;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
+ flex:1 1 auto!important;min-height:clamp(300px,50dvh,600px)!important;max-height:none!important;
+ justify-content:flex-start!important;padding:10px!important;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox>.pv-pg{
+ margin:auto 0;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage.pv-multi #pvbox>.pv-pg{
+ margin:0;
+}
+:root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
+ max-height:clamp(220px,calc(100dvh - 425px),680px)!important;max-width:100%!important;width:auto!important;height:auto!important;
+}
+@media (min-width:1024px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox canvas{
+  max-height:clamp(260px,calc(100dvh - 375px),760px)!important;
+ }
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
+ min-height:0!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
+ min-height:clamp(340px,54dvh,620px)!important;max-height:none!important;overflow-y:auto!important;
+}
+:root[data-land="1"][data-land-scroll="1"] .studio-canvas-wrap,
+:root[data-land="1"][data-land-scroll="1"] #pe_stage,
+:root[data-land="1"][data-land-scroll="1"] .red-stage,
+:root[data-land="1"][data-land-scroll="1"] #v-pp .pp-sheet-body{
+ flex:1 1 auto!important;min-height:clamp(300px,50dvh,560px)!important;height:auto!important;max-height:none!important;
+}
 </style></head><body>
 
 <div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
@@ -4458,6 +4568,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
      <button type="button" class="goal-chip" data-open="open_bgrem"><span aria-hidden="true">✂️</span><span data-i18n="goal_bgrem">Remove Background</span></button>
      <button type="button" class="goal-chip" data-open="open_prd"><span aria-hidden="true">🪪</span><span data-i18n="goal_id">Print ID Card</span></button>
      <button type="button" class="goal-chip" data-open="open_pp"><span aria-hidden="true">📸</span><span data-i18n="goal_pp">Passport Photo</span></button>
+     <button type="button" class="goal-chip" data-open="open_vector"><span aria-hidden="true">✦</span><span data-i18n="goal_vector">Design Vector</span></button>
      <button type="button" class="goal-chip" data-open="open_qr"><span aria-hidden="true">📱</span><span data-i18n="goal_qr">Make QR Code</span></button>
     </div>
    </div>
@@ -4477,7 +4588,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 
  <div class="thub">
   <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2 data-i18n="sec_pinned">Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
-  <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">18 tools</span></div></div>
+  <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">19 tools</span></div></div>
   <div class="tgrid">
    <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple homework notes"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b data-i18n="t_ms_full">Merge &amp; Split PDF</b></div><small data-i18n="d_ms">Combine PDFs or photos in any order, or split out just the pages you need.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_comp" data-cat="id creative pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b data-i18n="t_comp">Resize</b></div><small data-i18n="d_comp">Shrink PDFs or photos to fit form upload limits (KB/MB) or exact pixel sizes.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
@@ -4497,6 +4608,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
    <button type="button" class="tcard" id="open_imgedit" data-cat="creative" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Editor</b></div><small data-i18n="d_imgedit">Enhance photos with filters, brightness, color tuning, rotation, and quick text.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b data-i18n="t_zip">ZIP &amp; Unzip</b></div><small data-i18n="d_zip">Pack multiple files into one compact ZIP folder, or open and extract any ZIP.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_bgrem" data-cat="creative" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b data-i18n="t_bgrem">Background Cutout</b></div><small data-i18n="d_bgrem">Remove photo or signature backgrounds in seconds and swap in clean backdrops.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_vector" data-cat="creative" data-kw="vector svg logo icon maker design draw pen bezier shape badge emblem illustration graphic"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/></svg></span><b data-i18n="t_vector">Vector Studio</b></div><small data-i18n="d_vector">Design crisp SVG logos, icons, badges &amp; vector graphics, then send straight to PrintFit or export.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
   </div>
   <div class="fav-empty" id="tool_empty" hidden style="margin-top:14px;text-align:center" data-i18n="tool_empty">No matching tools found. Try searching "merge", "resize", "print", or "sign".</div>
  </div>
@@ -4575,7 +4687,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
     <div class="step-card">
      <span class="step-num">1</span>
      <b>Pick a tool or drop your file</b>
-     <p>Choose from the 18 tools above, or drag, paste (Ctrl+V), or tap to open any PDF, photo, Word doc, or ZIP file directly from your device.</p>
+     <p>Choose from the 19 tools above, or drag, paste (Ctrl+V), or tap to open any PDF, photo, Word doc, or ZIP file directly from your device.</p>
     </div>
     <div class="step-card">
      <span class="step-num">2</span>
@@ -4619,7 +4731,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
     <p id="proof_sub">Every PDF edit, background cutout, photo collage, OCR scan, and redaction runs right inside your browser—so your personal files stay yours.</p>
    </div>
    <div class="proof-grid">
-    <div class="proof-stat"><b id="proof_tools_cnt">18 Free Tools</b><span id="proof_tools_sub">Everything in one calm place</span><small id="proof_tools_list">PDF merging &amp; editing, true-size ID printing, passport sheets, background cutouts, collages, OCR, invoices, QR codes, ZIP &amp; privacy tools.</small></div>
+    <div class="proof-stat"><b id="proof_tools_cnt">19 Free Tools</b><span id="proof_tools_sub">Everything in one calm place</span><small id="proof_tools_list">PDF merging &amp; editing, true-size ID printing, passport sheets, background cutouts, collages, OCR, invoices, QR codes, ZIP &amp; privacy tools.</small></div>
     <div class="proof-stat"><b>0 Bytes</b><span>Uploaded to external servers</span><small>Safe for Aadhaar, PAN, passports, bank passbooks, medical reports, school forms, and family photos—nothing leaves your device.</small></div>
     <div class="proof-stat"><b>300–600 DPI</b><span>True-to-life print quality</span><small>Cards, certificates, and passport photos print at exact real-world size on A4, Letter, Legal, or 4×6 photo paper without stretching.</small></div>
     <div class="proof-stat"><b>8 Languages</b><span>Comfort &amp; offline built in</span><small>Switch between 8 languages, 5 calming color moods, Light/Dark themes, and Large or Extra Large text (Aa)—plus full offline support.</small></div>
@@ -4657,7 +4769,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
    <div class="faq-list">
     <details class="faq-item" open>
      <summary>Is PocketDocs free, and do I need an account?</summary>
-     <p>Yes—all 18 tools are completely free to use with no sign-up, no login wall, and no watermarks. You can optionally sign in with Google only if you want to back up your My Documents folder to your own Google Drive.</p>
+     <p>Yes—all 19 tools are completely free to use with no sign-up, no login wall, and no watermarks. You can optionally sign in with Google only if you want to back up your My Documents folder to your own Google Drive.</p>
     </details>
     <details class="faq-item">
      <summary>Are my ID cards, family photos, and PDFs safe here?</summary>
@@ -5903,6 +6015,210 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 </section>
 </section>
 
+<section class="view" id="v-vector" hidden>
+<section class="card">
+<div class="hd"><h2 data-i18n="t_vector">Vector Studio</h2><button type="button" class="g sm tool-rst" data-rst="vector">Start over</button></div>
+<input id="vs_imp_f" type="file" accept=".svg,image/svg+xml,image/*" hidden>
+<div id="vs_ws" class="vs-shell">
+ <div class="vs-top">
+  <div class="vs-top-meta">
+   <span id="vs_meta_info">512×512 · 0 layers</span>
+   <button type="button" class="g sm ico-btn" id="vs_undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+   <button type="button" class="g sm ico-btn" id="vs_redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+   <button type="button" class="g sm" id="vs_zm_out" title="Zoom out">−</button>
+   <button type="button" class="g sm" id="vs_zm_fit" title="Reset zoom"><span id="vs_zoom_lbl">100%</span></button>
+   <button type="button" class="g sm" id="vs_zm_in" title="Zoom in">+</button>
+   <button type="button" class="g sm" id="vs_imp_btn" title="Import SVG or image onto canvas">+ Import</button>
+  </div>
+  <div class="vs-top-acts">
+   <select id="vs_fmt" aria-label="Export format"><option value="svg" selected>SVG</option><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="pdf">PDF</option></select>
+   <select id="vs_scale" aria-label="Raster scale" hidden><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+   <button type="button" class="g sm pb-send-btn" id="vs_send" title="Send design directly to PrintFit, Image Editor, Resize, or other tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span>Send to…</span></button>
+   <button type="button" class="studio-save" id="vs_go">Export Vector</button>
+  </div>
+ </div>
+
+ <div class="vs-body">
+  <div class="vs-canvas-col">
+   <div class="vs-tools" id="vs_tools" role="toolbar" aria-label="Vector drawing tools">
+    <button type="button" class="vs-tbtn on" data-vtool="select" title="Select & Transform (V)"><svg viewBox="0 0 24 24"><path d="m4 4 7 16 2.5-6.5L20 11z"/></svg><span>Select</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="rect" title="Rectangle / Rounded Box (R)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/></svg><span>Rect</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="ellipse" title="Circle / Ellipse (O)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="poly" title="Polygon / Star (P)"><svg viewBox="0 0 24 24"><path d="M12 3 20 8v8l-8 5-8-5V8z"/></svg><span>Poly</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="line" title="Line / Arrow (L)"><svg viewBox="0 0 24 24"><path d="M5 19 19 5"/></svg><span>Line</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="pen" title="Pen / Bezier Path (B)"><svg viewBox="0 0 24 24"><path d="m12 3 7 7-7 11-7-11 7-7z"/><circle cx="12" cy="10" r="2"/></svg><span>Pen</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="draw" title="Freehand Vector Brush (D)"><svg viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Brush</span></button>
+    <button type="button" class="vs-tbtn" data-vtool="text" title="Add Vector Text (T)"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg><span>Text</span></button>
+   </div>
+
+   <div class="vs-stage" id="vs_stage_wrap">
+    <button type="button" class="stage-bg-tog" id="vs_stage_bg_btn" title="Switch stage backdrop between dark and light checkerboard">◐ Light Stage</button>
+    <svg id="vs_svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+     <defs id="vs_defs">
+      <pattern id="vs_checker" width="24" height="24" patternUnits="userSpaceOnUse">
+       <rect width="12" height="12" fill="#e2e8f0"/>
+       <rect x="12" y="12" width="12" height="12" fill="#e2e8f0"/>
+       <rect x="12" width="12" height="12" fill="#f8fafc"/>
+       <rect y="12" width="12" height="12" fill="#f8fafc"/>
+      </pattern>
+      <pattern id="vs_grid" width="32" height="32" patternUnits="userSpaceOnUse">
+       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(100,116,139,0.22)" stroke-width="1"/>
+      </pattern>
+     </defs>
+     <rect id="vs_bg_rect" width="512" height="512" fill="url(#vs_checker)"/>
+     <rect id="vs_grid_rect" width="512" height="512" fill="url(#vs_grid)" pointer-events="none"/>
+     <g id="vs_art_group"></g>
+     <g id="vs_overlay_group"></g>
+    </svg>
+    <div class="vs-pen-bar" id="vs_pen_bar" hidden>
+     <span>Click for corner · Drag for curve · Click start to close</span>
+     <button type="button" class="g sm" id="vs_pen_close" style="padding:3px 8px;min-height:26px">Close Shape</button>
+     <button type="button" class="g sm" id="vs_pen_done" style="padding:3px 8px;min-height:26px">Finish</button>
+     <button type="button" class="g sm" id="vs_pen_cancel" style="padding:3px 8px;min-height:26px">Cancel</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="vs-dock">
+   <div class="studio-tabs" id="vs_tabs" style="border-top:0;border-bottom:1px solid var(--bd);padding-top:0;padding-bottom:8px">
+    <button type="button" class="studio-tab on" data-tab="style"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><span>Style</span></button>
+    <button type="button" class="studio-tab" data-tab="shapes"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3 6.1 20.4l1.2-6.5L2.5 9.3l6.6-.9z"/></svg><span>Icons &amp; Kit</span></button>
+    <button type="button" class="studio-tab" data-tab="arrange"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M14 6h7M6 14v7"/></svg><span>Arrange</span></button>
+    <button type="button" class="studio-tab" data-tab="layers"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span>Layers</span></button>
+    <button type="button" class="studio-tab" data-tab="canvas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><span>Canvas</span></button>
+   </div>
+  <div class="studio-panel" id="vs_pan_style">
+   <div class="vs-row">
+    <label for="vs_fill">Fill</label>
+    <input id="vs_fill" type="color" value="#2563eb" aria-label="Fill color">
+    <button type="button" class="g sm vs-pill-tog" id="vs_fill_none">No Fill</button>
+    <button type="button" class="g sm vs-pill-tog" id="vs_grad_on">Gradient</button>
+    <label for="vs_stroke" style="margin-left:6px">Stroke</label>
+    <input id="vs_stroke" type="color" value="#0f172a" aria-label="Stroke color">
+    <button type="button" class="g sm vs-pill-tog on" id="vs_stroke_none">No Stroke</button>
+   </div>
+   <div class="vs-row" id="vs_grad_row" hidden>
+    <label for="vs_grad2">2nd Color</label>
+    <input id="vs_grad2" type="color" value="#7c3aed" aria-label="Gradient second color">
+    <label for="vs_grad_ang">Angle</label>
+    <input id="vs_grad_ang" type="range" min="0" max="360" step="15" value="45">
+    <b id="vs_grad_ang_v" style="font-size:12px;min-width:34px">45°</b>
+   </div>
+   <div class="vs-row">
+    <label for="vs_sw">Stroke W</label>
+    <input id="vs_sw" type="range" min="0" max="32" step="1" value="4">
+    <b id="vs_sw_v" style="font-size:12px;min-width:34px">4px</b>
+    <select id="vs_dash" aria-label="Stroke dash" style="width:auto"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select>
+    <label for="vs_op" style="margin-left:4px">Opacity</label>
+    <input id="vs_op" type="range" min="5" max="100" step="5" value="100">
+    <b id="vs_op_v" style="font-size:12px;min-width:36px">100%</b>
+   </div>
+   <div class="vs-row" id="vs_rect_row" hidden>
+    <label for="vs_rx">Corner Radius</label>
+    <input id="vs_rx" type="range" min="0" max="180" step="2" value="14">
+    <b id="vs_rx_v" style="font-size:12px;min-width:40px">14px</b>
+   </div>
+   <div class="vs-row" id="vs_poly_row" hidden>
+    <label for="vs_sides">Sides / Points</label>
+    <input id="vs_sides" type="range" min="3" max="12" step="1" value="6">
+    <b id="vs_sides_v" style="font-size:12px;min-width:24px">6</b>
+    <button type="button" class="g sm vs-pill-tog" id="vs_star_on">★ Star Mode</button>
+   </div>
+   <div class="vs-row" id="vs_line_row" hidden>
+    <button type="button" class="g sm vs-pill-tog" id="vs_arrow_on">➔ Arrowhead</button>
+   </div>
+   <div class="vs-row" id="vs_text_row" hidden>
+    <input id="vs_txt_in" type="text" placeholder="Type logo or label text" style="flex:1 1 150px">
+    <select id="vs_font" aria-label="Font family" style="width:auto">
+     <option value="Outfit, Inter, system-ui, sans-serif">Modern Sans</option>
+     <option value="Inter, system-ui, sans-serif">Clean UI</option>
+     <option value="Georgia, serif">Classic Serif</option>
+     <option value="'Courier New', monospace">Monospace</option>
+     <option value="Impact, 'Arial Black', sans-serif">Bold Display</option>
+    </select>
+    <select id="vs_fw" aria-label="Font weight" style="width:auto"><option value="400">Regular</option><option value="600">SemiBold</option><option value="700" selected>Bold</option><option value="800">ExtraBold</option></select>
+    <input id="vs_fsz" type="number" min="10" max="240" value="48" title="Font size" style="width:68px">
+    <input id="vs_lsp" type="number" min="-4" max="24" value="0" title="Letter spacing" style="width:62px">
+    <label for="vs_arc_r">Curve R</label>
+    <input id="vs_arc_r" type="number" min="0" max="400" value="0" title="Circular arc radius (0 = straight)" style="width:68px">
+    <button type="button" class="g sm vs-pill-tog" id="vs_arc_bot" title="Flip text to bottom arc">Bottom Arc</button>
+   </div>
+   <div class="vs-swatches" id="vs_swatches" aria-label="Quick brand color swatches"></div>
+  </div>
+
+  <div class="studio-panel" id="vs_pan_shapes" hidden>
+   <div class="vs-row" style="margin-bottom:6px"><label>Starter Logo Templates</label></div>
+   <div class="studio-chips" id="vs_tpl_row" style="margin-bottom:10px">
+    <button type="button" class="studio-chip" data-tpl="blank">Blank Canvas</button>
+    <button type="button" class="studio-chip" data-tpl="emblem">Emblem Logo</button>
+    <button type="button" class="studio-chip" data-tpl="appicon">App Icon</button>
+    <button type="button" class="studio-chip" data-tpl="crest">Monogram Crest</button>
+    <button type="button" class="studio-chip" data-tpl="wordmark">Wordmark</button>
+    <button type="button" class="studio-chip" data-tpl="seal">Circular Seal</button>
+   </div>
+   <div class="vs-row" style="margin-bottom:6px"><label>Vector Icons &amp; Badges (tap to insert)</label></div>
+   <div class="vs-ic-grid" id="vs_icon_grid"></div>
+  </div>
+
+  <div class="studio-panel" id="vs_pan_arrange" hidden>
+   <div class="vs-row" id="vs_align_bar">
+    <label>Align</label>
+    <button type="button" class="g sm" data-al="left">Left</button>
+    <button type="button" class="g sm" data-al="centerH">Center H</button>
+    <button type="button" class="g sm" data-al="right">Right</button>
+    <button type="button" class="g sm" data-al="top">Top</button>
+    <button type="button" class="g sm" data-al="centerV">Center V</button>
+    <button type="button" class="g sm" data-al="bottom">Bottom</button>
+   </div>
+   <div class="vs-row" id="vs_z_bar">
+    <label>Order</label>
+    <button type="button" class="g sm" data-z="front">To Front</button>
+    <button type="button" class="g sm" data-z="up">Forward</button>
+    <button type="button" class="g sm" data-z="down">Backward</button>
+    <button type="button" class="g sm" data-z="back">To Back</button>
+   </div>
+   <div class="vs-row">
+    <label>Transform</label>
+    <button type="button" class="g sm" id="vs_fliph">Flip H</button>
+    <button type="button" class="g sm" id="vs_flipv">Flip V</button>
+    <button type="button" class="g sm" id="vs_rot90">↻ 90°</button>
+    <button type="button" class="g sm" id="vs_grp" title="Group selected layers (Ctrl+G)">Group</button>
+    <button type="button" class="g sm" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)">Ungroup</button>
+    <button type="button" class="g sm" id="vs_dup">Duplicate</button>
+    <button type="button" class="g sm" id="vs_del" style="color:#e11d48">Delete</button>
+   </div>
+  </div>
+
+  <div class="studio-panel" id="vs_pan_layers" hidden>
+   <div class="vs-layers" id="vs_layers"></div>
+  </div>
+
+  <div class="studio-panel" id="vs_pan_canvas" hidden>
+   <div class="studio-chips" id="vs_ab_presets" style="margin-bottom:8px"></div>
+   <div class="vs-row">
+    <label for="vs_aw">Width</label>
+    <input id="vs_aw" type="number" min="64" max="2400" value="512" style="width:82px">
+    <label for="vs_ah">Height</label>
+    <input id="vs_ah" type="number" min="64" max="2400" value="512" style="width:82px">
+    <button type="button" class="g sm vs-pill-tog on" id="vs_grid_tog">Grid</button>
+    <button type="button" class="g sm vs-pill-tog" id="vs_snap_tog">Snap</button>
+   </div>
+   <div class="vs-row" id="vs_bg_chips">
+    <label>Backdrop</label>
+    <button type="button" class="g sm vs-pill-tog on" data-bg="transparent">Transparent</button>
+    <button type="button" class="g sm vs-pill-tog" data-bg="#ffffff">White</button>
+    <button type="button" class="g sm vs-pill-tog" data-bg="#0f172a">Dark</button>
+    <input id="vs_bg_col" type="color" value="#ffffff" title="Custom background color" aria-label="Custom background color">
+   </div>
+  </div>
+
+  </div>
+ </div>
+ <div class="hint" id="vs_st" style="margin:0"></div>
+</div>
+</section>
+</section>
+
 <section class="view" id="v-done" hidden data-done-tab="preview">
 <div class="done-bar">
  <button type="button" class="g sm" id="done_back">← Edit in tool</button>
@@ -6269,6 +6585,8 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 <script src="downloads.js"></script>
 <script src="usb-print.js"></script>
 <script src="converter-engine.js"></script>
+<script src="tool-bridge.js?v=3"></script>
+<script src="vector-studio.js?v=3"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -6569,13 +6887,18 @@ function renderPdfStrip(box,title,meta,maxShow,fallbackMsg,opts){
 }
 window._toolOpeners={};
 window._toolResets={};
+window._toolExporters={};
 window._dzClears={};
 async function openToolWithFile(toolId,file){
  if(!file)return;
+ let f=file;
+ if(window.PocketBridge&&window.PocketBridge.classifyFile(f)==='svg'&&!['vector','conv','zip'].includes(toolId)){
+  try{f=await window.PocketBridge.rasterizeSvgFile(f,2048);}catch(_){}
+ }
  const viewId=toolId.startsWith('ms-')?'ms':toolId;
  go(viewId);
  const fn=window._toolOpeners&&window._toolOpeners[toolId];
- if(typeof fn==='function'){await new Promise(r=>requestAnimationFrame(r));await fn(file);}
+ if(typeof fn==='function'){await new Promise(r=>requestAnimationFrame(r));await fn(f);}
 }
 async function renderBlobPreview(box,blob,name,opts){
  if(!box)return;
@@ -8945,11 +9268,11 @@ const I18N={
   nav_all:'सभी टूल',nav_ms:'PDF मर्ज',nav_comp:'रीसाइज़',nav_conv:'कन्वर्टर',nav_docs:'मेरे दस्तावेज़',nav_docs_full:'मेरे दस्तावेज़',nav_docs_short:'दस्तावेज़',nav_set:'सेटिंग्स',nav_profile:'प्रोफ़ाइल',nav_help:'सहायता',crumb_tools:'सभी टूल',
   hero_helper:'आपका दैनिक दस्तावेज़ सहायक',welcome_back:'वापसी पर स्वागत है, ',hero_tail:'सरल, तेज़ और निजी',hero_title:'आपके रोज़मर्रा के दस्तावेज़ों के लिए सब कुछ, बेहद आसान',
   search_ph:'टूल खोजें (मर्ज, प्रिंट, रीसाइज़…)',cat_all:'सभी',cat_pdf:'PDF',cat_creative:'फ़ोटो और क्रिएटिव',cat_id:'आईडी और प्रिंट',cat_sec:'गोपनीयता',cat_biz:'बिलिंग',
-  goal_merge:'PDF जोड़ें',goal_collage:'फ़ोटो कोलाज',goal_bgrem:'बैकग्राउंड हटाएँ',goal_id:'ID कार्ड प्रिंट',goal_pp:'पासपोर्ट फ़ोटो',goal_qr:'QR कोड बनाएँ',
+  goal_merge:'PDF जोड़ें',goal_collage:'फ़ोटो कोलाज',goal_bgrem:'बैकग्राउंड हटाएँ',goal_id:'ID कार्ड प्रिंट',goal_pp:'पासपोर्ट फ़ोटो',goal_vector:'वेक्टर डिज़ाइन',goal_qr:'QR कोड बनाएँ',
   qdrop_title:'त्वरित ड्रॉप और लॉन्च',qdrop_badge:'लोकल और तुरंत',qdrop_cta:'PDF या फ़ोटो यहाँ छोड़ें',qdrop_sub:'खींचें और छोड़ें, पेस्ट करें (Ctrl+V), या किसी टूल में खोलने के लिए टैप करें',qdrop_chg:'बदलें',qdrop_foot:'फ़ाइलें आपके ब्राउज़र में ही रहती हैं और सीधे चुने हुए टूल में खुलती हैं।',
   sec_pinned:'पिन किए गए शॉर्टकट',sec_tools:'दस्तावेज़ और PDF टूल',open_tool:'टूल खोलें →',tool_empty:'कोई मिलता टूल नहीं मिला। "मर्ज", "रीसाइज़", "प्रिंट" या "साइन" खोजें।',
   doc_how:'इस टूल का उपयोग कैसे करें',doc_what:'यह क्या करता है',doc_steps:'3 त्वरित चरण',doc_fmt:'समर्थित फ़ॉर्मेट',
-  t_ms:'मर्ज और स्प्लिट',t_ms_full:'PDF मर्ज और स्प्लिट',t_comp:'रीसाइज़',t_conv:'फ़ाइल कन्वर्टर',t_pf:'प्रिंटफिट',t_ocr:'OCR स्कैनर',t_sign:'हस्ताक्षर और स्टैम्प',t_pp:'पासपोर्ट फ़ोटो',t_red:'रिडैक्ट और मास्क',t_lock:'PDF लॉक और अनलॉक',t_meta:'मेटाडेटा हटाएँ',t_qr:'QR स्टूडियो',t_inv:'इनवॉइस और रसीद',t_crop:'एडवांस्ड क्रॉप',t_pdfed:'PDF एडिटर',t_collage:'इमेज कोलाज',t_imgedit:'इमेज एडिटर',t_zip:'ZIP संपीड़ित और अनज़िप',t_bgrem:'बैकग्राउंड रिमूवर',
+  t_ms:'मर्ज और स्प्लिट',t_ms_full:'PDF मर्ज और स्प्लिट',t_comp:'रीसाइज़',t_conv:'फ़ाइल कन्वर्टर',t_pf:'प्रिंटफिट',t_ocr:'OCR स्कैनर',t_sign:'हस्ताक्षर और स्टैम्प',t_pp:'पासपोर्ट फ़ोटो',t_red:'रिडैक्ट और मास्क',t_lock:'PDF लॉक और अनलॉक',t_meta:'मेटाडेटा हटाएँ',t_qr:'QR स्टूडियो',t_inv:'इनवॉइस और रसीद',t_crop:'एडवांस्ड क्रॉप',t_pdfed:'PDF एडिटर',t_collage:'इमेज कोलाज',t_imgedit:'इमेज एडिटर',t_zip:'ZIP संपीड़ित और अनज़िप',t_bgrem:'बैकग्राउंड रिमूवर',t_vector:'वेक्टर स्टूडियो',
   set_app:'दिखावट',theme_light:'लाइट',theme_dark:'डार्क',theme_light_using:'लाइट थीम सक्रिय है।',theme_dark_using:'डार्क थीम सक्रिय है।',
   set_lang_def:'भाषा और डिफ़ॉल्ट',set_lang_lbl:'ऐप भाषा',set_lang_sub:'(इंटरफ़ेस व डिफ़ॉल्ट OCR)',set_rem:'मेरी पसंद याद रखें',set_rem_sub:'पिछला आकार, पेपर और फ़ाइल प्रकार सहेजता है',
   set_sync:'क्लाउड सिंक और बैकअप',set_sync_auto:'मेरे दस्तावेज़ Google Drive में ऑटो-बैकअप करें',set_sync_sub:'नए दस्तावेज़ स्वचालित रूप से बैकअप करता है और सभी डिवाइस पर सिंक रखता है',set_sync_now:'अभी सिंक करें',set_sync_out:'साइन आउट',
@@ -8961,11 +9284,11 @@ const I18N={
   nav_all:'সব টুল',nav_ms:'PDF মার্জ',nav_comp:'রিসাইজ',nav_conv:'কনভার্টার',nav_docs:'আমার ডকুমেন্ট',nav_docs_full:'আমার ডকুমেন্ট',nav_docs_short:'ডকুমেন্ট',nav_set:'সেটিংস',nav_profile:'প্রোফাইল',nav_help:'সাহায্য',crumb_tools:'সব টুল',
   hero_helper:'আপনার দৈনন্দিন ডকুমেন্ট সহায়ক',welcome_back:'স্বাগতম, ',hero_tail:'সহজ, দ্রুত ও ব্যক্তিগত',hero_title:'প্রতিদিনের ডকুমেন্টের সব কাজ, একদম সহজ',
   search_ph:'টুল খুঁজুন (মার্জ, প্রিন্ট, রিসাইজ…)',cat_all:'সব',cat_pdf:'PDF',cat_creative:'ফটো ও ক্রিয়েটিভ',cat_id:'আইডি ও প্রিন্ট',cat_sec:'গোপনীয়তা',cat_biz:'বিলিং',
-  goal_merge:'PDF যুক্ত করুন',goal_collage:'ফটো কোলাজ',goal_bgrem:'ব্যাকগ্রাউন্ড মুছুন',goal_id:'ID কার্ড প্রিন্ট',goal_pp:'পাসপোর্ট ফটো',goal_qr:'QR কোড বানান',
+  goal_merge:'PDF যুক্ত করুন',goal_collage:'ফটো কোলাজ',goal_bgrem:'ব্যাকগ্রাউন্ড মুছুন',goal_id:'ID কার্ড প্রিন্ট',goal_pp:'পাসপোর্ট ফটো',goal_vector:'ভেক্টর ডিজাইন',goal_qr:'QR কোড বানান',
   qdrop_title:'দ্রুত ড্রপ ও লঞ্চ',qdrop_badge:'লোকাল ও তাৎক্ষণিক',qdrop_cta:'এখানে PDF বা ছবি ছাড়ুন',qdrop_sub:'টেনে আনুন, পেস্ট করুন (Ctrl+V), বা ট্যাপ করে যেকোনো টুলে খুলুন',qdrop_chg:'পরিবর্তন',qdrop_foot:'ফাইল আপনার ব্রাউজারেই থাকে এবং সরাসরি নির্বাচিত টুলে খোলে।',
   sec_pinned:'পিন করা শর্টকাট',sec_tools:'ডকুমেন্ট ও PDF টুল',open_tool:'টুল খুলুন →',tool_empty:'মিলছে এমন কোনো টুল পাওয়া যায়নি। "মার্জ", "রিসাইজ" বা "প্রিন্ট" লিখে খুঁজুন।',
   doc_how:'এই টুলটি কীভাবে ব্যবহার করবেন',doc_what:'এটি কী করে',doc_steps:'৩টি সহজ ধাপ',doc_fmt:'সমর্থিত ফরম্যাট',
-  t_ms:'মার্জ ও স্প্লিট',t_ms_full:'PDF মার্জ ও স্প্লিট',t_comp:'রিসাইজ',t_conv:'ফাইল কনভার্টার',t_pf:'প্রিন্টফিট',t_ocr:'OCR স্ক্যানার',t_sign:'সাক্ষর ও স্ট্যাম্প',t_pp:'পাসপোর্ট ফটো',t_red:'রিড্যাক্ট ও মাস্ক',t_lock:'PDF লক ও আনলক',t_meta:'মেটাডেটা মুছুন',t_qr:'QR স্টুডিও',t_inv:'ইনভয়েস ও রসিদ',t_crop:'অ্যাডভান্সড ক্রপ',t_pdfed:'PDF এডিটর',t_collage:'ইমেজ কোলাজ',t_imgedit:'ইমেজ এডিটর',t_zip:'ZIP কম্প্রেস ও আনজিপ',t_bgrem:'ব্যাকগ্রাউন্ড রিমুভার',
+  t_ms:'মার্জ ও স্প্লিট',t_ms_full:'PDF মার্জ ও স্প্লিট',t_comp:'রিসাইজ',t_conv:'ফাইল কনভার্টার',t_pf:'প্রিন্টফিট',t_ocr:'OCR স্ক্যানার',t_sign:'সাক্ষর ও স্ট্যাম্প',t_pp:'পাসপোর্ট ফটো',t_red:'রিড্যাক্ট ও মাস্ক',t_lock:'PDF লক ও আনলক',t_meta:'মেটাডেটা মুছুন',t_qr:'QR স্টুডিও',t_inv:'ইনভয়েস ও রসিদ',t_crop:'অ্যাডভান্সড ক্রপ',t_pdfed:'PDF এডিটর',t_collage:'ইমেজ কোলাজ',t_imgedit:'ইমেজ এডিটর',t_zip:'ZIP কম্প্রেস ও আনজিপ',t_bgrem:'ব্যাকগ্রাউন্ড রিমুভার',t_vector:'ভেক্টর স্টুডিও',
   set_app:'চেহারা',theme_light:'লাইট',theme_dark:'ডার্ক',theme_light_using:'লাইট থিম চালু আছে।',theme_dark_using:'ডার্ক থিম চালু আছে।',
   set_lang_def:'ভাষা ও ডিফল্ট',set_lang_lbl:'অ্যাপের ভাষা',set_lang_sub:'(ইন্টারফেস ও ডিফল্ট OCR)',set_rem:'আমার পছন্দ মনে রাখুন',set_rem_sub:'শেষ ব্যবহৃত সাইজ, কাগজ ও ফাইল টাইপ সংরক্ষণ করে',
   set_sync:'ক্লাউড সিঙ্ক ও ব্যাকআপ',set_sync_auto:'Google Drive-এ ডকুমেন্ট অটো-ব্যাকআপ করুন',set_sync_sub:'নতুন ডকুমেন্ট স্বয়ংক্রিয়ভাবে ব্যাকআপ নেয় ও সব ডিভাইসে সিঙ্ক রাখে',set_sync_now:'এখনই সিঙ্ক করুন',set_sync_out:'সাইন আউট',
@@ -8977,11 +9300,11 @@ const I18N={
   nav_all:'அனைத்து கருவிகள்',nav_ms:'PDF இணை',nav_comp:'அளவு மாற்று',nav_conv:'மாற்றி',nav_docs:'என் ஆவணங்கள்',nav_docs_full:'என் ஆவணங்கள்',nav_docs_short:'ஆவணங்கள்',nav_set:'அமைப்புகள்',nav_profile:'சுயவிவரம்',nav_help:'உதவி',crumb_tools:'அனைத்து கருவிகள்',
   hero_helper:'உங்கள் தினசரி ஆவண உதவியாளர்',welcome_back:'மீண்டும் வருக, ',hero_tail:'எளியது, வேகமானது & பாதுகாப்பானது',hero_title:'தினசரி ஆவணத் தேவைகள் அனைத்தும் எளிமையாக ஒரே இடத்தில்',
   search_ph:'கருவிகளைத் தேடு (இணை, அச்சு, அளவு…)',cat_all:'அனைத்தும்',cat_pdf:'PDF',cat_creative:'புகைப்படம் & படைப்பு',cat_id:'ஐடி & அச்சு',cat_sec:'தனியுரிமை',cat_biz:'பில்லிங்',
-  goal_merge:'PDF இணை',goal_collage:'படக் கொலாஜ்',goal_bgrem:'பின்னணி நீக்கு',goal_id:'ID அட்டை அச்சு',goal_pp:'பாஸ்போர்ட் படம்',goal_qr:'QR உருவாக்கு',
+  goal_merge:'PDF இணை',goal_collage:'படக் கொலாஜ்',goal_bgrem:'பின்னணி நீக்கு',goal_id:'ID அட்டை அச்சு',goal_pp:'பாஸ்போர்ட் படம்',goal_vector:'வெக்டர் வடிவமைப்பு',goal_qr:'QR உருவாக்கு',
   qdrop_title:'விரைவு இழுத்து விடு & தொடங்கு',qdrop_badge:'உடனடி & உள்ளூர்',qdrop_cta:'PDF அல்லது புகைப்படத்தை இங்கே இடவும்',qdrop_sub:'இழுத்து விடவும், ஒட்டவும் (Ctrl+V), அல்லது கருவியில் திறக்க தட்டவும்',qdrop_chg:'மாற்று',qdrop_foot:'கோப்புகள் உங்கள் உலாவியிலேயே பாதுகாப்பாக இருக்கும்.',
   sec_pinned:'பொருத்தப்பட்ட குறுக்குவழிகள்',sec_tools:'ஆவணம் & PDF கருவிகள்',open_tool:'கருவியைத் திற →',tool_empty:'பொருந்தும் கருவி இல்லை.',
   doc_how:'பயன்படுத்தும் முறை',doc_what:'என்ன செய்கிறது',doc_steps:'3 எளிய படிகள்',doc_fmt:'ஆதரிக்கும் வடிவங்கள்',
-  t_ms:'இணை & பிரி',t_ms_full:'PDF இணை & பிரி',t_comp:'அளவு மாற்று',t_conv:'கோப்பு மாற்றி',t_pf:'பிரிண்ட்ஃபிட்',t_ocr:'OCR ஸ்கேனர்',t_sign:'கையொப்பம் & முத்திரை',t_pp:'பாஸ்போர்ட் புகைப்படம்',t_red:'மறை & தணிக்கை',t_lock:'PDF பூட்டு & திற',t_meta:'மெட்டாடேட்டா நீக்கி',t_qr:'QR ஸ்டுடியோ',t_inv:'விலைப்பட்டியல் & ரசீது',t_crop:'மேம்பட்ட வெட்டு',t_pdfed:'PDF எடிட்டர்',t_collage:'படக் கொலாஜ்',t_imgedit:'பட எடிட்டர்',t_zip:'ZIP சுருக்கு & பிரி',t_bgrem:'பின்னணி நீக்கி',
+  t_ms:'இணை & பிரி',t_ms_full:'PDF இணை & பிரி',t_comp:'அளவு மாற்று',t_conv:'கோப்பு மாற்றி',t_pf:'பிரிண்ட்ஃபிட்',t_ocr:'OCR ஸ்கேனர்',t_sign:'கையொப்பம் & முத்திரை',t_pp:'பாஸ்போர்ட் புகைப்படம்',t_red:'மறை & தணிக்கை',t_lock:'PDF பூட்டு & திற',t_meta:'மெட்டாடேட்டா நீக்கி',t_qr:'QR ஸ்டுடியோ',t_inv:'விலைப்பட்டியல் & ரசீது',t_crop:'மேம்பட்ட வெட்டு',t_pdfed:'PDF எடிட்டர்',t_collage:'படக் கொலாஜ்',t_imgedit:'பட எடிட்டர்',t_zip:'ZIP சுருக்கு & பிரி',t_bgrem:'பின்னணி நீக்கி',t_vector:'வெக்டர் ஸ்டுடியோ',
   set_app:'தோற்றம்',theme_light:'வெளிச்சம்',theme_dark:'இருள்',theme_light_using:'வெளிச்ச தீம் பயன்பாட்டில் உள்ளது.',theme_dark_using:'இருள் தீம் பயன்பாட்டில் உள்ளது.',
   set_lang_def:'மொழி & இயல்புநிலைகள்',set_lang_lbl:'ஆப் மொழி',set_lang_sub:'(இடைமுகம் & OCR மொழி)',set_rem:'என் தேர்வுகளை நினைவில் வை',set_rem_sub:'கடைசி அளவு, தாள் மற்றும் கோப்பு வகையைச் சேமிக்கும்',
   set_sync:'கிளவுட் ஒத்திசைவு & காப்பு',set_sync_auto:'ஆவணங்களை Google Drive-ல் தானாகச் சேமி',set_sync_sub:'புதிய ஆவணங்களைத் தானாக காப்பு எடுத்து சாதனங்களில் ஒத்திசைக்கும்',set_sync_now:'இப்போது ஒத்திசை',set_sync_out:'வெளியேறு',
@@ -8993,11 +9316,11 @@ const I18N={
   nav_all:'Herramientas',nav_ms:'Unir PDF',nav_comp:'Redimensionar',nav_conv:'Convertir',nav_docs:'Mis Docs',nav_docs_full:'Mis Documentos',nav_docs_short:'Docs',nav_set:'Ajustes',nav_profile:'Perfil',nav_help:'Ayuda',crumb_tools:'Todas las herramientas',
   hero_helper:'Tu asistente diario de documentos',welcome_back:'Bienvenido de nuevo, ',hero_tail:'Simple, rápido y privado',hero_title:'Todo lo que necesitas para tus documentos diarios, hecho simple',
   search_ph:'Buscar herramientas (unir, imprimir, tamaño…)',cat_all:'Todo',cat_pdf:'PDF',cat_creative:'Fotos y Creativo',cat_id:'ID e Impresión',cat_sec:'Privacidad',cat_biz:'Facturas',
-  goal_merge:'Unir PDFs',goal_collage:'Collage de Fotos',goal_bgrem:'Quitar Fondo',goal_id:'Imprimir ID',goal_pp:'Foto Carnet',goal_qr:'Crear Código QR',
+  goal_merge:'Unir PDFs',goal_collage:'Collage de Fotos',goal_bgrem:'Quitar Fondo',goal_id:'Imprimir ID',goal_pp:'Foto Carnet',goal_vector:'Diseñar Vector',goal_qr:'Crear Código QR',
   qdrop_title:'Soltar y abrir rápido',qdrop_badge:'Local e instantáneo',qdrop_cta:'Suelta un PDF o foto aquí',qdrop_sub:'Arrastra, pega (Ctrl+V) o toca para abrir en cualquier herramienta',qdrop_chg:'Cambiar',qdrop_foot:'Tus archivos permanecen en la memoria del navegador.',
   sec_pinned:'Accesos fijados',sec_tools:'Herramientas PDF y de Documentos',open_tool:'Abrir herramienta →',tool_empty:'No se encontraron herramientas.',
   doc_how:'Cómo usar esta herramienta',doc_what:'Qué hace',doc_steps:'3 pasos rápidos',doc_fmt:'Formatos compatibles',
-  t_ms:'Unir y Dividir',t_ms_full:'Unir y Dividir PDF',t_comp:'Redimensionar',t_conv:'Convertidor',t_pf:'PrintFit',t_ocr:'Escáner OCR',t_sign:'Firmar y Sellar',t_pp:'Foto Carnet',t_red:'Ocultar y Censurar',t_lock:'Bloquear PDF',t_meta:'Quitar Metadatos',t_qr:'Estudio QR',t_inv:'Factura y Recibo',t_crop:'Recorte Avanzado',t_pdfed:'Editor PDF',t_collage:'Collage de Fotos',t_imgedit:'Editor de Imagen',t_zip:'Comprimir y Extraer ZIP',t_bgrem:'Quitar Fondo',
+  t_ms:'Unir y Dividir',t_ms_full:'Unir y Dividir PDF',t_comp:'Redimensionar',t_conv:'Convertidor',t_pf:'PrintFit',t_ocr:'Escáner OCR',t_sign:'Firmar y Sellar',t_pp:'Foto Carnet',t_red:'Ocultar y Censurar',t_lock:'Bloquear PDF',t_meta:'Quitar Metadatos',t_qr:'Estudio QR',t_inv:'Factura y Recibo',t_crop:'Recorte Avanzado',t_pdfed:'Editor PDF',t_collage:'Collage de Fotos',t_imgedit:'Editor de Imagen',t_zip:'Comprimir y Extraer ZIP',t_bgrem:'Quitar Fondo',t_vector:'Estudio Vectorial',
   set_app:'Apariencia',theme_light:'Claro',theme_dark:'Oscuro',theme_light_using:'Usando tema Claro.',theme_dark_using:'Usando tema Oscuro.',
   set_lang_def:'Idioma y Valores',set_lang_lbl:'Idioma de la app',set_lang_sub:'(Interfaz y OCR)',set_rem:'Recordar mis opciones',set_rem_sub:'Guarda tu último tamaño, papel y formato',
   set_sync:'Sincronización y Respaldo',set_sync_auto:'Respaldar Mis Documentos en Google Drive',set_sync_sub:'Respalda nuevos documentos automáticamente entre dispositivos',set_sync_now:'Sincronizar ahora',set_sync_out:'Cerrar sesión',
@@ -9009,11 +9332,11 @@ const I18N={
   nav_all:'Outils',nav_ms:'Fusionner PDF',nav_comp:'Redimensionner',nav_conv:'Convertir',nav_docs:'Mes Docs',nav_docs_full:'Mes Documents',nav_docs_short:'Docs',nav_set:'Paramètres',nav_profile:'Profil',nav_help:'Aide',crumb_tools:'Tous les outils',
   hero_helper:'Votre assistant documents',welcome_back:'Bon retour, ',hero_tail:'Simple, rapide et privé',hero_title:'Tout ce dont vous avez besoin pour vos documents, en toute simplicité',
   search_ph:'Rechercher un outil (fusionner, imprimer, recadrer…)',cat_all:'Tous',cat_pdf:'PDF',cat_creative:'Photos & Créatif',cat_id:'ID & Impression',cat_sec:'Confidentialité',cat_biz:'Facturation',
-  goal_merge:'Fusionner PDF',goal_collage:'Collage Photo',goal_bgrem:'Retirer le Fond',goal_id:'Imprimer ID',goal_pp:'Photo d’identité',goal_qr:'Créer un QR',
+  goal_merge:'Fusionner PDF',goal_collage:'Collage Photo',goal_bgrem:'Retirer le Fond',goal_id:'Imprimer ID',goal_pp:'Photo d’identité',goal_vector:'Créer un Vecteur',goal_qr:'Créer un QR',
   qdrop_title:'Dépôt & Lancement rapide',qdrop_badge:'Local et instantané',qdrop_cta:'Déposez un PDF ou une photo ici',qdrop_sub:'Glissez-déposez, collez (Ctrl+V) ou cliquez pour ouvrir dans un outil',qdrop_chg:'Changer',qdrop_foot:'Vos fichiers restent dans la mémoire de votre navigateur.',
   sec_pinned:'Raccourcis épinglés',sec_tools:'Outils Documents & PDF',open_tool:'Ouvrir l’outil →',tool_empty:'Aucun outil trouvé.',
   doc_how:'Comment utiliser cet outil',doc_what:'Ce qu’il fait',doc_steps:'3 étapes rapides',doc_fmt:'Formats pris en charge',
-  t_ms:'Fusionner & Diviser',t_ms_full:'Fusionner & Diviser PDF',t_comp:'Redimensionner',t_conv:'Convertisseur',t_pf:'PrintFit',t_ocr:'Scanner OCR',t_sign:'Signer & Tamponner',t_pp:'Photo d’identité',t_red:'Masquer & Biffer',t_lock:'Verrouiller PDF',t_meta:'Effacer Métadonnées',t_qr:'Studio QR',t_inv:'Facture & Reçu',t_crop:'Recadrage Avancé',t_pdfed:'Éditeur PDF',t_collage:'Collage Photo',t_imgedit:'Éditeur Image',t_zip:'Compresser & Extraire ZIP',t_bgrem:'Supprimer le Fond',
+  t_ms:'Fusionner & Diviser',t_ms_full:'Fusionner & Diviser PDF',t_comp:'Redimensionner',t_conv:'Convertisseur',t_pf:'PrintFit',t_ocr:'Scanner OCR',t_sign:'Signer & Tamponner',t_pp:'Photo d’identité',t_red:'Masquer & Biffer',t_lock:'Verrouiller PDF',t_meta:'Effacer Métadonnées',t_qr:'Studio QR',t_inv:'Facture & Reçu',t_crop:'Recadrage Avancé',t_pdfed:'Éditeur PDF',t_collage:'Collage Photo',t_imgedit:'Éditeur Image',t_zip:'Compresser & Extraire ZIP',t_bgrem:'Supprimer le Fond',t_vector:'Studio Vectoriel',
   set_app:'Apparence',theme_light:'Clair',theme_dark:'Sombre',theme_light_using:'Thème Clair activé.',theme_dark_using:'Thème Sombre activé.',
   set_lang_def:'Langue & Préférences',set_lang_lbl:'Langue de l’app',set_lang_sub:'(Interface & OCR)',set_rem:'Mémoriser mes choix',set_rem_sub:'Conserve la dernière taille, le papier et le format',
   set_sync:'Sync Cloud & Sauvegarde',set_sync_auto:'Sauvegarder Mes Documents sur Google Drive',set_sync_sub:'Sauvegarde automatiquement les nouveaux documents entre appareils',set_sync_now:'Synchroniser',set_sync_out:'Déconnexion',
@@ -9025,11 +9348,11 @@ const I18N={
   nav_all:'Alle Tools',nav_ms:'PDF verbinden',nav_comp:'Größe ändern',nav_conv:'Konvertieren',nav_docs:'Dokumente',nav_docs_full:'Meine Dokumente',nav_docs_short:'Doks',nav_set:'Einstellungen',nav_profile:'Profil',nav_help:'Hilfe',crumb_tools:'Alle Tools',
   hero_helper:'Ihr täglicher Dokumentenhelfer',welcome_back:'Willkommen zurück, ',hero_tail:'Einfach, schnell & privat',hero_title:'Alles für Ihre täglichen Dokumente, einfach gemacht',
   search_ph:'Tools suchen (zusammenführen, drucken, zuschneiden…)',cat_all:'Alle',cat_pdf:'PDF',cat_creative:'Fotos & Kreativ',cat_id:'Ausweis & Druck',cat_sec:'Datenschutz',cat_biz:'Rechnungen',
-  goal_merge:'PDFs verbinden',goal_collage:'Fotocollage',goal_bgrem:'Hintergrund entfernen',goal_id:'Ausweis drucken',goal_pp:'Passfoto',goal_qr:'QR-Code erstellen',
+  goal_merge:'PDFs verbinden',goal_collage:'Fotocollage',goal_bgrem:'Hintergrund entfernen',goal_id:'Ausweis drucken',goal_pp:'Passfoto',goal_vector:'Vektor-Design',goal_qr:'QR-Code erstellen',
   qdrop_title:'Schnell-Ablage & Start',qdrop_badge:'Lokal & sofort',qdrop_cta:'PDF oder Foto hier ablegen',qdrop_sub:'Ziehen, einfügen (Strg+V) oder antippen zum Öffnen in einem Tool',qdrop_chg:'Ändern',qdrop_foot:'Ihre Dateien bleiben lokal im Browser-Speicher.',
   sec_pinned:'Angeheftete Shortcuts',sec_tools:'Dokument- & PDF-Tools',open_tool:'Tool öffnen →',tool_empty:'Keine passenden Tools gefunden.',
   doc_how:'Anleitung',doc_what:'Funktion',doc_steps:'3 schnelle Schritte',doc_fmt:'Unterstützte Formate',
-  t_ms:'Verbinden & Teilen',t_ms_full:'PDF verbinden & teilen',t_comp:'Größe ändern',t_conv:'Dateikonverter',t_pf:'PrintFit',t_ocr:'OCR-Scanner',t_sign:'Unterschreiben',t_pp:'Passfoto-Bogen',t_red:'Schwärzen & Verdecken',t_lock:'PDF Sperren & Entsperren',t_meta:'Metadaten entfernen',t_qr:'QR-Studio',t_inv:'Rechnung & Beleg',t_crop:'Profi-Zuschnitt',t_pdfed:'PDF-Editor',t_collage:'Fotocollage',t_imgedit:'Bildeditor',t_zip:'ZIP Packen & Entpacken',t_bgrem:'Hintergrund entfernen',
+  t_ms:'Verbinden & Teilen',t_ms_full:'PDF verbinden & teilen',t_comp:'Größe ändern',t_conv:'Dateikonverter',t_pf:'PrintFit',t_ocr:'OCR-Scanner',t_sign:'Unterschreiben',t_pp:'Passfoto-Bogen',t_red:'Schwärzen & Verdecken',t_lock:'PDF Sperren & Entsperren',t_meta:'Metadaten entfernen',t_qr:'QR-Studio',t_inv:'Rechnung & Beleg',t_crop:'Profi-Zuschnitt',t_pdfed:'PDF-Editor',t_collage:'Fotocollage',t_imgedit:'Bildeditor',t_zip:'ZIP Packen & Entpacken',t_bgrem:'Hintergrund entfernen',t_vector:'Vektor-Studio',
   set_app:'Darstellung',theme_light:'Hell',theme_dark:'Dunkel',theme_light_using:'Helles Design aktiv.',theme_dark_using:'Dunkles Design aktiv.',
   set_lang_def:'Sprache & Standards',set_lang_lbl:'App-Sprache',set_lang_sub:'(Oberfläche & OCR)',set_rem:'Auswahl merken',set_rem_sub:'Speichert zuletzt gewählte Größe, Papier und Dateityp',
   set_sync:'Cloud-Sync & Backup',set_sync_auto:'Dokumente automatisch in Google Drive sichern',set_sync_sub:'Sichert neue Dokumente automatisch geräteübergreifend',set_sync_now:'Jetzt syncen',set_sync_out:'Abmelden',
@@ -9041,11 +9364,11 @@ const I18N={
   nav_all:'كل الأدوات',nav_ms:'دمج PDF',nav_comp:'تغيير الحجم',nav_conv:'محول الملفات',nav_docs:'مستنداتي',nav_docs_full:'مستنداتي',nav_docs_short:'المستندات',nav_set:'الإعدادات',nav_profile:'الملف الشخصي',nav_help:'المساعدة',crumb_tools:'كل الأدوات',
   hero_helper:'مساعدك اليومي للمستندات',welcome_back:'مرحباً بعودتك، ',hero_tail:'بسيط وسريع وخاص',hero_title:'كل ما تحتاجه لمستنداتك اليومية بكل بساطة',
   search_ph:'ابحث عن أداة (دمج، طباعة، قص…)',cat_all:'الكل',cat_pdf:'PDF',cat_creative:'الصور والإبداع',cat_id:'الهوية والطباعة',cat_sec:'الخصوصية',cat_biz:'الفواتير',
-  goal_merge:'دمج PDF',goal_collage:'تجميع الصور',goal_bgrem:'إزالة الخلفية',goal_id:'طباعة هوية',goal_pp:'صور جواز السفر',goal_qr:'إنشاء رمز QR',
+  goal_merge:'دمج PDF',goal_collage:'تجميع الصور',goal_bgrem:'إزالة الخلفية',goal_id:'طباعة هوية',goal_pp:'صور جواز السفر',goal_vector:'تصميم فيكتور',goal_qr:'إنشاء رمز QR',
   qdrop_title:'إفلات وتشغيل سريع',qdrop_badge:'محلي وفوري',qdrop_cta:'أفلت ملف PDF أو صورة هنا',qdrop_sub:'اسحب وأفلت أو الصق (Ctrl+V) أو انقر للفتح في أي أداة',qdrop_chg:'تغيير',qdrop_foot:'تبقى ملفاتك داخل ذاكرة المتصفح ولا تُرفع لأي خادم.',
   sec_pinned:'الاختصارات المثبتة',sec_tools:'أدوات المستندات و PDF',open_tool:'فتح الأداة ←',tool_empty:'لم يتم العثور على أدوات مطابقة.',
   doc_how:'كيفية استخدام هذه الأداة',doc_what:'ماذا تفعل',doc_steps:'3 خطوات سريعة',doc_fmt:'الصيغ المدعومة',
-  t_ms:'دمج وتقسيم',t_ms_full:'دمج وتقسيم PDF',t_comp:'تغيير الحجم',t_conv:'محول الملفات',t_pf:'PrintFit',t_ocr:'ماسح OCR',t_sign:'التوقيع والختم',t_pp:'صور جواز السفر',t_red:'تنقيح وإخفاء',t_lock:'قفل وفتح PDF',t_meta:'حذف البيانات الوصفية',t_qr:'استوديو QR',t_inv:'الفاتورة والإيصال',t_crop:'قص متقدم',t_pdfed:'محرر PDF',t_collage:'مجمّع الصور',t_imgedit:'محرر الصور',t_zip:'ضغط وفك ZIP',t_bgrem:'إزالة الخلفية',
+  t_ms:'دمج وتقسيم',t_ms_full:'دمج وتقسيم PDF',t_comp:'تغيير الحجم',t_conv:'محول الملفات',t_pf:'PrintFit',t_ocr:'ماسح OCR',t_sign:'التوقيع والختم',t_pp:'صور جواز السفر',t_red:'تنقيح وإخفاء',t_lock:'قفل وفتح PDF',t_meta:'حذف البيانات الوصفية',t_qr:'استوديو QR',t_inv:'الفاتورة والإيصال',t_crop:'قص متقدم',t_pdfed:'محرر PDF',t_collage:'مجمّع الصور',t_imgedit:'محرر الصور',t_zip:'ضغط وفك ZIP',t_bgrem:'إزالة الخلفية',t_vector:'استوديو الفيكتور',
   set_app:'المظهر',theme_light:'فاتح',theme_dark:'داكن',theme_light_using:'الوضع الفاتح مفعّل.',theme_dark_using:'الوضع الداكن مفعّل.',
   set_lang_def:'اللغة والإعدادات الافتراضية',set_lang_lbl:'لغة التطبيق',set_lang_sub:'(الواجهة و OCR)',set_rem:'تذكر اختياراتي',set_rem_sub:'يحفظ آخر حجم وورق ونوع ملف اخترته',
   set_sync:'المزامنة والنسخ الاحتياطي',set_sync_auto:'نسخ احتياطي تلقائي إلى Google Drive',set_sync_sub:'يحفظ المستندات الجديدة تلقائياً ويزامنها عبر أجهزتك',set_sync_now:'مزامنة الآن',set_sync_out:'تسجيل الخروج',
@@ -9227,7 +9550,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNavPops();clos
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
-const VIEWS={home:'Home',add:'PrintFit',ocr:'OCR Scanner',conv:'File Converter',ms:'Merge & Split PDF',comp:'Resize',sign:'Sign & Stamp PDF',pp:'Passport Photo Sheet',qr:'QR Studio',red:'Redact & Mask PDF',lock:'PDF Lock & Unlock',meta:'Metadata Stripper',inv:'Invoice & Receipt',crop:'Advanced Crop',pdfed:'PDF Editor',collage:'Image Collage',imgedit:'Image Editor',zip:'ZIP Compress & Unzip',bgrem:'Background Remover',done:'Document Ready',docs:'My Documents',profile:'Profile & Sync',settings:'Settings',help:'Help & Support',get:'Install & Downloads'};
+const VIEWS={home:'Home',add:'PrintFit',ocr:'OCR Scanner',conv:'File Converter',ms:'Merge & Split PDF',comp:'Resize',sign:'Sign & Stamp PDF',pp:'Passport Photo Sheet',qr:'QR Studio',red:'Redact & Mask PDF',lock:'PDF Lock & Unlock',meta:'Metadata Stripper',inv:'Invoice & Receipt',crop:'Advanced Crop',pdfed:'PDF Editor',collage:'Image Collage',imgedit:'Image Editor',zip:'ZIP Compress & Unzip',bgrem:'Background Remover',vector:'Vector Studio',done:'Document Ready',docs:'My Documents',profile:'Profile & Sync',settings:'Settings',help:'Help & Support',get:'Install & Downloads'};
 const BASE_VIEWS=Object.assign({},VIEWS);
 const VIEW_SUBS={
  home:'',
@@ -9249,6 +9572,7 @@ const VIEW_SUBS={
  imgedit:'Quickly tune brightness, contrast, saturation, warmth, filters, sharpness, orientation, and labels.',
  zip:'Compress large files into smaller ZIP archives or inspect and extract ZIP contents directly in your browser.',
  bgrem:'Remove photo, product, and signature backgrounds offline with smart cutout, refine brush, and custom backdrops.',
+ vector:'Design crisp SVG logos, icons, badges, and vector graphics with shapes, Bezier pen, gradients, and layers.',
  done:'Review your finished document, customize its filename, save or print it, or continue editing in another tool.',
  docs:'Access PDFs and files saved locally in your browser vault.',
  profile:'Manage your details for prefilling invoices and optional Google Drive backup.',
@@ -9257,7 +9581,7 @@ const VIEW_SUBS={
  get:'Install PocketDocs as an offline app or view available platform packages.'
 };
 const BASE_VIEW_SUBS=Object.assign({},VIEW_SUBS);
-const VIEW_I18N_MAP={home:'nav_home',add:'t_pf',ocr:'t_ocr',conv:'t_conv',ms:'t_ms_full',comp:'t_comp',sign:'t_sign',pp:'t_pp',qr:'t_qr',red:'t_red',lock:'t_lock',meta:'t_meta',inv:'t_inv',crop:'t_crop',pdfed:'t_pdfed',collage:'t_collage',imgedit:'t_imgedit',zip:'t_zip',bgrem:'t_bgrem',docs:'nav_docs_full',profile:'nav_profile',settings:'nav_set',help:'nav_help',get:'set_get'};
+const VIEW_I18N_MAP={home:'nav_home',add:'t_pf',ocr:'t_ocr',conv:'t_conv',ms:'t_ms_full',comp:'t_comp',sign:'t_sign',pp:'t_pp',qr:'t_qr',red:'t_red',lock:'t_lock',meta:'t_meta',inv:'t_inv',crop:'t_crop',pdfed:'t_pdfed',collage:'t_collage',imgedit:'t_imgedit',zip:'t_zip',bgrem:'t_bgrem',vector:'t_vector',docs:'nav_docs_full',profile:'nav_profile',settings:'nav_set',help:'nav_help',get:'set_get'};
 let _curView='';
 function applyLang(syncOcr,skipLate){
  if(!LANG_META[SET.lang])SET.lang='en';
@@ -9396,6 +9720,12 @@ const TOOL_DOCS={
   what:'Isolates subjects, product shots, and scanned ink signatures right in your browser with manual edge brush touch-ups and custom backgrounds.',
   steps:['Drop a photo, product shot, or signature and pick Smart Subject, Magic Backdrop, Signature / Paper, or Color Key.','Adjust Tolerance and Edge Smooth, tap to sample holes if needed, and refine details with the Erase / Restore brush.','Keep Transparent PNG, apply a solid color, blur the original background, or upload a custom photo backdrop, then save.'],
   fmt:'Input: JPG, PNG, WebP · Output: Transparent PNG, WebP, or JPG'
+ },
+ vector:{
+  hint:'SVG logos, icons & vector art',
+  what:'Creates scalable vector logos, app icons, badges, and illustrations offline with shapes, Bezier pen, freehand brush, gradients, layers, and starter templates.',
+  steps:['Pick a starter template, insert a vector icon, or draw shapes, Bezier paths, and text directly on the artboard.','Customize fill gradients, strokes, opacity, alignment, and layer order from the bottom studio dock.','Click Export Vector (SVG, PNG, JPG, WebP, PDF) or tap Send to… to pass your design straight into PrintFit or any other tool.'],
+  fmt:'Input: SVG, PNG, JPG, WebP · Output: SVG, PNG, JPG, WebP, PDF'
  }
 };
 function placeTab(){$('upd').style.left='50%';}
@@ -9652,7 +9982,7 @@ window.addEventListener('resize',()=>{placeTab();updLand();syncPfPreviewOnViewpo
 function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
  if(v!=='qr'&&window._stopQrCam)window._stopQrCam();
  const prev=_curView;_curView=v;
- const inTool=v==='add'||v==='out',anyTool=inTool||['ocr','conv','ms','comp','sign','pp','qr','red','lock','meta','inv','crop','pdfed','collage','imgedit','zip','bgrem'].includes(v),inSetSub=v==='help'||v==='get';
+ const inTool=v==='add'||v==='out',anyTool=inTool||['ocr','conv','ms','comp','sign','pp','qr','red','lock','meta','inv','crop','pdfed','collage','imgedit','zip','bgrem','vector'].includes(v),inSetSub=v==='help'||v==='get';
  const resTool=v==='done'&&window._curResult?window._curResult.toolId:'';
  const navV=v==='done'?((resTool==='ms'||resTool==='comp'||resTool==='conv')?resTool:'home'):(anyTool?((v==='ms'||v==='comp'||v==='conv')?v:'home'):(inSetSub?'settings':v));
  const TORD=['home','docs','profile','settings'];
@@ -9744,6 +10074,7 @@ $('open_collage').onclick=()=>go('collage');
 $('open_imgedit').onclick=()=>go('imgedit');
 $('open_zip').onclick=()=>go('zip');
 $('open_bgrem').onclick=()=>go('bgrem');
+if($('open_vector'))$('open_vector').onclick=()=>go('vector');
 if($('hero_try_ms'))$('hero_try_ms').onclick=()=>go('ms');
 if($('hero_try_pf'))$('hero_try_pf').onclick=()=>go('add');
 if($('hero_try_collage'))$('hero_try_collage').onclick=()=>go('collage');
@@ -9767,7 +10098,8 @@ syncPwaMode();
   if(/\.zip$/i.test(nm)||f.type==='application/zip')return[['zip','Unzip / Extract Archive'],['conv','Inspect Archive']];
   if(isPdfFile(f))return[['pdfed','PDF Editor'],['ms','Merge / Split'],['crop','Crop PDF'],['comp','Resize PDF'],['sign','Sign PDF'],['red','Redact PDF'],['ocr','OCR / Text'],['lock','Lock / Unlock'],['zip','Compress to ZIP'],['meta','Edit Metadata']];
   if(/\.(psd|psb|afphoto|afdesign|afpub|xlsx|xls|ods|pptx|docx|rtf|odt|epub)$/i.test(nm))return[['conv','Open in File Converter'],['zip','Compress to ZIP']];
-  if(isImgFile(f))return[['bgrem','Remove Background'],['crop','Advanced Crop'],['imgedit','Image Editor'],['collage','Image Collage'],['add','PrintFit ID / Card'],['pp','Passport Sheet'],['comp','Resize Photo'],['pdfed','Open in PDF Editor'],['zip','Compress to ZIP']];
+  if(/\.svg$/i.test(nm)||f.type==='image/svg+xml')return[['vector','Vector Studio'],['add','PrintFit ID / Card'],['conv','File Converter'],['imgedit','Image Editor'],['crop','Advanced Crop'],['comp','Resize Photo'],['zip','Compress to ZIP']];
+  if(isImgFile(f))return[['bgrem','Remove Background'],['crop','Advanced Crop'],['imgedit','Image Editor'],['vector','Vector Studio'],['collage','Image Collage'],['add','PrintFit ID / Card'],['pp','Passport Sheet'],['comp','Resize Photo'],['pdfed','Open in PDF Editor'],['zip','Compress to ZIP']];
   return[['zip','Compress to ZIP'],['conv','File Converter'],['ocr','Open in OCR Reader']];
  };
  const setQFile=f=>{
@@ -11703,7 +12035,8 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   collage:{title:'Image Collage',sub:'Combine in grid',svg:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/>'},
   imgedit:{title:'Image Editor',sub:'Tune light & filters',svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
   zip:{title:'ZIP Archive',sub:'Compress or extract',svg:'<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>'},
-  bgrem:{title:'Remove BG',sub:'Transparent cutout',svg:'<path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/>'}
+  bgrem:{title:'Remove BG',sub:'Transparent cutout',svg:'<path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/>'},
+  vector:{title:'Vector Studio',sub:'Edit logos & SVG',svg:'<path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/>'}
  };
  const fmtBytes=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':Math.max(1,Math.round(b/1024))+' KB';
  const mimeForExt=ext=>{
@@ -11711,6 +12044,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   if(e==='pdf')return 'application/pdf';
   if(e==='jpg'||e==='jpeg')return 'image/jpeg';
   if(e==='png')return 'image/png';
+  if(e==='svg')return 'image/svg+xml';
   if(e==='webp')return 'image/webp';
   if(e==='zip')return 'application/zip';
   if(e==='txt')return 'text/plain';
@@ -11744,16 +12078,19 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   const ext=String(res.ext||'').toLowerCase(),src=res.toolId;
   if(res.encrypted)return ['lock'];
   if(ext==='pdf'){
-   const list=['pdfed','sign','crop','comp','lock','red','ms-split','ms-merge','zip','conv'];
+   const list=['pdfed','add','sign','crop','comp','lock','red','ms-split','ms-merge','ocr','meta','conv','zip'];
    return list.filter(t=>{
     if(t===src)return false;
     if(src==='ms'&&res.subMode==='merge'&&t==='ms-merge')return false;
     if(src==='ms'&&res.subMode==='split'&&t==='ms-split')return false;
     return true;
-   }).slice(0,6);
+   });
+  }
+  if(ext==='svg'){
+   return ['add','vector','imgedit','bgrem','crop','comp','collage','pp','sign','pdfed','conv','zip'].filter(t=>t!==src);
   }
   if(/^(jpe?g|png|webp|bmp)$/.test(ext)){
-   return ['bgrem','crop','imgedit','comp','collage','sign','conv','add','zip'].filter(t=>t!==src).slice(0,6);
+   return ['add','vector','bgrem','crop','imgedit','comp','collage','pp','sign','pdfed','conv','ocr','red','meta','zip'].filter(t=>t!==src);
   }
   if(ext==='zip'){
    return ['zip'];
@@ -11804,7 +12141,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   $('done_save').disabled=false;
   $('done_save_lbl').textContent=curRes.saved?'Saved to Docs ✓':'Save to Docs';
   $('done_st').textContent=curRes.saved?'Automatically saved to My Documents.':'';
-  const canPrint=(sp.ext==='pdf'&&!cfg.encrypted)||/^(jpe?g|png|webp|bmp)$/i.test(sp.ext)||!!(cfg.pages&&cfg.pages.length);
+  const canPrint=(sp.ext==='pdf'&&!cfg.encrypted)||/^(jpe?g|png|webp|bmp|svg)$/i.test(sp.ext)||!!(cfg.pages&&cfg.pages.length);
   $('done_print').hidden=!canPrint;
   $('done_pv').hidden=false;$('done_pv_empty').hidden=true;
   renderPreviewThumbs($('done_pv'),curRes,getCurName());
@@ -11814,7 +12151,8 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   if(targets.length){
    nextWrap.hidden=false;
    $('done_next_hint').textContent=cfg.encrypted?'Decrypt to unlock other tools':('Open directly in '+targets.length+' tools');
-   targets.forEach(tid=>{
+   const shown=targets.slice(0,6);
+   shown.forEach(tid=>{
     const meta=NEXT_TOOLS[tid];if(!meta)return;
     const btn=document.createElement('button');btn.type='button';btn.className='done-next-btn';
     btn.innerHTML='<span class="done-next-ic"><svg viewBox="0 0 24 24">'+meta.svg+'</svg></span><span class="done-next-txt"><b></b><small></small></span><span class="done-next-arr" aria-hidden="true">›</span>';
@@ -11826,6 +12164,15 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
     };
     nextBox.appendChild(btn);
    });
+   if(targets.length>6&&window.PocketBridge){
+    const moreBtn=document.createElement('button');moreBtn.type='button';moreBtn.className='done-next-btn';
+    moreBtn.innerHTML='<span class="done-next-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span class="done-next-txt"><b>All '+(targets.length)+' tools…</b><small>Pick any compatible tool</small></span><span class="done-next-arr" aria-hidden="true">›</span>';
+    moreBtn.onclick=e=>{
+     const f=new File([curRes.blob],getCurName(),{type:curRes.blob.type||mimeForExt(curRes.ext)});
+     window.PocketBridge.openMenu(curRes.toolId||'done',e.currentTarget,{file:f,encrypted:!!curRes.encrypted});
+    };
+    nextBox.appendChild(moreBtn);
+   }
   }else{
    nextWrap.hidden=true;
   }
@@ -16696,6 +17043,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   setCpTab('ratio');syncCropModeUI();expandDz('cp_dz');syncLandLayouts();
  };
  window._toolResets.crop=resetCrop;
+ window._toolExporters.crop=async()=>{
+  if(!cpWorkCv)return null;
+  const resCv=renderCroppedCanvas(cpWorkCv);
+  const b=await new Promise(r=>resCv.toBlob(r,'image/png'));
+  return b?new File([b],(cpFile?cpFile.name.replace(/\.[^.]+$/,''):'cropped')+'-cropped.png',{type:'image/png'}):null;
+ };
 })();
 
 (function(){
@@ -17653,6 +18006,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   cgSel=-1;renderThumbs();drawCollage();
  };
  window._toolResets.collage=resetCollage;
+ window._toolExporters.collage=async()=>{
+  if(!cgItems.length)return null;
+  const resCv=await renderCollage(true);
+  const b=await new Promise(r=>resCv.toBlob(r,'image/png'));
+  return b?new File([b],'collage.png',{type:'image/png'}):null;
+ };
 })();
 
 (function(){
@@ -17913,6 +18272,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   finally{URL.revokeObjectURL(u);}
  };
  window._toolOpeners.imgedit=handleIeFile;
+ window._toolExporters.imgedit=async()=>{
+  if(!ieImg)return null;
+  const fullBase=buildOriented(ieImg,3000),resCv=processCanvas(fullBase);
+  const b=await new Promise(r=>resCv.toBlob(r,'image/png'));
+  return b?new File([b],(ieFile?ieFile.name.replace(/\.[^.]+$/,''):'photo')+'-edited.png',{type:'image/png'}):null;
+ };
  $('ie_dz').onclick=()=>$('ie_f').click();
  $('ie_f').onchange=e=>{const f=e.target.files[0];e.target.value='';handleIeFile(f);};
  wireDropZone($('v-imgedit'),fs=>handleIeFile(fs[0]),isImgFile,'ie_dz',()=>{$('ie_st').textContent='Drop an image file.';});
@@ -19517,6 +19882,32 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   updateModeHint();syncUndoBtn();syncBgUI();setBgTab('auto');expandDz('bg_dz');syncLandLayouts();
  };
  window._toolResets.bgrem=resetBg;
+ window._toolExporters.bgrem=async()=>{
+  if(!bgFullCv||!mask)return null;
+  const fw=bgFullCv.width,fh=bgFullCv.height;
+  const{fg,alpha}=buildMaskedForeground(bgFullCv,mask,mw,mh,true);
+  let sx=0,sy=0,sw=fw,sh=fh;
+  if(bgTrim){
+   let x0=fw,y0=fh,x1=-1,y1=-1;
+   for(let y=0;y<fh;y++){const row=y*fw;for(let x=0;x<fw;x++){if(alpha[row+x]>=16){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}}
+   if(x1>=x0&&y1>=y0){sx=x0;sy=y0;sw=x1-x0+1;sh=y1-y0+1;}
+  }
+  const pad=bgTrim?Math.round(bgPad*(fw/Math.max(1,mw))):0;
+  const outW=sw+pad*2,outH=sh+pad*2;
+  const outCv=document.createElement('canvas');outCv.width=outW;outCv.height=outH;
+  const og=outCv.getContext('2d');
+  if(bgType!=='transparent'){
+   if(bgType==='blur'){const tmpBg=document.createElement('canvas');tmpBg.width=fw;tmpBg.height=fh;drawBackdropLayer(tmpBg.getContext('2d'),fw,fh,bgFullCv,true);og.drawImage(tmpBg,sx,sy,sw,sh,pad,pad,sw,sh);}
+   else drawBackdropLayer(og,outW,outH,bgFullCv,false);
+  }
+  og.drawImage(fg,sx,sy,sw,sh,pad,pad,sw,sh);
+  const b=await new Promise(r=>outCv.toBlob(r,'image/png'));
+  return b?new File([b],(bgFile?bgFile.name.replace(/\.[^.]+$/,''):'cutout')+'-nobg.png',{type:'image/png'}):null;
+ };
+ window._saveDocRecord=async({ext,tool,paper,title,blob})=>{
+  const rec={id:Date.now(),ts:Date.now(),n:1,ext,tool,paper,title,pdf:blob,text:null,pages:[]};
+  await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();return rec;
+ };
 
  const ppGeodesicPortrait=(d,edge,w,h,bgPal,bgAvgCol)=>{
   const sc=Math.min(1,220/Math.max(1,w,h));
