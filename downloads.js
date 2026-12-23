@@ -1,9 +1,9 @@
 // Fill in a link below when you have the file ready. Leave "" to show "Coming soon".
 // To host a file yourself, put it in this folder and write its name, e.g. android: "print-ready-docs.apk"
 window.DOWNLOADS={
-  android: "",   // e.g. "print-ready-docs.apk"
+  android: "https://github.com/ByronLax/PocketDocs/releases/latest/download/pocketdocs.apk",
   ios: "",       // e.g. an App Store or TestFlight link
-  windows: "",   // e.g. "print-ready-docs-setup.exe"
+  windows: "https://github.com/ByronLax/PocketDocs/releases/latest/download/pocketdocs-setup.exe",
   mac: "",       // e.g. "print-ready-docs.dmg"
   linux: ""      // e.g. "print-ready-docs.AppImage"
 };

@@ -1,0 +1,176 @@
+name: Build & Publish PocketDocs Release (EXE & APK)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Installer (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Stage clean Electron app bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build-win | Out-Null
+          $files = @(
+            'index.html','downloads.js','usb-print.js','converter-engine.js',
+            'tool-bridge.js','vector-pathfinder.js','vector-studio.js','sw.js',
+            'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',
+            'apple-touch-icon.png','logo.png','electron-main.cjs'
+          )
+          foreach ($f in $files) {
+            if (Test-Path $f) { Copy-Item $f build-win/ }
+          }
+          Copy-Item -Recurse vendor build-win/vendor
+          if (Test-Path src) { Copy-Item -Recurse src build-win/src }
+          @'
+          {
+            "name": "pocketdocs",
+            "productName": "PocketDocs",
+            "version": "1.0.0",
+            "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
+            "main": "electron-main.cjs",
+            "author": "PocketDocs",
+            "build": {
+              "appId": "com.pocketdocs.desktop",
+              "productName": "PocketDocs",
+              "win": {
+                "target": [
+                  { "target": "nsis", "arch": ["x64"] }
+                ],
+                "icon": "icon-512.png"
+              },
+              "nsis": {
+                "oneClick": false,
+                "allowToChangeInstallationDirectory": true,
+                "artifactName": "pocketdocs-setup.exe"
+              }
+            }
+          }
+          '@ | Set-Content -Encoding UTF8 build-win/package.json
+
+      - name: Install Electron & Build Windows EXE
+        working-directory: build-win
+        shell: pwsh
+        run: |
+          npm install --no-audit --no-fund --save-dev electron@33 electron-builder@25
+          npx electron-builder --win --x64 --publish never
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocketdocs-windows
+          path: build-win/dist/pocketdocs-setup.exe
+
+  build-android:
+    name: Build Android App (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Stage Capacitor Android project
+        run: |
+          mkdir -p build-android/www
+          for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png; do
+            [ -f "$f" ] && cp "$f" build-android/www/
+          done
+          cp -r vendor build-android/www/vendor
+          [ -d src ] && cp -r src build-android/www/src
+          cat > build-android/package.json << 'EOF'
+          {
+            "name": "pocketdocs-android",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+          cat > build-android/capacitor.config.json << 'EOF'
+          {
+            "appId": "com.pocketdocs.app",
+            "appName": "PocketDocs",
+            "webDir": "www",
+            "android": {
+              "allowMixedContent": true
+            }
+          }
+          EOF
+
+      - name: Build Android APK
+        working-directory: build-android
+        run: |
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap add android
+          npx cap sync android
+          for d in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+            [ -d "$d" ] && cp www/icon-512.png "$d/ic_launcher.png" && cp www/icon-512.png "$d/ic_launcher_round.png" && cp www/icon-512.png "$d/ic_launcher_foreground.png" || true
+          done
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../pocketdocs.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocketdocs-android
+          path: build-android/pocketdocs.apk
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-windows, build-android]
+    steps:
+      - name: Download Windows EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: pocketdocs-windows
+          path: release-assets
+
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: pocketdocs-android
+          path: release-assets
+
+      - name: Create GitHub Release & Upload Binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: PocketDocs ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          body: |
+            ## PocketDocs Offline App Release
+            - **Windows Installer (`pocketdocs-setup.exe`)**: Offline desktop app with PrintFit, Vector Studio, Pathfinder, PDF Editor, and all 19 tools.
+            - **Android APK (`pocketdocs.apk`)**: Install directly on Android devices for 100% offline local document & vector editing.
+          files: |
+            release-assets/pocketdocs-setup.exe
+            release-assets/pocketdocs.apk
