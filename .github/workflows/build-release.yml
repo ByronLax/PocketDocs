@@ -171,10 +171,12 @@ jobs:
         run: |
           TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
           VER="${TAG#v}"
-          mkdir -p build-linux
+          mkdir -p build-linux/build/icons
           for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png electron-main.cjs; do
             [ -f "$f" ] && cp "$f" build-linux/
           done
+          cp icon-512.png build-linux/build/icons/512x512.png
+          cp icon-192.png build-linux/build/icons/192x192.png
           sed -i "s/version: \"[^\"]*\"/version: \"$VER\"/" build-linux/downloads.js
           cp -r vendor build-linux/vendor
           [ -d src ] && cp -r src build-linux/src
@@ -183,6 +185,7 @@ jobs:
             "name": "pocketdocs",
             "productName": "PocketDocs",
             "version": "$VER",
+            "license": "MIT",
             "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
             "main": "electron-main.cjs",
             "author": "PocketDocs <noreply@pocketdocs.app>",
@@ -192,8 +195,8 @@ jobs:
               "productName": "PocketDocs",
               "linux": {
                 "maintainer": "PocketDocs <noreply@pocketdocs.app>",
-                "icon": "icon-512.png",
-                "category": "Office;Graphics;Utility;",
+                "icon": "build/icons",
+                "category": "Office",
                 "synopsis": "Offline PDF, PrintFit & Vector Studio",
                 "target": [
                   { "target": "AppImage", "arch": ["x64"] },
