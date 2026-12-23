@@ -65,6 +65,7 @@ async function createWindow() {
   minHeight: 600,
   title: 'PocketDocs',
   icon: path.join(rootDir, 'icon-512.png'),
+  backgroundColor: '#0f172a',
   autoHideMenuBar: true,
   webPreferences: {
    contextIsolation: true,
@@ -80,7 +81,7 @@ async function createWindow() {
   }
   return { action: 'allow' };
  });
- await mainWin.loadURL(baseUrl);
+ await mainWin.loadURL(baseUrl + '?app=1');
 }
 
 app.whenReady().then(createWindow);
