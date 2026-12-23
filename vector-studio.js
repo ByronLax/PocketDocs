@@ -150,7 +150,9 @@
   let penDragging = false;
   let freePts = [];
   let drawAction = null; // { mode, startX, startY, item, origItems, handle, origBox, center, startAng }
-  let activeGuides = { x: false, y: false };
+  let activeGuides = { xVal: null, yVal: null };
+  let selNodeIdx = -1;
+  let lockAspect = true;
   let docTitle = 'vector-design';
 
   const svg = $('vs_svg');
@@ -352,8 +354,12 @@
      el.setAttribute('marker-end', `url(#${mid})`);
     }
    } else if (it.type === 'path' || it.type === 'freehand' || it.type === 'icon') {
-    // Icon & scaled path use a nested <g> or transformed <path>
-    if (it.viewBoxW && it.viewBoxH) {
+    if (it.nodes && it.nodes.length >= 2) {
+     el = document.createElementNS(SVG_NS, 'path');
+     el.setAttribute('d', penNodesToPath(it.nodes, it.closed !== false));
+     el.setAttribute('fill-rule', 'evenodd');
+     applyCommonAttrs(el, it, defsBucket);
+    } else if (it.viewBoxW && it.viewBoxH) {
      const g = document.createElementNS(SVG_NS, 'g');
      g.setAttribute('data-id', it.id);
      const sx = (it.w || 100) / it.viewBoxW;
@@ -369,6 +375,7 @@
      g.setAttribute('transform', tParts.join(' '));
      const p = document.createElementNS(SVG_NS, 'path');
      p.setAttribute('d', it.d || '');
+     p.setAttribute('fill-rule', 'evenodd');
      // Apply fill/stroke to path, with unscaled stroke width
      const copy = Object.assign({}, it, { rot: 0, flipH: false, flipV: false, strokeWidth: (it.strokeWidth || 0) / Math.max(0.1, (sx + sy) / 2) });
      applyCommonAttrs(p, copy, defsBucket);
@@ -378,6 +385,7 @@
     } else {
      el = document.createElementNS(SVG_NS, 'path');
      el.setAttribute('d', it.d || '');
+     el.setAttribute('fill-rule', 'evenodd');
      applyCommonAttrs(el, it, defsBucket);
     }
    } else if (it.type === 'text') {
@@ -436,10 +444,12 @@
 
   function render() {
    svg.setAttribute('viewBox', `0 0 ${artW} ${artH}`);
-   const baseMax = Math.min(540, Math.max(260, (stageWrap ? stageWrap.clientWidth - 28 : 480)));
+   const isFull = $('vs_ws') && $('vs_ws').classList.contains('vs-full');
+   const maxH = isFull ? Math.max(360, window.innerHeight - 190) : 460;
+   const baseMax = Math.min(isFull ? 820 : 540, Math.max(260, (stageWrap ? stageWrap.clientWidth - 28 : 480)));
    const ratio = artW / Math.max(1, artH);
    let dispW = baseMax, dispH = baseMax / ratio;
-   if (dispH > 460) { dispH = 460; dispW = dispH * ratio; }
+   if (dispH > maxH) { dispH = maxH; dispW = dispH * ratio; }
    svg.style.width = Math.round(dispW * zoom) + 'px';
    svg.style.height = Math.round(dispH * zoom) + 'px';
 
@@ -508,20 +518,22 @@
     });
    }
 
-   // Smart center alignment guides while dragging
-   if (activeGuides.x) {
+   // Smart alignment guides (artboard center + object-to-object snap) while dragging
+   if (activeGuides.xVal != null) {
     const gx = document.createElementNS(SVG_NS, 'line');
-    gx.setAttribute('x1', String(artW / 2)); gx.setAttribute('y1', '0');
-    gx.setAttribute('x2', String(artW / 2)); gx.setAttribute('y2', String(artH));
-    gx.setAttribute('stroke', '#ec4899'); gx.setAttribute('stroke-width', String(1.5 * invScale));
+    gx.setAttribute('x1', String(round1(activeGuides.xVal))); gx.setAttribute('y1', '0');
+    gx.setAttribute('x2', String(round1(activeGuides.xVal))); gx.setAttribute('y2', String(artH));
+    gx.setAttribute('stroke', Math.abs(activeGuides.xVal - artW / 2) < 0.5 ? '#ec4899' : '#2563eb');
+    gx.setAttribute('stroke-width', String(1.5 * invScale));
     gx.setAttribute('stroke-dasharray', `${5 * invScale} ${4 * invScale}`);
     overlayGroup.appendChild(gx);
    }
-   if (activeGuides.y) {
+   if (activeGuides.yVal != null) {
     const gy = document.createElementNS(SVG_NS, 'line');
-    gy.setAttribute('x1', '0'); gy.setAttribute('y1', String(artH / 2));
-    gy.setAttribute('x2', String(artW)); gy.setAttribute('y2', String(artH / 2));
-    gy.setAttribute('stroke', '#ec4899'); gy.setAttribute('stroke-width', String(1.5 * invScale));
+    gy.setAttribute('x1', '0'); gy.setAttribute('y1', String(round1(activeGuides.yVal)));
+    gy.setAttribute('x2', String(artW)); gy.setAttribute('y2', String(round1(activeGuides.yVal)));
+    gy.setAttribute('stroke', Math.abs(activeGuides.yVal - artH / 2) < 0.5 ? '#ec4899' : '#2563eb');
+    gy.setAttribute('stroke-width', String(1.5 * invScale));
     gy.setAttribute('stroke-dasharray', `${5 * invScale} ${4 * invScale}`);
     overlayGroup.appendChild(gy);
    }
@@ -540,6 +552,54 @@
     mr.setAttribute('stroke-width', String(1.4 * invScale));
     mr.setAttribute('stroke-dasharray', `${4 * invScale} ${3 * invScale}`);
     overlayGroup.appendChild(mr);
+   }
+
+   // Direct Node Editing overlay (Illustrator Direct Selection / Affinity Node Tool)
+   if (tool === 'node') {
+    const it = getPrimary();
+    if (it && it.nodes && it.nodes.length) {
+     const outline = document.createElementNS(SVG_NS, 'path');
+     outline.setAttribute('d', penNodesToPath(it.nodes, it.closed !== false));
+     outline.setAttribute('fill', 'none');
+     outline.setAttribute('stroke', '#2563eb');
+     outline.setAttribute('stroke-width', String(1.5 * invScale));
+     overlayGroup.appendChild(outline);
+
+     it.nodes.forEach((nd, idx) => {
+      const isSel = idx === selNodeIdx;
+      if (isSel) {
+       [['in', nd.ix, nd.iy], ['out', nd.ox, nd.oy]].forEach(([hk, hx, hy]) => {
+        if (hx == null || hy == null) return;
+        const ln = document.createElementNS(SVG_NS, 'line');
+        ln.setAttribute('x1', round1(nd.x)); ln.setAttribute('y1', round1(nd.y));
+        ln.setAttribute('x2', round1(hx)); ln.setAttribute('y2', round1(hy));
+        ln.setAttribute('stroke', '#7c3aed'); ln.setAttribute('stroke-width', String(1.3 * invScale));
+        overlayGroup.appendChild(ln);
+        const hc = document.createElementNS(SVG_NS, 'circle');
+        hc.setAttribute('cx', round1(hx)); hc.setAttribute('cy', round1(hy));
+        hc.setAttribute('r', String(4.5 * invScale));
+        hc.setAttribute('fill', '#7c3aed'); hc.setAttribute('stroke', '#ffffff');
+        hc.setAttribute('stroke-width', String(1.4 * invScale));
+        hc.setAttribute('data-nhandle', hk);
+        hc.setAttribute('data-node-idx', String(idx));
+        hc.style.cursor = 'grab';
+        overlayGroup.appendChild(hc);
+       });
+      }
+      const hs = (isSel ? 9 : 7.5) * invScale;
+      const nr = document.createElementNS(SVG_NS, 'rect');
+      nr.setAttribute('x', round1(nd.x - hs / 2)); nr.setAttribute('y', round1(nd.y - hs / 2));
+      nr.setAttribute('width', round1(hs)); nr.setAttribute('height', round1(hs));
+      nr.setAttribute('rx', String((nd.smooth ? hs / 2 : 1.5) * 1));
+      nr.setAttribute('fill', isSel ? '#2563eb' : '#ffffff');
+      nr.setAttribute('stroke', '#2563eb');
+      nr.setAttribute('stroke-width', String(1.8 * invScale));
+      nr.setAttribute('data-node-idx', String(idx));
+      nr.style.cursor = 'move';
+      overlayGroup.appendChild(nr);
+     });
+    }
+    return;
    }
 
    // Selection handles
@@ -620,28 +680,164 @@
    }
   }
 
+  function syncNodeBounds(it) {
+   if (!it || !it.nodes || !it.nodes.length) return;
+   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+   it.nodes.forEach(n => {
+    minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+    maxX = Math.max(maxX, n.x); maxY = Math.max(maxY, n.y);
+   });
+   it.x = round1(minX); it.y = round1(minY);
+   it.w = Math.max(8, round1(maxX - minX));
+   it.h = Math.max(8, round1(maxY - minY));
+   it.d = penNodesToPath(it.nodes, it.closed !== false);
+  }
+
+  function convertItemToCurves(it, silent) {
+   if (!it || it.locked) return false;
+   if (it.nodes && it.nodes.length >= 2) return true;
+   if (!window.VectorPathfinder) return false;
+   let nodes = window.VectorPathfinder.itemToEditableNodes(it);
+   if (!nodes) {
+    // Sample rendered SVG element into simplified polygon nodes so even icons & Pathfinder results are editable!
+    const el = artGroup.querySelector(`[data-id="${it.id}"]`);
+    const rings = el ? window.VectorPathfinder.sampleSvgElToRings(el, 36) : [];
+    if (rings.length && rings[0].length >= 3) {
+     const simp = window.VectorPathfinder.simplifyRing(rings[0], 1.5);
+     nodes = simp.map(p => ({ x: round1(p.x), y: round1(p.y), ix: null, iy: null, ox: null, oy: null, smooth: false }));
+    }
+   }
+   if (!nodes || nodes.length < 2) return false;
+   it.type = 'path';
+   it.nodes = nodes;
+   it.closed = true;
+   delete it.viewBoxW; delete it.viewBoxH;
+   it.rot = 0; it.flipH = false; it.flipV = false;
+   syncNodeBounds(it);
+   pushHistory();
+   render(); syncInspector(); renderLayers();
+   if (!silent && typeof window.showToast === 'function') window.showToast(`Converted "${it.name || 'Shape'}" to ${nodes.length} editable nodes.`);
+   return true;
+  }
+
+  function toggleNodeSmooth(it, idx) {
+   if (!it || !it.nodes || !it.nodes[idx]) return;
+   const n = it.nodes[idx], len = it.nodes.length;
+   if (n.smooth || n.ix != null || n.ox != null) {
+    n.ix = n.iy = n.ox = n.oy = null;
+    n.smooth = false;
+   } else {
+    const prev = it.nodes[(idx - 1 + len) % len];
+    const next = it.nodes[(idx + 1) % len];
+    const vx = (next.x - prev.x) * 0.22, vy = (next.y - prev.y) * 0.22;
+    n.ix = round1(n.x - vx); n.iy = round1(n.y - vy);
+    n.ox = round1(n.x + vx); n.oy = round1(n.y + vy);
+    n.smooth = true;
+   }
+   syncNodeBounds(it); pushHistory(); render();
+  }
+
+  function addNodeAfterSelected() {
+   const it = getPrimary();
+   if (!it || !it.nodes || it.nodes.length < 2) return;
+   const idx = selNodeIdx >= 0 && selNodeIdx < it.nodes.length ? selNodeIdx : 0;
+   const a = it.nodes[idx], b = it.nodes[(idx + 1) % it.nodes.length];
+   const mid = { x: round1((a.x + b.x) / 2), y: round1((a.y + b.y) / 2), ix: null, iy: null, ox: null, oy: null, smooth: false };
+   it.nodes.splice(idx + 1, 0, mid);
+   selNodeIdx = idx + 1;
+   syncNodeBounds(it); pushHistory(); render();
+  }
+
+  function deleteSelectedNode() {
+   const it = getPrimary();
+   if (!it || !it.nodes || selNodeIdx < 0 || selNodeIdx >= it.nodes.length) return;
+   if (it.nodes.length <= 3) {
+    if (typeof window.showToast === 'function') window.showToast('A shape needs at least 3 points.');
+    return;
+   }
+   it.nodes.splice(selNodeIdx, 1);
+   selNodeIdx = Math.min(selNodeIdx, it.nodes.length - 1);
+   syncNodeBounds(it); pushHistory(); render();
+  }
+
+  function runPathfinder(op) {
+   if (!window.VectorPathfinder) return;
+   const sel = getSelected().filter(it => !it.locked && it.type !== 'image' && it.type !== 'text');
+   if (sel.length < 2) {
+    if (typeof window.showToast === 'function') window.showToast('Select 2 or more shapes (Shift+Click or drag box) first.');
+    return;
+   }
+   // Order by z-index in items (bottom shape is Subject A, upper shapes are Clips B)
+   const ordered = items.filter(it => sel.some(s => s.id === it.id));
+   const baseItem = ordered[0];
+   const elA = artGroup.querySelector(`[data-id="${baseItem.id}"]`);
+   let accRings = window.VectorPathfinder.sampleSvgElToRings(elA, 72);
+   if (!accRings.length) return;
+
+   for (let i = 1; i < ordered.length; i++) {
+    const elB = artGroup.querySelector(`[data-id="${ordered[i].id}"]`);
+    const ringsB = window.VectorPathfinder.sampleSvgElToRings(elB, 72);
+    if (!ringsB.length) continue;
+    accRings = window.VectorPathfinder.booleanRings(accRings, ringsB, op);
+   }
+   if (!accRings.length) {
+    if (typeof window.showToast === 'function') window.showToast('Result is empty (shapes may not overlap).');
+    return;
+   }
+   const bounds = window.VectorPathfinder.ringsBounds(accRings);
+   if (!bounds) return;
+   const localRings = accRings.map(r => r.map(p => ({ x: round1(p.x - bounds.x), y: round1(p.y - bounds.y) })));
+   const d = window.VectorPathfinder.ringsToSvgPath(localRings);
+   const opNames = { unite: 'United Shape', subtract: 'Cutout Shape', intersect: 'Intersected Shape', exclude: 'Excluded Shape' };
+   const newIt = {
+    id: uid(), type: 'path', name: opNames[op] || 'Custom Shape',
+    d, x: bounds.x, y: bounds.y, w: bounds.w, h: bounds.h,
+    viewBoxW: bounds.w, viewBoxH: bounds.h,
+    fill: baseItem.fill || '#2563eb', fillNone: !!baseItem.fillNone,
+    grad: !!baseItem.grad, grad2: baseItem.grad2 || '#7c3aed', gradAng: baseItem.gradAng || 45,
+    stroke: baseItem.stroke || '#0f172a', strokeNone: !!baseItem.strokeNone,
+    strokeWidth: baseItem.strokeWidth || 0, dash: baseItem.dash || 'solid',
+    opacity: baseItem.opacity != null ? baseItem.opacity : 1,
+    rot: 0, flipH: false, flipV: false, hidden: false, locked: false
+   };
+   const removeIds = new Set(ordered.map(x => x.id));
+   const insertAt = items.findIndex(x => x.id === baseItem.id);
+   items = items.filter(x => !removeIds.has(x.id));
+   items.splice(Math.max(0, insertAt), 0, newIt);
+   selIds = [newIt.id];
+   pushHistory(); render(); syncInspector(); renderLayers();
+   if (typeof window.showToast === 'function') window.showToast(`Pathfinder ${op} applied.`);
+  }
+
   function setTool(t) {
    if (tool === 'pen' && t !== 'pen' && penNodes.length) finishPenPath(false);
    tool = t;
+   if (t === 'node') {
+    const it = getPrimary();
+    if (it && !it.nodes && !it.locked && it.type !== 'text' && it.type !== 'image') convertItemToCurves(it, true);
+    selNodeIdx = (it && it.nodes && it.nodes.length) ? 0 : -1;
+   } else {
+    selNodeIdx = -1;
+   }
    document.querySelectorAll('#vs_tools button[data-vtool]').forEach(b => {
     b.classList.toggle('on', b.dataset.vtool === t);
    });
-   svg.style.cursor = t === 'select' ? 'default' : (t === 'text' ? 'text' : 'crosshair');
+   svg.style.cursor = (t === 'select' || t === 'node') ? 'default' : (t === 'text' ? 'text' : 'crosshair');
    if ($('vs_pen_bar')) $('vs_pen_bar').hidden = t !== 'pen';
+   if ($('vs_node_bar')) $('vs_node_bar').hidden = t !== 'node';
    renderOverlay();
   }
 
   function finishPenPath(closed) {
    if (penNodes.length >= 2) {
-    const d = penNodesToPath(penNodes, closed);
-    const xs = penNodes.map(n => n.x), ys = penNodes.map(n => n.y);
-    const minX = Math.min(...xs), minY = Math.min(...ys);
-    const maxX = Math.max(...xs), maxY = Math.max(...ys);
+    const nodesCopy = JSON.parse(JSON.stringify(penNodes)).map(n => Object.assign({ smooth: n.ox != null || n.ix != null }, n));
     const it = Object.assign({
      id: uid(), type: 'path', name: closed ? 'Shape Path' : 'Open Path',
-     d, x: minX, y: minY, w: Math.max(10, maxX - minX), h: Math.max(10, maxY - minY),
+     nodes: nodesCopy, closed: !!closed, d: penNodesToPath(nodesCopy, !!closed),
+     x: 0, y: 0, w: 10, h: 10,
      rot: 0, flipH: false, flipV: false, hidden: false, locked: false
     }, curStyle);
+    syncNodeBounds(it);
     if (!closed) { it.fillNone = true; it.strokeNone = false; if (!it.strokeWidth) it.strokeWidth = 4; }
     items.push(it);
     selIds = [it.id];
@@ -681,6 +877,39 @@
     return;
    }
 
+   if (tool === 'node') {
+    const nh = e.target && e.target.getAttribute && e.target.getAttribute('data-nhandle');
+    const nIdxAttr = e.target && e.target.getAttribute && e.target.getAttribute('data-node-idx');
+    const it = getPrimary();
+    if (nh && nIdxAttr != null && it && it.nodes) {
+     const idx = Number(nIdxAttr);
+     selNodeIdx = idx;
+     drawAction = { mode: 'nodeHandle', item: it, idx, which: nh };
+     renderOverlay();
+     return;
+    }
+    if (nIdxAttr != null && it && it.nodes) {
+     const idx = Number(nIdxAttr);
+     selNodeIdx = idx;
+     drawAction = { mode: 'nodeMove', item: it, idx, startX: pt.x, startY: pt.y, orig: JSON.parse(JSON.stringify(it.nodes[idx])) };
+     renderOverlay();
+     return;
+    }
+    // Click another shape to convert & edit its nodes
+    const hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
+    const hitId = hitEl && hitEl.getAttribute('data-id');
+    if (hitId) {
+     selIds = [hitId];
+     const nextIt = getPrimary();
+     if (nextIt && !nextIt.nodes && !nextIt.locked && nextIt.type !== 'text' && nextIt.type !== 'image') convertItemToCurves(nextIt, true);
+     selNodeIdx = (nextIt && nextIt.nodes && nextIt.nodes.length) ? 0 : -1;
+     renderOverlay(); syncInspector(); renderLayers();
+    } else {
+     selNodeIdx = -1; renderOverlay();
+    }
+    return;
+   }
+
    if (tool === 'select') {
     const hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
     const hitId = hitEl && hitEl.getAttribute('data-id');
@@ -697,6 +926,10 @@
      syncInspector();
      renderLayers();
      if (it && !it.locked) {
+      if (e.altKey) {
+       // Alt+Drag clones in place and drags the clone!
+       duplicateSelected(0);
+      }
       const movable = getSelected().filter(x => !x.locked);
       drawAction = {
        mode: 'move',
@@ -814,6 +1047,33 @@
    }
    if (!drawAction) return;
 
+   if (drawAction.mode === 'nodeMove') {
+    const n = drawAction.item.nodes[drawAction.idx], o = drawAction.orig;
+    const nx = snapVal(o.x + (pt.x - drawAction.startX));
+    const ny = snapVal(o.y + (pt.y - drawAction.startY));
+    const dx = nx - o.x, dy = ny - o.y;
+    n.x = nx; n.y = ny;
+    if (o.ix != null) { n.ix = round1(o.ix + dx); n.iy = round1(o.iy + dy); }
+    if (o.ox != null) { n.ox = round1(o.ox + dx); n.oy = round1(o.oy + dy); }
+    syncNodeBounds(drawAction.item);
+    render();
+    return;
+   }
+   if (drawAction.mode === 'nodeHandle') {
+    const n = drawAction.item.nodes[drawAction.idx];
+    const hx = snapVal(pt.x), hy = snapVal(pt.y);
+    if (drawAction.which === 'in') {
+     n.ix = hx; n.iy = hy;
+     if (n.smooth && !e.altKey) { n.ox = round1(n.x * 2 - hx); n.oy = round1(n.y * 2 - hy); }
+    } else {
+     n.ox = hx; n.oy = hy;
+     if (n.smooth && !e.altKey) { n.ix = round1(n.x * 2 - hx); n.iy = round1(n.y * 2 - hy); }
+    }
+    syncNodeBounds(drawAction.item);
+    render();
+    return;
+   }
+
    if (drawAction.mode === 'marquee') {
     drawAction.curX = pt.x;
     drawAction.curY = pt.y;
@@ -821,34 +1081,69 @@
    } else if (drawAction.mode === 'move') {
     let dx = pt.x - drawAction.startX;
     let dy = pt.y - drawAction.startY;
-    // Smart center snap guides (snap selection center to artboard center within 6px)
+    // Smart alignment snap: Artboard center + other objects' centers & edges
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     drawAction.origMap.forEach(orig => {
      const b = itemBBox(orig);
      minX = Math.min(minX, b.x); minY = Math.min(minY, b.y);
      maxX = Math.max(maxX, b.x + b.w); maxY = Math.max(maxY, b.y + b.h);
     });
-    const curCx = (minX + maxX) / 2 + dx, curCy = (minY + maxY) / 2 + dy;
+    const curL = minX + dx, curR = maxX + dx, curCx = (minX + maxX) / 2 + dx;
+    const curT = minY + dy, curB = maxY + dy, curCy = (minY + maxY) / 2 + dy;
     const thresh = Math.max(5, artW * 0.012);
-    activeGuides.x = Math.abs(curCx - artW / 2) <= thresh;
-    activeGuides.y = Math.abs(curCy - artH / 2) <= thresh;
-    if (activeGuides.x) dx += (artW / 2 - curCx);
-    if (activeGuides.y) dy += (artH / 2 - curCy);
+
+    const xTargets = [artW / 2];
+    const yTargets = [artH / 2];
+    items.forEach(other => {
+     if (other.hidden || drawAction.origMap.has(other.id)) return;
+     const ob = itemBBox(other);
+     xTargets.push(ob.x + ob.w / 2, ob.x, ob.x + ob.w);
+     yTargets.push(ob.y + ob.h / 2, ob.y, ob.y + ob.h);
+    });
+
+    let bestDx = null, bestXGuide = null, bestXDist = thresh + 1;
+    for (const tx of xTargets) {
+     for (const cand of [curCx, curL, curR]) {
+      const dist = Math.abs(cand - tx);
+      if (dist <= thresh && dist < bestXDist) { bestXDist = dist; bestDx = tx - cand; bestXGuide = tx; }
+     }
+    }
+    let bestDy = null, bestYGuide = null, bestYDist = thresh + 1;
+    for (const ty of yTargets) {
+     for (const cand of [curCy, curT, curB]) {
+      const dist = Math.abs(cand - ty);
+      if (dist <= thresh && dist < bestYDist) { bestYDist = dist; bestDy = ty - cand; bestYGuide = ty; }
+     }
+    }
+    activeGuides.xVal = bestXGuide;
+    activeGuides.yVal = bestYGuide;
+    if (bestDx != null) dx += bestDx;
+    if (bestDy != null) dy += bestDy;
 
     drawAction.origMap.forEach((orig, id) => {
      const it = items.find(x => x.id === id);
      if (!it) return;
-     const sx = activeGuides.x ? round1(orig.x + dx) : snapVal(orig.x + dx);
-     const sy = activeGuides.y ? round1(orig.y + dy) : snapVal(orig.y + dy);
+     const sx = bestDx != null ? round1(orig.x + dx) : snapVal(orig.x + dx);
+     const sy = bestDy != null ? round1(orig.y + dy) : snapVal(orig.y + dy);
      if (it.type === 'line') {
       it.x = sx; it.y = sy;
-      it.x2 = activeGuides.x ? round1(orig.x2 + dx) : snapVal(orig.x2 + dx);
-      it.y2 = activeGuides.y ? round1(orig.y2 + dy) : snapVal(orig.y2 + dy);
+      it.x2 = bestDx != null ? round1(orig.x2 + dx) : snapVal(orig.x2 + dx);
+      it.y2 = bestDy != null ? round1(orig.y2 + dy) : snapVal(orig.y2 + dy);
+     } else if (it.nodes && it.nodes.length) {
+      const ndx = sx - orig.x, ndy = sy - orig.y;
+      it.nodes = orig.nodes.map(n => ({
+       x: round1(n.x + ndx), y: round1(n.y + ndy),
+       ix: n.ix != null ? round1(n.ix + ndx) : null, iy: n.iy != null ? round1(n.iy + ndy) : null,
+       ox: n.ox != null ? round1(n.ox + ndx) : null, oy: n.oy != null ? round1(n.oy + ndy) : null,
+       smooth: !!n.smooth
+      }));
+      syncNodeBounds(it);
      } else {
       it.x = sx; it.y = sy;
      }
     });
     render();
+    syncInspector();
    } else if (drawAction.mode === 'rotate') {
     const ang = Math.atan2(pt.y - drawAction.cy, pt.x - drawAction.cx) * 180 / Math.PI;
     let rot = (drawAction.orig.rot || 0) + (ang - drawAction.startAng);
@@ -863,16 +1158,27 @@
     if (h.includes('s')) nh = Math.max(10, ob.h + dy);
     if (h.includes('w')) { nw = Math.max(10, ob.w - dx); nx = ob.x + (ob.w - nw); }
     if (h.includes('n')) { nh = Math.max(10, ob.h - dy); ny = ob.y + (ob.h - nh); }
-    if (e.shiftKey && ob.w > 0 && ob.h > 0) {
+    if ((e.shiftKey || (lockAspect && h.length === 2)) && ob.w > 0 && ob.h > 0) {
      const r = ob.w / ob.h;
      if (Math.abs(nw - ob.w) > Math.abs(nh - ob.h)) nh = nw / r;
      else nw = nh * r;
+     if (h.includes('w')) nx = ob.x + (ob.w - nw);
+     if (h.includes('n')) ny = ob.y + (ob.h - nh);
     }
     if (it.type === 'text') {
      const scale = Math.max(0.25, nh / Math.max(12, ob.h));
      it.fontSize = Math.max(10, Math.round((o.fontSize || 48) * scale));
     } else if (it.type === 'line') {
      it.x = nx; it.y = ny; it.x2 = nx + nw; it.y2 = ny + nh;
+    } else if (it.nodes && it.nodes.length && o.nodes) {
+     const sx = nw / Math.max(1, ob.w), sy = nh / Math.max(1, ob.h);
+     it.nodes = o.nodes.map(n => ({
+      x: round1(nx + (n.x - ob.x) * sx), y: round1(ny + (n.y - ob.y) * sy),
+      ix: n.ix != null ? round1(nx + (n.ix - ob.x) * sx) : null, iy: n.iy != null ? round1(ny + (n.iy - ob.y) * sy) : null,
+      ox: n.ox != null ? round1(nx + (n.ox - ob.x) * sx) : null, oy: n.oy != null ? round1(ny + (n.oy - ob.y) * sy) : null,
+      smooth: !!n.smooth
+     }));
+     syncNodeBounds(it);
     } else {
      it.x = snapVal(nx); it.y = snapVal(ny); it.w = Math.max(8, round1(nw)); it.h = Math.max(8, round1(nh));
     }
@@ -890,7 +1196,7 @@
      }
     } else {
      let dx = curX - drawAction.startX, dy = curY - drawAction.startY;
-     if (e.shiftKey) {
+     if (e.shiftKey || lockAspect) {
       const s = Math.max(Math.abs(dx), Math.abs(dy));
       dx = Math.sign(dx || 1) * s;
       dy = Math.sign(dy || 1) * s;
@@ -948,7 +1254,7 @@
    if (!drawAction) return;
    const act = drawAction;
    drawAction = null;
-   activeGuides.x = false; activeGuides.y = false;
+   activeGuides.xVal = null; activeGuides.yVal = null;
    if (act.mode === 'marquee') {
     const mx1 = Math.min(act.startX, act.curX), my1 = Math.min(act.startY, act.curY);
     const mx2 = Math.max(act.startX, act.curX), my2 = Math.max(act.startY, act.curY);
@@ -982,7 +1288,7 @@
      pushHistory();
     }
     freePts = [];
-   } else if (act.mode === 'move' || act.mode === 'resize' || act.mode === 'rotate') {
+   } else if (act.mode === 'move' || act.mode === 'resize' || act.mode === 'rotate' || act.mode === 'nodeMove' || act.mode === 'nodeHandle') {
     pushHistory();
    }
    render();
@@ -990,22 +1296,65 @@
    renderLayers();
   });
 
+  const FS_ENTER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+  const FS_EXIT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+  function toggleFullscreen(force) {
+   const ws = $('vs_ws');
+   if (!ws) return;
+   const on = typeof force === 'boolean' ? force : !ws.classList.contains('vs-full');
+   ws.classList.toggle('vs-full', on);
+   document.body.classList.toggle('vs-fs-open', on);
+   if ($('vs_fs_btn')) {
+    $('vs_fs_btn').innerHTML = on ? FS_EXIT_SVG : FS_ENTER_SVG;
+    $('vs_fs_btn').title = on ? 'Exit full-screen edit (Esc)' : 'Full-screen edit (or double-tap stage)';
+    $('vs_fs_btn').setAttribute('aria-label', on ? 'Exit full-screen edit' : 'Toggle full-screen edit');
+   }
+   requestAnimationFrame(render);
+  }
+
   svg.addEventListener('dblclick', e => {
-   const hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
-   const hitId = hitEl && hitEl.getAttribute('data-id');
-   if (!hitId) return;
-   const it = items.find(x => x.id === hitId);
-   if (it && it.type === 'text') {
-    const next = prompt('Edit text:', it.text || '');
-    if (next !== null) {
-     it.text = next;
-     pushHistory();
-     render();
-     syncInspector();
-     renderLayers();
+   if (tool === 'node') {
+    const nIdxAttr = e.target && e.target.getAttribute && e.target.getAttribute('data-node-idx');
+    const it = getPrimary();
+    if (nIdxAttr != null && it && it.nodes) {
+     toggleNodeSmooth(it, Number(nIdxAttr));
+     return;
     }
    }
+   const hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
+   const hitId = hitEl && hitEl.getAttribute('data-id');
+   if (hitId) {
+    const it = items.find(x => x.id === hitId);
+    if (it && it.type === 'text') {
+     const next = prompt('Edit text:', it.text || '');
+     if (next !== null) {
+      it.text = next;
+      pushHistory();
+      render();
+      syncInspector();
+      renderLayers();
+     }
+     return;
+    }
+   }
+   toggleFullscreen();
   });
+
+  if (stageWrap) {
+   let lastTapTs = 0;
+   stageWrap.addEventListener('dblclick', e => {
+    if (e.target === stageWrap) toggleFullscreen();
+   });
+   stageWrap.addEventListener('touchend', e => {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    const now = Date.now();
+    if (now - lastTapTs < 320 && now - lastTapTs > 40) {
+     lastTapTs = 0;
+     toggleFullscreen();
+    } else lastTapTs = now;
+   }, { passive: true });
+  }
+  if ($('vs_fs_btn')) $('vs_fs_btn').onclick = () => toggleFullscreen();
 
   // Inspector sync
   function syncInspector() {
@@ -1055,6 +1404,22 @@
     if ($('vs_arc_r')) $('vs_arc_r').value = String(it.arcRadius || 0);
     if ($('vs_arc_bot')) $('vs_arc_bot').classList.toggle('on', !!it.arcBottom);
    }
+   // Exact Position, Size & Rotation sync
+   if ($('vs_pos_x')) {
+    if (it) {
+     const b = itemBBox(it);
+     $('vs_pos_x').value = String(round1(b.x));
+     $('vs_pos_y').value = String(round1(b.y));
+     $('vs_dim_w').value = String(round1(b.w));
+     $('vs_dim_h').value = String(round1(b.h));
+     $('vs_rot_in').value = String(round1(it.rot || 0));
+     ['vs_pos_x','vs_pos_y','vs_dim_w','vs_dim_h','vs_rot_in','vs_scale_in'].forEach(id => { if ($(id)) $(id).disabled = !!it.locked; });
+    } else {
+     ['vs_pos_x','vs_pos_y','vs_dim_w','vs_dim_h','vs_rot_in'].forEach(id => { if ($(id)) { $(id).value = ''; $(id).disabled = true; } });
+     if ($('vs_scale_in')) $('vs_scale_in').disabled = true;
+    }
+   }
+   if ($('vs_clone')) $('vs_clone').disabled = !selIds.length;
   }
 
   function updateSelected(patch, recordHist) {
@@ -1134,6 +1499,15 @@
     btnLock.textContent = it.locked ? '🔒' : '🔓';
     btnLock.onclick = e => { e.stopPropagation(); it.locked = !it.locked; pushHistory(); renderOverlay(); renderLayers(); };
 
+    const btnClone = document.createElement('button');
+    btnClone.type = 'button'; btnClone.className = 'g sm'; btnClone.title = 'Clone layer';
+    btnClone.textContent = '⧉';
+    btnClone.onclick = e => {
+     e.stopPropagation();
+     selIds = [it.id];
+     duplicateSelected(16);
+    };
+
     const btnDel = document.createElement('button');
     btnDel.type = 'button'; btnDel.className = 'g sm'; btnDel.title = 'Delete layer';
     btnDel.textContent = '✕';
@@ -1144,7 +1518,7 @@
      pushHistory(); render(); syncInspector(); renderLayers();
     };
 
-    acts.append(btnUp, btnDn, btnVis, btnLock, btnDel);
+    acts.append(btnUp, btnDn, btnClone, btnVis, btnLock, btnDel);
     row.append(sw, nm, acts);
     row.onclick = e => {
      if (e.shiftKey) {
@@ -1263,22 +1637,74 @@
    pushHistory(); render(); renderLayers();
   }
 
-  function duplicateSelected() {
+  function duplicateSelected(offset) {
    const sel = getSelected();
    if (!sel.length) return;
+   const off = typeof offset === 'number' ? offset : 18;
+   const newGrpMap = new Map();
    const added = [];
    sel.forEach(it => {
     const copy = JSON.parse(JSON.stringify(it));
     copy.id = uid();
     copy.locked = false;
-    copy.x = round1((copy.x || 0) + 18);
-    copy.y = round1((copy.y || 0) + 18);
-    if (copy.type === 'line') { copy.x2 = round1(copy.x2 + 18); copy.y2 = round1(copy.y2 + 18); }
+    if (copy.groupId) {
+     if (!newGrpMap.has(copy.groupId)) newGrpMap.set(copy.groupId, 'g_' + uid());
+     copy.groupId = newGrpMap.get(copy.groupId);
+    }
+    copy.x = round1((copy.x || 0) + off);
+    copy.y = round1((copy.y || 0) + off);
+    if (copy.type === 'line') { copy.x2 = round1(copy.x2 + off); copy.y2 = round1(copy.y2 + off); }
     items.push(copy);
     added.push(copy.id);
    });
    selIds = added;
    pushHistory(); render(); syncInspector(); renderLayers();
+   if (off > 0 && typeof window.showToast === 'function') {
+    window.showToast(`Cloned ${added.length} layer${added.length === 1 ? '' : 's'}.`);
+   }
+  }
+
+  function scaleSelectedByFactor(factor) {
+   const sel = getSelected().filter(x => !x.locked);
+   if (!sel.length || !(factor > 0)) return;
+   sel.forEach(it => {
+    if (it.type === 'text') {
+     it.fontSize = Math.max(8, Math.round((it.fontSize || 48) * factor));
+     if (it.arcRadius > 0) it.arcRadius = Math.max(10, Math.round(it.arcRadius * factor));
+    } else if (it.type === 'line') {
+     const cx = (it.x + it.x2) / 2, cy = (it.y + it.y2) / 2;
+     it.x = round1(cx + (it.x - cx) * factor); it.y = round1(cy + (it.y - cy) * factor);
+     it.x2 = round1(cx + (it.x2 - cx) * factor); it.y2 = round1(cy + (it.y2 - cy) * factor);
+    } else {
+     const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+     const nw = Math.max(8, round1(it.w * factor)), nh = Math.max(8, round1(it.h * factor));
+     it.w = nw; it.h = nh;
+     it.x = round1(cx - nw / 2); it.y = round1(cy - nh / 2);
+    }
+   });
+   pushHistory(); render(); syncInspector();
+  }
+
+  function fitSelectedToCanvas() {
+   const sel = getSelected().filter(x => !x.locked);
+   if (!sel.length) return;
+   const pad = Math.round(Math.min(artW, artH) * 0.08);
+   const targetW = artW - pad * 2, targetH = artH - pad * 2;
+   sel.forEach(it => {
+    const b = itemBBox(it);
+    const sc = Math.min(targetW / Math.max(1, b.w), targetH / Math.max(1, b.h));
+    if (it.type === 'text') {
+     it.fontSize = Math.max(10, Math.round((it.fontSize || 48) * sc));
+     it.x = round1(artW / 2); it.y = round1(artH / 2 + (it.fontSize || 48) * 0.35);
+    } else if (it.type === 'line') {
+     it.x = pad; it.y = round1(artH / 2); it.x2 = artW - pad; it.y2 = round1(artH / 2);
+    } else {
+     const nw = round1(b.w * sc), nh = round1(b.h * sc);
+     it.w = nw; it.h = nh;
+     it.x = round1((artW - nw) / 2); it.y = round1((artH - nh) / 2);
+    }
+   });
+   pushHistory(); render(); syncInspector();
   }
 
   function deleteSelected() {
@@ -1678,10 +2104,18 @@
    if (it && it.type === 'text') { updateSelected({ arcBottom: !it.arcBottom }, true); syncInspector(); }
   };
 
-  // Pen controls
+  // Pen & Node controls
   if ($('vs_pen_close')) $('vs_pen_close').onclick = () => finishPenPath(true);
   if ($('vs_pen_done')) $('vs_pen_done').onclick = () => finishPenPath(false);
   if ($('vs_pen_cancel')) $('vs_pen_cancel').onclick = () => { penNodes = []; penDragging = false; renderOverlay(); };
+  if ($('vs_nd_smooth')) $('vs_nd_smooth').onclick = () => { const it = getPrimary(); if (it && selNodeIdx >= 0) toggleNodeSmooth(it, selNodeIdx); };
+  if ($('vs_nd_add')) $('vs_nd_add').onclick = addNodeAfterSelected;
+  if ($('vs_nd_del')) $('vs_nd_del').onclick = deleteSelectedNode;
+  if ($('vs_nd_done')) $('vs_nd_done').onclick = () => setTool('select');
+  if ($('vs_to_curves')) $('vs_to_curves').onclick = () => { const it = getPrimary(); if (it && convertItemToCurves(it, false)) setTool('node'); };
+  document.querySelectorAll('#vs_pf_bar button[data-pf]').forEach(b => {
+   b.onclick = () => runPathfinder(b.dataset.pf);
+  });
 
   // Templates
   document.querySelectorAll('#vs_tpl_row button[data-tpl]').forEach(b => {
@@ -1720,10 +2154,92 @@
   if ($('vs_stage_bg_btn') && stageWrap) {
    $('vs_stage_bg_btn').onclick = () => {
     const on = stageWrap.classList.toggle('stage-light');
-    $('vs_stage_bg_btn').textContent = on ? '◐ Dark Stage' : '◐ Light Stage';
+    $('vs_stage_bg_btn').title = on ? 'Switch to dark stage backdrop' : 'Switch to light stage backdrop';
    };
   }
-  if ($('vs_dup')) $('vs_dup').onclick = duplicateSelected;
+  if ($('vs_dup')) $('vs_dup').onclick = () => duplicateSelected(18);
+  if ($('vs_clone')) $('vs_clone').onclick = () => duplicateSelected(18);
+  if ($('vs_center_both')) $('vs_center_both').onclick = () => { alignSelected('centerH'); alignSelected('centerV'); syncInspector(); };
+  const syncLockArUI = () => {
+   if ($('vs_lock_ar')) {
+    $('vs_lock_ar').classList.toggle('on', lockAspect);
+    $('vs_lock_ar').textContent = lockAspect ? '🔒 Ratio' : '🔓 Free';
+   }
+   if ($('vs_lock_ar_top')) {
+    $('vs_lock_ar_top').classList.toggle('on', lockAspect);
+    $('vs_lock_ar_top').title = lockAspect
+     ? 'Aspect Ratio Locked (perfect circles/squares & proportional resize) — click for free stretch'
+     : 'Free Shape Mode (ovals & free stretch) — click to lock perfect circle/square ratio';
+    $('vs_lock_ar_top').innerHTML = lockAspect
+     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+     : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg>';
+   }
+  };
+  const toggleLockAr = () => { lockAspect = !lockAspect; syncLockArUI(); };
+  if ($('vs_lock_ar')) $('vs_lock_ar').onclick = toggleLockAr;
+  if ($('vs_lock_ar_top')) $('vs_lock_ar_top').onclick = toggleLockAr;
+  syncLockArUI();
+
+  if ($('vs_pos_x')) $('vs_pos_x').onchange = e => {
+   const it = getPrimary(); if (!it || it.locked) return;
+   const b = itemBBox(it), dx = (+e.target.value || 0) - b.x;
+   it.x = round1((it.x || 0) + dx); if (it.type === 'line') it.x2 = round1(it.x2 + dx);
+   pushHistory(); render(); syncInspector();
+  };
+  if ($('vs_pos_y')) $('vs_pos_y').onchange = e => {
+   const it = getPrimary(); if (!it || it.locked) return;
+   const b = itemBBox(it), dy = (+e.target.value || 0) - b.y;
+   it.y = round1((it.y || 0) + dy); if (it.type === 'line') it.y2 = round1(it.y2 + dy);
+   pushHistory(); render(); syncInspector();
+  };
+  if ($('vs_dim_w')) $('vs_dim_w').onchange = e => {
+   const it = getPrimary(); if (!it || it.locked) return;
+   const nw = Math.max(4, +e.target.value || 10);
+   const b = itemBBox(it);
+   if (it.type === 'text') {
+    it.fontSize = Math.max(8, Math.round((it.fontSize || 48) * (nw / Math.max(1, b.w))));
+   } else if (it.type === 'line') {
+    it.x2 = round1(it.x + nw);
+   } else {
+    const ratio = (it.h || 1) / Math.max(1, it.w || 1);
+    it.w = round1(nw);
+    if (lockAspect) it.h = Math.max(4, round1(nw * ratio));
+   }
+   pushHistory(); render(); syncInspector();
+  };
+  if ($('vs_dim_h')) $('vs_dim_h').onchange = e => {
+   const it = getPrimary(); if (!it || it.locked) return;
+   const nh = Math.max(4, +e.target.value || 10);
+   const b = itemBBox(it);
+   if (it.type === 'text') {
+    it.fontSize = Math.max(8, Math.round((it.fontSize || 48) * (nh / Math.max(1, b.h))));
+   } else if (it.type === 'line') {
+    it.y2 = round1(it.y + nh);
+   } else {
+    const ratio = (it.w || 1) / Math.max(1, it.h || 1);
+    it.h = round1(nh);
+    if (lockAspect) it.w = Math.max(4, round1(nh * ratio));
+   }
+   pushHistory(); render(); syncInspector();
+  };
+  if ($('vs_rot_in')) $('vs_rot_in').onchange = e => {
+   const it = getPrimary(); if (!it || it.locked) return;
+   it.rot = round1((((+e.target.value || 0) % 360) + 360) % 360);
+   pushHistory(); render(); syncInspector();
+  };
+  if ($('vs_scale_apply') && $('vs_scale_in')) {
+   $('vs_scale_apply').onclick = () => {
+    const pct = clamp(+$('vs_scale_in').value || 100, 10, 500);
+    scaleSelectedByFactor(pct / 100);
+    $('vs_scale_in').value = '100';
+   };
+  }
+  document.querySelectorAll('#vs_scale_chips button[data-sc]').forEach(b => {
+   b.onclick = () => {
+    if (b.dataset.sc === 'fit') fitSelectedToCanvas();
+    else scaleSelectedByFactor(Number(b.dataset.sc) || 1);
+   };
+  });
   if ($('vs_del')) $('vs_del').onclick = deleteSelected;
 
   // Canvas & Artboard controls
@@ -1813,9 +2329,15 @@
    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); restoreHistory(histIdx + 1); return; }
    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateSelected(); return; }
    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'g') { e.preventDefault(); if (e.shiftKey) ungroupSelected(); else groupSelected(); return; }
-   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelected(); return; }
+   if (e.key === 'Delete' || e.key === 'Backspace') {
+    e.preventDefault();
+    if (tool === 'node' && selNodeIdx >= 0) deleteSelectedNode();
+    else deleteSelected();
+    return;
+   }
    if (e.key === 'Enter' && tool === 'pen' && penNodes.length) { e.preventDefault(); finishPenPath(false); return; }
    if (e.key === 'Escape') {
+    if ($('vs_ws') && $('vs_ws').classList.contains('vs-full')) { toggleFullscreen(false); return; }
     if (tool === 'pen' && penNodes.length) { finishPenPath(false); return; }
     selIds = []; renderOverlay(); syncInspector(); renderLayers(); return;
    }
@@ -1836,6 +2358,7 @@
    if (e.ctrlKey || e.metaKey || e.altKey) return;
    const k = e.key.toLowerCase();
    if (k === 'v') setTool('select');
+   else if (k === 'a') setTool('node');
    else if (k === 'r') setTool('rect');
    else if (k === 'o') setTool('ellipse');
    else if (k === 'p') setTool('poly');
@@ -1843,6 +2366,7 @@
    else if (k === 'b') setTool('pen');
    else if (k === 'd') setTool('draw');
    else if (k === 't') setTool('text');
+   else if (k === 'k') { toggleLockAr(); if (typeof window.showToast === 'function') window.showToast(lockAspect ? 'Aspect ratio locked (perfect shapes).' : 'Free shape mode (ovals & free stretch).'); }
   });
 
   // Register tool opener, resetter, and live exporter for PocketBridge!

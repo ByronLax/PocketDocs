@@ -225,7 +225,7 @@
    btn.id = btnId;
    btn.className = 'g sm pb-send-btn';
    btn.title = 'Send current work directly to another tool (e.g. PrintFit, Resize, Crop, Vector Studio)';
-   btn.innerHTML = SEND_SVG + '<span>Send to…</span>';
+   btn.innerHTML = SEND_SVG + '<span>Send</span>';
    btn.onclick = e => openMenu(toolId, e.currentTarget);
    if (saveBtn) host.insertBefore(btn, saveBtn);
    else host.appendChild(btn);
@@ -237,6 +237,7 @@
   addStudioSendBtn('#v-collage .studio-top-acts', 'collage', 'cg_send_btn');
 
   // Light / Dark Checkerboard Stage Toggle for Image Editor & Background Cutout
+  const STAGE_TOG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>';
   const addStageBackdropToggle = (stageSel, btnId) => {
    if (document.getElementById(btnId)) return;
    const stage = document.querySelector(stageSel);
@@ -245,11 +246,12 @@
    btn.type = 'button';
    btn.id = btnId;
    btn.className = 'stage-bg-tog';
-   btn.title = 'Switch stage backdrop between dark and light checkerboard';
-   btn.textContent = '◐ Light Stage';
+   btn.title = 'Switch light / dark stage backdrop';
+   btn.setAttribute('aria-label', 'Switch light or dark stage backdrop');
+   btn.innerHTML = STAGE_TOG_SVG;
    btn.onclick = () => {
     const on = stage.classList.toggle('stage-light');
-    btn.textContent = on ? '◐ Dark Stage' : '◐ Light Stage';
+    btn.title = on ? 'Switch to dark stage backdrop' : 'Switch to light stage backdrop';
    };
    stage.insertBefore(btn, stage.firstChild);
   };
