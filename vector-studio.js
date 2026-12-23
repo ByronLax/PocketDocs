@@ -153,6 +153,8 @@
   let activeGuides = { xVal: null, yVal: null };
   let selNodeIdx = -1;
   let lockAspect = true;
+  let lastClickInfo = { id: null, ts: 0 };
+  let inlineEditItem = null;
   let docTitle = 'vector-design';
 
   const svg = $('vs_svg');
@@ -220,6 +222,47 @@
    };
   }
 
+  function buildItemPathD(src, flip) {
+   if (!src) return '';
+   if (src.type === 'line') {
+    return flip
+     ? `M ${round1(src.x2)} ${round1(src.y2)} L ${round1(src.x)} ${round1(src.y)}`
+     : `M ${round1(src.x)} ${round1(src.y)} L ${round1(src.x2)} ${round1(src.y2)}`;
+   }
+   if (src.type === 'ellipse') {
+    const cx = round1(src.x + src.w / 2), cy = round1(src.y + src.h / 2);
+    const rx = round1(Math.max(2, src.w / 2)), ry = round1(Math.max(2, src.h / 2));
+    return flip
+     ? `M ${round1(cx - rx)} ${cy} A ${rx} ${ry} 0 1 0 ${round1(cx + rx)} ${cy} A ${rx} ${ry} 0 1 0 ${round1(cx - rx)} ${cy}`
+     : `M ${round1(cx - rx)} ${cy} A ${rx} ${ry} 0 1 1 ${round1(cx + rx)} ${cy} A ${rx} ${ry} 0 1 1 ${round1(cx - rx)} ${cy}`;
+   }
+   if (src.type === 'rect' || src.type === 'poly') {
+    const nodes = window.VectorPathfinder ? window.VectorPathfinder.itemToEditableNodes(src) : null;
+    if (nodes && nodes.length >= 2) {
+     const arr = flip ? nodes.slice().reverse().map(n => ({ x: n.x, y: n.y, ix: n.ox, iy: n.oy, ox: n.ix, oy: n.iy })) : nodes;
+     return penNodesToPath(arr, true);
+    }
+   }
+   if (src.nodes && src.nodes.length >= 2) {
+    const arr = flip ? src.nodes.slice().reverse().map(n => ({ x: n.x, y: n.y, ix: n.ox, iy: n.oy, ox: n.ix, oy: n.iy })) : src.nodes;
+    return penNodesToPath(arr, src.closed !== false);
+   }
+   if (src.d) {
+    if (src.viewBoxW && src.viewBoxH) {
+     const el = artGroup.querySelector(`[data-id="${src.id}"]`);
+     if (el && window.VectorPathfinder) {
+      const rings = window.VectorPathfinder.sampleSvgElToRings(el, 72);
+      if (rings.length && rings[0].length >= 2) {
+       const pts = flip ? rings[0].slice().reverse() : rings[0];
+       return 'M ' + pts.map(p => `${round1(p.x)} ${round1(p.y)}`).join(' L ');
+      }
+     }
+    }
+    return src.d;
+   }
+   return '';
+  }
+
   function itemBBox(it) {
    if (it.type === 'line') {
     const x1 = Math.min(it.x, it.x2), y1 = Math.min(it.y, it.y2);
@@ -227,12 +270,17 @@
     return { x: x1, y: y1, w: Math.max(10, x2 - x1), h: Math.max(10, y2 - y1) };
    }
    if (it.type === 'text') {
+    if (it.pathId || it.customPathD) {
+     const src = it.pathId ? items.find(x => x.id === it.pathId) : null;
+     if (src) return itemBBox(src);
+     return { x: it.x || 60, y: it.y || 60, w: it.w || 300, h: it.h || 120 };
+    }
     if (it.arcRadius > 0) {
      const r = it.arcRadius + (it.fontSize || 32) * 0.5;
      return { x: it.x - r, y: it.y - r, w: r * 2, h: r * 2 };
     }
     const sz = it.fontSize || 48;
-    const txt = it.text || 'Text';
+    const txt = (it.text != null && it.text !== '') ? it.text : 'Type text…';
     const estW = Math.max(40, txt.length * sz * 0.62 + (it.letterSpacing || 0) * Math.max(0, txt.length - 1));
     const estH = sz * 1.25;
     let bx = it.x;
@@ -292,8 +340,10 @@
    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
    const tParts = [];
    if (it.rot) tParts.push(`rotate(${round1(it.rot)} ${round1(cx)} ${round1(cy)})`);
-   if (it.flipH || it.flipV) {
-    tParts.push(`translate(${round1(cx)} ${round1(cy)}) scale(${it.flipH ? -1 : 1} ${it.flipV ? -1 : 1}) translate(${round1(-cx)} ${round1(-cy)})`);
+   const scX = it.flipH ? -1 : 1;
+   const scY = (it.flipV ? -1 : 1) * (it.type === 'text' && it.textScaleY && it.textScaleY !== 1 ? it.textScaleY : 1);
+   if (scX !== 1 || scY !== 1) {
+    tParts.push(`translate(${round1(cx)} ${round1(cy)}) scale(${round1(scX)} ${round1(scY)}) translate(${round1(-cx)} ${round1(-cy)})`);
    }
    if (tParts.length) el.setAttribute('transform', tParts.join(' '));
    if (it.clipCircle && it.clipCircle.r > 0) {
@@ -395,7 +445,35 @@
     el.setAttribute('font-weight', String(it.fontWeight || 700));
     el.setAttribute('text-anchor', it.align || 'middle');
     if (it.letterSpacing) el.setAttribute('letter-spacing', String(it.letterSpacing));
-    if (it.arcRadius > 0) {
+    if (it.wordSpacing) el.setAttribute('word-spacing', String(it.wordSpacing));
+    const isEmptyTxt = it.text === '' || it.text == null;
+    const displayTxt = isEmptyTxt ? (defsBucket === defsEl ? 'Type text…' : '') : it.text;
+    if (it.pathId || it.customPathD) {
+     const src = it.pathId ? items.find(x => x.id === it.pathId) : null;
+     const liveD = src ? buildItemPathD(src, !!it.pathFlip) : (it.customPathD || '');
+     if (liveD) {
+      it.customPathD = liveD;
+      const pid = 'tp_' + it.id;
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('id', pid);
+      p.setAttribute('d', liveD);
+      defsBucket.appendChild(p);
+      const tp = document.createElementNS(SVG_NS, 'textPath');
+      tp.setAttribute('href', '#' + pid);
+      tp.setAttributeNS(XLINK_NS, 'xlink:href', '#' + pid);
+      tp.setAttribute('startOffset', (it.pathOffset != null ? it.pathOffset : 50) + '%');
+      tp.textContent = displayTxt;
+      el.appendChild(tp);
+      const pa = it.pathAlign || 'top';
+      if (pa === 'center') el.setAttribute('dominant-baseline', 'central');
+      else if (pa === 'bottom') { el.setAttribute('dominant-baseline', 'hanging'); el.setAttribute('dy', '0.18em'); }
+      else { el.setAttribute('dominant-baseline', 'auto'); el.setAttribute('dy', '-0.18em'); }
+     } else {
+      el.setAttribute('x', round1(it.x));
+      el.setAttribute('y', round1(it.y));
+      el.textContent = displayTxt;
+     }
+    } else if (it.arcRadius > 0) {
      const pid = 'tp_' + it.id;
      const r = it.arcRadius;
      const cx = round1(it.x), cy = round1(it.y);
@@ -411,14 +489,16 @@
      tp.setAttribute('href', '#' + pid);
      tp.setAttributeNS(XLINK_NS, 'xlink:href', '#' + pid);
      tp.setAttribute('startOffset', '50%');
-     tp.textContent = it.text || 'Logo Text';
+     tp.textContent = displayTxt;
      el.appendChild(tp);
     } else {
      el.setAttribute('x', round1(it.x));
      el.setAttribute('y', round1(it.y));
-     el.textContent = it.text || 'Logo Text';
+     el.textContent = displayTxt;
     }
     applyCommonAttrs(el, it, defsBucket);
+    if (defsBucket === defsEl) el.style.cursor = 'text';
+    if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
    } else if (it.type === 'image') {
     el = document.createElementNS(SVG_NS, 'image');
     el.setAttribute('x', round1(it.x));
@@ -615,7 +695,9 @@
     const box = document.createElementNS(SVG_NS, 'rect');
     box.setAttribute('x', round1(b.x)); box.setAttribute('y', round1(b.y));
     box.setAttribute('width', round1(b.w)); box.setAttribute('height', round1(b.h));
-    box.setAttribute('fill', 'none');
+    box.setAttribute('fill', it.locked ? 'none' : 'transparent');
+    box.setAttribute('pointer-events', it.locked ? 'none' : 'all');
+    if (!it.locked) { box.setAttribute('data-sel-drag', it.id); box.style.cursor = 'move'; }
     box.setAttribute('stroke', '#2563eb');
     box.setAttribute('stroke-width', String(1.6 * invScale));
     box.setAttribute('stroke-dasharray', `${4 * invScale} ${3 * invScale}`);
@@ -850,9 +932,62 @@
    renderLayers();
   }
 
+  function openInlineTextEditor(it, clientX, clientY) {
+   if (!it || it.type !== 'text' || it.locked || !stageWrap) return;
+   closeInlineTextEditor(false);
+   inlineEditItem = it;
+   const box = document.createElement('div');
+   box.id = 'vs_inline_ed';
+   box.className = 'vs-inline-ed';
+   const inp = document.createElement('input');
+   inp.type = 'text';
+   inp.value = it.text || '';
+   inp.placeholder = 'Type text…';
+   inp.setAttribute('aria-label', 'Edit text on canvas');
+   const doneBtn = document.createElement('button');
+   doneBtn.type = 'button';
+   doneBtn.className = 'g sm';
+   doneBtn.textContent = 'Done';
+   box.append(inp, doneBtn);
+   stageWrap.appendChild(box);
+
+   // Position near clicked point or centered over the stage
+   const sRect = stageWrap.getBoundingClientRect();
+   const leftPx = clientX != null ? clamp(clientX - sRect.left - 110, 10, Math.max(10, sRect.width - 250)) : Math.max(10, (sRect.width - 240) / 2);
+   const topPx = clientY != null ? clamp(clientY - sRect.top - 48, 44, Math.max(44, sRect.height - 56)) : 48;
+   box.style.left = Math.round(leftPx) + 'px';
+   box.style.top = Math.round(topPx) + 'px';
+
+   inp.oninput = () => {
+    it.text = inp.value;
+    if ($('vs_txt_in')) $('vs_txt_in').value = inp.value;
+    render();
+   };
+   inp.onkeydown = e => {
+    e.stopPropagation();
+    if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeInlineTextEditor(true); }
+   };
+   doneBtn.onclick = () => closeInlineTextEditor(true);
+   inp.onblur = () => setTimeout(() => {
+    if (document.activeElement !== doneBtn && document.activeElement !== inp) closeInlineTextEditor(true);
+   }, 120);
+   requestAnimationFrame(() => { inp.focus(); inp.select(); });
+  }
+
+  function closeInlineTextEditor(commit) {
+   const box = document.getElementById('vs_inline_ed');
+   if (box) box.remove();
+   if (inlineEditItem && commit) {
+    pushHistory();
+    render(); syncInspector(); renderLayers();
+   }
+   inlineEditItem = null;
+  }
+
   // Pointer interactions on SVG
   svg.addEventListener('pointerdown', e => {
    if (e.button !== 0 && e.pointerType === 'mouse') return;
+   if (inlineEditItem) closeInlineTextEditor(true);
    e.preventDefault();
    svg.setPointerCapture(e.pointerId);
    const pt = clientToSvg(e.clientX, e.clientY);
@@ -911,10 +1046,31 @@
    }
 
    if (tool === 'select') {
-    const hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
-    const hitId = hitEl && hitEl.getAttribute('data-id');
+    const selDragId = e.target && e.target.getAttribute && e.target.getAttribute('data-sel-drag');
+    let hitEl = e.target.closest ? e.target.closest('[data-id]') : null;
+    if (!hitEl && selDragId && typeof document.elementsFromPoint === 'function') {
+     // Check if a text layer or another art element sits directly under the cursor beneath the overlay box
+     const stack = document.elementsFromPoint(e.clientX, e.clientY);
+     for (const el of stack) {
+      if (!artGroup.contains(el)) continue;
+      const candidate = el.closest ? el.closest('[data-id]') : null;
+      const cid = candidate && candidate.getAttribute('data-id');
+      if (cid && cid !== selDragId) { hitEl = candidate; break; }
+     }
+    }
+    const hitId = (hitEl && hitEl.getAttribute('data-id')) || selDragId;
     if (hitId) {
      const it = items.find(x => x.id === hitId);
+     const now = Date.now();
+     const isDblTapOnSame = lastClickInfo.id === hitId && (now - lastClickInfo.ts) < 380;
+     lastClickInfo = { id: hitId, ts: now };
+     if (isDblTapOnSame && it && it.type === 'text' && !it.locked) {
+      selIds = [hitId];
+      switchDockTab('style');
+      renderOverlay(); syncInspector(); renderLayers();
+      openInlineTextEditor(it, e.clientX, e.clientY);
+      return;
+     }
      const grpIds = (it && it.groupId && !e.altKey) ? items.filter(x => x.groupId === it.groupId && !x.hidden).map(x => x.id) : [hitId];
      if (e.shiftKey) {
       if (selIds.includes(hitId)) selIds = selIds.filter(x => !grpIds.includes(x));
@@ -950,7 +1106,7 @@
    if (tool === 'text') {
     const it = Object.assign({
      id: uid(), type: 'text', name: 'Text',
-     x: sx, y: sy, text: 'PocketDocs',
+     x: sx, y: sy, text: '',
      fontFamily: 'Outfit, Inter, system-ui, sans-serif',
      fontSize: Math.round(artW * 0.1),
      fontWeight: 700, align: 'middle', letterSpacing: 0,
@@ -960,10 +1116,11 @@
     selIds = [it.id];
     pushHistory();
     setTool('select');
+    switchDockTab('style');
     render();
     syncInspector();
     renderLayers();
-    if ($('vs_txt_in')) { $('vs_txt_in').focus(); $('vs_txt_in').select(); }
+    openInlineTextEditor(it, e.clientX, e.clientY);
     return;
    }
 
@@ -1326,17 +1483,12 @@
    if (hitId) {
     const it = items.find(x => x.id === hitId);
     if (it && it.type === 'text') {
-     const next = prompt('Edit text:', it.text || '');
-     if (next !== null) {
-      it.text = next;
-      pushHistory();
-      render();
-      syncInspector();
-      renderLayers();
-     }
+     openInlineTextEditor(it, e.clientX, e.clientY);
      return;
     }
    }
+   // Don't toggle fullscreen if we just opened inline text editor on pointerdown
+   if (inlineEditItem) return;
    toggleFullscreen();
   });
 
@@ -1401,8 +1553,20 @@
     if ($('vs_fsz')) $('vs_fsz').value = String(it.fontSize || 48);
     if ($('vs_fw')) $('vs_fw').value = String(it.fontWeight || 700);
     if ($('vs_lsp')) $('vs_lsp').value = String(it.letterSpacing || 0);
+    if ($('vs_wsp')) $('vs_wsp').value = String(it.wordSpacing || 0);
+    if ($('vs_txt_sy')) $('vs_txt_sy').value = String(Math.round((it.textScaleY || 1) * 100));
     if ($('vs_arc_r')) $('vs_arc_r').value = String(it.arcRadius || 0);
     if ($('vs_arc_bot')) $('vs_arc_bot').classList.toggle('on', !!it.arcBottom);
+   }
+   const onCustomPath = !!(it && it.type === 'text' && (it.pathId || it.customPathD));
+   if ($('vs_tpath_row')) $('vs_tpath_row').hidden = !onCustomPath;
+   if (onCustomPath) {
+    const off = it.pathOffset != null ? it.pathOffset : 50;
+    if ($('vs_tp_off')) $('vs_tp_off').value = String(off);
+    if ($('vs_tp_off_v')) $('vs_tp_off_v').textContent = off + '%';
+    if ($('vs_tp_flip')) $('vs_tp_flip').classList.toggle('on', !!it.pathFlip);
+    const pa = it.pathAlign || 'top';
+    document.querySelectorAll('#vs_tp_valign button[data-pa]').forEach(b => b.classList.toggle('on', b.dataset.pa === pa));
    }
    // Exact Position, Size & Rotation sync
    if ($('vs_pos_x')) {
@@ -1747,7 +1911,132 @@
    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(tmpSvg);
   }
 
-  async function renderToRasterBlob(fmt, scale) {
+  async function renderSingleItemToCanvas(it, outW, outH) {
+   const tmpSvg = document.createElementNS(SVG_NS, 'svg');
+   tmpSvg.setAttribute('xmlns', SVG_NS);
+   tmpSvg.setAttribute('xmlns:xlink', XLINK_NS);
+   tmpSvg.setAttribute('viewBox', `0 0 ${artW} ${artH}`);
+   tmpSvg.setAttribute('width', String(artW));
+   tmpSvg.setAttribute('height', String(artH));
+   const d = document.createElementNS(SVG_NS, 'defs');
+   tmpSvg.appendChild(d);
+   const el = createSvgElementForItem(it, d);
+   if (el) { el.removeAttribute('data-id'); tmpSvg.appendChild(el); }
+   if (!d.children.length) d.remove();
+   const svgBlob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(tmpSvg)], { type: 'image/svg+xml;charset=utf-8' });
+   const url = URL.createObjectURL(svgBlob);
+   try {
+    const img = await new Promise((ok, no) => {
+     const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('Layer render failed')); im.src = url;
+    });
+    const cv = document.createElement('canvas'); cv.width = outW; cv.height = outH;
+    cv.getContext('2d').drawImage(img, 0, 0, outW, outH);
+    return cv;
+   } finally {
+    URL.revokeObjectURL(url);
+   }
+  }
+
+  function encodeRgbaTiff(canvas) {
+   const w = canvas.width, h = canvas.height;
+   const rgba = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+   const pixelBytes = rgba.byteLength;
+   const numEntries = 13;
+   const ifdOffset = 8;
+   const ifdSize = 2 + numEntries * 12 + 4;
+   const bpsOffset = ifdOffset + ifdSize; // 4 x SHORT (8 bytes)
+   const xresOffset = bpsOffset + 8;      // 2 x LONG (8 bytes)
+   const yresOffset = xresOffset + 8;     // 2 x LONG (8 bytes)
+   const dataOffset = yresOffset + 8;
+   const buf = new ArrayBuffer(dataOffset + pixelBytes);
+   const dv = new DataView(buf);
+   const u8 = new Uint8Array(buf);
+   // Little-endian TIFF header ("II", 42, IFD offset)
+   dv.setUint8(0, 0x49); dv.setUint8(1, 0x49);
+   dv.setUint16(2, 42, true);
+   dv.setUint32(4, ifdOffset, true);
+   let pos = ifdOffset;
+   dv.setUint16(pos, numEntries, true); pos += 2;
+   const writeEntry = (tag, type, count, val) => {
+    dv.setUint16(pos, tag, true);
+    dv.setUint16(pos + 2, type, true);
+    dv.setUint32(pos + 4, count, true);
+    if (type === 3 && count === 1) dv.setUint16(pos + 8, val, true);
+    else dv.setUint32(pos + 8, val, true);
+    pos += 12;
+   };
+   writeEntry(256, 4, 1, w);          // ImageWidth
+   writeEntry(257, 4, 1, h);          // ImageLength
+   writeEntry(258, 3, 4, bpsOffset);  // BitsPerSample (8,8,8,8)
+   writeEntry(259, 3, 1, 1);          // Compression = None
+   writeEntry(262, 3, 1, 2);          // PhotometricInterpretation = RGB
+   writeEntry(273, 4, 1, dataOffset); // StripOffsets
+   writeEntry(277, 3, 1, 4);          // SamplesPerPixel = 4 (RGBA)
+   writeEntry(278, 4, 1, h);          // RowsPerStrip
+   writeEntry(279, 4, 1, pixelBytes); // StripByteCounts
+   writeEntry(282, 5, 1, xresOffset); // XResolution (300 DPI)
+   writeEntry(283, 5, 1, yresOffset); // YResolution (300 DPI)
+   writeEntry(296, 3, 1, 2);          // ResolutionUnit = Inch
+   writeEntry(338, 3, 1, 2);          // ExtraSamples = Unassociated Alpha
+   dv.setUint32(pos, 0, true);        // Next IFD = 0
+   // BitsPerSample values
+   dv.setUint16(bpsOffset, 8, true); dv.setUint16(bpsOffset + 2, 8, true);
+   dv.setUint16(bpsOffset + 4, 8, true); dv.setUint16(bpsOffset + 6, 8, true);
+   // 300 DPI rationals
+   dv.setUint32(xresOffset, 300, true); dv.setUint32(xresOffset + 4, 1, true);
+   dv.setUint32(yresOffset, 300, true); dv.setUint32(yresOffset + 4, 1, true);
+   u8.set(rgba, dataOffset);
+   return new Blob([buf], { type: 'image/tiff' });
+  }
+
+  function buildEpsString() {
+   const hexToRgb = hex => {
+    const h = String(hex || '#000000').replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h.slice(0, 6), 16) || 0;
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map(v => v.toFixed(4)).join(' ');
+   };
+   const lines = [
+    '%!PS-Adobe-3.0 EPSF-3.0',
+    `%%BoundingBox: 0 0 ${Math.round(artW)} ${Math.round(artH)}`,
+    '%%Creator: PocketDocs Vector Studio',
+    '%%EndComments',
+    'gsave'
+   ];
+   const fy = y => round1(artH - y);
+   if (artBg !== 'transparent') {
+    lines.push(`${hexToRgb(artBg)} setrgbcolor 0 0 ${round1(artW)} ${round1(artH)} rectfill`);
+   }
+   items.forEach(it => {
+    if (it.hidden || it.type === 'image') return;
+    if (it.type === 'text') {
+     const txt = (it.text || '').replace(/([()\\])/g, '\\$1');
+     if (!txt) return;
+     lines.push(`gsave /Helvetica-Bold findfont ${Math.round(it.fontSize || 32)} scalefont setfont ${hexToRgb(it.fill || '#000000')} setrgbcolor ${round1(it.x)} ${fy(it.y)} moveto (${txt}) show grestore`);
+     return;
+    }
+    const el = artGroup.querySelector(`[data-id="${it.id}"]`);
+    const rings = (el && window.VectorPathfinder) ? window.VectorPathfinder.sampleSvgElToRings(el, 64) : [];
+    if (!rings.length) return;
+    lines.push('gsave newpath');
+    rings.forEach(ring => {
+     if (ring.length < 2) return;
+     lines.push(`${round1(ring[0].x)} ${fy(ring[0].y)} moveto`);
+     for (let i = 1; i < ring.length; i++) lines.push(`${round1(ring[i].x)} ${fy(ring[i].y)} lineto`);
+     if (it.type !== 'line' && it.type !== 'freehand') lines.push('closepath');
+    });
+    if (!it.fillNone && it.type !== 'line' && it.type !== 'freehand') {
+     lines.push(`gsave ${hexToRgb(it.fill || '#2563eb')} setrgbcolor eofill grestore`);
+    }
+    if (!it.strokeNone && it.strokeWidth > 0) {
+     lines.push(`${round1(it.strokeWidth)} setlinewidth 1 setlinecap 1 setlinejoin ${hexToRgb(it.stroke || '#0f172a')} setrgbcolor stroke`);
+    }
+    lines.push('grestore');
+   });
+   lines.push('grestore', '%%EOF');
+   return lines.join('\n');
+  }
+
+  async function renderToCanvas(fmt, scale) {
    const sc = Math.max(1, Math.min(4, Number(scale) || 2));
    const outW = Math.round(artW * sc), outH = Math.round(artH * sc);
    const svgStr = buildCleanSvgString();
@@ -1768,12 +2057,17 @@
      ctx.fillRect(0, 0, outW, outH);
     }
     ctx.drawImage(img, 0, 0, outW, outH);
-    const mime = fmt === 'jpg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
-    const blob = await new Promise(r => cv.toBlob(r, mime, 0.95));
-    return { blob, width: outW, height: outH };
+    return cv;
    } finally {
     URL.revokeObjectURL(url);
    }
+  }
+
+  async function renderToRasterBlob(fmt, scale) {
+   const cv = await renderToCanvas(fmt, scale);
+   const mime = fmt === 'jpg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
+   const blob = await new Promise(r => cv.toBlob(r, mime, 0.95));
+   return { blob, width: cv.width, height: cv.height };
   }
 
   async function exportVector(fmt, scale) {
@@ -1784,6 +2078,57 @@
     const blob = new Blob([str], { type: 'image/svg+xml;charset=utf-8' });
     return { blob, filename: base + '.svg', ext: 'svg', summary: `${artW} × ${artH} SVG · ${items.length} layer${items.length === 1 ? '' : 's'}` };
    }
+   if (ext === 'eps') {
+    const epsStr = buildEpsString();
+    const blob = new Blob([epsStr], { type: 'application/postscript' });
+    return { blob, filename: base + '.eps', ext: 'eps', summary: `${artW} × ${artH} EPS Vector (Illustrator / Affinity)` };
+   }
+   if (ext === 'psd') {
+    if (!window.agPsd || typeof window.agPsd.writePsdUint8Array !== 'function') {
+     throw new Error('Photoshop PSD engine is unavailable offline.');
+    }
+    const sc = Math.max(1, Math.min(3, Number(scale) || 2));
+    const outW = Math.round(artW * sc), outH = Math.round(artH * sc);
+    const compCv = await renderToCanvas('png', sc);
+    const children = [];
+    if (artBg !== 'transparent') {
+     const bgCv = document.createElement('canvas'); bgCv.width = outW; bgCv.height = outH;
+     const bgCtx = bgCv.getContext('2d'); bgCtx.fillStyle = artBg; bgCtx.fillRect(0, 0, outW, outH);
+     children.push({ name: 'Background', canvas: bgCv });
+    }
+    for (const it of items) {
+     if (it.hidden) continue;
+     const lcv = await renderSingleItemToCanvas(it, outW, outH);
+     children.push({ name: (it.type === 'text' ? (it.text || 'Text') : (it.name || it.type)).slice(0, 32), canvas: lcv, opacity: it.opacity != null ? it.opacity : 1 });
+    }
+    const psdBytes = window.agPsd.writePsdUint8Array({ width: outW, height: outH, canvas: compCv, children });
+    const blob = new Blob([psdBytes], { type: 'image/vnd.adobe.photoshop' });
+    return { blob, filename: base + '.psd', ext: 'psd', summary: `${outW} × ${outH} Layered PSD (${children.length} layer${children.length === 1 ? '' : 's'})` };
+   }
+   if (ext === 'tiff' || ext === 'tif') {
+    const cv = await renderToCanvas('png', scale || 2);
+    const blob = encodeRgbaTiff(cv);
+    return { blob, filename: base + '.tiff', ext: 'tiff', summary: `${cv.width} × ${cv.height} Lossless 300 DPI TIFF` };
+   }
+   if (ext === 'ico') {
+    const cv = await renderToCanvas('png', 256 / Math.max(1, artW, artH));
+    const sq = document.createElement('canvas'); sq.width = 256; sq.height = 256;
+    const scx = sq.getContext('2d');
+    const ratio = Math.min(256 / cv.width, 256 / cv.height);
+    const dw = Math.round(cv.width * ratio), dh = Math.round(cv.height * ratio);
+    scx.drawImage(cv, Math.round((256 - dw) / 2), Math.round((256 - dh) / 2), dw, dh);
+    const pngBlob = await new Promise(r => sq.toBlob(r, 'image/png'));
+    const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+    const icoBuf = new ArrayBuffer(22 + pngBytes.length);
+    const dv = new DataView(icoBuf);
+    dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, 1, true);
+    dv.setUint8(6, 0); dv.setUint8(7, 0); dv.setUint8(8, 0); dv.setUint8(9, 0);
+    dv.setUint16(10, 1, true); dv.setUint16(12, 32, true);
+    dv.setUint32(14, pngBytes.length, true); dv.setUint32(18, 22, true);
+    new Uint8Array(icoBuf, 22).set(pngBytes);
+    const blob = new Blob([icoBuf], { type: 'image/x-icon' });
+    return { blob, filename: base + '.ico', ext: 'ico', summary: '256 × 256 App / Favicon ICO' };
+   }
    if (ext === 'pdf') {
     const { blob: pngBlob, width, height } = await renderToRasterBlob('png', Math.max(2, scale || 2));
     if (!window.PDFLib) throw new Error('PDF engine unavailable offline.');
@@ -1793,7 +2138,7 @@
     const ptH = ptW * (height / Math.max(1, width));
     doc.addPage([ptW, ptH]).drawImage(em, { x: 0, y: 0, width: ptW, height: ptH });
     const pdfBlob = new Blob([await doc.save()], { type: 'application/pdf' });
-    return { blob: pdfBlob, filename: base + '.pdf', ext: 'pdf', summary: `${artW} × ${artH} Vector PDF` };
+    return { blob: pdfBlob, filename: base + '.pdf', ext: 'pdf', summary: `${artW} × ${artH} Print PDF (Illustrator / Affinity)` };
    }
    const { blob, width, height } = await renderToRasterBlob(ext, scale || 2);
    return { blob, filename: base + '.' + ext, ext, summary: `${width} × ${height} px · ${ext.toUpperCase()}` };
@@ -2010,16 +2355,17 @@
    b.onclick = () => setTool(b.dataset.vtool);
   });
 
+  function switchDockTab(tabName) {
+   document.querySelectorAll('#vs_tabs button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === tabName));
+   ['style','shapes','arrange','layers','canvas'].forEach(k => {
+    const p = $('vs_pan_' + k);
+    if (p) p.hidden = k !== tabName;
+   });
+  }
+
   // Wire dock tabs
   document.querySelectorAll('#vs_tabs button[data-tab]').forEach(b => {
-   b.onclick = () => {
-    const t = b.dataset.tab;
-    document.querySelectorAll('#vs_tabs button[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-    ['style','shapes','arrange','layers','canvas'].forEach(k => {
-     const p = $('vs_pan_' + k);
-     if (p) p.hidden = k !== t;
-    });
-   };
+   b.onclick = () => switchDockTab(b.dataset.tab);
   });
 
   // Wire style controls
@@ -2094,9 +2440,21 @@
   if ($('vs_font')) $('vs_font').onchange = e => updateSelected({ fontFamily: e.target.value }, true);
   if ($('vs_fsz')) $('vs_fsz').oninput = e => updateSelected({ fontSize: Math.max(8, +e.target.value || 48) }, false);
   if ($('vs_fsz')) $('vs_fsz').onchange = () => pushHistory();
+  if ($('vs_fsz_dec')) $('vs_fsz_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = Math.max(8, (it.fontSize || 48) - 4); updateSelected({ fontSize: v }, true); syncInspector(); };
+  if ($('vs_fsz_inc')) $('vs_fsz_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = Math.min(260, (it.fontSize || 48) + 4); updateSelected({ fontSize: v }, true); syncInspector(); };
   if ($('vs_fw')) $('vs_fw').onchange = e => updateSelected({ fontWeight: +e.target.value || 700 }, true);
   if ($('vs_lsp')) $('vs_lsp').oninput = e => updateSelected({ letterSpacing: +e.target.value || 0 }, false);
   if ($('vs_lsp')) $('vs_lsp').onchange = () => pushHistory();
+  if ($('vs_lsp_dec')) $('vs_lsp_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.letterSpacing || 0) - 1, -10, 40); updateSelected({ letterSpacing: v }, true); syncInspector(); };
+  if ($('vs_lsp_inc')) $('vs_lsp_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.letterSpacing || 0) + 1, -10, 40); updateSelected({ letterSpacing: v }, true); syncInspector(); };
+  if ($('vs_wsp')) $('vs_wsp').oninput = e => updateSelected({ wordSpacing: +e.target.value || 0 }, false);
+  if ($('vs_wsp')) $('vs_wsp').onchange = () => pushHistory();
+  if ($('vs_wsp_dec')) $('vs_wsp_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.wordSpacing || 0) - 2, -10, 80); updateSelected({ wordSpacing: v }, true); syncInspector(); };
+  if ($('vs_wsp_inc')) $('vs_wsp_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.wordSpacing || 0) + 2, -10, 80); updateSelected({ wordSpacing: v }, true); syncInspector(); };
+  if ($('vs_txt_sy')) $('vs_txt_sy').oninput = e => updateSelected({ textScaleY: clamp((+e.target.value || 100) / 100, 0.4, 2.5) }, false);
+  if ($('vs_txt_sy')) $('vs_txt_sy').onchange = () => pushHistory();
+  if ($('vs_sy_dec')) $('vs_sy_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) - 10), 40, 250); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
+  if ($('vs_sy_inc')) $('vs_sy_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) + 10), 40, 250); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
   if ($('vs_arc_r')) $('vs_arc_r').oninput = e => updateSelected({ arcRadius: Math.max(0, +e.target.value || 0) }, false);
   if ($('vs_arc_r')) $('vs_arc_r').onchange = () => pushHistory();
   if ($('vs_arc_bot')) $('vs_arc_bot').onclick = () => {
@@ -2112,6 +2470,75 @@
   if ($('vs_nd_add')) $('vs_nd_add').onclick = addNodeAfterSelected;
   if ($('vs_nd_del')) $('vs_nd_del').onclick = deleteSelectedNode;
   if ($('vs_nd_done')) $('vs_nd_done').onclick = () => setTool('select');
+  function attachTextToPath() {
+   const sel = getSelected().filter(x => !x.locked);
+   const txtItem = sel.find(x => x.type === 'text');
+   const pathItem = sel.find(x => x.type !== 'text' && x.type !== 'image');
+   if (!pathItem) {
+    if (typeof window.showToast === 'function') window.showToast('Select a line, curve, circle, or shape (and optional text) first.');
+    return;
+   }
+   const d = buildItemPathD(pathItem, false);
+   if (!d) return;
+   const pb = itemBBox(pathItem);
+   if (txtItem) {
+    txtItem.pathId = pathItem.id;
+    txtItem.customPathD = d;
+    txtItem.pathOffset = 50;
+    txtItem.pathFlip = false;
+    txtItem.arcRadius = 0;
+    txtItem.align = 'middle';
+    txtItem.x = pb.x; txtItem.y = pb.y; txtItem.w = pb.w; txtItem.h = pb.h;
+    selIds = [txtItem.id];
+   } else {
+    const newTxt = Object.assign({
+     id: uid(), type: 'text', name: 'Text on Path',
+     x: pb.x, y: pb.y, w: pb.w, h: pb.h,
+     text: 'Curved Path Text',
+     fontFamily: 'Outfit, Inter, system-ui, sans-serif',
+     fontSize: Math.max(20, Math.round(artW * 0.065)),
+     fontWeight: 700, align: 'middle', letterSpacing: 1,
+     pathId: pathItem.id, customPathD: d, pathOffset: 50, pathFlip: false,
+     rot: 0, flipH: false, flipV: false, hidden: false, locked: false
+    }, curStyle, { fillNone: false, strokeNone: true, strokeWidth: 0 });
+    items.push(newTxt);
+    selIds = [newTxt.id];
+   }
+   pushHistory();
+   switchDockTab('style');
+   render(); syncInspector(); renderLayers();
+   requestAnimationFrame(() => {
+    if ($('vs_txt_in')) { $('vs_txt_in').focus(); $('vs_txt_in').select(); }
+   });
+   if (typeof window.showToast === 'function') window.showToast('Text attached to path! Type in Style to edit, or hide the guide line in Layers.');
+  }
+
+  if ($('vs_text_on_path')) $('vs_text_on_path').onclick = attachTextToPath;
+  if ($('vs_tp_off')) $('vs_tp_off').oninput = e => {
+   const v = +e.target.value || 50;
+   if ($('vs_tp_off_v')) $('vs_tp_off_v').textContent = v + '%';
+   updateSelected({ pathOffset: v }, false);
+  };
+  if ($('vs_tp_off')) $('vs_tp_off').onchange = () => pushHistory();
+  if ($('vs_tp_flip')) $('vs_tp_flip').onclick = () => {
+   const it = getPrimary();
+   if (it && it.type === 'text') { updateSelected({ pathFlip: !it.pathFlip }, true); syncInspector(); }
+  };
+  document.querySelectorAll('#vs_tp_valign button[data-pa]').forEach(b => {
+   b.onclick = () => {
+    const it = getPrimary();
+    if (it && it.type === 'text') { updateSelected({ pathAlign: b.dataset.pa }, true); syncInspector(); }
+   };
+  });
+  if ($('vs_tp_detach')) $('vs_tp_detach').onclick = () => {
+   const it = getPrimary();
+   if (it && it.type === 'text') {
+    delete it.pathId; delete it.customPathD; delete it.pathOffset; delete it.pathFlip;
+    it.x = round1(artW / 2); it.y = round1(artH / 2);
+    pushHistory(); render(); syncInspector();
+   }
+  };
+
   if ($('vs_to_curves')) $('vs_to_curves').onclick = () => { const it = getPrimary(); if (it && convertItemToCurves(it, false)) setTool('node'); };
   document.querySelectorAll('#vs_pf_bar button[data-pf]').forEach(b => {
    b.onclick = () => runPathfinder(b.dataset.pf);
@@ -2261,14 +2688,16 @@
   if ($('vs_zm_fit')) $('vs_zm_fit').onclick = () => { zoom = 1; render(); };
 
   // Import button & file input
-  if ($('vs_imp_btn') && $('vs_imp_f')) {
-   $('vs_imp_btn').onclick = () => { $('vs_imp_f').value = ''; $('vs_imp_f').click(); };
+  const triggerImport = () => { if ($('vs_imp_f')) { $('vs_imp_f').value = ''; $('vs_imp_f').click(); } };
+  if ($('vs_imp_btn')) $('vs_imp_btn').onclick = triggerImport;
+  if ($('vs_imp_kit_btn')) $('vs_imp_kit_btn').onclick = triggerImport;
+  if ($('vs_imp_f')) {
    $('vs_imp_f').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFileToCanvas(f); };
   }
 
   // Format selector visibility for scale
   if ($('vs_fmt') && $('vs_scale')) {
-   const syncScaleVis = () => { $('vs_scale').hidden = $('vs_fmt').value === 'svg'; };
+   const syncScaleVis = () => { $('vs_scale').hidden = ['svg','eps','ico'].includes($('vs_fmt').value); };
    $('vs_fmt').onchange = syncScaleVis;
    syncScaleVis();
   }
