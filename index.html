@@ -12465,7 +12465,76 @@ function watchSW(reg){const chk=w=>{if(!w)return;const f=()=>{if(w.state==='inst
 $('dupd').onclick=()=>{go('settings');setTimeout(()=>{$('updcard').scrollIntoView({block:'center'});$('upd_btn').click();},200);};
 $('upd_ver').textContent='Version '+(CFG.version||'1.0')+' · build '+BUILD;
 $('upd_now').onclick=applyUpdate;$('upd_later').onclick=()=>{$('upd').hidden=true;};
-$('upd_btn').onclick=async()=>{const m=$('upd_msg');
+let pendingNativeUpd=null;
+const isNativeDesktop=()=>/\bElectron\//i.test(navigator.userAgent||'');
+const isNativeAndroid=()=>!!(window.Capacitor||/^capacitor:/i.test(location.protocol));
+const cmpVer=(a,b)=>{
+ const pa=String(a||'0').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);
+ const pb=String(b||'0').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);
+ for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(pa[i]||0)-(pb[i]||0);if(d!==0)return d;}
+ return 0;
+};
+$('upd_btn').onclick=async()=>{const m=$('upd_msg'),btn=$('upd_btn');
+ // 1. Native Desktop (Windows EXE / Linux & SteamOS AppImage) In-App Updater
+ if(isNativeDesktop()){
+  if(pendingNativeUpd){
+   btn.disabled=true;
+   m.textContent='Downloading '+(pendingNativeUpd.assetName||'update')+'… Please wait.';
+   try{
+    const res=await fetch('/__app_api/download-install',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({downloadUrl:pendingNativeUpd.downloadUrl,assetName:pendingNativeUpd.assetName})});
+    const d=await res.json();
+    if(!d.ok)throw new Error(d.error||'Download failed');
+    m.textContent=d.launched?'Update downloaded! Launching installer…':'Downloaded to '+d.path+'. Open it to finish updating.';
+    pendingNativeUpd=null;btn.textContent='Check for updates';
+   }catch(err){m.textContent='Update failed: '+(err.message||err);}
+   btn.disabled=false;
+   return;
+  }
+  btn.disabled=true;m.textContent='Checking GitHub Releases…';
+  try{
+   const res=await fetch('/__app_api/check-update',{cache:'no-store'});
+   const d=await res.json();
+   if(!d.ok)throw new Error(d.error||'Could not check for updates');
+   if(d.currentVersion)$('upd_ver').textContent='Version '+d.currentVersion+' · Desktop App';
+   if(d.hasUpdate&&d.downloadUrl){
+    pendingNativeUpd=d;
+    btn.textContent='Download & Install v'+d.latestVersion;
+    m.textContent='New version v'+d.latestVersion+' is available! Click above to download & install.';
+   }else{
+    m.textContent='You are using the latest version (v'+(d.currentVersion||CFG.version||'1.0')+').';
+   }
+  }catch(err){m.textContent='Could not check for updates. Make sure you are online.';}
+  btn.disabled=false;
+  return;
+ }
+ // 2. Native Android (Capacitor APK) In-App Updater
+ if(isNativeAndroid()){
+  if(pendingNativeUpd){
+   m.textContent='Downloading '+pendingNativeUpd.assetName+'… Tap the downloaded APK to install.';
+   const a=document.createElement('a');a.href=pendingNativeUpd.downloadUrl;a.download=pendingNativeUpd.assetName||'pocketdocs.apk';a.target='_blank';a.rel='noopener';
+   document.body.appendChild(a);a.click();a.remove();
+   return;
+  }
+  btn.disabled=true;m.textContent='Checking for Android app updates…';
+  try{
+   const res=await fetch('https://api.github.com/repos/ByronLax/PocketDocs/releases/latest',{cache:'no-store'});
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const rel=await res.json();
+   const curVer=String(CFG.version||'1.0.0');
+   const latestVer=String(rel.tag_name||'').replace(/^v/i,'');
+   const apk=(rel.assets||[]).find(a=>/\.apk$/i.test(a.name||''));
+   if(latestVer&&cmpVer(latestVer,curVer)>0&&apk){
+    pendingNativeUpd={latestVersion:latestVer,assetName:apk.name,downloadUrl:apk.browser_download_url};
+    btn.textContent='Download & Install v'+latestVer;
+    m.textContent='New Android update v'+latestVer+' is available! Tap above to download & install.';
+   }else{
+    m.textContent='You are using the latest version (v'+curVer+').';
+   }
+  }catch(err){m.textContent='Could not check for updates. Make sure you are online.';}
+  btn.disabled=false;
+  return;
+ }
+ // 3. Web / PWA Service Worker Updater
  if($('upd_btn').dataset.ready){applyUpdate();return;}
  if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http')){m.textContent='Updates work when the app is opened from its website address, not from a file on your device.';return;}
  m.textContent='Checking…';

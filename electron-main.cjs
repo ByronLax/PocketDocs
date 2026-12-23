@@ -3,8 +3,13 @@
 const { app, BrowserWindow, shell } = require('electron');
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox');
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { spawn } = require('child_process');
+
+const GITHUB_REPO = 'ByronLax/PocketDocs';
 
 const MIME = {
  '.html': 'text/html; charset=utf-8',
@@ -26,10 +31,156 @@ const MIME = {
 let server = null;
 let mainWin = null;
 
+function cmpSemver(a, b) {
+ const pa = String(a || '0').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+ const pb = String(b || '0').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+ for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+  const diff = (pa[i] || 0) - (pb[i] || 0);
+  if (diff !== 0) return diff;
+ }
+ return 0;
+}
+
+function httpsGetJson(url) {
+ return new Promise((resolve, reject) => {
+  const req = https.get(url, { headers: { 'User-Agent': 'PocketDocs-App', 'Accept': 'application/vnd.github+json' } }, res => {
+   if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+    res.resume();
+    return httpsGetJson(res.headers.location).then(resolve, reject);
+   }
+   let data = '';
+   res.setEncoding('utf8');
+   res.on('data', c => { data += c; });
+   res.on('end', () => {
+    if (res.statusCode !== 200) return reject(new Error('HTTP ' + res.statusCode));
+    try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
+   });
+  });
+  req.on('error', reject);
+  req.setTimeout(15000, () => { req.destroy(new Error('Request timed out')); });
+ });
+}
+
+function downloadFileFollow(url, destPath) {
+ return new Promise((resolve, reject) => {
+  const get = targetUrl => {
+   const mod = targetUrl.startsWith('https:') ? https : http;
+   const req = mod.get(targetUrl, { headers: { 'User-Agent': 'PocketDocs-App' } }, res => {
+    if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+     res.resume();
+     return get(res.headers.location);
+    }
+    if (res.statusCode !== 200) {
+     res.resume();
+     return reject(new Error('Download failed (HTTP ' + res.statusCode + ')'));
+    }
+    const out = fs.createWriteStream(destPath);
+    res.pipe(out);
+    out.on('finish', () => out.close(() => resolve(destPath)));
+    out.on('error', err => { try { fs.unlinkSync(destPath); } catch (_) {} reject(err); });
+   });
+   req.on('error', reject);
+  };
+  get(url);
+ });
+}
+
+function pickPlatformAsset(assets) {
+ const list = Array.isArray(assets) ? assets : [];
+ if (process.platform === 'win32') {
+  return list.find(a => /\.exe$/i.test(a.name || '')) || null;
+ }
+ if (process.platform === 'linux') {
+  return list.find(a => /\.AppImage$/i.test(a.name || '')) || list.find(a => /\.deb$/i.test(a.name || '')) || null;
+ }
+ if (process.platform === 'darwin') {
+  return list.find(a => /\.dmg$/i.test(a.name || '')) || null;
+ }
+ return null;
+}
+
+function readJsonBody(req) {
+ return new Promise((resolve, reject) => {
+  let raw = '';
+  req.on('data', c => { raw += c; if (raw.length > 65536) req.destroy(); });
+  req.on('end', () => { try { resolve(JSON.parse(raw || '{}')); } catch (e) { reject(e); } });
+  req.on('error', reject);
+ });
+}
+
 function startLocalServer(rootDir) {
  return new Promise((resolve, reject) => {
-  server = http.createServer((req, res) => {
+  server = http.createServer(async (req, res) => {
    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+
+   // Native Desktop Updater API
+   if (urlPath === '/__app_api/check-update') {
+    try {
+     const rel = await httpsGetJson(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
+     const currentVersion = app.getVersion() || '1.0.0';
+     const latestTag = String(rel.tag_name || '').trim();
+     const latestVersion = latestTag.replace(/^v/i, '');
+     const asset = pickPlatformAsset(rel.assets);
+     const hasUpdate = latestVersion ? cmpSemver(latestVersion, currentVersion) > 0 : false;
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({
+      ok: true,
+      platform: process.platform,
+      currentVersion,
+      latestVersion,
+      latestTag,
+      hasUpdate,
+      assetName: asset ? asset.name : '',
+      downloadUrl: asset ? asset.browser_download_url : (rel.html_url || ''),
+      releaseUrl: rel.html_url || `https://github.com/${GITHUB_REPO}/releases/latest`
+     }));
+    } catch (err) {
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({ ok: false, error: err.message || 'Could not reach GitHub Releases.' }));
+    }
+    return;
+   }
+
+   if (urlPath === '/__app_api/download-install' && req.method === 'POST') {
+    try {
+     const body = await readJsonBody(req);
+     const dlUrl = String(body.downloadUrl || '');
+     const safeName = String(body.assetName || 'pocketdocs-update').replace(/[^a-z0-9._-]+/gi, '-');
+     if (!/^https:\/\/github\.com\//i.test(dlUrl) && !/^https:\/\/objects\.githubusercontent\.com\//i.test(dlUrl)) {
+      throw new Error('Invalid update download URL.');
+     }
+     const destDir = app.getPath('downloads') || os.tmpdir();
+     const destPath = path.join(destDir, safeName);
+     await downloadFileFollow(dlUrl, destPath);
+     if (process.platform === 'linux') {
+      try { fs.chmodSync(destPath, 0o755); } catch (_) {}
+     }
+     let launched = false;
+     if (process.platform === 'win32' && /\.exe$/i.test(safeName)) {
+      const errMsg = await shell.openPath(destPath);
+      launched = !errMsg;
+      if (launched) setTimeout(() => app.quit(), 900);
+     } else if (process.platform === 'linux' && /\.AppImage$/i.test(safeName)) {
+      try {
+       const child = spawn(destPath, [], { detached: true, stdio: 'ignore' });
+       child.unref();
+       launched = true;
+       setTimeout(() => app.quit(), 900);
+      } catch (_) {
+       shell.showItemInFolder(destPath);
+      }
+     } else {
+      shell.showItemInFolder(destPath);
+     }
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({ ok: true, path: destPath, launched }));
+    } catch (err) {
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({ ok: false, error: err.message || 'Update download failed.' }));
+    }
+    return;
+   }
+
    const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
    const safePath = path.normalize(path.join(rootDir, rel));
    if (!safePath.startsWith(rootDir)) {

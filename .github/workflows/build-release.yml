@@ -30,6 +30,9 @@ jobs:
       - name: Stage clean Electron app bundle
         shell: pwsh
         run: |
+          $tag = "${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          $ver = $tag -replace '^v', ''
+          if (-not ($ver -match '^\d+\.\d+\.\d+')) { $ver = '1.0.3' }
           New-Item -ItemType Directory -Force -Path build-win | Out-Null
           $files = @(
             'index.html','downloads.js','usb-print.js','converter-engine.js',
@@ -40,13 +43,14 @@ jobs:
           foreach ($f in $files) {
             if (Test-Path $f) { Copy-Item $f build-win/ }
           }
+          (Get-Content build-win/downloads.js -Raw) -replace 'version:\s*"[^"]*"', "version: `"$ver`"" | Set-Content -Encoding UTF8 build-win/downloads.js
           Copy-Item -Recurse vendor build-win/vendor
           if (Test-Path src) { Copy-Item -Recurse src build-win/src }
-          @'
+          @"
           {
             "name": "pocketdocs",
             "productName": "PocketDocs",
-            "version": "1.0.0",
+            "version": "$ver",
             "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
             "main": "electron-main.cjs",
             "author": "PocketDocs",
@@ -66,7 +70,7 @@ jobs:
               }
             }
           }
-          '@ | Set-Content -Encoding UTF8 build-win/package.json
+          "@ | Set-Content -Encoding UTF8 build-win/package.json
 
       - name: Install Electron & Build Windows EXE
         working-directory: build-win
@@ -101,10 +105,13 @@ jobs:
 
       - name: Stage Capacitor Android project
         run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
           mkdir -p build-android/www
           for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png; do
             [ -f "$f" ] && cp "$f" build-android/www/
           done
+          sed -i "s/version: \"[^\"]*\"/version: \"$VER\"/" build-android/www/downloads.js
           cp -r vendor build-android/www/vendor
           [ -d src ] && cp -r src build-android/www/src
           cat > build-android/package.json << 'EOF'
@@ -162,17 +169,20 @@ jobs:
 
       - name: Stage clean Electron Linux bundle
         run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
           mkdir -p build-linux
           for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png electron-main.cjs; do
             [ -f "$f" ] && cp "$f" build-linux/
           done
+          sed -i "s/version: \"[^\"]*\"/version: \"$VER\"/" build-linux/downloads.js
           cp -r vendor build-linux/vendor
           [ -d src ] && cp -r src build-linux/src
-          cat > build-linux/package.json << 'EOF'
+          cat > build-linux/package.json << EOF
           {
             "name": "pocketdocs",
             "productName": "PocketDocs",
-            "version": "1.0.1",
+            "version": "$VER",
             "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
             "main": "electron-main.cjs",
             "author": "PocketDocs",
