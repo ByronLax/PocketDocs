@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2563eb">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:(sysD?"dark":"light");document.documentElement.setAttribute("data-theme",t);var accMap={blue:"#2563eb",rose:"#e11d48",sage:"#059669",violet:"#7c3aed",amber:"#d97706"};var ac=accMap[st.accent]?st.accent:"blue";document.documentElement.setAttribute("data-accent",ac);var sc=(st.scale==="large"||st.scale==="xlarge")?st.scale:"normal";document.documentElement.setAttribute("data-scale",sc);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":accMap[ac];}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||window.Capacitor||/\bElectron\//i.test(navigator.userAgent||"")||/^capacitor:/i.test(location.protocol)||/[?&]app=1(?:&|$)/.test(location.search)||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
+<script>(function(){try{var st=JSON.parse(localStorage.getItem("prd_settings")||"{}");var sysD=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=(st.theme==="dark"||st.theme==="light")?st.theme:"dark";document.documentElement.setAttribute("data-theme",t);var accMap={blue:"#2563eb",rose:"#e11d48",sage:"#059669",violet:"#7c3aed",amber:"#d97706"};var ac=accMap[st.accent]?st.accent:"blue";document.documentElement.setAttribute("data-accent",ac);var sc=(st.scale==="large"||st.scale==="xlarge")?st.scale:"normal";document.documentElement.setAttribute("data-scale",sc);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#080d18":accMap[ac];}catch(e){}try{var ua=navigator.userAgent||"";var isMob=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches&&!window.matchMedia("(any-pointer: fine)").matches);document.documentElement.setAttribute("data-desktop",isMob?"0":"1");}catch(e){}try{var isApp=!!(window.navigator.standalone||window.Capacitor||/\bElectron\//i.test(navigator.userAgent||"")||/^capacitor:/i.test(location.protocol)||/[?&]app=1(?:&|$)/.test(location.search)||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)));if(isApp){document.documentElement.classList.add("pwa-app");document.documentElement.setAttribute("data-standalone","1");}}catch(e){}})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4489,6 +4489,743 @@ body.vs-fs-open{overflow:hidden!important}
 :root[data-land="1"][data-land-scroll="1"] #v-pp .pp-sheet-body{
  flex:1 1 auto!important;min-height:clamp(300px,50dvh,560px)!important;height:auto!important;max-height:none!important;
 }
+
+/* ============================================================================
+   POCKETDOCS STUDIO — HYBRID ADOBE × CANVA × POCKETDOCS UI SYSTEM
+   ============================================================================ */
+:root{
+ --studio-rail-w:68px;
+ --studio-cyan:#38bdf8;
+ --studio-emerald:#10b981;
+ --studio-grad:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 55%,#4f46e5) 52%,color-mix(in srgb,var(--acc) 45%,#0ea5e9) 100%);
+ --studio-cta-grad:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 55%,#0ea5e9) 100%);
+ --studio-canvas:#eef2f8;
+ --studio-dot:rgba(15,23,42,.10);
+}
+:root[data-theme="dark"]{
+ --bg:#0b0f19;--card:#151c2b;--soft:#1b2436;--bd:#243047;--nav-bg:rgba(15,20,31,.92);
+ --studio-canvas:#090d16;--studio-dot:rgba(148,163,184,.12);
+}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --bg:#0b0f19;--card:#151c2b;--soft:#1b2436;--bd:#243047;--nav-bg:rgba(15,20,31,.92);
+  --studio-canvas:#090d16;--studio-dot:rgba(148,163,184,.12);
+ }
+}
+:root[data-theme="dark"][data-accent="rose"]{--bg:#120a10;--card:#1c121a;--soft:#281924;--bd:#3b2535;--nav-bg:rgba(18,10,16,.92)}
+:root[data-theme="dark"][data-accent="sage"]{--bg:#08120f;--card:#101e19;--soft:#172b24;--bd:#234036;--nav-bg:rgba(8,18,15,.92)}
+:root[data-theme="dark"][data-accent="violet"]{--bg:#0d0a18;--card:#171229;--soft:#211a3a;--bd:#322854;--nav-bg:rgba(13,10,24,.92)}
+:root[data-theme="dark"][data-accent="amber"]{--bg:#130e08;--card:#1e170f;--soft:#2b2115;--bd:#403220;--nav-bg:rgba(19,14,8,.92)}
+
+/* Top Compact Adobe-Style Studio Header */
+.site-nav{
+ background:var(--nav-bg)!important;
+ border-bottom:1px solid var(--bd)!important;
+ box-shadow:0 1px 0 rgba(0,0,0,.06);
+}
+.sn-studio-pill{
+ display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+ font:700 10.5px/1.3 var(--font-disp);letter-spacing:.02em;
+ background:color-mix(in srgb,var(--studio-cyan) 16%,transparent);
+ color:color-mix(in srgb,var(--studio-cyan) 85%,var(--acc-txt));
+ border:1px solid color-mix(in srgb,var(--studio-cyan) 32%,transparent);
+ margin-left:2px;flex:none;
+}
+:root[data-theme="light"] .sn-studio-pill{
+ background:color-mix(in srgb,var(--acc) 10%,transparent);
+ color:var(--acc-txt);border-color:color-mix(in srgb,var(--acc) 24%,transparent);
+}
+@media (max-width:440px){
+ .sn-studio-pill{display:none!important}
+ .sn-brand{font-size:16.5px!important}
+}
+@media (min-width:768px){
+ .sn-left{flex:0 0 auto!important}
+ #nav_docs,#nav_set{display:none!important}
+}
+@media (min-width:768px) and (max-width:1120px){
+ .sn-links{gap:12px!important}
+ .sn-links button{font-size:13px!important}
+ #nav_vec{display:none!important}
+}
+.sn-links button{font-size:13.5px;font-weight:600;padding:10px 4px}
+.sn-links button.on::after{height:2.5px;bottom:-1px;background:var(--studio-cta-grad)}
+
+/* Left Slim Vertical Canva/Adobe Icon Rail (Tablet & Desktop >= 768px) */
+.studio-rail{display:none}
+@media (min-width:768px){
+ .studio-rail{
+  position:fixed;top:0;left:0;bottom:0;width:var(--studio-rail-w);z-index:45;
+  background:color-mix(in srgb,var(--card) 94%,var(--bg));
+  border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;align-items:center;
+  padding:12px 6px 14px;gap:6px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ }
+ .site-nav{padding-left:var(--studio-rail-w)}
+ .app{padding-left:var(--studio-rail-w)}
+ .sn-inner{max-width:none;padding-inline:clamp(16px,2.4vw,28px)}
+ #tab_stage{max-width:none;padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,28px) 48px}
+ .sn-brand img{display:none}
+}
+.rail-logo{
+ width:38px;height:38px;border-radius:11px;overflow:hidden;border:1px solid var(--bd);
+ display:grid;place-items:center;margin-bottom:6px;flex:none;cursor:pointer;padding:0;background:#fff;
+ box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 24%,transparent);
+ transition:transform .16s ease;
+}
+.rail-logo:hover{transform:scale(1.05)}
+.rail-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.rail-new{
+ width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:13px!important;
+ background:var(--studio-cta-grad)!important;color:#fff!important;border:0!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 55%,transparent);
+ margin-bottom:8px;flex:none;transition:transform .16s ease,box-shadow .16s ease;
+}
+.rail-new:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 10px 22px -4px color-mix(in srgb,var(--acc) 65%,transparent)}
+.rail-new svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.rail-nav{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;flex:1;overflow-y:auto;scrollbar-width:none}
+.rail-nav::-webkit-scrollbar{display:none}
+.rail-btn{
+ width:56px!important;min-height:50px!important;padding:6px 2px!important;border-radius:12px!important;
+ background:transparent!important;color:var(--mut)!important;border:1px solid transparent!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ font-size:10px!important;font-weight:650!important;line-height:1.1;text-align:center;
+ transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.rail-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rail-btn:hover{background:var(--soft)!important;color:var(--fg)!important}
+.rail-btn.on{
+ background:var(--studio-cta-grad)!important;color:#fff!important;
+ box-shadow:0 6px 16px -4px color-mix(in srgb,var(--acc) 50%,transparent);
+}
+.rail-btn.on svg{stroke:#fff}
+.rail-foot{margin-top:auto;padding-top:8px;border-top:1px solid var(--bd);width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+
+/* ============================================================================
+   HOME HUB — CANVA HERO BANNER + ADOBE RIGHT INSPECTOR DOCK + TOOL GRID
+   ============================================================================ */
+.home-studio-grid{display:grid;gap:clamp(16px,2vw,24px);align-items:start}
+.home-main-col{min-width:0;display:flex;flex-direction:column;gap:20px}
+.home-dock-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+
+@media (min-width:1180px){
+ .home-studio-grid{grid-template-columns:minmax(0,1fr) 300px}
+ .home-dock-col{
+  position:sticky;top:80px;
+  background:color-mix(in srgb,var(--card) 92%,var(--bg));
+  border:1px solid var(--bd);border-radius:20px;padding:16px;
+  box-shadow:var(--sh);
+ }
+ .home-dock-col .qdrop{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+ .home-dock-col .goal-strip{
+  flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  max-width:none!important;gap:7px!important;margin-top:0!important;
+ }
+ .home-dock-col .goal-chip{
+  justify-content:flex-start;width:100%!important;border-radius:12px!important;
+  padding:9px 12px!important;background:var(--soft)!important;border:1px solid var(--bd)!important;
+  font-size:13px!important;
+ }
+ .home-dock-col .goal-chip:hover{
+  background:color-mix(in srgb,var(--acc) 12%,var(--soft))!important;
+  border-color:color-mix(in srgb,var(--acc) 50%,var(--bd))!important;
+ }
+}
+@media (min-width:768px) and (max-width:1179px){
+ .home-studio-grid{grid-template-columns:1fr}
+ .home-dock-col{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);
+ }
+ .home-dock-col .qdrop{background:transparent;border:0;box-shadow:none;padding:0}
+ .home-dock-col .dock-goals-box{display:flex;flex-direction:column;justify-content:center;gap:8px;border-left:1px solid var(--bd);padding-left:14px}
+ .home-dock-col .goal-strip{justify-content:flex-start!important;max-width:none!important}
+}
+@media (max-width:767px){
+ .home-dock-col .dock-goals-box{display:flex;flex-direction:column;gap:8px}
+ .home-dock-col .dock-offline-note{display:none}
+}
+
+/* Luminous Canva-Style Gradient Hero Banner */
+.hero-banner{
+ position:relative;overflow:hidden;border-radius:22px;
+ padding:clamp(20px,3vw,34px) clamp(16px,3vw,32px);
+ background:var(--studio-grad);color:#fff;
+ box-shadow:0 18px 40px -16px color-mix(in srgb,var(--acc) 45%,rgba(15,23,42,.55));
+ display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+}
+.hero-banner::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 70% 80% at 15% 10%,rgba(255,255,255,.18),transparent 60%),
+            radial-gradient(ellipse 60% 70% at 88% 90%,rgba(56,189,248,.24),transparent 60%);
+}
+.hero-banner>*{position:relative;z-index:1}
+.hero-banner .hero-kicker{
+ color:rgba(255,255,255,.88)!important;font-size:12.5px;font-weight:600;margin:0;
+ display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+}
+.hero-banner .hero-kicker .hello-nm{color:#fff!important;font-weight:700}
+.hero-banner .hero-title{
+ color:#fff!important;margin:0 auto;max-width:26ch;
+ font-size:clamp(1.45rem,2.6vw,2.25rem)!important;line-height:1.15;letter-spacing:-.025em;
+ text-shadow:0 2px 12px rgba(15,23,42,.18);
+}
+.hero-banner .home-sub{
+ color:rgba(255,255,255,.86)!important;margin:0 auto 2px;font-size:13px;
+}
+.hero-banner .home-sub b,.hero-banner .home-sub .home-sub-arr{color:#fff!important}
+.hero-banner .home-sub-desc{color:rgba(255,255,255,.82)!important;height:auto;max-height:2.9em}
+.hero-banner .hero-controls{width:100%;max-width:640px;gap:12px;margin:2px auto 0}
+.hero-banner .tsearch{max-width:560px}
+.hero-banner .tsearch input[type=text]{
+ background:rgba(255,255,255,.94)!important;color:#0f172a!important;border:1px solid rgba(255,255,255,.45)!important;
+ border-radius:14px;padding:12px 54px 12px 42px;box-shadow:0 8px 24px -8px rgba(15,23,42,.25);
+}
+.hero-banner .tsearch input[type=text]::placeholder{color:#475569}
+.hero-banner .tsearch svg{stroke:#475569}
+.hero-banner .tsearch-kbd{background:#e2e8f0;color:#334155;border-color:#cbd5e1}
+.hero-banner .tsearch button{background:#e2e8f0;color:#334155}
+.hero-banner .cat-bar{
+ background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:999px!important;padding:4px!important;backdrop-filter:blur(8px);
+}
+.hero-banner .cat-bar button{
+ color:rgba(255,255,255,.92)!important;border-radius:999px!important;min-height:32px;padding:5px 13px;font-size:12.5px;
+}
+.hero-banner .cat-bar button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.hero-banner .cat-bar button.on{
+ background:#fff!important;color:#0f172a!important;box-shadow:0 3px 10px rgba(15,23,42,.2)!important;
+}
+
+/* Quick Drop & Launch Dock Styling */
+.qdrop-hd span{
+ padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+ background:color-mix(in srgb,var(--studio-emerald) 14%,transparent);
+ color:color-mix(in srgb,var(--studio-emerald) 85%,var(--fg));
+ border:1px solid color-mix(in srgb,var(--studio-emerald) 30%,transparent);
+}
+.qdrop .pick.big{
+ border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--bd))!important;
+ background:color-mix(in srgb,var(--acc) 5%,var(--soft))!important;
+ border-radius:15px!important;min-height:118px;
+}
+.qdrop .pick.big:hover{
+ border-color:var(--acc)!important;
+ background:color-mix(in srgb,var(--acc) 10%,var(--soft))!important;
+}
+.dock-goals-hd{
+ font-family:var(--font-disp);font-size:13.5px;font-weight:700;color:var(--fg);
+ margin:4px 0 6px;display:flex;align-items:center;justify-content:space-between;
+}
+.dock-offline-note{
+ margin-top:auto;padding-top:12px;border-top:1px solid var(--bd);
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ font-size:11.5px;font-weight:600;color:var(--mut);
+}
+.dock-offline-note svg{width:14px;height:14px;stroke:var(--studio-emerald);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Sleek Adobe/Canva Tool Cards Grid */
+.tools-bar .sec-hd h2{font-family:var(--font-disp);font-size:16px;font-weight:700;color:var(--fg)}
+.tools-bar .sec-hd span{
+ padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--bd);
+ font-size:11.5px;font-weight:700;color:var(--mut);
+}
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}}
+@media (min-width:1340px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@media (max-width:440px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.tcard{
+ min-height:132px!important;padding:15px 15px 13px!important;border-radius:16px!important;gap:8px!important;
+}
+.tcard .tic{width:40px!important;height:40px!important;border-radius:11px!important}
+.tcard .tic svg{width:20px!important;height:20px!important}
+.tcard b{font-family:var(--font-disp);font-size:14.5px!important;font-weight:700!important}
+.tcard small{font-size:12.2px!important;line-height:1.42!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tcard .tcta{font-size:12px!important;margin-top:auto}
+@media (max-width:520px){
+ .tcard{min-height:112px!important;padding:12px!important;gap:6px!important}
+ .tcard .tic{width:34px!important;height:34px!important;border-radius:10px!important}
+ .tcard .tic svg{width:17px!important;height:17px!important}
+ .tcard b{font-size:13.5px!important}
+ .tcard small{font-size:11.5px!important;-webkit-line-clamp:2}
+ .tcard .tcta{display:none}
+ .tfav{top:10px;right:8px;width:26px;height:26px}
+}
+
+/* Mobile Floating Bottom Dock with Glowing Center '+' Button */
+@media (max-width:767px){
+ #tab_stage{padding-bottom:max(92px,calc(84px + env(safe-area-inset-bottom,0px)))!important}
+ #app_dock{
+  display:flex!important;position:fixed!important;left:0;right:0;bottom:0;z-index:44;
+  min-height:60px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  justify-content:space-around;align-items:center;overflow:visible!important;
+  background:color-mix(in srgb,var(--card) 94%,transparent)!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--bd)!important;
+  box-shadow:0 -8px 24px -10px rgba(0,0,0,.28);
+ }
+ #app_dock button[data-v]{
+  flex:1 1 0;min-width:0;min-height:46px;padding:4px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:transparent;border:0;color:var(--mut);font-size:10.5px;font-weight:650;
+ }
+ #app_dock button[data-v].on{color:var(--acc-txt)}
+ #app_dock .dock-plus{
+  width:48px!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
+  border-radius:50%!important;padding:0!important;margin-top:-20px;
+  background:var(--studio-cta-grad)!important;color:#fff!important;
+  box-shadow:0 8px 22px -4px color-mix(in srgb,var(--acc) 68%,transparent),0 0 0 4px var(--bg);
+  display:grid!important;place-items:center!important;
+ }
+ #app_dock .dock-plus svg{width:23px!important;height:23px!important;stroke:#fff!important;stroke-width:2.4!important}
+}
+@media (min-width:768px){
+ #app_dock{display:none!important}
+}
+
+/* ============================================================================
+   INSIDE-TOOL STUDIO WORKSPACES (ADOBE DARK PRECISION + CANVA ERGONOMICS)
+   ============================================================================ */
+.view:not(#v-home){max-width:1360px!important;margin-inline:auto}
+.page-head{max-width:1360px!important}
+.page-head .studio-local-pill{
+ display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+ font-size:11.5px;font-weight:700;margin-left:auto;flex:none;
+ background:color-mix(in srgb,var(--studio-emerald) 13%,transparent);
+ color:color-mix(in srgb,var(--studio-emerald) 85%,var(--fg));
+ border:1px solid color-mix(in srgb,var(--studio-emerald) 28%,transparent);
+}
+.page-head .studio-local-pill svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.page-head .studio-local-pill{display:none}}
+
+/* Deep Dot-Grid Studio Canvas Stage across Tools */
+.ed-stage,.studio-canvas-wrap,.red-stage,#pvbox{
+ background-color:var(--studio-canvas)!important;
+ background-image:radial-gradient(var(--studio-dot) 1.25px,transparent 1.25px)!important;
+ background-size:18px 18px!important;
+ border:1px solid var(--bd)!important;
+ border-radius:16px!important;
+}
+.ed-stage canvas,.red-stage canvas,#pvbox canvas{
+ box-shadow:0 16px 42px -12px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.22);
+ border-radius:4px;
+}
+
+/* Gradient Primary Export / Action CTAs */
+#pe_go,#pf_go,#ms_go,#comp_go,#conv_go,#sign_go,#pp_go,#red_go,#lock_go,#inv_go,#crop_go,#cl_go,#ie_go,#bg_go,#vs_exp_svg,#vs_exp_png{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border:0!important;
+ box-shadow:0 8px 20px -6px color-mix(in srgb,var(--acc) 52%,transparent);
+}
+#pe_go:hover,#pf_go:hover,#ms_go:hover,#comp_go:hover,#conv_go:hover,#sign_go:hover,#pp_go:hover,#red_go:hover,#lock_go:hover,#inv_go:hover,#crop_go:hover,#cl_go:hover,#ie_go:hover,#bg_go:hover{
+ filter:brightness(1.06);transform:translateY(-1px);
+}
+
+/* PDF Editor 3-Pane Adobe × Canva Studio Layout (#v-pdfed) */
+#v-pdfed .pe-grid{gap:12px!important}
+@media (min-width:960px){
+ #v-pdfed .pe-grid{
+  display:grid!important;
+  grid-template-columns:76px minmax(0,1fr) clamp(280px,26%,340px)!important;
+  align-items:start!important;gap:12px!important;
+ }
+ #v-pdfed .pe-rail{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px;
+  position:sticky;top:76px;
+ }
+ #v-pdfed .pe-rail button{
+  width:100%!important;min-height:52px!important;padding:6px 4px!important;border-radius:11px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  font-size:10px!important;font-weight:650!important;line-height:1.12!important;
+  background:transparent!important;color:var(--mut)!important;border:1px solid transparent!important;
+ }
+ #v-pdfed .pe-rail button:hover{background:var(--soft)!important;color:var(--fg)!important}
+ #v-pdfed .pe-rail button.on{
+  background:var(--studio-cta-grad)!important;color:#fff!important;
+  box-shadow:0 6px 16px -4px color-mix(in srgb,var(--acc) 55%,transparent);
+ }
+ #v-pdfed .pe-rail button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ #v-pdfed .pe-side{
+  background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px!important;
+  max-height:calc(100dvh - 150px)!important;overflow-y:auto;gap:10px!important;
+ }
+ #v-pdfed .pe-main>.ed-bar{
+  background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:7px 10px;
+ }
+}
+@media (max-width:959px){
+ #v-pdfed .pe-grid{display:flex!important;flex-direction:column!important;gap:8px!important}
+ #v-pdfed .pe-rail{
+  order:3;display:flex!important;flex-direction:row!important;overflow-x:auto!important;gap:5px!important;
+  padding:6px!important;border-radius:14px!important;background:var(--card)!important;border:1px solid var(--bd)!important;
+  scrollbar-width:none;
+ }
+ #v-pdfed .pe-rail::-webkit-scrollbar{display:none}
+ #v-pdfed .pe-rail button{
+  flex:0 0 auto!important;min-width:64px!important;min-height:48px!important;padding:5px 8px!important;
+  border-radius:10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  font-size:10.5px!important;font-weight:650!important;background:transparent!important;color:var(--mut)!important;
+ }
+ #v-pdfed .pe-rail button.on{background:var(--studio-cta-grad)!important;color:#fff!important}
+ #v-pdfed .pe-rail button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ #v-pdfed .pe-main{order:1}
+ #v-pdfed .pe-side{order:2;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px}
+}
+
+/* Canva-Style Colorful Quick Stamp Pills in PDF Editor */
+.pe-stamp-pills{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.pe-stamp-pill{
+ width:auto!important;min-height:28px!important;padding:4px 10px!important;border-radius:999px!important;
+ font-size:11px!important;font-weight:750!important;letter-spacing:.03em;border:1px solid transparent!important;
+ background:var(--soft)!important;color:var(--fg)!important;transition:transform .12s,box-shadow .12s;
+}
+.pe-stamp-pill:hover{transform:translateY(-1px)}
+.pe-stamp-pill[data-st="APPROVED"]{background:rgba(16,185,129,.15)!important;color:#10b981!important;border-color:rgba(16,185,129,.35)!important}
+.pe-stamp-pill[data-st="PAID"]{background:rgba(37,99,235,.16)!important;color:#60a5fa!important;border-color:rgba(59,130,246,.38)!important}
+.pe-stamp-pill[data-st="CONFIDENTIAL"]{background:rgba(225,29,72,.15)!important;color:#fb7185!important;border-color:rgba(244,63,94,.35)!important}
+.pe-stamp-pill[data-st="VERIFIED"]{background:rgba(20,184,166,.15)!important;color:#2dd4bf!important;border-color:rgba(20,184,166,.35)!important}
+.pe-stamp-pill[data-st="DRAFT"]{background:rgba(217,119,6,.16)!important;color:#fbbf24!important;border-color:rgba(245,158,11,.36)!important}
+.pe-stamp-pill[data-st="COPY"]{background:rgba(148,163,184,.16)!important;color:var(--fg)!important;border-color:var(--bd)!important}
+.pe-stamp-pill.on{box-shadow:0 0 0 2px var(--acc)!important}
+:root[data-theme="light"] .pe-stamp-pill[data-st="PAID"]{color:#1d4ed8!important}
+:root[data-theme="light"] .pe-stamp-pill[data-st="CONFIDENTIAL"]{color:#be123c!important}
+:root[data-theme="light"] .pe-stamp-pill[data-st="VERIFIED"]{color:#0f766e!important}
+:root[data-theme="light"] .pe-stamp-pill[data-st="DRAFT"]{color:#b45309!important}
+
+/* ============================================================================
+   ALL 19 TOOLS — UNIFIED ADOBE × CANVA × POCKETDOCS STUDIO WORKSPACE POLISH
+   ============================================================================ */
+
+/* 1. Tool Workspace Outer Cards, Headers & Form Controls */
+.view:not(#v-home) .card{
+ background:var(--card);border:1px solid var(--bd);border-radius:18px;
+ box-shadow:var(--sh);
+}
+.view:not(#v-home) .hd{
+ padding-bottom:11px;margin-bottom:14px;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 85%,transparent);
+}
+.view:not(#v-home) .hd h2{
+ font-family:var(--font-disp);font-size:17px;font-weight:700;letter-spacing:-.015em;
+}
+.view:not(#v-home) .hd .step{
+ background:var(--studio-cta-grad);color:#fff;border:0;
+ box-shadow:0 3px 10px -3px color-mix(in srgb,var(--acc) 55%,transparent);
+}
+.view:not(#v-home) select,
+.view:not(#v-home) input[type="text"],
+.view:not(#v-home) input[type="number"],
+.view:not(#v-home) input[type="date"],
+.view:not(#v-home) input[type="password"],
+.view:not(#v-home) input[type="url"],
+.view:not(#v-home) input[type="email"],
+.view:not(#v-home) textarea{
+ background:var(--soft);border:1px solid var(--bd);border-radius:11px;color:var(--fg);
+ transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.view:not(#v-home) select:focus,
+.view:not(#v-home) input:focus,
+.view:not(#v-home) textarea:focus{
+ border-color:var(--acc);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent);
+ outline:none;
+}
+.view:not(#v-home) input[type="range"]{accent-color:var(--acc)}
+
+/* 2. Canva × Adobe Studio Dropzones across all tools */
+.view:not(#v-home) .pick.big{
+ border:1.5px dashed color-mix(in srgb,var(--acc) 52%,var(--bd))!important;
+ border-radius:18px!important;
+ background:radial-gradient(ellipse 85% 65% at 50% 0%,color-mix(in srgb,var(--acc) 11%,transparent),transparent 72%),var(--soft)!important;
+ transition:border-color .18s ease,background .18s ease,transform .16s ease,box-shadow .18s ease;
+}
+.view:not(#v-home) .pick.big:hover{
+ border-color:var(--acc)!important;
+ transform:translateY(-1px);
+ box-shadow:0 12px 28px -14px color-mix(in srgb,var(--acc) 40%,transparent);
+}
+.view:not(#v-home) .pick.big svg{
+ background:var(--studio-cta-grad)!important;color:#fff!important;stroke:#fff!important;
+ border:0!important;border-radius:14px!important;
+ box-shadow:0 8px 20px -6px color-mix(in srgb,var(--acc) 55%,transparent);
+}
+
+/* 3. Segmented Controls, Studio Tabs & Preset Chips */
+.view:not(#v-home) .seg,
+.view:not(#v-home) .ws-steps,
+.view:not(#v-home) .studio-tabs,
+.view:not(#v-home) .ed-seg:not(.pe-rail){
+ background:var(--soft)!important;border:1px solid var(--bd)!important;
+ border-radius:12px!important;padding:4px!important;gap:4px!important;
+}
+.view:not(#v-home) .seg button.on,
+.view:not(#v-home) .ws-steps button.on,
+.view:not(#v-home) .studio-tab.on,
+.view:not(#v-home) .ed-seg:not(.pe-rail) button.on{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border-color:transparent!important;
+ box-shadow:0 4px 12px -3px color-mix(in srgb,var(--acc) 52%,transparent)!important;
+}
+.view:not(#v-home) .studio-chip,
+.view:not(#v-home) .pf-pre-chip,
+.view:not(#v-home) .ie-flt{
+ background:var(--soft)!important;border:1px solid var(--bd)!important;
+ border-radius:11px!important;color:var(--fg)!important;
+ transition:border-color .15s ease,background .15s ease,transform .12s ease,box-shadow .15s ease;
+}
+.view:not(#v-home) .studio-chip:hover,
+.view:not(#v-home) .pf-pre-chip:hover,
+.view:not(#v-home) .ie-flt:hover{
+ border-color:color-mix(in srgb,var(--acc) 52%,var(--bd))!important;
+ background:color-mix(in srgb,var(--acc) 10%,var(--soft))!important;
+ transform:translateY(-1px);
+}
+.view:not(#v-home) .studio-chip.on,
+.view:not(#v-home) .ie-flt.on,
+.view:not(#v-home) .pf-pre-chip.on{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border-color:transparent!important;
+ box-shadow:0 4px 12px -3px color-mix(in srgb,var(--acc) 50%,transparent)!important;
+}
+.view:not(#v-home) .pf-pre-chip.on small{color:rgba(255,255,255,.86)!important}
+
+/* 4. Pro Studio Workspaces (Crop, Collage, Image Editor, Bg Cutout) */
+.studio-top,.vs-top,.pv-quick-bar{
+ background:color-mix(in srgb,var(--card) 92%,var(--soft))!important;
+ border:1px solid var(--bd)!important;border-radius:14px!important;
+ box-shadow:0 2px 10px -4px rgba(0,0,0,.18);
+}
+.studio-save{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border:0!important;
+ box-shadow:0 6px 16px -5px color-mix(in srgb,var(--acc) 55%,transparent)!important;
+}
+.studio-save:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.studio-dock,.vs-dock,.red-side,.pv-tray,.pp-panel{
+ background:color-mix(in srgb,var(--card) 95%,var(--bg))!important;
+ border:1px solid var(--bd)!important;border-radius:16px!important;
+}
+.studio-dock .studio-panel,.vs-dock .studio-panel{
+ background:transparent;
+}
+
+/* 5. Vector Studio (.vs-shell), PrintFit (.pv-stage), Passport Photo (.pp-crop-stage/.pp-sheet-body) & Redact (.red-stage) */
+.vs-stage,.pp-crop-stage,.pp-sheet-body,.pv-stage{
+ background-color:var(--studio-canvas)!important;
+ background-image:radial-gradient(var(--studio-dot) 1.25px,transparent 1.25px)!important;
+ background-size:18px 18px!important;
+ border:1px solid var(--bd)!important;border-radius:16px!important;
+}
+.vs-tools{
+ background:var(--card)!important;border:1px solid var(--bd)!important;
+ border-radius:14px!important;padding:6px!important;
+}
+.vs-tbtn{border-radius:10px!important;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.vs-tbtn.on{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border-color:transparent!important;
+ box-shadow:0 5px 14px -4px color-mix(in srgb,var(--acc) 55%,transparent)!important;
+}
+.vs-tbtn.on svg{stroke:#fff!important}
+.vs-xf-cell{background:var(--soft)!important;border:1px solid var(--bd)!important;border-radius:10px!important}
+.vs-layer{border-radius:10px!important;border:1px solid var(--bd)!important;background:var(--soft)!important}
+.vs-layer.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 12%,var(--soft))!important}
+
+/* 6. Floating Toolbars & Empty Preview States across Utility Tools */
+.ed-bar{
+ background:color-mix(in srgb,var(--soft) 80%,var(--card));
+ border:1px solid var(--bd);border-radius:13px;
+}
+.pv-empty-box{
+ background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 8%,transparent),transparent 70%),var(--soft)!important;
+ border:1.5px dashed var(--bd)!important;border-radius:16px!important;
+}
+.bg-ai-badge,.red-cnt-pill,.pf-opt-badge{
+ border-radius:999px!important;
+ background:color-mix(in srgb,var(--acc) 14%,var(--soft))!important;
+ border:1px solid color-mix(in srgb,var(--acc) 32%,var(--bd))!important;
+ color:var(--acc-txt)!important;font-weight:700!important;
+}
+
+/* 7. Gradient Primary Export / Run Buttons across remaining utility tools */
+#ocr_go,#qr_dl,#meta_go,#zp_go,#zu_all,#pf_dl_pdf,#pf_pr_btn{
+ background:var(--studio-cta-grad)!important;color:#fff!important;border:0!important;
+ box-shadow:0 8px 20px -6px color-mix(in srgb,var(--acc) 52%,transparent);
+}
+#ocr_go:hover,#qr_dl:hover,#meta_go:hover,#zp_go:hover,#zu_all:hover,#pf_dl_pdf:hover,#pf_pr_btn:hover{
+ filter:brightness(1.06);transform:translateY(-1px);
+}
+
+/* 8. Invoice Live Preview & Vector Select Alignment Safeguards */
+#v-inv .tool-col{min-width:0!important;max-width:100%!important;overflow:hidden}
+#iv_live_pv{width:100%!important;max-width:100%!important;overflow-x:auto!important;display:block!important}
+#iv_live_pv>*{max-width:100%!important;box-sizing:border-box!important;margin-inline:auto!important}
+.vs-top select{line-height:30px!important;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center}
+
+/* ============================================================================
+   DEMO-MOCKUP EXACT VISUAL FIDELITY POLISH (HOME + ALL TOOL WORKSPACES)
+   ============================================================================ */
+
+/* A. Crisp Unified Top Utility Pill Group (EN | Aa | Theme) */
+.sn-actions{gap:8px!important}
+.sn-util,.sn-theme{
+ background:color-mix(in srgb,var(--soft) 88%,var(--card))!important;
+ border:1px solid var(--bd)!important;border-radius:10px!important;
+}
+
+/* B. Compact, Punchy Canva Gradient Hero Banner (No Verbose Clutter) */
+.hero-banner{
+ width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ padding:clamp(18px,2.4vw,28px) clamp(16px,2.8vw,32px)!important;
+ gap:10px!important;border-radius:20px!important;
+ background:linear-gradient(125deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 45%,#4f46e5) 48%,color-mix(in srgb,var(--acc) 30%,#06b6d4) 100%)!important;
+}
+.hero-banner .hero-controls{width:100%!important;max-width:640px!important;min-width:0!important}
+.hero-banner .tsearch{width:100%!important;max-width:560px!important;min-width:0!important}
+.hero-banner .home-sub{display:none!important}
+.hero-banner .hero-title{
+ font-size:clamp(1.32rem,2.25vw,1.95rem)!important;max-width:34ch!important;margin:0 auto 2px!important;
+}
+.hero-banner .tsearch input[type=text]{
+ border-radius:12px!important;padding:11px 48px 11px 40px!important;
+ font-size:14px!important;
+}
+/* Individual Floating Glass Category Pills (Matching Demo Mockups) */
+.hero-banner .cat-bar{
+ background:transparent!important;border:0!important;padding:2px 0!important;
+ gap:8px!important;backdrop-filter:none!important;
+ max-width:100%!important;width:100%!important;flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important;
+}
+.hero-banner .cat-bar button{
+ background:rgba(255,255,255,.15)!important;
+ border:1px solid rgba(255,255,255,.24)!important;
+ color:rgba(255,255,255,.95)!important;
+ border-radius:999px!important;padding:5px 14px!important;min-height:31px!important;
+ font-size:12.5px!important;font-weight:650!important;
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.hero-banner .cat-bar button:hover{background:rgba(255,255,255,.24)!important}
+.hero-banner .cat-bar button.on{
+ background:#fff!important;color:#0f172a!important;border-color:#fff!important;
+ box-shadow:0 4px 14px rgba(15,23,42,.22)!important;
+}
+@media (max-width:640px){
+ .hero-banner .cat-bar{
+  flex-wrap:nowrap!important;justify-content:flex-start!important;
+  overflow-x:auto!important;gap:6px!important;padding:2px 2px 4px!important;
+ }
+ .hero-banner .cat-bar button{padding:5px 12px!important;font-size:12px!important}
+}
+
+/* C. Responsive Home Grid Matching Desktop, Tablet & Phone Mockups Exactly */
+/* Tablet (768px - 1179px): Hero Banner (left) + Quick Drop (right) side-by-side above 3-col tools */
+@media (min-width:768px) and (max-width:1179px){
+ .home-studio-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr)!important;
+  gap:16px!important;align-items:stretch!important;
+ }
+ .home-main-col{display:contents!important}
+ .home-main-col>.hero-banner{grid-column:1;grid-row:1;justify-content:center}
+ .home-dock-col{
+  grid-column:2;grid-row:1;
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+  background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:20px!important;padding:14px!important;
+ }
+ .home-dock-col .dock-goals-box{border-left:0!important;padding-left:0!important}
+ .home-dock-col .dock-goals-hd{display:none!important}
+ .home-dock-col .goal-strip{gap:6px!important;flex-wrap:wrap!important}
+ .home-dock-col .goal-chip{padding:5px 10px!important;font-size:11.5px!important;min-height:28px!important}
+ .home-dock-col .dock-offline-note{display:none!important}
+ .home-main-col>.thub{grid-column:1 / -1;grid-row:2}
+ .home-main-col>.home-recent{grid-column:1 / -1;grid-row:3}
+}
+/* Phone (< 768px): Hero Banner -> Compact Quick Drop Strip -> 2-col Tool Grid */
+@media (max-width:767px){
+ .home-studio-grid{display:flex!important;flex-direction:column!important;gap:14px!important}
+ .home-main-col{display:contents!important}
+ .home-main-col>.hero-banner{order:1}
+ .home-dock-col{order:2;gap:10px!important}
+ .home-dock-col .qdrop{
+  padding:12px 14px!important;border-radius:16px!important;
+  border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--bd))!important;
+  background:color-mix(in srgb,var(--card) 92%,var(--bg))!important;
+ }
+ .home-dock-col .qdrop .pick.big{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;column-gap:11px!important;row-gap:2px!important;
+  align-items:center!important;min-height:54px!important;padding:6px 4px!important;
+  text-align:left!important;border:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ .home-dock-col .qdrop .pick.big svg{grid-column:1;grid-row:1 / span 2;width:36px!important;height:36px!important;padding:8px!important;margin:0!important}
+ .home-dock-col .qdrop .pick.big b{grid-column:2;grid-row:1;font-size:14px!important;line-height:1.25!important}
+ .home-dock-col .qdrop .pick.big small{grid-column:2;grid-row:2;font-size:11.5px!important;line-height:1.3!important;max-width:none!important}
+ .home-dock-col .qdrop .qdrop-foot{display:none!important}
+ .home-dock-col .dock-goals-box{display:none!important}
+ .home-main-col>.thub{order:3}
+ .home-main-col>.home-recent{order:4}
+}
+
+/* D. Sleek Compact Horizontal-Header Tool Cards (Matching Demo Mockups) */
+.tcard{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto!important;column-gap:12px!important;row-gap:3px!important;
+ align-items:start!important;min-height:94px!important;padding:14px 14px 12px!important;
+ border-radius:15px!important;
+}
+.tcard-hd{display:contents!important}
+.tcard .tic{
+ grid-column:1;grid-row:1 / span 2;
+ width:40px!important;height:40px!important;border-radius:11px!important;margin-top:1px;
+}
+.tcard b{
+ grid-column:2;grid-row:1;padding-right:22px;
+ font-size:14px!important;font-weight:700!important;line-height:1.25!important;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tcard small{
+ grid-column:2;grid-row:2;margin:0!important;
+ font-size:12px!important;line-height:1.38!important;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.tcard .tcta{
+ grid-column:2;grid-row:3;justify-self:end;margin-top:6px!important;
+ font-size:11.5px!important;font-weight:700!important;opacity:.88;
+}
+.tfav{top:10px!important;right:10px!important;width:26px!important;height:26px!important;opacity:.32}
+@media (max-width:520px){
+ .tcard{
+  grid-template-columns:34px minmax(0,1fr)!important;column-gap:9px!important;
+  min-height:76px!important;padding:11px 10px!important;
+ }
+ .tcard .tic{width:34px!important;height:34px!important;border-radius:9px!important}
+ .tcard b{font-size:12.5px!important;padding-right:22px!important}
+ .tcard small{font-size:11px!important;-webkit-line-clamp:2}
+ .tcard .tcta{display:none!important}
+}
+
+/* E. Edge-to-Edge Pro Studio Tool Workspaces (No Boxed Webpage Feel) */
+@media (min-width:768px){
+ #tab_stage:has(#page_head:not([hidden])){
+  padding:10px 18px 28px!important;
+ }
+ .view:not(#v-home){max-width:none!important;width:100%!important}
+ .page-head:not([hidden]){
+  max-width:none!important;margin:0 0 10px!important;
+  padding:8px 14px!important;border-radius:14px!important;
+  background:color-mix(in srgb,var(--card) 92%,var(--bg))!important;
+  border:1px solid var(--bd)!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+ }
+ .page-head:not([hidden]) .page-crumb{margin:0!important}
+ .page-head:not([hidden]) h1{font-size:17px!important;margin:0!important}
+ .page-head:not([hidden]) .page-sub{display:none!important}
+ .page-head:not([hidden]) .tool-doc{margin:0!important;background:var(--soft)!important}
+ .view:not(#v-home)>section.card:first-child{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+ }
+ .view:not(#v-home)>section.card:first-child>.hd:first-child{
+  display:none!important;
+ }
+}
 </style></head><body>
 
 <div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
@@ -4496,13 +5233,14 @@ body.vs-fs-open{overflow:hidden!important}
  <div class="sn-inner">
   <div class="sn-left">
    <button class="g ic" id="menu" aria-controls="drawer" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-   <a href="#home" class="sn-brand" id="nav_logo"><img src="icon-192.png" alt=""><span>Pocket<em>Docs</em></span></a>
+   <a href="#home" class="sn-brand" id="nav_logo"><img src="icon-192.png" alt=""><span>Pocket<em>Docs</em></span><span class="sn-studio-pill">Studio</span></a>
   </div>
    <nav class="sn-links" aria-label="Primary">
    <button type="button" data-v="home" id="nav_all" data-i18n="nav_all">All Tools</button>
    <button type="button" data-v="ms" id="nav_ms" data-i18n="nav_ms">Merge PDF</button>
    <button type="button" data-v="comp" id="nav_comp" data-i18n="nav_comp">Resize</button>
    <button type="button" data-v="conv" id="nav_conv" data-i18n="nav_conv">Convert</button>
+   <button type="button" data-v="vector" id="nav_vec">Vector Studio</button>
    <button type="button" data-v="docs" id="nav_docs" data-i18n="nav_docs">My Docs</button>
    <button type="button" data-v="settings" id="nav_set" data-i18n="nav_set">Settings</button>
   </nav>
@@ -4576,6 +5314,21 @@ body.vs-fs-open{overflow:hidden!important}
 </aside>
 <div id="scrim"></div>
 
+<aside class="studio-rail" id="studio_rail" aria-label="Studio workspace rail">
+ <button type="button" class="rail-logo" data-v="home" title="PocketDocs Home" aria-label="PocketDocs Home"><img src="icon-192.png" alt="PocketDocs"></button>
+ <button type="button" class="rail-new" id="rail_new" title="Quick Drop a PDF or photo" aria-label="New / Quick Drop"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+ <nav class="rail-nav" aria-label="Workspace shortcuts">
+  <button type="button" class="rail-btn on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Home</span></button>
+  <button type="button" class="rail-btn" data-v="pdfed"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg><span>PDF Studio</span></button>
+  <button type="button" class="rail-btn" data-v="vector"><svg viewBox="0 0 24 24"><path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/></svg><span>Creative</span></button>
+  <button type="button" class="rail-btn" data-v="add"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg><span>PrintFit</span></button>
+  <button type="button" class="rail-btn" data-v="docs"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>My Docs</span></button>
+ </nav>
+ <div class="rail-foot">
+  <button type="button" class="rail-btn" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+ </div>
+</aside>
+
 <div class="app">
 <div class="content" id="content">
 <div id="tab_stage">
@@ -4585,6 +5338,7 @@ body.vs-fs-open{overflow:hidden!important}
   <button type="button" id="backset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="nav_set">Settings</span></button>
  </div>
  <h1 id="vtitle">Home</h1>
+ <span class="studio-local-pill" aria-label="100% local offline processing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Local · Offline</span></span>
  <p class="page-sub" id="vsub"></p>
  <details class="tool-doc" id="tool_doc" hidden>
   <summary><span class="tool-doc-sum"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i18n="doc_how">How to use this tool</span><small id="doc_hint"></small></span></summary>
@@ -4597,42 +5351,22 @@ body.vs-fs-open{overflow:hidden!important}
 </div>
 
 <section class="view" id="v-home">
- <div class="hero-studio">
-  <div class="hero-main">
-   <p class="hero-kicker"><span class="hello-nm" id="hello">Your daily document helper</span> · <span data-i18n="hero_tail">Simple, fast &amp; private</span></p>
-   <h1 class="hero-title" data-i18n="hero_title">Everything you need for everyday documents, made simple</h1>
-   <p class="home-sub" id="home_sub" role="button" tabindex="0" title="Click to open featured tool"></p>
-   <div class="hero-controls">
-    <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, collage, resize…)" data-i18n-ph="search_ph"><kbd class="tsearch-kbd" aria-hidden="true">/</kbd><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
-    <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all" data-i18n="cat_all">All</button><button type="button" data-cat="pdf" data-i18n="cat_pdf">PDF</button><button type="button" data-cat="creative" data-i18n="cat_creative">Photos &amp; Creative</button><button type="button" data-cat="id" data-i18n="cat_id">ID &amp; Print</button><button type="button" data-cat="sec" data-i18n="cat_sec">Privacy</button><button type="button" data-cat="biz" data-i18n="cat_biz">Billing</button></div>
-    <div class="goal-strip" id="goal_strip" aria-label="Quick start goals">
-     <button type="button" class="goal-chip" data-open="open_ms"><span aria-hidden="true">📄</span><span data-i18n="goal_merge">Combine PDFs</span></button>
-     <button type="button" class="goal-chip" data-open="open_collage"><span aria-hidden="true">🖼️</span><span data-i18n="goal_collage">Photo Collage</span></button>
-     <button type="button" class="goal-chip" data-open="open_bgrem"><span aria-hidden="true">✂️</span><span data-i18n="goal_bgrem">Remove Background</span></button>
-     <button type="button" class="goal-chip" data-open="open_prd"><span aria-hidden="true">🪪</span><span data-i18n="goal_id">Print ID Card</span></button>
-     <button type="button" class="goal-chip" data-open="open_pp"><span aria-hidden="true">📸</span><span data-i18n="goal_pp">Passport Photo</span></button>
-     <button type="button" class="goal-chip" data-open="open_vector"><span aria-hidden="true">✦</span><span data-i18n="goal_vector">Design Vector</span></button>
-     <button type="button" class="goal-chip" data-open="open_qr"><span aria-hidden="true">📱</span><span data-i18n="goal_qr">Make QR Code</span></button>
+ <div class="home-studio-grid">
+  <div class="home-main-col">
+   <div class="hero-banner">
+    <p class="hero-kicker"><span class="hello-nm" id="hello">Your daily document helper</span> · <span data-i18n="hero_tail">Simple, fast &amp; private</span></p>
+    <h1 class="hero-title" data-i18n="hero_title">Everything you need for everyday documents, made simple</h1>
+    <p class="home-sub" id="home_sub" role="button" tabindex="0" title="Click to open featured tool"></p>
+    <div class="hero-controls">
+     <div class="tsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="tool_q" type="text" placeholder="Search tools (merge, print, collage, resize…)" data-i18n-ph="search_ph"><kbd class="tsearch-kbd" aria-hidden="true">/</kbd><button type="button" id="tool_q_clr" aria-label="Clear search" hidden>✕</button></div>
+     <div class="cat-bar" id="cat_bar"><button type="button" class="on" data-cat="all" data-i18n="cat_all">All</button><button type="button" data-cat="pdf" data-i18n="cat_pdf">PDF</button><button type="button" data-cat="creative" data-i18n="cat_creative">Photos &amp; Creative</button><button type="button" data-cat="id" data-i18n="cat_id">ID &amp; Print</button><button type="button" data-cat="sec" data-i18n="cat_sec">Privacy</button><button type="button" data-cat="biz" data-i18n="cat_biz">Billing</button></div>
     </div>
    </div>
-  </div>
-  <aside class="qdrop" id="home_qdrop" aria-label="Quick drop and launch">
-   <div class="qdrop-hd"><b data-i18n="qdrop_title">Quick Drop &amp; Launch</b><span data-i18n="qdrop_badge">Local &amp; instant</span></div>
-   <button type="button" class="pick big" id="hq_dz"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><b data-i18n="qdrop_cta">Drop a PDF or photo here</b><small data-i18n="qdrop_sub">Drag &amp; drop, paste (Ctrl+V), or tap to launch into any tool</small></button>
-   <input id="hq_f" type="file" accept=".pdf,application/pdf,image/*,.zip,application/zip,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml" hidden>
-   <div class="qdrop-file" id="hq_file" hidden>
-    <div class="qdrop-meta"><b id="hq_name"></b><span id="hq_meta"></span></div>
-    <button type="button" class="g sm" id="hq_clr" data-i18n="qdrop_chg">Change</button>
-   </div>
-   <div class="qdrop-routes" id="hq_routes" hidden></div>
-   <p class="qdrop-foot" id="hq_tip" data-i18n="qdrop_foot">Files stay inside your browser memory and open directly in your chosen tool.</p>
-  </aside>
- </div>
 
- <div class="thub">
-  <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2 data-i18n="sec_pinned">Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
-  <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">19 tools</span></div></div>
-  <div class="tgrid">
+   <div class="thub">
+    <div id="fav_sec" style="margin:0 0 22px" hidden><div class="sec-hd" style="margin-bottom:8px"><h2 data-i18n="sec_pinned">Pinned shortcuts</h2><span id="fav_cnt">0 pinned</span></div><div class="fav-empty" id="fav_empty" hidden>Tap ♥ on any tool to pin it here.</div><div class="fav-bar" id="fav_grid"></div></div>
+    <div class="tools-bar"><div class="sec-hd"><h2 data-i18n="sec_tools">Document &amp; PDF Tools</h2><span id="tools_cnt">19 tools</span></div></div>
+    <div class="tgrid">
    <button type="button" class="tcard" id="open_ms" data-cat="pdf" data-kw="merge combine join split extract pages pdf multiple homework notes"><div class="tcard-hd"><span class="tic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b data-i18n="t_ms_full">Merge &amp; Split PDF</b></div><small data-i18n="d_ms">Combine PDFs or photos in any order, or split out just the pages you need.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_comp" data-cat="id creative pdf" data-kw="resize compress shrink reduce size kb mb dimensions quality upload limit"><div class="tcard-hd"><span class="tic" style="background:#059669"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b data-i18n="t_comp">Resize</b></div><small data-i18n="d_comp">Shrink PDFs or photos to fit form upload limits (KB/MB) or exact pixel sizes.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_conv" data-cat="pdf" data-kw="convert pdf word docx powerpoint pptx excel xlsx xls ods photoshop psd psb affinity afphoto afdesign afpub svg bmp ico rtf odt epub ebook jpg png webp txt markdown html csv tsv json xml yaml format change"><div class="tcard-hd"><span class="tic" style="background:#0284c7"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/><path d="M17 7v4M7 17v-4"/></svg></span><b data-i18n="t_conv">File Converter</b></div><small data-i18n="d_conv">Convert between PDF, Word, Excel, PowerPoint, photos, PSD, SVG, EPUB &amp; more.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
@@ -4656,9 +5390,38 @@ body.vs-fs-open{overflow:hidden!important}
   <div class="fav-empty" id="tool_empty" hidden style="margin-top:14px;text-align:center" data-i18n="tool_empty">No matching tools found. Try searching "merge", "resize", "print", or "sign".</div>
  </div>
 
- <div class="home-recent" id="home_recent" hidden>
-  <div class="sec-hd"><h2>Recent documents</h2><button type="button" class="g sm" id="hr_all" style="padding:5px 10px">View all →</button></div>
-  <div class="hr-grid" id="home_recent_grid"></div>
+   <div class="home-recent" id="home_recent" hidden>
+    <div class="sec-hd"><h2>Recent documents</h2><button type="button" class="g sm" id="hr_all" style="padding:5px 10px">View all →</button></div>
+    <div class="hr-grid" id="home_recent_grid"></div>
+   </div>
+  </div>
+
+  <aside class="home-dock-col" aria-label="Quick drop and goals">
+   <div class="qdrop" id="home_qdrop" aria-label="Quick drop and launch">
+    <div class="qdrop-hd"><b data-i18n="qdrop_title">Quick Drop &amp; Launch</b><span data-i18n="qdrop_badge">Local &amp; instant</span></div>
+    <button type="button" class="pick big" id="hq_dz"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><b data-i18n="qdrop_cta">Drop a PDF or photo here</b><small data-i18n="qdrop_sub">Drag &amp; drop, paste (Ctrl+V), or tap to launch into any tool</small></button>
+    <input id="hq_f" type="file" accept=".pdf,application/pdf,image/*,.zip,application/zip,.docx,.pptx,.rtf,.odt,.epub,.xlsx,.xls,.ods,.psd,.psb,.afphoto,.afdesign,.afpub,.svg,.bmp,.ico,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml" hidden>
+    <div class="qdrop-file" id="hq_file" hidden>
+     <div class="qdrop-meta"><b id="hq_name"></b><span id="hq_meta"></span></div>
+     <button type="button" class="g sm" id="hq_clr" data-i18n="qdrop_chg">Change</button>
+    </div>
+    <div class="qdrop-routes" id="hq_routes" hidden></div>
+    <p class="qdrop-foot" id="hq_tip" data-i18n="qdrop_foot">Files stay inside your browser memory and open directly in your chosen tool.</p>
+   </div>
+   <div class="dock-goals-box">
+    <div class="dock-goals-hd"><span>Quick Start Goals</span></div>
+    <div class="goal-strip" id="goal_strip" aria-label="Quick start goals">
+     <button type="button" class="goal-chip" data-open="open_ms"><span aria-hidden="true">📄</span><span data-i18n="goal_merge">Combine PDFs</span></button>
+     <button type="button" class="goal-chip" data-open="open_bgrem"><span aria-hidden="true">✂️</span><span data-i18n="goal_bgrem">Remove Background</span></button>
+     <button type="button" class="goal-chip" data-open="open_prd"><span aria-hidden="true">🪪</span><span data-i18n="goal_id">Print ID Card</span></button>
+     <button type="button" class="goal-chip" data-open="open_vector"><span aria-hidden="true">✦</span><span data-i18n="goal_vector">Design Vector</span></button>
+     <button type="button" class="goal-chip" data-open="open_qr"><span aria-hidden="true">📱</span><span data-i18n="goal_qr">Make QR Code</span></button>
+     <button type="button" class="goal-chip" data-open="open_collage"><span aria-hidden="true">🖼️</span><span data-i18n="goal_collage">Photo Collage</span></button>
+     <button type="button" class="goal-chip" data-open="open_pp"><span aria-hidden="true">📸</span><span data-i18n="goal_pp">Passport Photo</span></button>
+    </div>
+   </div>
+   <div class="dock-offline-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Runs 100% offline in your browser</span></div>
+  </aside>
  </div>
 
  <div class="home-extra" id="home_extra">
@@ -5585,6 +6348,15 @@ body.vs-fs-open{overflow:hidden!important}
 <button type="button" class="pick big" id="pe_dz"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg><b>Drop or select a PDF or image to edit</b><small>Modify existing PDF text, add new text, whiteouts, highlights, shapes, stamps, or reorder pages</small></button>
 <div id="pe_ws" style="display:none;margin-top:10px">
  <div class="pe-grid">
+ <div class="ed-seg pe-rail" id="pe_tools" aria-label="PDF Editor tools">
+  <button type="button" class="on" data-t="select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6 1.5L10 20z"/></svg><span>Select</span></button>
+  <button type="button" data-t="edittext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span>Edit Text</span></button>
+  <button type="button" data-t="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M10 6v12M18 11v6M15 14h6"/></svg><span>Add Text</span></button>
+  <button type="button" data-t="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Draw</span></button>
+  <button type="button" data-t="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span>Highlight</span></button>
+  <button type="button" data-t="shape"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span>Shapes</span></button>
+  <button type="button" data-t="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14"/><path d="M6 16h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v3H8a2 2 0 0 0-2 2z"/></svg><span>Stamp</span></button>
+ </div>
  <div class="pe-main">
   <div class="ed-bar" style="justify-content:space-between;margin-bottom:0">
    <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap">
@@ -5612,15 +6384,6 @@ body.vs-fs-open{overflow:hidden!important}
   <div class="ed-stage" id="pe_stage" style="display:block;text-align:center;padding:12px"><canvas id="pe_cv" style="margin:0 auto"></canvas></div>
  </div>
  <div class="pe-side">
-  <div class="ed-seg" id="pe_tools">
-   <button type="button" class="on" data-t="select">Select / Move</button>
-   <button type="button" data-t="edittext">Edit PDF Text</button>
-   <button type="button" data-t="text">Add Text</button>
-   <button type="button" data-t="draw">Freehand</button>
-   <button type="button" data-t="hi">Highlighter</button>
-   <button type="button" data-t="shape">Shapes / Whiteout</button>
-   <button type="button" data-t="stamp">Stamp / Image</button>
-  </div>
   <div class="ed-bar" id="pe_sub_edittext" hidden>
    <input id="pe_et_val" type="text" placeholder="Tap any text on the PDF page to modify it…" style="flex:1 1 200px;padding:7px 10px;font-size:13.5px">
    <select id="pe_et_font" aria-label="Replacement font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
@@ -5651,7 +6414,15 @@ body.vs-fs-open{overflow:hidden!important}
    <span style="font-size:12.5px;color:var(--mut)">Drag on the page to draw the selected shape.</span>
   </div>
   <div class="ed-bar" id="pe_sub_stamp" hidden>
-   <select id="pe_stamp_kind" aria-label="Stamp preset">
+   <div class="pe-stamp-pills" id="pe_stamp_pills" aria-label="Quick stamp presets">
+    <button type="button" class="pe-stamp-pill on" data-st="APPROVED">APPROVED</button>
+    <button type="button" class="pe-stamp-pill" data-st="PAID">PAID</button>
+    <button type="button" class="pe-stamp-pill" data-st="CONFIDENTIAL">CONFIDENTIAL</button>
+    <button type="button" class="pe-stamp-pill" data-st="VERIFIED">VERIFIED</button>
+    <button type="button" class="pe-stamp-pill" data-st="DRAFT">DRAFT</button>
+    <button type="button" class="pe-stamp-pill" data-st="COPY">COPY</button>
+   </div>
+   <select id="pe_stamp_kind" aria-label="Stamp preset" hidden>
     <option value="APPROVED">APPROVED</option>
     <option value="CONFIDENTIAL">CONFIDENTIAL</option>
     <option value="PAID">PAID</option>
@@ -6565,6 +7336,7 @@ body.vs-fs-open{overflow:hidden!important}
 <nav class="app-dock" id="app_dock" aria-label="Quick navigation">
  <button type="button" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span data-i18n="nav_home">Home</span></button>
  <button type="button" data-v="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg><span data-i18n="nav_docs_short">Docs</span></button>
+ <button type="button" class="dock-plus" id="dock_new" aria-label="Quick Drop file" title="Quick Drop a PDF or photo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <button type="button" data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="nav_profile">Profile</span></button>
  <button type="button" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="nav_set">Settings</span></button>
 </nav>
@@ -10131,7 +10903,13 @@ function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_s
    e._animT=setTimeout(()=>e.classList.remove('anim-in','anim-back'),320);
   }
  });
- document.querySelectorAll('#drawer .nav button,.sn-links button,#app_dock button').forEach(b=>b.classList.toggle('on',b.dataset.v===navV||b.dataset.v===v));
+ document.querySelectorAll('#drawer .nav button,#app_dock button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===navV||b.dataset.v===v));
+ const snBtns=[...document.querySelectorAll('.sn-links button[data-v]')];
+ const snMatch=snBtns.some(b=>b.dataset.v===v)?v:navV;
+ snBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===snMatch));
+ const railBtns=[...document.querySelectorAll('#studio_rail .rail-btn[data-v]')];
+ const railMatch=railBtns.some(b=>b.dataset.v===v)?v:navV;
+ railBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===railMatch));
  if($('page_head')){
   const ph=$('page_head');ph.hidden=v==='home';
   ph.classList.remove('head-in');
@@ -10207,7 +10985,16 @@ document.querySelectorAll('.age-chip[data-go]').forEach(b=>{b.onclick=()=>go(b.d
 if($('age_try_comfort'))$('age_try_comfort').onclick=e=>{e.stopPropagation();window.scrollTo({top:0,behavior:'smooth'});if($('nav_style_btn'))$('nav_style_btn').click();};
 if($('home_get_btn'))$('home_get_btn').onclick=()=>go('get');
 if($('nav_logo'))$('nav_logo').onclick=e=>{e.preventDefault();go('home');};
-document.querySelectorAll('.sn-links button,#app_dock button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('.sn-links button,#app_dock button[data-v],#studio_rail button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const openQuickDrop=()=>{if(location.hash!=='#home')go('home');setTimeout(()=>{const f=$('hq_f');if(f)f.click();},60);};
+if($('rail_new'))$('rail_new').onclick=openQuickDrop;
+if($('dock_new'))$('dock_new').onclick=openQuickDrop;
+document.querySelectorAll('#pe_stamp_pills .pe-stamp-pill').forEach(btn=>{
+ btn.onclick=()=>{
+  const sel=$('pe_stamp_kind');if(sel){sel.value=btn.dataset.st;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+  document.querySelectorAll('#pe_stamp_pills .pe-stamp-pill').forEach(x=>x.classList.toggle('on',x===btn));
+ };
+});
 if($('nav_profile'))$('nav_profile').onclick=()=>go('profile');
 const isStandaloneApp=()=>!!(window.navigator.standalone||window.Capacitor||/\bElectron\//i.test(navigator.userAgent||'')||/^capacitor:/i.test(location.protocol)||/[?&]app=1(?:&|$)/.test(location.search)||document.referrer.startsWith('android-app://')||(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: window-controls-overlay)').matches||window.matchMedia('(display-mode: minimal-ui)').matches)));
 const syncPwaMode=()=>{const on=isStandaloneApp();document.documentElement.classList.toggle('pwa-app',on);document.documentElement.dataset.standalone=on?'1':'0';syncLandMetrics();};
@@ -10331,15 +11118,16 @@ if(_fGrid&&'MutationObserver'in window)new MutationObserver(renderSiteFoot).obse
   if(!force&&w===lastGridW)return;
   lastGridW=w;
   const visCnt=grid.querySelectorAll('.tcard:not([hidden])').length;
-  let cols=1;
-  if(w>=1680)cols=visCnt>=12?6:Math.min(6,Math.max(3,visCnt));
-  else if(w>=840)cols=3;
-  else if(w>=540)cols=2;
+  let cols=2;
+  if(w>=1680)cols=visCnt>=12?6:Math.min(6,Math.max(4,visCnt));
+  else if(w>=900)cols=4;
+  else if(w>=620)cols=3;
+  else if(w>=300)cols=2;
   else cols=1;
   while(cols>=1){
    const tpl='repeat('+cols+',minmax(0,1fr))';
    if(grid.style.gridTemplateColumns!==tpl)grid.style.gridTemplateColumns=tpl;
-   const over=[...grid.querySelectorAll('.tcard:not([hidden]) b')].some(b=>b.scrollWidth>b.clientWidth+1);
+   const over=cols>2&&[...grid.querySelectorAll('.tcard:not([hidden]) b')].some(b=>b.scrollWidth>b.clientWidth+2);
    if(!over||cols===1)break;
    cols--;
   }
@@ -10588,7 +11376,10 @@ $('go_get').onclick=()=>go('get');
   if(commit){
    const step=nextIdx>curIdx?1:-1,nv=TABS[nextIdx],keep=tgt;
    _curView=nv;pendingHead=nv;
-   document.querySelectorAll('#drawer .nav button,.sn-links button,#app_dock button').forEach(b=>b.classList.toggle('on',b.dataset.v===nv));
+   document.querySelectorAll('#drawer .nav button,.sn-links button,#app_dock button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===nv));
+const rbs=[...document.querySelectorAll('#studio_rail .rail-btn[data-v]')];
+const rm=rbs.some(b=>b.dataset.v===nv)?nv:'home';
+rbs.forEach(b=>b.classList.toggle('on',b.dataset.v===rm));
    if(location.hash!=='#'+nv)history.replaceState(null,'','#'+nv);
    cur.style.transform='translate3d('+(-step*(w+GAP))+'px,0,0)';
    cur.style.opacity='0';
