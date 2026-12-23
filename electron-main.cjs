@@ -1,6 +1,7 @@
 'use strict';
 
 const { app, BrowserWindow, shell } = require('electron');
+if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

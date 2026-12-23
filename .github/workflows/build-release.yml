@@ -145,10 +145,83 @@ jobs:
           name: pocketdocs-android
           path: build-android/pocketdocs.apk
 
+  build-linux:
+    name: Build Linux & SteamOS (.AppImage, .deb, .rpm)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install RPM builder helper
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
+      - name: Stage clean Electron Linux bundle
+        run: |
+          mkdir -p build-linux
+          for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png electron-main.cjs; do
+            [ -f "$f" ] && cp "$f" build-linux/
+          done
+          cp -r vendor build-linux/vendor
+          [ -d src ] && cp -r src build-linux/src
+          cat > build-linux/package.json << 'EOF'
+          {
+            "name": "pocketdocs",
+            "productName": "PocketDocs",
+            "version": "1.0.1",
+            "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
+            "main": "electron-main.cjs",
+            "author": "PocketDocs",
+            "homepage": "https://github.com/ByronLax/PocketDocs",
+            "build": {
+              "appId": "com.pocketdocs.desktop",
+              "productName": "PocketDocs",
+              "linux": {
+                "icon": "icon-512.png",
+                "category": "Office;Graphics;Utility;",
+                "synopsis": "Offline PDF, PrintFit & Vector Studio",
+                "target": [
+                  { "target": "AppImage", "arch": ["x64"] },
+                  { "target": "deb", "arch": ["x64"] },
+                  { "target": "rpm", "arch": ["x64"] }
+                ]
+              },
+              "appImage": {
+                "artifactName": "pocketdocs.AppImage"
+              },
+              "deb": {
+                "artifactName": "pocketdocs.deb"
+              },
+              "rpm": {
+                "artifactName": "pocketdocs.rpm"
+              }
+            }
+          }
+          EOF
+
+      - name: Install Electron & Build Linux Packages
+        working-directory: build-linux
+        run: |
+          npm install --no-audit --no-fund --save-dev electron@33 electron-builder@25
+          npx electron-builder --linux --x64 --publish never
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocketdocs-linux
+          path: |
+            build-linux/dist/pocketdocs.AppImage
+            build-linux/dist/pocketdocs.deb
+            build-linux/dist/pocketdocs.rpm
+
   publish-release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
-    needs: [build-windows, build-android]
+    needs: [build-windows, build-android, build-linux]
     steps:
       - name: Download Windows EXE
         uses: actions/download-artifact@v4
@@ -162,6 +235,12 @@ jobs:
           name: pocketdocs-android
           path: release-assets
 
+      - name: Download Linux Packages
+        uses: actions/download-artifact@v4
+        with:
+          name: pocketdocs-linux
+          path: release-assets
+
       - name: Create GitHub Release & Upload Binaries
         uses: softprops/action-gh-release@v2
         with:
@@ -169,8 +248,14 @@ jobs:
           name: PocketDocs ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           body: |
             ## PocketDocs Offline App Release
-            - **Windows Installer (`pocketdocs-setup.exe`)**: Offline desktop app with PrintFit, Vector Studio, Pathfinder, PDF Editor, and all 19 tools.
+            - **Windows Installer (`pocketdocs-setup.exe`)**: Offline desktop app for Windows 10/11 (x64).
+            - **Linux & SteamOS Universal (`pocketdocs.AppImage`)**: Runs on **SteamOS (Steam Deck)**, Ubuntu, Debian, Arch, Fedora, Mint, and any modern x64 Linux distro — just make executable (`chmod +x pocketdocs.AppImage`) and run.
+            - **Debian / Ubuntu / Mint (`pocketdocs.deb`)**: Native `.deb` installer.
+            - **Fedora / RHEL / openSUSE (`pocketdocs.rpm`)**: Native `.rpm` installer.
             - **Android APK (`pocketdocs.apk`)**: Install directly on Android devices for 100% offline local document & vector editing.
           files: |
             release-assets/pocketdocs-setup.exe
+            release-assets/pocketdocs.AppImage
+            release-assets/pocketdocs.deb
+            release-assets/pocketdocs.rpm
             release-assets/pocketdocs.apk

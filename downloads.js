@@ -5,7 +5,7 @@ window.DOWNLOADS={
   ios: "",       // e.g. an App Store or TestFlight link
   windows: "https://github.com/ByronLax/PocketDocs/releases/latest/download/pocketdocs-setup.exe",
   mac: "",       // e.g. "print-ready-docs.dmg"
-  linux: ""      // e.g. "print-ready-docs.AppImage"
+  linux: "https://github.com/ByronLax/PocketDocs/releases/latest/download/pocketdocs.AppImage"
 };
 
 // App details. Put your support email here to show an "Email support" button on the Help page.
