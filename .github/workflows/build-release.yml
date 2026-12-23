@@ -164,8 +164,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install RPM builder helper
-        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Install Linux packaging helpers
+        run: sudo apt-get update && sudo apt-get install -y rpm libfuse2t64 || sudo apt-get install -y rpm
 
       - name: Stage clean Electron Linux bundle
         run: |
@@ -185,12 +185,13 @@ jobs:
             "version": "$VER",
             "description": "Offline PDF, PrintFit, Vector Studio & Document Tools",
             "main": "electron-main.cjs",
-            "author": "PocketDocs",
+            "author": "PocketDocs <noreply@pocketdocs.app>",
             "homepage": "https://github.com/ByronLax/PocketDocs",
             "build": {
               "appId": "com.pocketdocs.desktop",
               "productName": "PocketDocs",
               "linux": {
+                "maintainer": "PocketDocs <noreply@pocketdocs.app>",
                 "icon": "icon-512.png",
                 "category": "Office;Graphics;Utility;",
                 "synopsis": "Offline PDF, PrintFit & Vector Studio",
