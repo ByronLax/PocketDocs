@@ -2590,7 +2590,9 @@
   const syncLockArUI = () => {
    if ($('vs_lock_ar')) {
     $('vs_lock_ar').classList.toggle('on', lockAspect);
-    $('vs_lock_ar').textContent = lockAspect ? '🔒 Ratio' : '🔓 Free';
+    $('vs_lock_ar').innerHTML = lockAspect
+     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Ratio</span>'
+     : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg><span>Free</span>';
    }
    if ($('vs_lock_ar_top')) {
     $('vs_lock_ar_top').classList.toggle('on', lockAspect);

@@ -991,7 +991,15 @@ select,input[type=number]{min-width:0;max-width:100%}
 #v-add #list .card.full>.pf-card-foot,
 #v-add #list .card.full>.two,
 #v-add #list .card.full>[data-a="rb"]{width:min(1080px,100%)!important;margin-inline:auto!important;flex:none}
-.pf-card-foot{margin:6px auto 0;width:100%;max-width:100%;display:flex;align-items:center}
+.pf-card-foot{margin:6px auto 0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.pf-card-csize{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:5px;align-items:center}
+.pf-card-csize[hidden]{display:none!important}
+.pf-cs-cell{display:flex;align-items:center;gap:4px;height:30px;padding:0 7px;border-radius:8px;background:var(--soft);border:1px solid var(--bd);min-width:0;transition:border-color .15s}
+.pf-cs-cell:focus-within{border-color:var(--acc)}
+.pf-cs-cell span{font-size:11px;font-weight:750;color:var(--mut);user-select:none;flex:none}
+.pf-cs-cell input{flex:1;min-width:0;width:100%;height:26px!important;min-height:26px!important;padding:0 2px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;font-weight:600;color:var(--fg)}
+.pf-cs-x{font-size:12px;font-weight:700;color:var(--mut);user-select:none}
+.pf-cs-unit{height:30px!important;min-height:30px!important;width:auto!important;min-width:58px;padding:0 22px 0 8px!important;margin:0!important;font-size:12px!important;font-weight:600;border-radius:8px!important;background-color:var(--soft);border:1px solid var(--bd);color:var(--fg);cursor:pointer}
 .pf-card-kind{
  width:100%;height:30px!important;min-height:30px!important;padding:0 26px 0 9px!important;
  font-size:12px!important;font-weight:600;border-radius:8px!important;
@@ -2634,7 +2642,7 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 .pf-crop-hint[hidden]{display:none!important}
 .pf-crop-hint svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pf-card-foot{gap:6px}
-.pf-card-kind{flex:1 1 auto;min-width:0}
+.pf-card-kind{flex:none;width:100%;min-width:0}
 .pf-copy-pill{
  display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 3px;border-radius:8px;
  background:var(--soft);border:1px solid var(--bd);flex:none;
@@ -4393,10 +4401,37 @@ body.vs-fs-open{overflow:hidden!important}
  .vs-shell.vs-full .vs-stage{min-height:clamp(320px,52dvh,520px)!important}
  .vs-shell.vs-full .vs-dock{max-height:none;overflow:visible}
 }
-.vs-xform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.vs-xf-cell{display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:9px;background:var(--soft);border:1px solid var(--bd)}
-.vs-xf-cell label{margin:0;font-size:11.5px;font-weight:750;color:var(--mut);min-width:16px}
-.vs-xf-cell input{flex:1;min-width:0;width:100%;height:26px!important;padding:2px 6px!important;font-size:12.5px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.vs-xform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.vs-xf-cell{display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:9px;background:var(--soft);border:1px solid var(--bd);transition:border-color .15s}
+.vs-xf-cell:focus-within{border-color:var(--acc)}
+.vs-xf-cell label{margin:0;font-size:11px;font-weight:750;color:var(--mut);min-width:16px;user-select:none}
+.vs-xf-cell input{flex:1;min-width:0;width:100%;height:26px!important;padding:2px 4px!important;font-size:12.5px!important;font-weight:600;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--fg)}
+.vs-xf-cell .vs-xf-unit{font-size:11px;font-weight:700;color:var(--mut);user-select:none;flex:none}
+#vs_pan_arrange{display:flex;flex-direction:column;gap:10px}
+#vs_pan_arrange[hidden]{display:none!important}
+.vs-arr-sec{display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:11px;background:color-mix(in srgb,var(--soft) 55%,var(--card));border:1px solid color-mix(in srgb,var(--bd) 85%,transparent)}
+.vs-arr-hd{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 2px}
+.vs-arr-rot-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.vs-arr-scale-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.vs-arr-scale-top .vs-arr-apply{min-width:64px;height:36px!important;min-height:36px!important;padding:0 12px!important;font-weight:650!important;margin:0!important}
+.vs-arr-grid{display:grid;gap:5px}
+.vs-arr-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs-arr-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vs-arr-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vs-arr-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vs-arr-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vs-arr-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0 7px!important;margin:0!important;font-size:11.5px!important;font-weight:600!important;border-radius:8px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--fg)!important;transition:border-color .14s,background .14s,color .14s}
+.vs-arr-btn:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--bd))!important;color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 7%,var(--card))!important}
+.vs-arr-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vs-arr-btn.ic-only{padding:0!important}
+.vs-arr-btn.ic-only svg{width:15px;height:15px}
+.vs-arr-btn.vs-arr-tall{flex-direction:column!important;height:44px!important;min-height:44px!important;gap:2px!important;padding:4px 3px!important;font-size:10.5px!important;line-height:1.1}
+.vs-arr-btn.vs-arr-danger{color:#e11d48!important;border-color:color-mix(in srgb,#e11d48 28%,var(--bd))!important}
+.vs-arr-btn.vs-arr-danger:hover{background:color-mix(in srgb,#e11d48 10%,var(--card))!important;border-color:#e11d48!important;color:#e11d48!important}
+.vs-arr-align-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1px repeat(3,minmax(0,1fr));gap:4px;align-items:center}
+.vs-arr-vdiv{width:1px;height:20px;background:var(--bd);justify-self:center}
+.vs-arr-rot-row .vs-arr-btn{height:36px!important;min-height:36px!important}
+.vs-arr-rot-row .vs-xf-cell{margin:0}
 .vs-stage svg{display:block;border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
 .vs-dock{border-radius:16px;border:1px solid var(--bd);background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);min-width:0}
 .vs-pen-bar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(15,23,42,.90);color:#f8fafc;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:12px;white-space:nowrap}
@@ -7142,64 +7177,88 @@ body.vs-fs-open{overflow:hidden!important}
   </div>
 
   <div class="studio-panel" id="vs_pan_arrange" hidden>
-   <div class="vs-xform-grid" aria-label="Exact position and size">
-    <div class="vs-xf-cell"><label for="vs_pos_x">X</label><input id="vs_pos_x" type="number" step="1" placeholder="—" disabled></div>
-    <div class="vs-xf-cell"><label for="vs_pos_y">Y</label><input id="vs_pos_y" type="number" step="1" placeholder="—" disabled></div>
-    <div class="vs-xf-cell"><label for="vs_dim_w">W</label><input id="vs_dim_w" type="number" min="4" step="1" placeholder="—" disabled></div>
-    <div class="vs-xf-cell"><label for="vs_dim_h">H</label><input id="vs_dim_h" type="number" min="4" step="1" placeholder="—" disabled></div>
-   </div>
-   <div class="vs-row">
-    <label for="vs_rot_in">Rot°</label>
-    <input id="vs_rot_in" type="number" min="0" max="360" step="1" placeholder="0" style="width:62px" disabled>
-    <button type="button" class="g sm vs-pill-tog on" id="vs_lock_ar" title="Lock aspect ratio when typing W or H">🔒 Ratio</button>
-    <button type="button" class="g sm" id="vs_center_both" title="Snap selected item to exact center of artboard">⊕ Center</button>
-   </div>
-   <div class="vs-row">
-    <label for="vs_scale_in">Scale %</label>
-    <input id="vs_scale_in" type="number" min="10" max="500" step="5" value="100" style="width:68px" disabled>
-    <button type="button" class="g sm" id="vs_scale_apply">Apply</button>
-    <div class="studio-chips" id="vs_scale_chips" style="padding:0;gap:4px">
-     <button type="button" class="g sm" data-sc="0.5" title="Scale to 50%">50%</button>
-     <button type="button" class="g sm" data-sc="0.75" title="Scale to 75%">75%</button>
-     <button type="button" class="g sm" data-sc="1.25" title="Scale to 125%">125%</button>
-     <button type="button" class="g sm" data-sc="1.5" title="Scale to 150%">150%</button>
-     <button type="button" class="g sm" data-sc="fit" title="Scale and center to fit canvas">Fit</button>
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Position &amp; Size</span></div>
+    <div class="vs-xform-grid" aria-label="Exact position and size">
+     <div class="vs-xf-cell"><label for="vs_pos_x">X</label><input id="vs_pos_x" type="number" step="1" placeholder="—" disabled></div>
+     <div class="vs-xf-cell"><label for="vs_pos_y">Y</label><input id="vs_pos_y" type="number" step="1" placeholder="—" disabled></div>
+     <div class="vs-xf-cell"><label for="vs_dim_w">W</label><input id="vs_dim_w" type="number" min="4" step="1" placeholder="—" disabled></div>
+     <div class="vs-xf-cell"><label for="vs_dim_h">H</label><input id="vs_dim_h" type="number" min="4" step="1" placeholder="—" disabled></div>
+    </div>
+    <div class="vs-arr-rot-row">
+     <div class="vs-xf-cell"><label for="vs_rot_in" title="Rotation angle in degrees">Rot</label><input id="vs_rot_in" type="number" min="0" max="360" step="1" placeholder="0" disabled><span class="vs-xf-unit">°</span></div>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog on" id="vs_lock_ar" title="Lock aspect ratio when typing W or H"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Ratio</span></button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_center_both" title="Snap selected item to exact center of artboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Center</span></button>
     </div>
    </div>
-   <div class="vs-row" id="vs_pf_bar">
-    <label>Pathfinder</label>
-    <button type="button" class="g sm" data-pf="unite" title="Unite / Add selected shapes into one">Unite</button>
-    <button type="button" class="g sm" data-pf="subtract" title="Subtract top shape from bottom shape (cut out area)">Subtract</button>
-    <button type="button" class="g sm" data-pf="intersect" title="Keep only the overlapping area">Intersect</button>
-    <button type="button" class="g sm" data-pf="exclude" title="Cut out the overlapping area (XOR)">Exclude</button>
-    <button type="button" class="g sm" id="vs_to_curves" title="Convert selected shape to editable anchor nodes">To Curves</button>
-    <button type="button" class="g sm" id="vs_text_on_path" title="Attach text to follow any selected line, curve, circle, or shape">Text on Path</button>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Scale</span></div>
+    <div class="vs-arr-scale-top">
+     <div class="vs-xf-cell"><label for="vs_scale_in">Scale</label><input id="vs_scale_in" type="number" min="10" max="500" step="5" value="100" disabled><span class="vs-xf-unit">%</span></div>
+     <button type="button" class="g sm vs-arr-btn vs-arr-apply" id="vs_scale_apply">Apply</button>
+    </div>
+    <div class="vs-arr-grid cols-5" id="vs_scale_chips">
+     <button type="button" class="g sm vs-arr-btn" data-sc="0.5" title="Scale to 50%">50%</button>
+     <button type="button" class="g sm vs-arr-btn" data-sc="0.75" title="Scale to 75%">75%</button>
+     <button type="button" class="g sm vs-arr-btn" data-sc="1.25" title="Scale to 125%">125%</button>
+     <button type="button" class="g sm vs-arr-btn" data-sc="1.5" title="Scale to 150%">150%</button>
+     <button type="button" class="g sm vs-arr-btn" data-sc="fit" title="Scale and center to fit canvas">Fit</button>
+    </div>
    </div>
-   <div class="vs-row" id="vs_align_bar">
-    <label>Align</label>
-    <button type="button" class="g sm" data-al="left">Left</button>
-    <button type="button" class="g sm" data-al="centerH">Center H</button>
-    <button type="button" class="g sm" data-al="right">Right</button>
-    <button type="button" class="g sm" data-al="top">Top</button>
-    <button type="button" class="g sm" data-al="centerV">Center V</button>
-    <button type="button" class="g sm" data-al="bottom">Bottom</button>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Align</span></div>
+    <div class="vs-arr-align-bar" id="vs_align_bar" role="group" aria-label="Align selected layers">
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="left" title="Align Left" aria-label="Align Left"><svg viewBox="0 0 24 24"><path d="M4 3v18"/><rect x="8" y="6" width="12" height="4" rx="1"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg></button>
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="centerH" title="Align Horizontal Center" aria-label="Align Horizontal Center"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect x="5" y="6" width="14" height="4" rx="1"/><rect x="7" y="14" width="10" height="4" rx="1"/></svg></button>
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="right" title="Align Right" aria-label="Align Right"><svg viewBox="0 0 24 24"><path d="M20 3v18"/><rect x="4" y="6" width="12" height="4" rx="1"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg></button>
+     <span class="vs-arr-vdiv" aria-hidden="true"></span>
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="top" title="Align Top" aria-label="Align Top"><svg viewBox="0 0 24 24"><path d="M3 4h18"/><rect x="6" y="8" width="4" height="12" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/></svg></button>
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="centerV" title="Align Vertical Center" aria-label="Align Vertical Center"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="7" width="4" height="10" rx="1"/></svg></button>
+     <button type="button" class="g sm vs-arr-btn ic-only" data-al="bottom" title="Align Bottom" aria-label="Align Bottom"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="6" y="4" width="4" height="12" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/></svg></button>
+    </div>
    </div>
-   <div class="vs-row" id="vs_z_bar">
-    <label>Order</label>
-    <button type="button" class="g sm" data-z="front">To Front</button>
-    <button type="button" class="g sm" data-z="up">Forward</button>
-    <button type="button" class="g sm" data-z="down">Backward</button>
-    <button type="button" class="g sm" data-z="back">To Back</button>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Order</span></div>
+    <div class="vs-arr-grid cols-4" id="vs_z_bar" role="group" aria-label="Layer order">
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-z="front" title="Bring to Front"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 4h14"/></svg><span>Front</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-z="up" title="Bring Forward"><svg viewBox="0 0 24 24"><path d="M12 19V7M6 13l6-6 6 6"/></svg><span>Forward</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-z="down" title="Send Backward"><svg viewBox="0 0 24 24"><path d="M12 5v12M6 11l6 6 6-6"/></svg><span>Backwd</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-z="back" title="Send to Back"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/><path d="M5 20h14"/></svg><span>Back</span></button>
+    </div>
    </div>
-   <div class="vs-row">
-    <label>Transform</label>
-    <button type="button" class="g sm" id="vs_fliph">Flip H</button>
-    <button type="button" class="g sm" id="vs_flipv">Flip V</button>
-    <button type="button" class="g sm" id="vs_rot90">↻ 90°</button>
-    <button type="button" class="g sm" id="vs_grp" title="Group selected layers (Ctrl+G)">Group</button>
-    <button type="button" class="g sm" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)">Ungroup</button>
-    <button type="button" class="g sm" id="vs_dup">Duplicate</button>
-    <button type="button" class="g sm" id="vs_del" style="color:#e11d48">Delete</button>
+
+   <div class="vs-arr-sec" id="vs_pf_bar">
+    <div class="vs-arr-hd"><span>Pathfinder &amp; Paths</span></div>
+    <div class="vs-arr-grid cols-4">
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="unite" title="Unite / Add selected shapes into one"><svg viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H10v-6H4z"/></svg><span>Unite</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="subtract" title="Subtract top shape from bottom shape (cut out area)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><path d="M14 10h6v10H10v-6" stroke-dasharray="2.5 2"/></svg><span>Subtract</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="intersect" title="Keep only the overlapping area"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="4" height="4" fill="currentColor"/></svg><span>Intersect</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="exclude" title="Cut out the overlapping area (XOR)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><rect x="10" y="10" width="10" height="10" rx="1"/></svg><span>Exclude</span></button>
+    </div>
+    <div class="vs-arr-grid cols-2">
+     <button type="button" class="g sm vs-arr-btn" id="vs_to_curves" title="Convert selected shape to editable anchor nodes"><svg viewBox="0 0 24 24"><path d="M4 18C7 8 17 8 20 18"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="10" r="2"/></svg><span>To Curves</span></button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_text_on_path" title="Attach text to follow any selected line, curve, circle, or shape"><svg viewBox="0 0 24 24"><path d="M3 17c4-8 14-8 18 0"/><path d="M9 10l3-6 3 6M10.2 8h3.6"/></svg><span>Text on Path</span></button>
+    </div>
+   </div>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Transform &amp; Actions</span></div>
+    <div class="vs-arr-grid cols-3">
+     <button type="button" class="g sm vs-arr-btn" id="vs_fliph" title="Flip Horizontal"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z" opacity=".45"/></svg><span>Flip H</span></button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_flipv" title="Flip Vertical"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l5-5 5 5H7z"/><path d="M7 16l5 5 5-5H7z" opacity=".45"/></svg><span>Flip V</span></button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_rot90" title="Rotate 90° clockwise"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>90°</span></button>
+    </div>
+    <div class="vs-arr-grid cols-2">
+     <button type="button" class="g sm vs-arr-btn" id="vs_grp" title="Group selected layers (Ctrl+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M14 5h5v5M5 14v5h5" opacity=".6"/></svg><span>Group</span></button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 10l4 4" stroke-dasharray="2 2"/></svg><span>Ungroup</span></button>
+    </div>
+    <div class="vs-arr-grid cols-2">
+     <button type="button" class="g sm vs-arr-btn" id="vs_dup" title="Duplicate selected"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Duplicate</span></button>
+     <button type="button" class="g sm vs-arr-btn vs-arr-danger" id="vs_del" title="Delete selected"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete</span></button>
+    </div>
    </div>
   </div>
 
@@ -7602,7 +7661,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=15"></script>
+<script src="vector-studio.js?v=16"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -8331,10 +8390,18 @@ const PF_REV_MODES=new Set(['photo2x3','photo35x5','photo4x6','passbook','passpo
 const getSlotEffMode=s=>(s&&s.kind&&s.kind!=='default')?s.kind:($('mode')?$('mode').value:'fitpage');
 const PF_LAND_DEFAULTS=new Set(['aadhaar','pan','voter','dl','card']);
 const PF_PORT_DEFAULTS=new Set(['voterold','cardr','ppphoto']);
+const pfUnitMul=u=>u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;
+function getSlotCustomDims(s){
+ const useOwn=!!(s&&s.kind==='csize');
+ const unit=(useOwn&&s.cunit)||($('cunit')?$('cunit').value:'mm');
+ const rawW=(useOwn&&Number(s.cw)>0)?Number(s.cw):(+$('cw').value||85.6);
+ const rawH=(useOwn&&Number(s.ch)>0)?Number(s.ch):(+$('ch').value||54);
+ const k=pfUnitMul(unit),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+ return{w:rawW,h:rawH,unit,mmW:cl(rawW*k,10,297),mmH:cl(rawH*k,10,420)};
+}
 function getFixedTargetInfo(s,o){
  let m=getSlotEffMode(s);
  if(m==='auto'||!m)m='fitpage';
- const uMul=()=>{const u=$('cunit')?$('cunit').value:'mm';return u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;};
  let bw=85.6,bh=54;
  const T={aadhaar:[85.6,54],pan:[85.6,54],voter:[85.6,54],dl:[85.6,54],card:[85.6,54],voterold:[54,85.6],cardr:[54,85.6],ppphoto:[35,45],pp2x2:[50.8,50.8]};
  if(T[m]){bw=T[m][0];bh=T[m][1];}
@@ -8345,7 +8412,7 @@ function getFixedTargetInfo(s,o){
  else if(m==='passport'){bw=88;bh=125;}
  else if(['a4','birth','st','prc'].includes(m)){bw=210;bh=297;}
  else if(m==='fitpage'){const[pw,ph]=getPaperDims();bw=pw;bh=ph;}
- else if(m==='csize'){const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul();bw=cl((+$('cw').value||85.6)*k,10,297);bh=cl((+$('ch').value||54)*k,10,420);}
+ else if(m==='csize'){const cd=getSlotCustomDims(s);bw=cd.mmW;bh=cd.mmH;}
  else if(o&&o.src){bw=o.src.width;bh=o.src.height;}
  const rev=Math.abs(bw-bh)>0.5;
  let ori=o&&o.fixedOri;
@@ -9089,10 +9156,71 @@ function render(){
   ks.innerHTML='<option value="default">Default size</option>'+$('mode').innerHTML.replace(' selected','');
   ks.options[0].textContent=label(s);
   ks.value=s.kind||'default';s._ks=ks;s.lab=ks.options[0];
+  const csRow=document.createElement('div');csRow.className='pf-card-csize';
+  csRow.hidden=s.kind!=='csize';
+  const ensureSlotCustom=()=>{
+   if(!(Number(s.cw)>0))s.cw=+$('cw').value||85.6;
+   if(!(Number(s.ch)>0))s.ch=+$('ch').value||54;
+   if(!s.cunit)s.cunit=$('cunit')?$('cunit').value:'mm';
+  };
+  if(s.kind==='csize')ensureSlotCustom();
+  const wCell=document.createElement('label');wCell.className='pf-cs-cell';wCell.title='Custom width';
+  const wLbl=document.createElement('span');wLbl.textContent='W';
+  const wInp=document.createElement('input');wInp.type='number';wInp.min='1';wInp.max='9000';wInp.step='0.1';
+  wInp.setAttribute('aria-label','Custom width for Document '+(idx+1));
+  wInp.value=Number(s.cw)>0?s.cw:(+$('cw').value||85.6);
+  wCell.append(wLbl,wInp);
+  const xSep=document.createElement('span');xSep.className='pf-cs-x';xSep.textContent='×';xSep.setAttribute('aria-hidden','true');
+  const hCell=document.createElement('label');hCell.className='pf-cs-cell';hCell.title='Custom height';
+  const hLbl=document.createElement('span');hLbl.textContent='H';
+  const hInp=document.createElement('input');hInp.type='number';hInp.min='1';hInp.max='9000';hInp.step='0.1';
+  hInp.setAttribute('aria-label','Custom height for Document '+(idx+1));
+  hInp.value=Number(s.ch)>0?s.ch:(+$('ch').value||54);
+  hCell.append(hLbl,hInp);
+  const uSel=document.createElement('select');uSel.className='pf-cs-unit';
+  uSel.setAttribute('aria-label','Custom size unit for Document '+(idx+1));uSel.title='Size unit';
+  uSel.innerHTML='<option value="mm">mm</option><option value="cm">cm</option><option value="in">in</option><option value="px">px</option>';
+  uSel.value=s.cunit||($('cunit')?$('cunit').value:'mm');
+  csRow.append(wCell,xSep,hCell,uSel);
+  const applySlotCustom=()=>{
+   selectPfSlot(s);
+   const wv=+wInp.value,hv=+hInp.value;
+   if(wv>0)s.cw=wv;
+   if(hv>0)s.ch=hv;
+   s.cunit=uSel.value;
+   const sideNow=cur(s);
+   if(sideNow&&sideNow.cropMode==='fixed'){
+    const cd=getSlotCustomDims(s);
+    sideNow.fixedOri=(cd.mmW>=cd.mmH)?'landscape':'portrait';
+    applyPresetCropForSide(s,sideNow,{fullFit:false});
+    apply();
+   }else if(!(s.side==='back'&&!s.back)&&s.cv){
+    draw(s);
+   }
+   schedulePreview();
+  };
+  wInp.oninput=applySlotCustom;wInp.onchange=applySlotCustom;
+  hInp.oninput=applySlotCustom;hInp.onchange=applySlotCustom;
+  uSel.onchange=()=>{
+   const prevU=s.cunit||uSel.value,nu=uSel.value;
+   const ratio=pfUnitMul(prevU)/pfUnitMul(nu);
+   const nw=Math.round((+wInp.value||85.6)*ratio*100)/100;
+   const nh=Math.round((+hInp.value||54)*ratio*100)/100;
+   wInp.value=nw;hInp.value=nh;
+   s.cw=nw;s.ch=nh;s.cunit=nu;
+   applySlotCustom();
+  };
   ks.onpointerdown=()=>selectPfSlot(s);
   ks.onfocus=()=>selectPfSlot(s);
   ks.onchange=()=>{
    selectPfSlot(s);s.kind=ks.value;
+   if(s.kind==='csize'){
+    ensureSlotCustom();
+    wInp.value=s.cw;hInp.value=s.ch;uSel.value=s.cunit;
+    csRow.hidden=false;
+   }else{
+    csRow.hidden=true;
+   }
    if(s.kind==='fitpage')centerDefPos();
    const eff=getSlotEffMode(s);
    if(PF_PHOTO_MODES.has(eff))o.userFree=false;
@@ -9104,7 +9232,7 @@ function render(){
    }
    syncFitChips();schedulePreview();
   };
-  foot.appendChild(ks);d.appendChild(foot);
+  foot.append(ks,csRow);d.appendChild(foot);
   if(s.back){const fbrow=document.createElement('div');fbrow.className='two pf-fs-back-acts';fbrow.style.marginTop='10px';const sw=document.createElement('button');sw.className='g sm';sw.dataset.a='sw';sw.textContent='Swap front / back';const sp=document.createElement('button');sp.className='g sm';sp.dataset.a='sp';sp.textContent='Split into 2 docs';fbrow.append(sw,sp);d.appendChild(fbrow);if(isBack){const rb=document.createElement('button');rb.className='g sm pf-fs-back-acts';rb.dataset.a='rb';rb.textContent='Remove back side';rb.style.cssText='margin-top:8px;width:100%';d.appendChild(rb);}}
   d.onclick=e=>{if(e.target.closest('button,input,label,select,summary'))return;selectPfSlot(s);};
   L.appendChild(d);
@@ -9244,6 +9372,7 @@ function rotateCanvas90(srcCv,deg){
 function label(s){const[w,h]=dims(s),m=s._m,names={cardr:'ID card (portrait)',cw2:'Free size (148 mm wide)'};
  const o=$('mode').querySelector('option[value="'+m+'"]');let t=names[m]||(o?o.text:m);
  if(m==='fitpage')t='Free size · Fit '+shortPaperName()+' ('+Math.round(w)+' × '+Math.round(h)+' mm)';
+ else if(m==='csize'){const cd=getSlotCustomDims(s);t='Custom · '+cd.w+' × '+cd.h+' '+cd.unit;}
  return 'Size: '+t;}
 function dims(s,sideObj){
  const side=sideObj||cur(s);
@@ -9270,9 +9399,9 @@ function dims(s,sideObj){
  if(m==='photo4x6')return isLand?[152.4,101.6,false]:[101.6,152.4,false];
  if(m==='passbook')return isLand?[210,148,false]:[148,210,false];
  if(m==='passport')return isLand?[125,88,false]:[88,125,false];
- const uMul=()=>{const u=$('cunit')?$('cunit').value:'mm';return u==='cm'?10:u==='in'?25.4:u==='px'?25.4/300:1;};
+ const uMul=()=>pfUnitMul($('cunit')?$('cunit').value:'mm');
  if(m==='csize'){
-  const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),k=uMul(),bw=cl((+$('cw').value||85.6)*k,10,297),bh=cl((+$('ch').value||54)*k,10,420);
+  const cd=getSlotCustomDims(s),bw=cd.mmW,bh=cd.mmH;
   if(fixedMode&&Math.abs(bw-bh)>0.5)return isLand?[Math.max(bw,bh),Math.min(bw,bh),false]:[Math.min(bw,bh),Math.max(bw,bh),false];
   return[bw,bh,false];
  }
@@ -10506,7 +10635,7 @@ const CH=['mode','paper','fmt','cw','ch','cunit','pf_mg','pf_gap','pf_border'];
 let prevCU='mm';
 const resnapCsizeSlots=()=>{
  slots.forEach(sl=>{
-  if(getSlotEffMode(sl)==='csize'){
+  if((!sl.kind||sl.kind==='default')&&getSlotEffMode(sl)==='csize'){
    const o=cur(sl);
    if(o.cropMode==='fixed'){
     applyPresetCropForSide(sl,o,{fullFit:false});
