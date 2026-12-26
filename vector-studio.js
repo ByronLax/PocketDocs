@@ -341,9 +341,11 @@
    const tParts = [];
    if (it.rot) tParts.push(`rotate(${round1(it.rot)} ${round1(cx)} ${round1(cy)})`);
    const scX = it.flipH ? -1 : 1;
-   const scY = (it.flipV ? -1 : 1) * (it.type === 'text' && it.textScaleY && it.textScaleY !== 1 ? it.textScaleY : 1);
+   const isPathText = it.type === 'text' && (!!(it.pathId || it.customPathD) || (it.arcRadius > 0));
+   const scY = (it.flipV ? -1 : 1) * (it.type === 'text' && !isPathText && it.textScaleY && it.textScaleY !== 1 ? it.textScaleY : 1);
    if (scX !== 1 || scY !== 1) {
-    tParts.push(`translate(${round1(cx)} ${round1(cy)}) scale(${round1(scX)} ${round1(scY)}) translate(${round1(-cx)} ${round1(-cy)})`);
+    const syFmt = Math.round(scY * 1000) / 1000;
+    tParts.push(`translate(${round1(cx)} ${round1(cy)}) scale(${round1(scX)} ${syFmt}) translate(${round1(-cx)} ${round1(-cy)})`);
    }
    if (tParts.length) el.setAttribute('transform', tParts.join(' '));
    if (it.clipCircle && it.clipCircle.r > 0) {
@@ -358,6 +360,137 @@
     defsBucket.appendChild(cp);
     el.setAttribute('clip-path', `url(#${cid})`);
    }
+  }
+
+  let _pathMeasureEl = null;
+  let _textMeasureCtx = null;
+
+  function splitGraphemes(str) {
+   if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    try {
+     return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(str)].map(s => s.segment);
+    } catch (e) {}
+   }
+   return Array.from(str);
+  }
+
+  function getPathMeasureEl(d) {
+   if (!_pathMeasureEl) {
+    _pathMeasureEl = document.createElementNS(SVG_NS, 'path');
+    _pathMeasureEl.setAttribute('fill', 'none');
+    _pathMeasureEl.setAttribute('stroke', 'none');
+    if (defsEl) defsEl.appendChild(_pathMeasureEl);
+   }
+   _pathMeasureEl.setAttribute('d', d);
+   return _pathMeasureEl;
+  }
+
+  function getTextMeasureCtx() {
+   if (!_textMeasureCtx) {
+    const cv = document.createElement('canvas');
+    _textMeasureCtx = cv.getContext('2d');
+   }
+   return _textMeasureCtx;
+  }
+
+  // Render text along an SVG path with independent per-glyph vertical height stretch (scaleY)
+  // perpendicular to the path tangent, keeping the underlying curve 100% unchanged.
+  function renderStretchedTextOnPath(it, pathD, displayTxt, defsBucket, isCustomPath) {
+   const g = document.createElementNS(SVG_NS, 'g');
+   const fontFamily = it.fontFamily || 'Inter, system-ui, sans-serif';
+   const fontSize = it.fontSize || 48;
+   const fontWeight = String(it.fontWeight || 700);
+   const sy = clamp(it.textScaleY || 1, 0.4, 4);
+   const syFmt = Math.round(sy * 1000) / 1000;
+   g.setAttribute('font-family', fontFamily);
+   g.setAttribute('font-size', String(fontSize));
+   g.setAttribute('font-weight', fontWeight);
+
+   const pathEl = getPathMeasureEl(pathD);
+   let totalLen = 0;
+   try { totalLen = pathEl.getTotalLength(); } catch (e) { totalLen = 0; }
+   if (!(totalLen > 0.5) || !displayTxt) {
+    applyCommonAttrs(g, it, defsBucket);
+    return g;
+   }
+
+   const glyphs = splitGraphemes(displayTxt);
+   const mCtx = getTextMeasureCtx();
+   mCtx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+   const lsp = Number(it.letterSpacing) || 0;
+   const wsp = Number(it.wordSpacing) || 0;
+   const advances = new Array(glyphs.length);
+   let prevW = 0, prefix = '', totalW = 0;
+   for (let i = 0; i < glyphs.length; i++) {
+    prefix += glyphs[i];
+    const curW = mCtx.measureText(prefix).width;
+    let adv = Math.max(0, curW - prevW);
+    prevW = curW;
+    if (i < glyphs.length - 1) adv += lsp;
+    if (/^\s+$/.test(glyphs[i])) adv += wsp;
+    advances[i] = adv;
+    totalW += adv;
+   }
+
+   const pStart = pathEl.getPointAtLength(0);
+   const pEnd = pathEl.getPointAtLength(totalLen);
+   const isClosed = Math.hypot(pEnd.x - pStart.x, pEnd.y - pStart.y) < 1.5 || /[zZ]\s*$/.test(pathD);
+   const wrapS = s => ((s % totalLen) + totalLen) % totalLen;
+
+   const offsetPct = isCustomPath ? (it.pathOffset != null ? it.pathOffset : 50) : 50;
+   const anchorPos = totalLen * (offsetPct / 100);
+   const align = it.align || 'middle';
+   let cursor = anchorPos;
+   if (align === 'middle') cursor = anchorPos - totalW / 2;
+   else if (align === 'end') cursor = anchorPos - totalW;
+
+   let baseline = 'auto';
+   let dy = 0;
+   if (isCustomPath) {
+    const pa = it.pathAlign || 'top';
+    if (pa === 'center') { baseline = 'central'; dy = 0; }
+    else if (pa === 'bottom') { baseline = 'hanging'; dy = 0.18 * fontSize; }
+    else { baseline = 'auto'; dy = -0.18 * fontSize; }
+   }
+
+   const hasStroke = !it.strokeNone && (it.strokeWidth > 0);
+   for (let i = 0; i < glyphs.length; i++) {
+    const ch = glyphs[i];
+    const adv = advances[i];
+    const sRaw = cursor + adv * 0.5;
+    cursor += adv;
+    if (!ch || /^\s+$/.test(ch)) continue;
+    if (!isClosed && (sRaw < -0.5 || sRaw > totalLen + 0.5)) continue;
+
+    const s = isClosed ? wrapS(sRaw) : clamp(sRaw, 0, totalLen);
+    const eps = Math.max(0.5, Math.min(adv * 0.45, totalLen * 0.01));
+    let p1, p2;
+    if (isClosed) {
+     p1 = pathEl.getPointAtLength(wrapS(s - eps));
+     p2 = pathEl.getPointAtLength(wrapS(s + eps));
+    } else {
+     const s1 = Math.max(0, s - eps);
+     const s2 = Math.min(totalLen, s + eps);
+     p1 = pathEl.getPointAtLength(s1);
+     p2 = pathEl.getPointAtLength(s2);
+    }
+    const pMid = pathEl.getPointAtLength(s);
+    const ang = Math.round((Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI) * 100) / 100;
+
+    const t = document.createElementNS(SVG_NS, 'text');
+    t.setAttribute('x', '0');
+    t.setAttribute('y', '0');
+    t.setAttribute('text-anchor', 'middle');
+    if (baseline !== 'auto') t.setAttribute('dominant-baseline', baseline);
+    if (hasStroke) t.setAttribute('vector-effect', 'non-scaling-stroke');
+    const dyPart = Math.abs(dy) > 0.01 ? ` translate(0 ${round1(dy)})` : '';
+    t.setAttribute('transform', `translate(${round1(pMid.x)} ${round1(pMid.y)}) rotate(${ang})${dyPart} scale(1 ${syFmt})`);
+    t.textContent = ch;
+    g.appendChild(t);
+   }
+
+   applyCommonAttrs(g, it, defsBucket);
+   return g;
   }
 
   function createSvgElementForItem(it, defsBucket) {
@@ -439,20 +572,28 @@
      applyCommonAttrs(el, it, defsBucket);
     }
    } else if (it.type === 'text') {
-    el = document.createElementNS(SVG_NS, 'text');
-    el.setAttribute('font-family', it.fontFamily || 'Inter, system-ui, sans-serif');
-    el.setAttribute('font-size', String(it.fontSize || 48));
-    el.setAttribute('font-weight', String(it.fontWeight || 700));
-    el.setAttribute('text-anchor', it.align || 'middle');
-    if (it.letterSpacing) el.setAttribute('letter-spacing', String(it.letterSpacing));
-    if (it.wordSpacing) el.setAttribute('word-spacing', String(it.wordSpacing));
     const isEmptyTxt = it.text === '' || it.text == null;
     const displayTxt = isEmptyTxt ? (defsBucket === defsEl ? 'Type text…' : '') : it.text;
+    const hasStretchY = Math.abs((it.textScaleY || 1) - 1) > 0.001;
+
     if (it.pathId || it.customPathD) {
      const src = it.pathId ? items.find(x => x.id === it.pathId) : null;
      const liveD = src ? buildItemPathD(src, !!it.pathFlip) : (it.customPathD || '');
      if (liveD) {
       it.customPathD = liveD;
+      if (hasStretchY) {
+       el = renderStretchedTextOnPath(it, liveD, displayTxt, defsBucket, true);
+       if (defsBucket === defsEl) el.style.cursor = 'text';
+       if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
+       return el;
+      }
+      el = document.createElementNS(SVG_NS, 'text');
+      el.setAttribute('font-family', it.fontFamily || 'Inter, system-ui, sans-serif');
+      el.setAttribute('font-size', String(it.fontSize || 48));
+      el.setAttribute('font-weight', String(it.fontWeight || 700));
+      el.setAttribute('text-anchor', it.align || 'middle');
+      if (it.letterSpacing) el.setAttribute('letter-spacing', String(it.letterSpacing));
+      if (it.wordSpacing) el.setAttribute('word-spacing', String(it.wordSpacing));
       const pid = 'tp_' + it.id;
       const p = document.createElementNS(SVG_NS, 'path');
       p.setAttribute('id', pid);
@@ -468,21 +609,34 @@
       if (pa === 'center') el.setAttribute('dominant-baseline', 'central');
       else if (pa === 'bottom') { el.setAttribute('dominant-baseline', 'hanging'); el.setAttribute('dy', '0.18em'); }
       else { el.setAttribute('dominant-baseline', 'auto'); el.setAttribute('dy', '-0.18em'); }
-     } else {
-      el.setAttribute('x', round1(it.x));
-      el.setAttribute('y', round1(it.y));
-      el.textContent = displayTxt;
+      applyCommonAttrs(el, it, defsBucket);
+      if (defsBucket === defsEl) el.style.cursor = 'text';
+      if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
+      return el;
      }
     } else if (it.arcRadius > 0) {
-     const pid = 'tp_' + it.id;
      const r = it.arcRadius;
      const cx = round1(it.x), cy = round1(it.y);
-     const p = document.createElementNS(SVG_NS, 'path');
-     p.setAttribute('id', pid);
      // Top arc: clockwise from 9 o'clock over top to 3 o'clock; Bottom arc: counter-clockwise from 9 o'clock under bottom to 3 o'clock
      const d = it.arcBottom
       ? `M ${round1(cx - r)} ${cy} A ${r} ${r} 0 1 0 ${round1(cx + r)} ${cy}`
       : `M ${round1(cx - r)} ${cy} A ${r} ${r} 0 1 1 ${round1(cx + r)} ${cy}`;
+     if (hasStretchY) {
+      el = renderStretchedTextOnPath(it, d, displayTxt, defsBucket, false);
+      if (defsBucket === defsEl) el.style.cursor = 'text';
+      if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
+      return el;
+     }
+     el = document.createElementNS(SVG_NS, 'text');
+     el.setAttribute('font-family', it.fontFamily || 'Inter, system-ui, sans-serif');
+     el.setAttribute('font-size', String(it.fontSize || 48));
+     el.setAttribute('font-weight', String(it.fontWeight || 700));
+     el.setAttribute('text-anchor', it.align || 'middle');
+     if (it.letterSpacing) el.setAttribute('letter-spacing', String(it.letterSpacing));
+     if (it.wordSpacing) el.setAttribute('word-spacing', String(it.wordSpacing));
+     const pid = 'tp_' + it.id;
+     const p = document.createElementNS(SVG_NS, 'path');
+     p.setAttribute('id', pid);
      p.setAttribute('d', d);
      defsBucket.appendChild(p);
      const tp = document.createElementNS(SVG_NS, 'textPath');
@@ -491,11 +645,22 @@
      tp.setAttribute('startOffset', '50%');
      tp.textContent = displayTxt;
      el.appendChild(tp);
-    } else {
-     el.setAttribute('x', round1(it.x));
-     el.setAttribute('y', round1(it.y));
-     el.textContent = displayTxt;
+     applyCommonAttrs(el, it, defsBucket);
+     if (defsBucket === defsEl) el.style.cursor = 'text';
+     if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
+     return el;
     }
+
+    el = document.createElementNS(SVG_NS, 'text');
+    el.setAttribute('font-family', it.fontFamily || 'Inter, system-ui, sans-serif');
+    el.setAttribute('font-size', String(it.fontSize || 48));
+    el.setAttribute('font-weight', String(it.fontWeight || 700));
+    el.setAttribute('text-anchor', it.align || 'middle');
+    if (it.letterSpacing) el.setAttribute('letter-spacing', String(it.letterSpacing));
+    if (it.wordSpacing) el.setAttribute('word-spacing', String(it.wordSpacing));
+    el.setAttribute('x', round1(it.x));
+    el.setAttribute('y', round1(it.y));
+    el.textContent = displayTxt;
     applyCommonAttrs(el, it, defsBucket);
     if (defsBucket === defsEl) el.style.cursor = 'text';
     if (isEmptyTxt && defsBucket === defsEl) el.setAttribute('opacity', '0.42');
@@ -1324,7 +1489,11 @@
     }
     if (it.type === 'text') {
      const scale = Math.max(0.25, nh / Math.max(12, ob.h));
-     it.fontSize = Math.max(10, Math.round((o.fontSize || 48) * scale));
+     if (h === 'n' || h === 's') {
+      it.textScaleY = Math.round(clamp((o.textScaleY || 1) * scale, 0.4, 4) * 100) / 100;
+     } else {
+      it.fontSize = Math.max(10, Math.round((o.fontSize || 48) * scale));
+     }
     } else if (it.type === 'line') {
      it.x = nx; it.y = ny; it.x2 = nx + nw; it.y2 = ny + nh;
     } else if (it.nodes && it.nodes.length && o.nodes) {
@@ -2451,10 +2620,10 @@
   if ($('vs_wsp')) $('vs_wsp').onchange = () => pushHistory();
   if ($('vs_wsp_dec')) $('vs_wsp_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.wordSpacing || 0) - 2, -10, 80); updateSelected({ wordSpacing: v }, true); syncInspector(); };
   if ($('vs_wsp_inc')) $('vs_wsp_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp((it.wordSpacing || 0) + 2, -10, 80); updateSelected({ wordSpacing: v }, true); syncInspector(); };
-  if ($('vs_txt_sy')) $('vs_txt_sy').oninput = e => updateSelected({ textScaleY: clamp((+e.target.value || 100) / 100, 0.4, 2.5) }, false);
+  if ($('vs_txt_sy')) $('vs_txt_sy').oninput = e => updateSelected({ textScaleY: clamp((+e.target.value || 100) / 100, 0.4, 4) }, false);
   if ($('vs_txt_sy')) $('vs_txt_sy').onchange = () => pushHistory();
-  if ($('vs_sy_dec')) $('vs_sy_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) - 10), 40, 250); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
-  if ($('vs_sy_inc')) $('vs_sy_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) + 10), 40, 250); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
+  if ($('vs_sy_dec')) $('vs_sy_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) - 10), 40, 400); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
+  if ($('vs_sy_inc')) $('vs_sy_inc').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = clamp(Math.round(((it.textScaleY || 1) * 100) + 10), 40, 400); updateSelected({ textScaleY: v / 100 }, true); syncInspector(); };
   if ($('vs_arc_r')) $('vs_arc_r').oninput = e => updateSelected({ arcRadius: Math.max(0, +e.target.value || 0) }, false);
   if ($('vs_arc_r')) $('vs_arc_r').onchange = () => pushHistory();
   if ($('vs_arc_bot')) $('vs_arc_bot').onclick = () => {

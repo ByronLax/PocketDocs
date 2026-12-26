@@ -5395,6 +5395,54 @@ body.vs-fs-open{overflow:hidden!important}
   max-height:min(54dvh,460px)!important;
  }
 }
+/* Vector Studio Numeric Stepper & Transform Inputs — prevent clipping from global input padding & native spin buttons */
+.view:not(#v-home) .vs-zm-grp{
+ display:inline-flex;align-items:center;height:34px;flex:0 0 auto;overflow:hidden;
+}
+.view:not(#v-home) .vs-zm-grp:focus-within{
+ border-color:var(--acc)!important;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent);
+}
+.view:not(#v-home) .vs-zm-grp button{
+ flex:0 0 auto!important;height:32px!important;min-height:32px!important;
+ padding:0 8px!important;white-space:nowrap!important;
+}
+.view:not(#v-home) .vs-zm-grp input[type="number"]{
+ box-sizing:border-box!important;flex:0 0 auto!important;
+ width:46px!important;min-width:46px!important;
+ height:32px!important;min-height:32px!important;line-height:32px!important;
+ padding:0 3px!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ font-size:12.5px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important;
+ text-align:center!important;color:var(--fg)!important;
+ -moz-appearance:textfield!important;appearance:textfield!important;
+}
+.view:not(#v-home) .vs-zm-grp input#vs_fsz,
+.view:not(#v-home) .vs-zm-grp input#vs_txt_sy{
+ width:52px!important;min-width:52px!important;
+}
+.view:not(#v-home) .vs-zm-grp input#vs_lsp,
+.view:not(#v-home) .vs-zm-grp input#vs_wsp{
+ width:44px!important;min-width:44px!important;
+}
+.view:not(#v-home) .vs-xf-cell input[type="number"]{
+ height:26px!important;min-height:26px!important;padding:2px 4px!important;
+ font-size:12.5px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -moz-appearance:textfield!important;appearance:textfield!important;
+}
+.view:not(#v-home) input#vs_arc_r{
+ padding:4px 6px!important;text-align:center!important;font-variant-numeric:tabular-nums!important;
+ -moz-appearance:textfield!important;appearance:textfield!important;
+}
+.vs-zm-grp input[type="number"]::-webkit-inner-spin-button,
+.vs-zm-grp input[type="number"]::-webkit-outer-spin-button,
+.vs-xf-cell input[type="number"]::-webkit-inner-spin-button,
+.vs-xf-cell input[type="number"]::-webkit-outer-spin-button,
+#vs_arc_r::-webkit-inner-spin-button,
+#vs_arc_r::-webkit-outer-spin-button{
+ -webkit-appearance:none!important;margin:0!important;display:none!important;
+}
 </style></head><body>
 
 <div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
@@ -7151,12 +7199,12 @@ body.vs-fs-open{overflow:hidden!important}
      <option value="Consolas, 'Courier New', monospace">Tech Mono</option>
     </select>
     <select id="vs_fw" aria-label="Font weight" style="width:auto"><option value="400">Reg</option><option value="600">Semi</option><option value="700" selected>Bold</option><option value="800">Heavy</option></select>
-    <span class="vs-zm-grp" title="Font size"><button type="button" id="vs_fsz_dec" aria-label="Smaller text">−</button><input id="vs_fsz" type="number" min="8" max="260" value="48" title="Font size" style="width:46px;height:30px;border:0;text-align:center;padding:0;background:transparent"><button type="button" id="vs_fsz_inc" aria-label="Larger text">+</button></span>
-    <span class="vs-zm-grp" title="Text height % (vertical stretch)"><button type="button" id="vs_sy_dec" aria-label="Decrease text height">H−</button><input id="vs_txt_sy" type="number" min="40" max="250" step="5" value="100" title="Text height %" style="width:46px;height:30px;border:0;text-align:center;padding:0;background:transparent"><button type="button" id="vs_sy_inc" aria-label="Increase text height">H+</button></span>
-    <span class="vs-zm-grp" title="Letter spacing"><button type="button" id="vs_lsp_dec" aria-label="Tighter letter spacing">A−</button><input id="vs_lsp" type="number" min="-10" max="40" value="0" title="Letter spacing" style="width:42px;height:30px;border:0;text-align:center;padding:0;background:transparent"><button type="button" id="vs_lsp_inc" aria-label="Wider letter spacing">A+</button></span>
-    <span class="vs-zm-grp" title="Word spacing"><button type="button" id="vs_wsp_dec" aria-label="Tighter word spacing">W−</button><input id="vs_wsp" type="number" min="-10" max="80" value="0" title="Word spacing" style="width:42px;height:30px;border:0;text-align:center;padding:0;background:transparent"><button type="button" id="vs_wsp_inc" aria-label="Wider word spacing">W+</button></span>
+    <span class="vs-zm-grp" title="Font size"><button type="button" id="vs_fsz_dec" aria-label="Smaller text">−</button><input id="vs_fsz" type="number" min="8" max="260" value="48" title="Font size" style="width:52px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_fsz_inc" aria-label="Larger text">+</button></span>
+    <span class="vs-zm-grp" title="Text height % (vertical stretch along path)"><button type="button" id="vs_sy_dec" aria-label="Decrease text height">H−</button><input id="vs_txt_sy" type="number" min="40" max="400" step="5" value="100" title="Text height %" style="width:52px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_sy_inc" aria-label="Increase text height">H+</button></span>
+    <span class="vs-zm-grp" title="Letter spacing"><button type="button" id="vs_lsp_dec" aria-label="Tighter letter spacing">A−</button><input id="vs_lsp" type="number" min="-10" max="40" value="0" title="Letter spacing" style="width:44px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_lsp_inc" aria-label="Wider letter spacing">A+</button></span>
+    <span class="vs-zm-grp" title="Word spacing"><button type="button" id="vs_wsp_dec" aria-label="Tighter word spacing">W−</button><input id="vs_wsp" type="number" min="-10" max="80" value="0" title="Word spacing" style="width:44px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_wsp_inc" aria-label="Wider word spacing">W+</button></span>
     <label for="vs_arc_r">Curve R</label>
-    <input id="vs_arc_r" type="number" min="0" max="400" value="0" title="Circular arc radius (0 = straight)" style="width:62px">
+    <input id="vs_arc_r" type="number" min="0" max="400" value="0" title="Circular arc radius (0 = straight)" style="width:66px">
     <button type="button" class="g sm vs-pill-tog" id="vs_arc_bot" title="Flip text to bottom arc">Bottom Arc</button>
    </div>
    <div class="vs-row" id="vs_tpath_row" hidden>
@@ -7691,7 +7739,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=16"></script>
+<script src="vector-studio.js?v=17"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
