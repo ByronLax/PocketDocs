@@ -5395,17 +5395,25 @@ body.vs-fs-open{overflow:hidden!important}
   max-height:min(54dvh,460px)!important;
  }
 }
-/* Vector Studio Numeric Stepper & Transform Inputs — prevent clipping from global input padding & native spin buttons */
+/* Vector Studio Numeric Stepper, Transform Inputs & Pen Bar — responsive across phone, tablet & desktop */
 .view:not(#v-home) .vs-zm-grp{
- display:inline-flex;align-items:center;height:34px;flex:0 0 auto;overflow:hidden;
+ display:inline-flex!important;align-items:center!important;
+ width:auto!important;max-width:100%!important;height:34px!important;
+ flex:0 0 auto!important;overflow:hidden;box-sizing:border-box;
 }
 .view:not(#v-home) .vs-zm-grp:focus-within{
  border-color:var(--acc)!important;
  box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent);
 }
 .view:not(#v-home) .vs-zm-grp button{
- flex:0 0 auto!important;height:32px!important;min-height:32px!important;
- padding:0 8px!important;white-space:nowrap!important;
+ width:auto!important;min-width:28px!important;flex:0 0 auto!important;
+ height:32px!important;min-height:32px!important;
+ padding:0 8px!important;margin:0!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ line-height:1!important;white-space:nowrap!important;
+}
+.view:not(#v-home) .vs-zm-grp #vs_zm_fit{
+ padding:0 6px!important;
 }
 .view:not(#v-home) .vs-zm-grp input[type="number"]{
  box-sizing:border-box!important;flex:0 0 auto!important;
@@ -5419,11 +5427,16 @@ body.vs-fs-open{overflow:hidden!important}
 }
 .view:not(#v-home) .vs-zm-grp input#vs_fsz,
 .view:not(#v-home) .vs-zm-grp input#vs_txt_sy{
- width:52px!important;min-width:52px!important;
+ width:50px!important;min-width:50px!important;
 }
 .view:not(#v-home) .vs-zm-grp input#vs_lsp,
 .view:not(#v-home) .vs-zm-grp input#vs_wsp{
- width:44px!important;min-width:44px!important;
+ width:42px!important;min-width:42px!important;
+}
+@media (max-width:520px){
+ .view:not(#v-home) .vs-zm-grp button{
+  min-width:26px!important;padding:0 7px!important;font-size:11.5px!important;
+ }
 }
 .view:not(#v-home) .vs-xf-cell input[type="number"]{
  height:26px!important;min-height:26px!important;padding:2px 4px!important;
@@ -5442,6 +5455,15 @@ body.vs-fs-open{overflow:hidden!important}
 #vs_arc_r::-webkit-inner-spin-button,
 #vs_arc_r::-webkit-outer-spin-button{
  -webkit-appearance:none!important;margin:0!important;display:none!important;
+}
+.vs-pen-bar{
+ width:max-content;max-width:calc(100% - 16px)!important;
+ flex-wrap:wrap!important;justify-content:center!important;
+ white-space:normal!important;text-align:center!important;
+ row-gap:5px!important;box-sizing:border-box;
+}
+.vs-pen-bar button{
+ flex:0 0 auto!important;width:auto!important;
 }
 </style></head><body>
 
