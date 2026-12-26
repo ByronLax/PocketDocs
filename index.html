@@ -1494,9 +1494,13 @@ body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#
 
  /* 4 Studio Tools (Crop, Collage, Image Editor, BG Remover) on Phones */
  .studio-shell{gap:7px}
- .studio-top{padding:5px 8px;gap:6px;border-radius:11px}
+ .studio-top{padding:5px 8px;gap:6px;border-radius:11px;max-width:100%}
  .studio-top-meta{font-size:11.5px;gap:6px;flex:1 1 120px}
- .studio-top-acts button,.studio-top-acts select,.studio-top-meta button{height:32px;min-height:32px!important;font-size:12px!important;padding:0 9px!important}
+ .studio-top-acts{flex:1 1 100%;max-width:100%;margin-left:0;justify-content:flex-end;gap:5px}
+ .studio-top-acts button,.studio-top-meta button{height:32px;min-height:32px!important;font-size:12px!important;padding:0 9px!important}
+ .studio-top-acts select{height:32px;min-height:32px!important;font-size:12px!important;padding:0 22px 0 8px!important;line-height:30px}
+ .studio-top-acts #ie_q_row{flex:1 1 92px;min-width:0}
+ .studio-top-acts #ie_q{flex:1 1 48px!important;width:auto!important;min-width:44px}
  .studio-canvas-wrap{min-height:0;height:clamp(190px,calc(100dvh - 410px),350px);padding:6px;border-radius:13px}
  .studio-shell:has(.cp-straighten) .studio-canvas-wrap,
  .studio-shell:has(.cg-float-bar) .studio-canvas-wrap{height:clamp(170px,calc(100dvh - 470px),305px)}
@@ -2924,7 +2928,7 @@ html[data-theme="dark"] .done-ok{background:color-mix(in srgb,#22c55e 18%,transp
 .studio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:13px;background:var(--soft);border:1px solid var(--bd)}
 .studio-top-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 170px;font-size:12.5px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
 .studio-top-meta>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.studio-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;margin-left:auto}
+.studio-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 1 auto;min-width:0;max-width:100%;margin-left:auto}
 .studio-top select+button,.ed-bar select+button,.hstrip select+button{margin-top:0!important}
 .studio-top-acts select{width:auto;height:36px;min-height:36px;padding:0 28px 0 11px;font-size:12.5px;font-weight:600;border-radius:9px;margin:0;line-height:34px;background-color:var(--card);border:1px solid var(--bd);background-position:right 7px center;background-size:14px 14px}
 .studio-top-acts button:not(.ico-btn):not(.tool-rst),.studio-top-meta button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:36px;min-height:36px!important;padding:0 12px!important;font-size:12.5px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;white-space:nowrap;box-sizing:border-box}
