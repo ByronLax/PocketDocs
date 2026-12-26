@@ -7534,10 +7534,23 @@ body.vs-fs-open{overflow:hidden!important}
   <div id="pm_pane_usb">
    <div class="pm-usb-bar">
     <span class="pdot wait" id="pm_usb_dot" aria-hidden="true"></span>
-    <div class="pm-usb-info"><b id="pm_usb_title">No USB printer connected</b><small id="pm_usb_sub">Plug your Epson L3212 into your USB hub, then tap Connect.</small></div>
+    <div class="pm-usb-info"><b id="pm_usb_title">No USB printer connected</b><small id="pm_usb_sub">Plug in your USB printer (Epson, HP, Canon, Brother, thermal, etc.), then tap Connect.</small></div>
     <button type="button" class="g sm" id="pm_usb_conn">Connect USB</button>
    </div>
    <div class="pm-grid" style="margin-top:10px">
+    <div class="pm-field full">
+     <label for="pm_proto">Printer protocol</label>
+     <select id="pm_proto">
+      <option value="auto" selected>Auto-detect (Recommended)</option>
+      <option value="ipp-usb">IPP-over-USB (HP, Canon, Brother, Modern)</option>
+      <option value="escpr">Epson ESC/P-R (EcoTank / Inkjet)</option>
+      <option value="pcl">HP / Universal PCL (Laser &amp; Inkjet)</option>
+      <option value="pclm">PCLm (HP DeskJet / Canon / Brother)</option>
+      <option value="postscript">PostScript Level 2 (Office Laser)</option>
+      <option value="pdf-raw">Direct Raw PDF (Laser / MFP)</option>
+      <option value="escpos">ESC/POS Thermal Receipt (58 / 80 mm)</option>
+     </select>
+    </div>
     <div class="pm-field">
      <label for="pm_paper">Paper size</label>
      <select id="pm_paper">
@@ -7549,6 +7562,8 @@ body.vs-fs-open{overflow:hidden!important}
       <option value="b5">B5 (176 × 250 mm)</option>
       <option value="4x6">4×6" / 4R Photo</option>
       <option value="5x7">5×7" / 2L Photo</option>
+      <option value="80mm">Receipt 80 mm (Thermal)</option>
+      <option value="58mm">Receipt 58 mm (Thermal)</option>
      </select>
     </div>
     <div class="pm-field">
@@ -7566,10 +7581,10 @@ body.vs-fs-open{overflow:hidden!important}
     <div class="pm-field">
      <label for="pm_quality">Print clarity / quality</label>
      <select id="pm_quality">
-      <option value="draft">Draft (Fast, 360 DPI)</option>
-      <option value="normal" selected>Standard (360 DPI)</option>
-      <option value="high">High (Sharp, 360 DPI)</option>
-      <option value="photo720">Ultra / Photo (720 DPI)</option>
+      <option value="draft">Draft (Fast)</option>
+      <option value="normal" selected>Standard (Balanced)</option>
+      <option value="high">High (Sharp)</option>
+      <option value="photo720">Ultra / Photo (High)</option>
      </select>
     </div>
     <div class="pm-field">

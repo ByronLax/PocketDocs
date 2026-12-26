@@ -225,6 +225,15 @@ async function createWindow() {
   }
  });
  mainWin.setMenuBarVisibility(false);
+ const ses = mainWin.webContents.session;
+ ses.setPermissionCheckHandler((_wc, perm) => perm === 'usb' || perm === 'media' || perm === 'clipboard-read');
+ ses.setDevicePermissionHandler((details) => details && details.deviceType === 'usb');
+ ses.on('select-usb-device', (event, details, callback) => {
+  event.preventDefault();
+  const list = (details && details.deviceList) || [];
+  if (list.length > 0) callback(list[0].deviceId);
+  else callback();
+ });
  mainWin.webContents.setWindowOpenHandler(({ url }) => {
   if (/^https?:\/\//i.test(url) && !url.startsWith(baseUrl)) {
    shell.openExternal(url);
