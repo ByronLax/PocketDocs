@@ -165,13 +165,26 @@ jobs:
             console.log("Patched AndroidManifest.xml with USB Host support.");
           '
           for d in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
-            [ -d "$d" ] && cp www/icon-512.png "$d/ic_launcher.png" && cp www/icon-512.png "$d/ic_launcher_round.png" && cp www/icon-maskable-512.png "$d/ic_launcher_foreground.png" || true
+            if [ -d "$d" ]; then
+              cp www/icon-512.png "$d/ic_launcher.png"
+              cp www/icon-512.png "$d/ic_launcher_round.png"
+              cp ../android-usb/ic_launcher_foreground.png "$d/ic_launcher_foreground.png"
+              cp ../android-usb/ic_launcher_background.png "$d/ic_launcher_background.png"
+            fi
           done
-          mkdir -p android/app/src/main/res/values
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@mipmap/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           cat > android/app/src/main/res/values/ic_launcher_background.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <color name="ic_launcher_background">#1d4ed8</color>
+              <color name="ic_launcher_background">#2563eb</color>
           </resources>
           EOF
           cd android

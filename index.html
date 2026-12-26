@@ -7672,7 +7672,7 @@ body.vs-fs-open{overflow:hidden!important}
 </div>
 <style id="pst"></style>
 <script src="downloads.js"></script>
-<script src="usb-print.js"></script>
+<script src="usb-print.js?v=2"></script>
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
@@ -13617,7 +13617,12 @@ $('upd_btn').onclick=async()=>{const m=$('upd_msg'),btn=$('upd_btn');
  else if(swReg.installing){m.textContent='Downloading the new version…';const w=swReg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'||w.state==='activated'||swReg.waiting)updReady(true);});}
  else m.textContent='You are using the latest version.';};
 let registerSW=async()=>null;
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+const isCapNative=!!(window.Capacitor&&(typeof window.Capacitor.isNativePlatform==='function'?window.Capacitor.isNativePlatform():window.Capacitor.isNative));
+if(isCapNative&&'serviceWorker' in navigator){
+ navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).catch(()=>{});
+ if('caches' in window){caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).catch(()=>{});}
+}
+if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('http')){
  const isPreviewSession=new URLSearchParams(location.search).has('__session_index');
  let hadCtl=!!navigator.serviceWorker.controller;
  const warmOfflineCache=reg=>{

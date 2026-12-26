@@ -1305,11 +1305,71 @@
     listeners: new Set()
   };
 
-  function getCapacitorUsbPlugin() {
+  let cachedCapPlugin = null;
+
+  function isCapacitorRuntime() {
     try {
       const cap = window.Capacitor;
-      if (cap && cap.Plugins && cap.Plugins.PocketUsbPrinter) {
-        return cap.Plugins.PocketUsbPrinter;
+      if (!cap) return false;
+      if (typeof cap.isNativePlatform === 'function') return !!cap.isNativePlatform();
+      if (cap.isNative === true) return true;
+      if (typeof cap.getPlatform === 'function') return cap.getPlatform() !== 'web';
+      return !!(cap.PluginHeaders || cap.nativePromise || cap.registerPlugin);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hasNativeUsbHeader(cap) {
+    try {
+      if (typeof cap.isPluginAvailable === 'function' && cap.isPluginAvailable('PocketUsbPrinter')) {
+        return true;
+      }
+      if (Array.isArray(cap.PluginHeaders)) {
+        return cap.PluginHeaders.some(h => h && h.name === 'PocketUsbPrinter');
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function getCapacitorUsbPlugin() {
+    if (cachedCapPlugin) return cachedCapPlugin;
+    try {
+      const cap = window.Capacitor;
+      if (!cap) return null;
+
+      // 1. Already populated on Capacitor.Plugins
+      if (cap.Plugins && cap.Plugins.PocketUsbPrinter) {
+        cachedCapPlugin = cap.Plugins.PocketUsbPrinter;
+        return cachedCapPlugin;
+      }
+
+      // 2. Capacitor 6 native-bridge: resolve via registerPlugin() or nativePromise() when compiled into APK
+      if (hasNativeUsbHeader(cap)) {
+        if (typeof cap.registerPlugin === 'function') {
+          const proxy = cap.registerPlugin('PocketUsbPrinter');
+          if (proxy) {
+            cachedCapPlugin = proxy;
+            return cachedCapPlugin;
+          }
+        }
+        if (typeof cap.nativePromise === 'function') {
+          cachedCapPlugin = {
+            listDevices: opts => cap.nativePromise('PocketUsbPrinter', 'listDevices', opts || {}),
+            requestPrinter: opts => cap.nativePromise('PocketUsbPrinter', 'requestPrinter', opts || {}),
+            openDevice: opts => cap.nativePromise('PocketUsbPrinter', 'openDevice', opts || {}),
+            writeData: opts => cap.nativePromise('PocketUsbPrinter', 'writeData', opts || {}),
+            readData: opts => cap.nativePromise('PocketUsbPrinter', 'readData', opts || {}),
+            closeDevice: opts => cap.nativePromise('PocketUsbPrinter', 'closeDevice', opts || {}),
+            addListener: (eventName, cb) => {
+              if (typeof cap.addListener === 'function') {
+                return cap.addListener('PocketUsbPrinter', eventName, cb);
+              }
+              return Promise.resolve({ remove: () => {} });
+            }
+          };
+          return cachedCapPlugin;
+        }
       }
     } catch (e) {}
     return null;
@@ -1557,6 +1617,9 @@
   async function connectUsbPrinter() {
     const mode = getTransportMode();
     if (mode === 'none') {
+      if (isCapacitorRuntime()) {
+        throw new Error('This APK build does not include the native USB printer plugin yet. Install the latest PocketDocs APK release.');
+      }
       throw new Error('Direct USB requires the PocketDocs Android APK, or Chrome / Edge over HTTPS.');
     }
 
@@ -2080,8 +2143,16 @@
 
     if (!supported) {
       dot.className = 'pdot off';
-      title.textContent = 'Direct USB requires PocketDocs APK or Chrome / Edge';
-      sub.textContent = 'Use the Wireless / System tab below on this browser.';
+      if (isCapacitorRuntime()) {
+        title.textContent = 'Update PocketDocs APK for USB printing';
+        sub.textContent = 'Install the latest APK build from GitHub to print over USB, or use Wireless / System below.';
+      } else if (!window.isSecureContext) {
+        title.textContent = 'Direct USB requires HTTPS (or PocketDocs APK)';
+        sub.textContent = 'Open PocketDocs over HTTPS in Chrome / Edge, install the APK, or use Wireless / System below.';
+      } else {
+        title.textContent = 'Direct USB requires PocketDocs APK or Chrome / Edge';
+        sub.textContent = 'This browser does not support WebUSB. Install the PocketDocs APK, open in Chrome / Edge, or use Wireless / System below.';
+      }
       if (connBtn) connBtn.hidden = true;
       if (printBtn) printBtn.disabled = true;
       if (testBtn) testBtn.disabled = true;
@@ -2286,8 +2357,16 @@
       };
     }
 
-    const mode = getTransportMode();
     usbState.listeners.add(updateUsbBannerUI);
+    bindTransportListeners();
+  }
+
+  let transportBoundMode = 'none';
+
+  function bindTransportListeners() {
+    const mode = getTransportMode();
+    if (mode === 'none' || transportBoundMode === mode) return;
+    transportBoundMode = mode;
     if (mode === 'capacitor') {
       const plugin = getCapacitorUsbPlugin();
       if (plugin && typeof plugin.addListener === 'function') {
@@ -2322,6 +2401,7 @@
 
   async function openPrintModal(docRec) {
     bindModalEvents();
+    bindTransportListeners();
     activeDocRec = docRec || window._curViewerDoc || null;
     const modal = $id('print_modal');
     if (!modal) {

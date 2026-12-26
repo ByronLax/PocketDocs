@@ -549,7 +549,8 @@ public class PocketUsbPrinterPlugin extends Plugin {
     @PluginMethod
     public void writeData(PluginCall call) {
         String b64 = call.getString("data", "");
-        int timeoutMs = call.getInt("timeoutMs", 15000);
+        Integer timeoutObj = call.getInt("timeoutMs", 15000);
+        int timeoutMs = timeoutObj != null ? timeoutObj : 15000;
         if (b64 == null || b64.isEmpty()) {
             JSObject res = new JSObject();
             res.put("bytesWritten", 0);
@@ -595,8 +596,10 @@ public class PocketUsbPrinterPlugin extends Plugin {
 
     @PluginMethod
     public void readData(PluginCall call) {
-        int maxLength = Math.max(64, Math.min(65536, call.getInt("maxLength", 16384)));
-        int timeoutMs = Math.max(100, Math.min(30000, call.getInt("timeoutMs", 4000)));
+        Integer maxLenObj = call.getInt("maxLength", 16384);
+        Integer timeoutObj = call.getInt("timeoutMs", 4000);
+        int maxLength = Math.max(64, Math.min(65536, maxLenObj != null ? maxLenObj : 16384));
+        int timeoutMs = Math.max(100, Math.min(30000, timeoutObj != null ? timeoutObj : 4000));
 
         ioExecutor.execute(() -> {
             synchronized (PocketUsbPrinterPlugin.this) {
