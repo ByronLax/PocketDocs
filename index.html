@@ -7056,6 +7056,19 @@ body.vs-fs-open{overflow:hidden!important}
  :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd .pf-pv-acts .pf-rst-btn{
   display:none!important;
  }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:not(:has(> .card.full)){
+  display:block!important;grid-template-columns:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card:not(.active):not(.full){
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full){
+  width:100%!important;max-width:100%!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  width:100%!important;max-width:100%!important;
+ }
 }
 /* Preview (>= 700px): Canvas-first + right inspector rail; dynamic fit so page & label never clip */
 @media (min-width:700px){
@@ -7318,7 +7331,16 @@ body.pf-pv-fs-open #tab_stage{
   padding:4px 4px!important;
  }
  :root:not([data-land="1"]) body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{
-  padding:6px 4px!important;
+  padding:8px 4px!important;
+ }
+ :root:not([data-land="1"]) body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane > .hd{
+  padding:2px 8px 8px!important;
+ }
+ :root:not([data-land="1"]) body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-tray{
+  margin-inline:4px!important;
+ }
+ :root:not([data-land="1"]) body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pf_pv_rail{
+  padding-inline:6px!important;
  }
  :root:not([data-land="1"]) body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-stage{
   gap:4px!important;
@@ -10074,7 +10096,7 @@ html[data-land="1"][data-land-scroll="1"] body{
 </section>
 
 <section class="view" id="v-help" hidden>
-<details class="card fold" open><summary>How do I add the front and back of an ID card?</summary><p class="s">Upload the front photo first, then tap the <b>+ Back</b> button on the top-right of the document card to attach the back photo. Both sides stay paired together and can be printed side-by-side or in Duplex mode.</p></details>
+<details class="card fold" open><summary>How do I add the front and back of an ID card?</summary><p class="s">Upload both the front and back photos using <b>+ Add more</b>. You can crop each side individually and print them together on the same page in Preview.</p></details>
 <details class="card fold"><summary>How do I adjust or auto-detect the document crop?</summary><p class="s">Tap <b>Auto</b> in the bottom bar to detect document corners automatically, or tap <b>Crop</b> (or double-click the image) to drag the corner and edge handles manually. Use <b>Filter</b> to clean shadows with Magic Scan or Crisp B&amp;W, and tap <b>Done</b> when finished.</p></details>
 <details class="card fold"><summary>Why can I not move the crop on mobile?</summary><p class="s">On touch screens, crops lock by default so scrolling never moves your corners accidentally. Tap <b>Crop</b> (or the hint pill on the photo) to unlock handles, and toggle Scroll lock inside <b>More</b> if you want crops to stay unlocked while scrolling.</p></details>
 <details class="card fold"><summary>How do I print at the real size?</summary><p class="s">Create the file and tap Print in the preview, or download the PDF and print it. In the print dialog choose the same paper size you picked here and set scale to 100% or Actual size. Turn off Fit to page, or the documents will print larger or smaller.</p></details>
@@ -11561,24 +11583,6 @@ function render(){
    render();
   };
   const cvActs=document.createElement('div');cvActs.className='pf-canvas-acts';
-  const backInp=document.createElement('input');backInp.type='file';backInp.accept='application/pdf,.pdf,.jpg,.jpeg,.png,.webp,image/*';backInp.hidden=true;
-  backInp.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await load(f,s);};
-  if(s.back){
-   const flipBtn=document.createElement('button');flipBtn.type='button';flipBtn.className='pf-cv-btn'+(isBack?' on':'');
-   flipBtn.innerHTML=PF_FLIP_SVG+'<span>'+(isBack?'Back':'Front')+'</span>';
-   flipBtn.title=isBack?'Showing Back side — click for Front':'Showing Front side — click for Back';
-   flipBtn.setAttribute('aria-label',flipBtn.title);
-   flipBtn.onclick=e=>{e.stopPropagation();selectPfSlot(s);s.side=isBack?'front':'back';render();};
-   const repBtn=document.createElement('button');repBtn.type='button';repBtn.className='pf-cv-btn';
-   repBtn.innerHTML=PF_ADD_IMG_SVG;repBtn.title='Replace back document';repBtn.setAttribute('aria-label','Replace back document');
-   repBtn.onclick=e=>{e.stopPropagation();selectPfSlot(s);backInp.click();};
-   cvActs.append(flipBtn,repBtn,backInp);
-  }else{
-   const addBackBtn=document.createElement('button');addBackBtn.type='button';addBackBtn.className='pf-cv-btn';
-   addBackBtn.innerHTML=PF_ADD_IMG_SVG+'<span>+ Back</span>';addBackBtn.title='Add back side of this document or ID card';addBackBtn.setAttribute('aria-label','Add back side');
-   addBackBtn.onclick=e=>{e.stopPropagation();selectPfSlot(s);backInp.click();};
-   cvActs.append(addBackBtn,backInp);
-  }
   const rmBtn=document.createElement('button');
   rmBtn.type='button';
   rmBtn.className='pf-cv-btn pf-cv-rm';
