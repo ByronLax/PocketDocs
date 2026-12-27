@@ -2780,29 +2780,44 @@
    b.onclick = () => setTool(b.dataset.vtool);
   });
 
-  // Main toolbar single-row / multi-row switcher (persisted in localStorage)
+  // Main toolbar layout switcher: 1-col/2-col vertical rail on desktop (>=960px), 1-row/multi-row horizontal bar on smaller screens
   const toolsBar = $('vs_tools');
   const toolsLayoutBtn = $('vs_tools_layout');
   const TOOLS_LAYOUT_KEY = 'pd_vs_tools_layout';
-  function applyToolsLayout(mode, save) {
-   const m = mode === 'single' ? 'single' : 'multi';
-   if (toolsBar) {
-    toolsBar.classList.toggle('is-single', m === 'single');
-    toolsBar.classList.toggle('is-multi', m === 'multi');
-   }
-   if (toolsLayoutBtn) {
-    const isMulti = m === 'multi';
-    toolsLayoutBtn.setAttribute('aria-pressed', isMulti ? 'true' : 'false');
+  let lastRailDesktop = window.innerWidth >= 960;
+  function syncToolsLayoutButton(mode) {
+   if (!toolsLayoutBtn) return;
+   const isMulti = mode === 'multi';
+   const isDesktopRail = window.innerWidth >= 960;
+   toolsLayoutBtn.setAttribute('aria-pressed', isMulti ? 'true' : 'false');
+   if (isDesktopRail) {
+    toolsLayoutBtn.title = isMulti
+     ? 'Collapse toolbar to 1 vertical column'
+     : 'Expand toolbar to 2 vertical columns';
+    toolsLayoutBtn.setAttribute('aria-label', toolsLayoutBtn.title);
+    toolsLayoutBtn.innerHTML = isMulti
+     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>'
+     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 17 5-5-5-5"/><path d="m6 17 5-5-5-5"/></svg>';
+   } else {
     toolsLayoutBtn.title = isMulti
      ? 'Switch toolbar to a single scrollable row'
      : 'Expand toolbar to multiple rows';
     toolsLayoutBtn.setAttribute('aria-label', toolsLayoutBtn.title);
     toolsLayoutBtn.innerHTML = isMulti
      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M8.5 8v8M15.5 8v8"/></svg>'
-     : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>';
+     : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor" stroke="none"/></svg>';
    }
+  }
+  function applyToolsLayout(mode, save) {
+   const m = mode === 'single' ? 'single' : 'multi';
+   if (toolsBar) {
+    toolsBar.classList.toggle('is-single', m === 'single');
+    toolsBar.classList.toggle('is-multi', m === 'multi');
+   }
+   syncToolsLayoutButton(m);
    if (save) {
     try { localStorage.setItem(TOOLS_LAYOUT_KEY, m); } catch (e) {}
+    if (window.innerWidth >= 960) requestAnimationFrame(() => render());
    }
   }
   let savedToolsLayout = '';
@@ -2819,8 +2834,17 @@
     applyToolsLayout(next, true);
    };
   }
+  window.addEventListener('resize', () => {
+   const nowDesktop = window.innerWidth >= 960;
+   if (nowDesktop !== lastRailDesktop) {
+    lastRailDesktop = nowDesktop;
+    syncToolsLayoutButton(toolsBar && toolsBar.classList.contains('is-single') ? 'single' : 'multi');
+    requestAnimationFrame(() => render());
+   }
+  });
   if (toolsBar) {
    toolsBar.addEventListener('wheel', e => {
+    if (window.innerWidth >= 960) return;
     if (!toolsBar.classList.contains('is-single')) return;
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && toolsBar.scrollWidth > toolsBar.clientWidth) {
      toolsBar.scrollLeft += e.deltaY;

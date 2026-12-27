@@ -1092,8 +1092,11 @@ select,input[type=number]{min-width:0;max-width:100%}
 /* Hide marketing footer inside interactive tool views across all viewports */
 body:has(#tab_stage>.view:not(#v-home):not(#v-settings):not(#v-profile):not(#v-docs):not(#v-help):not(#v-about):not(#v-privacy):not(#v-terms):not(#v-cookies):not(#v-get):not(#v-set-app):not(#v-set-sync):not([hidden])) .site-foot{display:none!important}
 
-/* Active-workspace focus mode: hide redundant page_head across phones, tablets & desktop once a tool file/workspace or Done screen is open */
-body:has(#tab_stage>.view:not([hidden]) :is(.studio-shell:not([style*="none"]),#pe_ws:not([style*="none"]),#red_wrap:not([style*="none"]),#pp_workspace:not([style*="none"]),#sig_pvwrap:not([style*="none"]),#list>.card,#ms_list>.ms-card,.dz-bar:not([hidden]),.pdf-pv:not([hidden]),#zu_ws:not([style*="none"]),#zp_queue_wrap:not([style*="none"])),#tab_stage>#v-done:not([hidden])) #page_head{display:none!important}
+/* Active-workspace focus mode: hide page_head on Done screen, and on small phones once a non-PrintFit tool workspace is open */
+body:has(#tab_stage>#v-done:not([hidden])) #page_head{display:none!important}
+@media (max-width:767.98px){
+ body:has(#tab_stage>.view:not([hidden]):not(#v-add) :is(.studio-shell:not([style*="none"]),#pe_ws:not([style*="none"]),#red_wrap:not([style*="none"]),#pp_workspace:not([style*="none"]),#sig_pvwrap:not([style*="none"]),#ms_list>.ms-card,.dz-bar:not([hidden]),.pdf-pv:not([hidden]),#zu_ws:not([style*="none"]),#zp_queue_wrap:not([style*="none"]))) #page_head{display:none!important}
+}
 
 /* Shared 2-step workspace tabs (PrintFit & Passport) across all viewports */
 .ws-steps{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--fg) 5%,var(--soft));border:1px solid var(--bd);flex:none;box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden}
@@ -4365,7 +4368,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 /* Vector Studio & Universal Tool Bridge */
 .vs-shell{display:flex;flex-direction:column;gap:8px}
 .vs-hd-meta{font-size:11.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;margin-left:auto;margin-right:6px;white-space:nowrap}
-.vs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.vs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 0 8px;border-radius:0;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)}
 .vs-top-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
 .vs-top-grp{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
 .vs-top-sep{width:1px;height:20px;background:var(--bd);flex:0 0 1px;opacity:.75}
@@ -4376,7 +4379,8 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 .vs-zm-grp #vs_zm_fit{padding:0 6px!important;font-size:11.5px!important;font-variant-numeric:tabular-nums;border-left:1px solid var(--bd)!important;border-right:1px solid var(--bd)!important}
 .vs-top select{width:auto;height:34px!important;min-height:34px!important;padding:0 24px 0 9px!important;font-size:12px!important;font-weight:650;border-radius:9px!important;margin:0;background-color:var(--card);border:1px solid var(--bd)}
 .vs-top button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:34px;min-height:34px!important;padding:0 11px!important;font-size:12px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;white-space:nowrap}
-.vs-top .ico-btn{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:9px!important;margin:0!important;display:inline-grid;place-items:center;flex:none}
+.vs-top .ico-btn,.vs-top .tool-rst{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:9px!important;margin:0!important;display:inline-grid!important;place-items:center!important;flex:none}
+.vs-top .tool-rst[data-tip]::after{bottom:auto!important;top:calc(100% + 6px)!important}
 .vs-top .ico-btn:disabled{opacity:.38!important;cursor:not-allowed}
 .vs-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .vs-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
@@ -4384,34 +4388,35 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 .vs-body{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 @media (min-width:960px){.vs-body{grid-template-columns:minmax(0,1.45fr) minmax(320px,390px);gap:14px}}
 .vs-canvas-col{display:flex;flex-direction:column;gap:8px;min-width:0}
-.vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--bd);min-width:0}
+.vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:0;border-radius:0;background:transparent;border:0;min-width:0}
 .vs-tools.is-single{flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
 .vs-tools.is-single::-webkit-scrollbar{display:none}
 .vs-tools.is-multi{flex-wrap:wrap!important;align-items:center!important;overflow-x:visible!important;overflow-y:visible!important}
-.vs-tbtn{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:32px!important;height:32px;padding:0 8px!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:color-mix(in srgb,var(--soft) 68%,var(--card))!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0!important;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.vs-tbtn{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:32px!important;height:32px;padding:0 8px!important;border-radius:8px!important;border:1px solid transparent!important;background:transparent!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0!important;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s}
 .vs-tbtn:disabled{opacity:.38!important;cursor:not-allowed;pointer-events:none}
 .vs-tbtn span{display:inline;white-space:nowrap}
 .vs-tsep{width:1px;height:20px;background:var(--bd);margin:0 2px;flex:0 0 1px;align-self:center}
-.vs-tbtn.vs-tbtn-danger{color:#e11d48!important;border-color:color-mix(in srgb,#e11d48 28%,var(--bd))!important}
-.vs-tbtn.vs-tbtn-danger:hover{background:color-mix(in srgb,#e11d48 10%,var(--card))!important;border-color:#e11d48!important;color:#e11d48!important}
-.vs-tlayout-btn{flex:0 0 auto;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:8px!important;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd))!important;background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;color:var(--acc-txt)!important;display:inline-flex;align-items:center;justify-content:center;margin:0!important;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.vs-tlayout-btn:hover{background:color-mix(in srgb,var(--acc) 20%,var(--card))!important;border-color:var(--acc)!important}
+.vs-tbtn.vs-tbtn-danger{color:#e11d48!important;border-color:transparent!important;background:transparent!important}
+.vs-tbtn.vs-tbtn-danger:hover{background:color-mix(in srgb,#e11d48 11%,transparent)!important;border-color:transparent!important;color:#e11d48!important}
+.vs-tlayout-btn{flex:0 0 auto;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:8px!important;border:1px solid transparent!important;background:var(--card)!important;color:var(--mut)!important;display:inline-flex;align-items:center;justify-content:center;margin:0!important;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.vs-tlayout-btn:hover{background:color-mix(in srgb,var(--acc) 10%,var(--card))!important;color:var(--acc-txt)!important}
 .vs-tlayout-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.vs-tools.is-single .vs-tlayout-btn{position:sticky;right:0;z-index:2;margin-left:auto!important;box-shadow:-10px 0 10px -4px var(--card),6px 0 0 0 var(--card)}
+.vs-tools.is-single .vs-tlayout-btn{position:sticky;right:0;z-index:2;width:28px!important;min-width:28px!important;margin-left:auto!important;box-shadow:-10px 0 10px -4px var(--card)}
+.vs-tools.is-multi .vs-tlayout-btn{margin-left:auto!important;align-self:flex-end}
 @media (max-width:640px){
- .vs-tools{padding:5px 6px}
+ .vs-tools{padding:0}
  .vs-tools.is-single .vs-tbtn{min-width:50px!important;height:44px!important;min-height:44px!important;padding:4px 7px!important;flex-direction:column!important;gap:2px!important;scroll-snap-align:start}
  .vs-tools.is-single .vs-tbtn span{display:block!important;font-size:10px!important;line-height:1.1}
  .vs-tools.is-single .vs-tsep{height:26px}
- .vs-tools.is-single .vs-tlayout-btn{width:36px!important;min-width:36px!important;height:44px!important;min-height:44px!important}
+ .vs-tools.is-single .vs-tlayout-btn{width:30px!important;min-width:30px!important;height:44px!important;min-height:44px!important}
  .vs-tools.is-multi{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px!important}
  .vs-tools.is-multi .vs-tbtn{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:4px 2px!important;flex-direction:column!important;gap:2px!important}
  .vs-tools.is-multi .vs-tbtn span{display:block!important;font-size:9.5px!important;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .vs-tools.is-multi .vs-tsep{display:none!important}
- .vs-tools.is-multi .vs-tlayout-btn{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important}
+ .vs-tools.is-multi .vs-tlayout-btn{grid-column:-2/-1;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;margin-left:0!important}
 }
 @media (max-width:520px){
- .vs-top{padding:6px;gap:6px}
+ .vs-top{padding:0 0 8px;gap:6px}
  .vs-top-meta{width:100%;justify-content:space-between;gap:4px}
  .vs-top-sep{display:none}
  .vs-top-acts{width:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}
@@ -4419,16 +4424,18 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
  .vs-hd-meta{font-size:11px}
 }
 .vs-tbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.vs-tbtn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--bd))!important;color:var(--acc-txt)!important}
+.vs-tbtn:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)!important;border-color:transparent!important;color:var(--acc-txt)!important}
 .vs-tbtn.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
-.vs-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border-radius:14px;background:repeating-conic-gradient(#1b2232 0% 25%,#111724 0% 50%) 50% / 16px 16px #090d16;border:1px solid color-mix(in srgb,var(--bd) 85%,#000);min-height:clamp(300px,50dvh,540px)!important;height:auto!important;overflow:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.vs-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border-radius:0;background:repeating-conic-gradient(#1b2232 0% 25%,#111724 0% 50%) 50% / 16px 16px #090d16;border:0;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent);min-height:clamp(300px,50dvh,540px)!important;height:auto!important;overflow:auto;box-shadow:none}
+@media (max-width:640px){.vs-stage{padding:6px}}
 .vs-stage.stage-light,.studio-canvas-wrap.stage-light{background-image:none!important;background:repeating-conic-gradient(#e2e8f0 0% 25%,#f8fafc 0% 50%) 50% / 16px 16px #f1f5f9!important;border-color:#cbd5e1!important}
 .stage-bg-tog{position:absolute;top:8px;left:8px;z-index:4;width:32px!important;min-width:32px!important;min-height:32px!important;height:32px!important;padding:0!important;border-radius:9px!important;background:rgba(15,23,42,.74)!important;color:#f8fafc!important;border:1px solid rgba(255,255,255,.22)!important;display:inline-grid!important;place-items:center!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0!important;cursor:pointer}
 .stage-bg-tog svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stage-bg-tog.vs-fs-btn{left:auto;right:8px}
 .stage-light .stage-bg-tog{background:rgba(255,255,255,.88)!important;color:#0f172a!important;border-color:rgba(15,23,42,.18)!important}
 body.vs-fs-open{overflow:hidden!important}
-.vs-shell.vs-full{position:fixed!important;inset:0!important;z-index:95!important;background:var(--bg)!important;padding:10px 14px!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow-y:auto!important}
+.vs-shell.vs-full{position:fixed!important;inset:10px!important;z-index:95!important;background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important;box-shadow:0 0 0 100vmax var(--bg),var(--sh)!important;padding:12px 14px!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow-y:auto!important}
+@media (max-width:640px){.vs-shell.vs-full{inset:6px!important;padding:10px!important;border-radius:14px!important}}
 .vs-shell.vs-full .vs-body{flex:1 1 auto;min-height:0;align-items:stretch}
 .vs-shell.vs-full .vs-canvas-col{min-height:0;flex:1 1 auto}
 .vs-shell.vs-full .vs-stage{flex:1 1 auto!important;min-height:clamp(380px,calc(100dvh - 170px),900px)!important}
@@ -4446,8 +4453,9 @@ body.vs-fs-open{overflow:hidden!important}
 .vs-xf-cell .vs-xf-unit{font-size:11px;font-weight:700;color:var(--mut);user-select:none;flex:none}
 #vs_pan_arrange{display:flex;flex-direction:column;gap:10px}
 #vs_pan_arrange[hidden]{display:none!important}
-.vs-arr-sec{display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:11px;background:color-mix(in srgb,var(--soft) 55%,var(--card));border:1px solid color-mix(in srgb,var(--bd) 85%,transparent)}
-.vs-arr-hd{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 2px}
+.vs-arr-sec{display:flex;flex-direction:column;gap:7px;padding:10px 0 0;border:0;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);border-radius:0;background:transparent}
+.vs-arr-sec:first-child{border-top:0;padding-top:0}
+.vs-arr-hd{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0}
 .vs-arr-rot-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
 .vs-arr-scale-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
 .vs-arr-scale-top .vs-arr-apply{min-width:64px;height:36px!important;min-height:36px!important;padding:0 12px!important;font-weight:650!important;margin:0!important}
@@ -5031,7 +5039,7 @@ body.vs-fs-open{overflow:hidden!important}
 .view:not(#v-home) .pf-pre-chip.on small{color:rgba(255,255,255,.86)!important}
 
 /* 4. Pro Studio Workspaces (Crop, Collage, Image Editor, Bg Cutout) */
-.studio-top,.vs-top,.pv-quick-bar{
+.studio-top,.pv-quick-bar{
  background:color-mix(in srgb,var(--card) 92%,var(--soft))!important;
  border:1px solid var(--bd)!important;border-radius:14px!important;
  box-shadow:0 2px 10px -4px rgba(0,0,0,.18);
@@ -5050,15 +5058,22 @@ body.vs-fs-open{overflow:hidden!important}
 }
 
 /* 5. Vector Studio (.vs-shell), PrintFit (.pv-stage), Passport Photo (.pp-crop-stage/.pp-sheet-body) & Redact (.red-stage) */
-.vs-stage,.pp-crop-stage,.pp-sheet-body,.pv-stage{
+.pp-crop-stage,.pp-sheet-body,.pv-stage{
  background-color:var(--studio-canvas)!important;
  background-image:radial-gradient(var(--studio-dot) 1.25px,transparent 1.25px)!important;
  background-size:18px 18px!important;
  border:1px solid var(--bd)!important;border-radius:16px!important;
 }
+.vs-stage{
+ background-color:var(--studio-canvas)!important;
+ background-image:radial-gradient(var(--studio-dot) 1.25px,transparent 1.25px)!important;
+ background-size:18px 18px!important;
+ border:0!important;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;
+}
 .vs-tools{
- background:var(--card)!important;border:1px solid var(--bd)!important;
- border-radius:14px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
 }
 .vs-tbtn{border-radius:10px!important;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
 .vs-tbtn.on{
@@ -5567,17 +5582,24 @@ body.vs-fs-open{overflow:hidden!important}
 /* Vector Studio Dock Tabs (#vs_tabs): 5 equal columns on tablet/desktop, horizontal swipe row on small phones */
 .view:not(#v-home) #vs_tabs.studio-tabs{
  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
- gap:4px!important;padding:4px!important;
+ gap:4px!important;padding:0 0 8px!important;
+ background:transparent!important;border:0!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;
 }
 .view:not(#v-home) #vs_tabs .studio-tab{
  min-width:0;white-space:nowrap;
+}
+@media (max-width:959.98px){
+ .view:not(#v-home) .vs-dock{
+  padding:2px 0 0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;gap:10px!important;
+ }
 }
 @media (max-width:520px){
  .view:not(#v-home) #vs_tabs.studio-tabs{
   display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
   overflow-x:auto!important;overflow-y:hidden!important;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  scroll-snap-type:x proximity;gap:4px!important;padding:4px!important;
+  scroll-snap-type:x proximity;gap:4px!important;padding:0 0 8px!important;
  }
  .view:not(#v-home) #vs_tabs.studio-tabs::-webkit-scrollbar{display:none}
  .view:not(#v-home) #vs_tabs .studio-tab{
@@ -5586,8 +5608,8 @@ body.vs-fs-open{overflow:hidden!important}
   scroll-snap-align:center;
  }
 }
-/* Vector Studio Organized Style & Canvas Tabs (matching Arrange card sections) */
-#vs_pan_style,#vs_pan_canvas{display:flex;flex-direction:column;gap:9px}
+/* Vector Studio Organized Style & Canvas Tabs (flat hairline-divided sections) */
+#vs_pan_style,#vs_pan_canvas{display:flex;flex-direction:column;gap:10px}
 #vs_pan_style[hidden],#vs_pan_canvas[hidden],.vs-arr-sec[hidden],#vs_grad_row[hidden]{display:none!important}
 .vs-fs-row{
  display:grid;grid-template-columns:44px 34px minmax(0,1fr) minmax(0,1fr);
@@ -5675,6 +5697,1324 @@ body.vs-fs-open{overflow:hidden!important}
 }
 .vs-arr-btn.vs-pill-tog.on{
  background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
+}
+/* Vector Studio: single clean outer card confinement with flat interior & inline top bar */
+#v-vector>section.card:first-child{
+ background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important;
+ box-shadow:var(--sh)!important;padding:12px 14px!important;
+}
+@media (max-width:640px){
+ #v-vector>section.card:first-child{padding:10px!important;border-radius:15px!important}
+}
+@media (min-width:960px){
+ .view:not(#v-home) .vs-dock{
+  background:transparent!important;border:0!important;border-left:1px solid var(--bd)!important;
+  border-radius:0!important;padding:0 0 0 14px!important;box-shadow:none!important;
+ }
+}
+#v-vector .vs-hd-meta{
+ margin:0!important;padding:0 2px;font-size:11.5px;color:var(--mut);
+}
+@media (max-width:520px){
+ #v-vector .vs-hd-meta{
+  order:-1;width:100%;font-size:11px;line-height:1.2;
+ }
+}
+#v-vector .vs-tlayout-btn{
+ background:var(--card)!important;
+}
+#v-vector .vs-tlayout-btn:hover{
+ background:color-mix(in srgb,var(--acc) 10%,var(--card))!important;
+}
+#v-vector .vs-tools.is-single .vs-tlayout-btn{
+ box-shadow:-10px 0 10px -4px var(--card)!important;
+}
+@media (min-width:768px){
+ #tab_stage:has(#v-vector:not([hidden])) #page_head:not([hidden]),
+ #tab_stage:has(#v-add:not([hidden])) #page_head:not([hidden]){
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--bd)!important;
+  border-radius:0!important;box-shadow:none!important;padding:2px 0 8px!important;margin:0 0 10px!important;
+ }
+}
+:root[data-land="1"] #v-add:not([hidden]) > section.card > .hd,
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card > .hd{
+ display:none!important;
+}
+@media (min-width:960px){
+ #v-vector .vs-canvas-col{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:10px!important;
+ }
+ #v-vector .vs-tools{
+  padding:0 10px 0 0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  align-self:stretch!important;
+ }
+ #v-vector .vs-tools.is-multi{
+  display:grid!important;
+  grid-template-columns:repeat(2,34px)!important;
+  align-content:start!important;
+  justify-items:center!important;
+  gap:3px!important;
+  overflow:visible!important;
+ }
+ #v-vector .vs-tools.is-single{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:3px!important;
+  width:46px!important;
+  max-height:clamp(420px,58dvh,560px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  scroll-snap-type:none!important;
+ }
+ #v-vector .vs-shell.vs-full .vs-tools.is-single{
+  max-height:calc(100dvh - 110px)!important;
+ }
+ #v-vector .vs-tools .vs-tbtn{
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  padding:0!important;position:relative;
+ }
+ #v-vector .vs-tools .vs-tbtn svg{width:16px;height:16px}
+ #v-vector .vs-tools .vs-tbtn span{display:none!important}
+ #v-vector .vs-tools.is-multi .vs-tbtn:hover span{
+  display:block!important;
+  position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);
+  z-index:40;pointer-events:none;
+  padding:4px 8px;border-radius:7px;
+  background:rgba(15,23,42,.94);color:#f8fafc;
+  border:1px solid rgba(255,255,255,.14);
+  font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+ }
+ #v-vector .vs-tools .vs-tsep{
+  grid-column:1/-1!important;
+  width:100%!important;height:1px!important;flex:0 0 1px!important;
+  margin:4px 0!important;align-self:center!important;
+ }
+ #v-vector .vs-tools.is-single .vs-tsep{width:22px!important}
+ #v-vector .vs-tools .vs-tlayout-btn{
+  order:-1!important;grid-column:1/-1!important;
+  width:100%!important;min-width:0!important;height:24px!important;min-height:24px!important;
+  margin:0 0 3px!important;border-radius:7px!important;
+  position:static;right:auto;box-shadow:none!important;
+  background:color-mix(in srgb,var(--soft) 75%,transparent)!important;
+ }
+ #v-vector .vs-tools.is-single .vs-tlayout-btn{
+  position:sticky!important;top:0!important;right:auto!important;z-index:3!important;
+  width:34px!important;height:24px!important;min-height:24px!important;
+  background:var(--card)!important;
+  box-shadow:0 8px 10px -4px var(--card)!important;
+ }
+ #v-vector .vs-tools .vs-tlayout-btn:hover{
+  background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;
+  color:var(--acc-txt)!important;
+ }
+ #v-vector .vs-stage{
+  border-top:0!important;border-bottom:0!important;border-radius:10px!important;
+ }
+}
+/* PrintFit (#v-add): remove redundant inner confined boxes while preserving main outer containers */
+#v-add .dz-tips{
+ background:transparent!important;border:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;padding:10px 2px 0!important;box-shadow:none!important;
+}
+#v-add #dz_done,
+#v-add #dz_done .dz-top{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ padding:0!important;box-shadow:none!important;
+}
+#v-add #pf_ws_tabs{
+ background:transparent!important;border:0!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;padding:0 0 8px!important;box-shadow:none!important;
+}
+#v-add #list .card:not(.full) .pf-crop-stage{
+ background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;
+}
+:root[data-land="1"] #v-add .pf-doc-hd{
+ background:transparent!important;border:0!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;box-shadow:none!important;padding:0 2px 8px!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+ background:transparent!important;border:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;width:100%!important;
+}
+#v-add .pv-quick-bar{
+ background:transparent!important;border:0!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;box-shadow:none!important;padding:0 0 8px!important;
+}
+#v-add .pv-tray{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0 0 8px!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+#v-add .pv-tray.pv-drop-hover{
+ background:color-mix(in srgb,var(--acc) 9%,transparent)!important;border-radius:10px!important;
+}
+#v-add .pv-tray-thumb{border:0!important}
+#v-add .pv-stage{
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+#v-add #pvbox{
+ background-color:var(--studio-canvas)!important;
+ background-image:radial-gradient(var(--studio-dot) 1.25px,transparent 1.25px)!important;
+ background-size:18px 18px!important;
+ border:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;padding:10px 6px!important;box-shadow:none!important;
+}
+#v-add .pv-scale-tip{
+ background:transparent!important;border:0!important;border-radius:0!important;padding:2px 2px 0!important;
+}
+@media (min-width:960px){
+ #v-add .pv-tray{
+  border-bottom:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  padding:0 10px 0 0!important;
+ }
+ #v-add #pvbox{
+  border:0!important;border-radius:10px!important;
+ }
+ #v-add:has(#list > .card) .dock{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;
+ }
+}
+@media (min-width:720px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{
+  border-bottom:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  padding:0 10px 0 0!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
+  border:0!important;border-radius:10px!important;
+ }
+}
+@media (max-width:719.98px){
+ :root:not([data-land="1"]) #v-add #pvsl{
+  background:transparent!important;border:0!important;
+  border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;padding:10px 0 0!important;margin:8px 0 0!important;box-shadow:none!important;
+ }
+}
+/* PrintFit crop-hint compact pill & toolbar select vertical alignment fix */
+#v-add .pf-crop-hint{
+ width:auto!important;min-width:0!important;height:auto!important;min-height:28px!important;
+ margin:0!important;padding:5px 12px!important;
+}
+.view#v-add select.pf-enh-sel{
+ height:30px!important;min-height:30px!important;line-height:28px!important;
+ padding:0 22px 0 8px!important;font-size:12px!important;
+}
+#v-add .pf-doc-nav{
+ display:inline-flex;align-items:center;gap:4px;margin:0 auto;flex:none;
+}
+#v-add .pf-doc-nav[hidden]{display:none!important}
+#v-add .pf-doc-nav-btn{
+ width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;
+ padding:0 9px!important;margin:0!important;border-radius:8px!important;
+ font-size:12px!important;font-weight:650!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+}
+#v-add .pf-doc-nav-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#v-add .pf-doc-nav-cnt{
+ font-size:12px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;
+ min-width:34px;text-align:center;padding:0 4px;white-space:nowrap;
+}
+/* Large screens: fixed non-scrolling full-height active canvas + clean 188px right studio rail (Crop · Adjust · Document Size) */
+@media (min-width:720px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 188px!important;
+  grid-template-rows:auto auto minmax(0,1fr)!important;
+  column-gap:14px!important;row-gap:0!important;
+  align-items:stretch!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)) > .pf-doc-hd{
+  grid-column:1/-1!important;grid-row:1!important;margin-bottom:10px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:not(:has(> .card.full)){
+  display:contents!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card:not(.active):not(.full){
+  display:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full){
+  display:contents!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active.excluded:not(.full) .pf-crop-stage{
+  opacity:.56;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage{
+  grid-column:1!important;grid-row:2 / span 2!important;
+  min-height:0!important;height:100%!important;width:100%!important;max-width:100%!important;
+  aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-cv-wrap{
+  width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage canvas{
+  max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;
+  object-fit:contain!important;margin:auto!important;border-radius:8px!important;
+ }
+ :root[data-land="1"][data-land-scroll="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage canvas{
+  max-height:clamp(220px,54dvh,380px)!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  grid-column:2!important;grid-row:2!important;align-self:start!important;
+  position:static!important;width:100%!important;max-width:100%!important;margin:0!important;
+  padding:2px 0 12px 12px!important;
+  background:transparent!important;border:0!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:8px!important;width:100%!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;width:100%!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:first-of-type::before{
+  content:"CROP";grid-column:1/-1;font-size:10px;font-weight:750;letter-spacing:.07em;
+  color:var(--mut);line-height:1.2;margin-bottom:-1px;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:nth-of-type(2)::before{
+  content:"ADJUST";grid-column:1/-1;font-size:10px;font-weight:750;letter-spacing:.07em;
+  color:var(--mut);line-height:1.2;margin-bottom:-1px;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-sep{
+  display:block!important;width:100%!important;height:1px!important;margin:2px 0!important;
+  background:color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn{
+  width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+  padding:0 8px!important;gap:5px!important;border-radius:8px!important;
+  font-size:12px!important;font-weight:600!important;
+  background:color-mix(in srgb,var(--soft) 82%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--bd) 78%,transparent)!important;
+  color:var(--fg)!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn .pf-btn-txt{
+  display:inline!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button[data-tip]:not(#pf_u_fs):not(#pf_u_cflip)::after{
+  display:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs::after{
+  content:"Full";display:inline!important;position:static!important;transform:none!important;
+  background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important;
+  opacity:1!important;font-size:12px!important;font-weight:600!important;line-height:1!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip{
+  grid-column:1/-1!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip::after{
+  content:"Flip orientation";display:inline!important;position:static!important;transform:none!important;
+  background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important;
+  opacity:1!important;font-size:12px!important;font-weight:600!important;line-height:1!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn:hover,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic:hover,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn:hover{
+  background:color-mix(in srgb,var(--acc) 10%,var(--soft))!important;
+  border-color:color-mix(in srgb,var(--acc) 50%,var(--bd))!important;
+  color:var(--acc-txt)!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.sm:not(.g){
+  background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg{
+  grid-column:1/-1!important;width:100%!important;display:flex!important;height:32px!important;border-radius:8px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button{
+  flex:1 1 0!important;min-width:0!important;height:26px!important;min-height:26px!important;
+  padding:0 6px!important;font-size:12px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-rot-ctrl{
+  grid-column:1/-1!important;width:100%!important;height:32px!important;padding:0 6px!important;gap:4px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-rot-ctrl input[type="range"]{
+  width:100%!important;flex:1 1 0!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_rotr,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs{
+  order:1!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select.pf-enh-sel{
+  order:2!important;grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;line-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;border-radius:8px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-wrap{
+  width:100%!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn{
+  width:100%!important;height:32px!important;min-height:32px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-pop{
+  right:0!important;left:auto!important;top:calc(100% + 6px)!important;bottom:auto!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  grid-column:2!important;grid-row:3!important;align-self:stretch!important;
+  width:100%!important;max-width:100%!important;margin:0!important;
+  padding:12px 0 0 12px!important;gap:6px!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  position:relative;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before{
+  content:"DOCUMENT SIZE";display:block;font-size:10px;font-weight:750;letter-spacing:.07em;color:var(--mut);
+  padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);margin-top:-12px;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-card-kind{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:34px!important;min-height:34px!important;line-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;border-radius:8px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-csize{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-cs-x{
+  display:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-cs-unit{
+  grid-column:1/-1!important;width:100%!important;height:32px!important;min-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;
+ }
+}
+@media (min-width:960px){
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd{
+  display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;padding:0 2px 8px!important;flex-shrink:0;
+ }
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd-title{display:inline-flex;align-items:center;gap:8px;min-width:0}
+ #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd h2{font-family:var(--font-disp);font-size:15px;font-weight:700;margin:0;white-space:nowrap}
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  height:clamp(440px,calc(100dvh - 205px),840px)!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 188px!important;
+  grid-template-rows:auto auto minmax(0,1fr)!important;column-gap:14px!important;row-gap:0!important;
+  align-items:stretch!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)) > .pf-doc-hd{
+  grid-column:1/-1!important;grid-row:1!important;margin-bottom:10px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list:not(:has(> .card.full)){
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card:not(.active):not(.full){
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full){
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage{
+  grid-column:1!important;grid-row:2 / span 2!important;
+  min-height:0!important;height:100%!important;width:100%!important;max-width:100%!important;
+  aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-cv-wrap{
+  width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage canvas{
+  max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;
+  object-fit:contain!important;margin:auto!important;border-radius:8px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  grid-column:2!important;grid-row:2!important;align-self:start!important;
+  position:static!important;width:100%!important;max-width:100%!important;margin:0!important;
+  padding:2px 0 12px 12px!important;
+  background:transparent!important;border:0!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:8px!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:first-of-type::before{
+  content:"CROP";grid-column:1/-1;font-size:10px;font-weight:750;letter-spacing:.07em;
+  color:var(--mut);line-height:1.2;margin-bottom:-1px;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:nth-of-type(2)::before{
+  content:"ADJUST";grid-column:1/-1;font-size:10px;font-weight:750;letter-spacing:.07em;
+  color:var(--mut);line-height:1.2;margin-bottom:-1px;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-sep{
+  display:block!important;width:100%!important;height:1px!important;margin:2px 0!important;
+  background:color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn{
+  width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+  padding:0 8px!important;gap:5px!important;border-radius:8px!important;
+  font-size:12px!important;font-weight:600!important;
+  background:color-mix(in srgb,var(--soft) 82%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--bd) 78%,transparent)!important;
+  color:var(--fg)!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn .pf-btn-txt{
+  display:inline!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button[data-tip]:not(#pf_u_fs):not(#pf_u_cflip)::after{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs::after{
+  content:"Full";display:inline!important;position:static!important;transform:none!important;
+  background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important;
+  opacity:1!important;font-size:12px!important;font-weight:600!important;line-height:1!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip{
+  grid-column:1/-1!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip::after{
+  content:"Flip orientation";display:inline!important;position:static!important;transform:none!important;
+  background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important;
+  opacity:1!important;font-size:12px!important;font-weight:600!important;line-height:1!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn:hover,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic:hover,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn:hover{
+  background:color-mix(in srgb,var(--acc) 10%,var(--soft))!important;
+  border-color:color-mix(in srgb,var(--acc) 50%,var(--bd))!important;
+  color:var(--acc-txt)!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.sm:not(.g){
+  background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg{
+  grid-column:1/-1!important;width:100%!important;display:flex!important;height:32px!important;border-radius:8px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button{
+  flex:1 1 0!important;min-width:0!important;height:26px!important;min-height:26px!important;
+  padding:0 6px!important;font-size:12px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-rot-ctrl{
+  grid-column:1/-1!important;width:100%!important;height:32px!important;padding:0 6px!important;gap:4px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-rot-ctrl input[type="range"]{
+  width:100%!important;flex:1 1 0!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_rotr,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs{
+  order:1!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select.pf-enh-sel{
+  order:2!important;grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;line-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;border-radius:8px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-wrap{
+  width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn{
+  width:100%!important;height:32px!important;min-height:32px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-pop{
+  right:0!important;left:auto!important;top:calc(100% + 6px)!important;bottom:auto!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  grid-column:2!important;grid-row:3!important;align-self:stretch!important;
+  width:100%!important;max-width:100%!important;margin:0!important;
+  padding:12px 0 0 12px!important;gap:6px!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  position:relative;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before{
+  content:"DOCUMENT SIZE";display:block;font-size:10px;font-weight:750;letter-spacing:.07em;color:var(--mut);
+  padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);margin-top:-12px;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-card-kind{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:34px!important;min-height:34px!important;line-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;border-radius:8px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-csize{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-cs-x{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-cs-unit{
+  grid-column:1/-1!important;width:100%!important;height:32px!important;min-height:32px!important;
+  padding:0 26px 0 10px!important;font-size:12px!important;
+ }
+}
+/* PrintFit unified unboxed left inspector sidebar (eliminates fragmented separate boxes across landscape & desktop) */
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card){
+ row-gap:0!important;column-gap:16px!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0 14px 8px 0!important;
+ border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .main{
+ padding:0 14px 8px 0!important;
+ border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock{
+ padding:8px 14px 0 0!important;
+ border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)){
+ row-gap:0!important;column-gap:16px!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)) > .main{
+ padding:0 14px 8px 0!important;
+ border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)) > .dock{
+ padding:8px 14px 0 0!important;
+ border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+/* Unbox Output options & Align on page across landscape and desktop (both inline and collapsed states) */
+:root[data-land="1"] #v-add details.card.fold,
+:root #v-add details.card.fold[data-inline="1"]{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important;
+}
+:root[data-land="1"] #v-add:has(#list > .card) details.card.fold:not([data-inline="1"])>summary{
+ padding:8px 2px!important;min-height:34px!important;border-radius:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root[data-land="1"] #v-add details.card.fold:not([data-inline="1"])>:not(summary){
+ margin:8px 0 4px!important;
+}
+:root[data-land="1"] #v-add #pvsl{
+ background:transparent!important;border:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;margin:0!important;
+}
+:root[data-land="1"] #v-add #pvsl .pv-align-hd{margin-bottom:5px!important}
+:root[data-land="1"] #v-add #pvsl .pv-align-hd span{
+ font-size:10.5px!important;font-weight:750!important;letter-spacing:.07em!important;
+ text-transform:uppercase!important;color:var(--mut)!important;
+}
+:root[data-land="1"] #v-add #pvsl .pp-align-row button{
+ height:28px!important;min-height:28px!important;font-size:11.5px!important;padding:0 6px!important;
+}
+/* PrintFit Output options: open inline section on large screens when enough vertical space exists (no dropdown chrome unless needed) */
+:root #v-add details.card.fold[data-inline="1"]>summary{
+ pointer-events:none!important;cursor:default!important;user-select:none!important;
+ padding:2px 0 6px!important;min-height:0!important;margin:0!important;border:0!important;
+ font-size:10.5px!important;font-weight:750!important;letter-spacing:.07em!important;
+ text-transform:uppercase!important;color:var(--mut)!important;line-height:1.2!important;
+}
+:root #v-add:has(#list > .card) details.card.fold[data-inline="1"]>summary{
+ padding-top:8px!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root #v-add details.card.fold[data-inline="1"]>summary::after,
+:root #v-add details.card.fold[data-inline="1"]>summary .pf-opt-badge,
+:root #v-add details.card.fold[data-inline="1"]>summary .step{
+ display:none!important;
+}
+:root #v-add details.card.fold[data-inline="1"]>:not(summary){
+ margin:0!important;padding:0!important;
+ display:flex!important;flex-direction:column!important;gap:6px!important;
+}
+:root #v-add details.card.fold[data-inline="1"] .field{
+ margin:0!important;
+}
+:root #v-add details.card.fold[data-inline="1"] .field label{
+ font-size:11px!important;font-weight:600!important;color:var(--mut)!important;
+ margin:0 0 2px!important;line-height:1.2!important;
+}
+:root #v-add details.card.fold[data-inline="1"] select{
+ height:32px!important;min-height:32px!important;line-height:30px!important;
+ padding:0 24px 0 9px!important;font-size:12px!important;border-radius:8px!important;
+}
+:root #v-add details.card.fold[data-inline="1"] input[type="number"]{
+ height:32px!important;min-height:32px!important;
+ padding:0 8px!important;font-size:12px!important;border-radius:8px!important;
+}
+:root #v-add details.card.fold[data-inline="1"] .two{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+}
+:root #v-add details.card.fold[data-inline="1"] #cwb.three{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;
+}
+/* PrintFit Preview (#v-add[data-pf-step="preview"]): fix clipped tray page select + open spacious multi-page studio layout on large screens */
+.view#v-add select.pv-tray-pgsel{
+ height:24px!important;min-height:24px!important;line-height:22px!important;
+ padding:0 18px 0 6px!important;font-size:11px!important;border-radius:6px!important;
+ background-position:right 4px center!important;background-size:11px 11px!important;
+}
+@media (min-width:720px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;gap:6px!important;overflow:hidden!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{
+  padding:0 2px 6px!important;margin:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{
+  font-size:11.5px!important;line-height:1.25!important;margin:0!important;padding:0 2px!important;color:var(--mut)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-quick-bar{
+  padding:0 2px 6px!important;margin:0!important;gap:5px 10px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
+  grid-template-columns:clamp(150px,20%,182px) minmax(0,1fr)!important;
+  gap:10px!important;min-height:0!important;flex:1 1 0!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{
+  padding:0 10px 0 0!important;gap:4px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-hd{
+  padding:0 2px 4px!important;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-hd b{
+  background:transparent!important;border:0!important;padding:0!important;color:var(--mut)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{
+  gap:2px!important;padding:2px 0!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{
+  display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  column-gap:7px!important;row-gap:3px!important;align-items:center!important;
+  padding:6px 5px!important;border-radius:7px!important;
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
+  box-shadow:none!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item:hover{
+  background:color-mix(in srgb,var(--soft) 65%,transparent)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item.sel{
+  background:color-mix(in srgb,var(--acc) 12%,transparent)!important;
+  box-shadow:inset 2.5px 0 0 var(--acc)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  width:36px!important;height:46px!important;background:transparent!important;border:0!important;border-radius:4px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-top{
+  grid-column:2!important;grid-row:1!important;gap:3px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-grip{
+  width:14px!important;height:16px!important;font-size:11px!important;background:transparent!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-foot{
+  grid-column:2!important;grid-row:2!important;gap:4px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  gap:6px 10px!important;align-items:center!important;
+  height:100%!important;min-height:0!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage{
+  grid-column:1/-1!important;grid-row:1!important;
+  height:100%!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn{
+  top:10px!important;right:10px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
+  flex:1 1 0!important;height:100%!important;min-height:0!important;max-height:none!important;
+  padding:10px 14px!important;border-radius:10px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:not(:has(.pv-pg:nth-child(2))){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:not(:has(.pv-pg:nth-child(2))) canvas{
+  max-height:clamp(240px,calc(100dvh - 255px),840px)!important;
+  max-width:100%!important;width:auto!important;height:auto!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)){
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))!important;
+  align-items:start!important;justify-items:center!important;align-content:start!important;
+  gap:12px 14px!important;padding:10px 46px 10px 12px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) .pv-pg{
+  width:100%!important;min-width:0!important;gap:5px!important;padding:2px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) .pv-pg-head{
+  padding:0 4px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) canvas{
+  max-height:clamp(220px,calc(100dvh - 275px),680px)!important;
+  max-width:100%!important;width:auto!important;height:auto!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pf_pv_add_pg{
+  grid-column:1!important;grid-row:2!important;
+  width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;
+  padding:0 12px!important;font-size:12px!important;border-radius:8px!important;white-space:nowrap!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-scale-tip{
+  grid-column:2!important;grid-row:2!important;
+  padding:0!important;margin:0!important;font-size:11px!important;line-height:1.25!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{
+  background:transparent!important;border:0!important;
+  border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;margin:0!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pv-align-hd{
+  margin-bottom:5px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pv-align-hd span{
+  font-size:10.5px!important;font-weight:750!important;letter-spacing:.07em!important;
+  text-transform:uppercase!important;color:var(--mut)!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pp-align-row button{
+  height:28px!important;min-height:28px!important;font-size:11.5px!important;padding:0 6px!important;
+ }
+}
+@media (min-width:960px){
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;gap:6px!important;
+  height:clamp(460px,calc(100dvh - 205px),860px)!important;overflow:hidden!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-main-pane>.hd{
+  padding:0 2px 6px!important;margin:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvinfo{
+  font-size:11.5px!important;line-height:1.25!important;margin:0!important;padding:0 2px!important;color:var(--mut)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-quick-bar{
+  padding:0 2px 6px!important;margin:0!important;gap:5px 10px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-workspace{
+  grid-template-columns:clamp(150px,20%,182px) minmax(0,1fr)!important;
+  gap:10px!important;min-height:0!important;flex:1 1 0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray{
+  max-height:none!important;height:100%!important;padding:0 10px 0 0!important;gap:4px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-hd{
+  padding:0 2px 4px!important;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-hd b{
+  background:transparent!important;border:0!important;padding:0!important;color:var(--mut)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-list{
+  gap:2px!important;padding:2px 0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item{
+  display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  column-gap:7px!important;row-gap:3px!important;align-items:center!important;
+  padding:6px 5px!important;border-radius:7px!important;
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
+  box-shadow:none!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item:hover{
+  background:color-mix(in srgb,var(--soft) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-item.sel{
+  background:color-mix(in srgb,var(--acc) 12%,transparent)!important;
+  box-shadow:inset 2.5px 0 0 var(--acc)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-thumb{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  width:36px!important;height:46px!important;background:transparent!important;border:0!important;border-radius:4px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-top{
+  grid-column:2!important;grid-row:1!important;gap:3px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-grip{
+  width:14px!important;height:16px!important;font-size:11px!important;background:transparent!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-tray-foot{
+  grid-column:2!important;grid-row:2!important;gap:4px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-canvas-col{
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  gap:6px 10px!important;align-items:center!important;
+  height:100%!important;min-height:0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage{
+  grid-column:1/-1!important;grid-row:1!important;
+  height:100%!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn{
+  top:10px!important;right:10px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox{
+  flex:1 1 0!important;height:100%!important;min-height:0!important;max-height:none!important;
+  padding:10px 14px!important;border-radius:10px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:not(:has(.pv-pg:nth-child(2))){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:not(:has(.pv-pg:nth-child(2))) canvas{
+  max-height:clamp(240px,calc(100dvh - 255px),840px)!important;
+  max-width:100%!important;width:auto!important;height:auto!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)){
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))!important;
+  align-items:start!important;justify-items:center!important;align-content:start!important;
+  gap:12px 14px!important;padding:10px 46px 10px 12px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) .pv-pg{
+  width:100%!important;min-width:0!important;gap:5px!important;padding:2px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) .pv-pg-head{
+  padding:0 4px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvbox:has(.pv-pg:nth-child(2)) canvas{
+  max-height:clamp(220px,calc(100dvh - 275px),680px)!important;
+  max-width:100%!important;width:auto!important;height:auto!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pf_pv_add_pg{
+  grid-column:1!important;grid-row:2!important;
+  width:auto!important;min-width:0!important;height:30px!important;min-height:30px!important;
+  padding:0 12px!important;font-size:12px!important;border-radius:8px!important;white-space:nowrap!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-scale-tip{
+  grid-column:2!important;grid-row:2!important;
+  padding:0!important;margin:0!important;font-size:11px!important;line-height:1.25!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl{
+  background:transparent!important;border:0!important;
+  border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pv-align-hd{
+  margin-bottom:5px!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pv-align-hd span{
+  font-size:10.5px!important;font-weight:750!important;letter-spacing:.07em!important;
+  text-transform:uppercase!important;color:var(--mut)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvsl .pp-align-row button{
+  height:28px!important;min-height:28px!important;font-size:11.5px!important;padding:0 6px!important;
+ }
+}
+/* PrintFit canvas-first responsive layout, hidden/overlap fixes & full-screen Preview workspace */
+#pf_active_tools [hidden]{display:none!important}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock{
+ background:var(--bg)!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ padding:8px 14px 2px 0!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_to_preview:not([hidden]){
+ min-height:36px!important;padding:7px 10px!important;font-size:12.5px!important;border-radius:10px!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock #go{
+ min-height:40px!important;padding:8px 12px!important;font-size:13.5px!important;
+}
+/* Responsive left sidebar widths for PrintFit so the canvas always gets priority width */
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card){
+ grid-template-columns:clamp(176px,27vw,206px) minmax(0,1fr)!important;
+ column-gap:10px!important;
+}
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card,
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .main,
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock{
+ padding-right:10px!important;
+}
+@media (min-width:720px) and (max-width:1023.98px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card){
+  grid-template-columns:clamp(192px,23.5vw,222px) minmax(0,1fr)!important;
+  column-gap:12px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs button{
+  font-size:11px!important;padding:5px 4px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold[data-inline="1"] select,
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold[data-inline="1"] input[type="number"]{
+  height:30px!important;min-height:30px!important;line-height:28px!important;
+  font-size:11.5px!important;padding:0 20px 0 7px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) details.card.fold[data-inline="1"] .two{
+  gap:5px!important;
+ }
+}
+@media (min-width:1024px) and (max-width:1279.98px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card){
+  grid-template-columns:clamp(212px,21vw,244px) minmax(0,1fr)!important;
+  column-gap:14px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card,
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .main,
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock{
+  padding-right:12px!important;
+ }
+}
+@media (min-width:1280px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card){
+  grid-template-columns:clamp(234px,19vw,272px) minmax(0,1fr)!important;
+  column-gap:16px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > section.card,
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .main,
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock{
+  padding-right:14px!important;
+ }
+}
+@media (min-width:960px){
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]){
+  grid-template-columns:minmax(0,1fr) clamp(216px,22%,268px)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card){
+  grid-template-columns:minmax(0,1fr) clamp(224px,23%,276px)!important;
+ }
+}
+/* Medium / split-screen (720px–1159px): compact 96px icon-first Crop rail + full-width Document Size bar below canvas */
+@media (min-width:720px) and (max-width:1159.98px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)),
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  grid-template-columns:minmax(0,1fr) 96px!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  column-gap:10px!important;row-gap:0!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage{
+  grid-column:1!important;grid-row:2!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]),
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  grid-column:2!important;grid-row:2 / span 2!important;align-self:stretch!important;
+  max-height:100%!important;overflow-y:auto!important;overscroll-behavior:contain;
+  padding:2px 0 4px 8px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
+  gap:6px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp{
+  gap:5px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:first-of-type::before,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:nth-of-type(2)::before,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:first-of-type::before,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:nth-of-type(2)::before{
+  font-size:9px!important;letter-spacing:.06em!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn{
+  height:32px!important;min-height:32px!important;padding:0!important;gap:0!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn .pf-btn-txt,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs::after,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip::after,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn .pf-btn-txt,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_fs::after,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip::after{
+  display:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg{
+  height:28px!important;padding:2px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button{
+  height:22px!important;min-height:22px!important;padding:0 2px!important;font-size:10.5px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select.pf-enh-sel,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select.pf-enh-sel{
+  height:30px!important;min-height:30px!important;line-height:28px!important;
+  padding:0 18px 0 6px!important;font-size:11px!important;
+  background-position:right 4px center!important;background-size:11px 11px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn{
+  height:28px!important;min-height:28px!important;font-size:11px!important;padding:0 4px!important;gap:3px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn .pf-btn-txt,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn .pf-btn-txt{
+  display:inline!important;font-size:11px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  grid-column:1!important;grid-row:3!important;align-self:end!important;
+  width:100%!important;max-width:100%!important;margin:6px 0 0!important;
+  padding:6px 0 0!important;gap:6px!important;
+  border-left:0!important;border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before{
+  display:none!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-card-kind,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-card-kind{
+  height:32px!important;min-height:32px!important;line-height:30px!important;font-size:12px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-csize,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-csize{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) 74px!important;gap:5px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-cs-unit,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) select.pf-cs-unit{
+  grid-column:auto!important;
+ }
+}
+/* Wide desktop (>= 1160px): clean 178px labeled studio rail with safe vertical scroll so DOCUMENT SIZE never clips */
+@media (min-width:1160px){
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)),
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  grid-template-columns:minmax(0,1fr) 178px!important;
+ }
+ :root[data-land="1"] #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]),
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  padding:0 0 8px 12px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
+  gap:6px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn{
+  height:32px!important;min-height:32px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+  padding:8px 0 4px 12px!important;
+ }
+ :root[data-land="1"] #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before,
+ :root:not([data-land="1"]) #v-add:has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot::before{
+  padding-top:8px!important;margin-top:-8px!important;
+ }
+}
+/* Preview responsive tray: collapse Edited docs into a slim horizontal strip on medium screens (720–1039px) when not full-screen so sheets get 100% width */
+@media (min-width:720px) and (max-width:1039.98px){
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  gap:6px!important;min-height:0!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray{
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;
+  height:auto!important;max-height:none!important;
+  padding:0 0 6px!important;border-right:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-hd{
+  flex:none!important;flex-direction:row!important;gap:5px!important;
+  border-bottom:0!important;padding:0!important;white-space:nowrap!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-list{
+  display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;
+  gap:6px!important;padding:0!important;align-items:center!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-item{
+  flex:0 0 auto!important;width:auto!important;min-width:136px!important;max-width:176px!important;
+  grid-template-columns:28px minmax(0,1fr)!important;
+  padding:4px 6px!important;border-bottom:0!important;
+  border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;
+  border-radius:8px!important;touch-action:pan-x!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-thumb{
+  width:28px!important;height:36px!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-dim{
+  display:none!important;
+ }
+}
+/* Full-Screen Preview button stacked cleanly above Orientation button in .pv-stage top-right gutter */
+.pv-stage .pv-ori-btn.pv-fs-btn{top:8px!important;right:8px!important;z-index:5}
+.pv-stage #pf_orient{top:46px!important;right:8px!important;z-index:5}
+.pv-stage.pv-multi .pv-ori-btn.pv-fs-btn{top:10px!important;right:12px!important}
+.pv-stage.pv-multi #pf_orient{top:50px!important;right:12px!important}
+@media (min-width:720px){
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn.pv-fs-btn,
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn.pv-fs-btn{
+  top:10px!important;right:10px!important;
+ }
+ :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage #pf_orient,
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage #pf_orient{
+  top:50px!important;right:10px!important;
+ }
+}
+.pv-ori-btn.pv-fs-btn.on{
+ background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
+ box-shadow:0 3px 12px color-mix(in srgb,var(--acc) 38%,transparent)!important;
+}
+/* PrintFit Full-Screen Preview Studio Overlay (matching Vector Studio .vs-shell.vs-full; high specificity beats landscape :has(#list) rules) */
+body.pf-pv-fs-open{overflow:hidden!important}
+body.pf-pv-fs-open .studio-rail,
+body.pf-pv-fs-open .site-nav,
+body.pf-pv-fs-open .mob-dock{
+ visibility:hidden!important;pointer-events:none!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full{
+ position:fixed!important;inset:10px!important;z-index:75!important;
+ width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important;
+ box-shadow:0 0 0 100vmax var(--bg),var(--sh)!important;
+ padding:12px 16px!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full > .hd{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+ flex-shrink:0!important;padding:0 2px 8px!important;margin:0!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvinfo{
+ flex-shrink:0!important;font-size:12px!important;line-height:1.25!important;margin:0!important;padding:0 2px!important;color:var(--mut)!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-quick-bar{
+ flex-shrink:0!important;padding:0 2px 6px!important;margin:0!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace{
+ flex:1 1 0!important;min-height:0!important;height:auto!important;
+ display:grid!important;grid-template-columns:clamp(160px,18vw,206px) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ gap:12px!important;align-items:stretch!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace.pv-single-item{
+ display:flex!important;flex-direction:column!important;grid-template-columns:none!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray{
+ height:100%!important;max-height:none!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;gap:4px!important;
+ padding:0 12px 0 0!important;border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ border-bottom:0!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-list{
+ flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+ overflow-y:auto!important;overflow-x:hidden!important;gap:2px!important;padding:2px 0!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item{
+ width:100%!important;min-width:0!important;max-width:none!important;
+ display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+ column-gap:7px!important;row-gap:3px!important;align-items:center!important;
+ padding:6px 5px!important;border-radius:7px!important;
+ background:transparent!important;border:0!important;
+ border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
+ box-shadow:none!important;touch-action:pan-y!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item.sel{
+ background:color-mix(in srgb,var(--acc) 12%,transparent)!important;
+ box-shadow:inset 2.5px 0 0 var(--acc)!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-thumb{
+ grid-column:1!important;grid-row:1 / span 2!important;
+ width:36px!important;height:46px!important;background:transparent!important;border:0!important;border-radius:4px!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-top{
+ grid-column:2!important;grid-row:1!important;gap:3px!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-foot{
+ grid-column:2!important;grid-row:2!important;gap:4px!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-canvas-col{
+ display:grid!important;grid-template-rows:minmax(0,1fr) auto!important;
+ grid-template-columns:auto minmax(0,1fr)!important;gap:8px 12px!important;
+ align-items:center!important;height:100%!important;min-height:0!important;flex:1 1 0!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-stage{
+ grid-column:1/-1!important;grid-row:1!important;height:100%!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox{
+ flex:1 1 0!important;height:100%!important;min-height:0!important;max-height:none!important;
+ padding:12px 52px 12px 16px!important;border-radius:12px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:not(:has(.pv-pg:nth-child(2))){
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ padding:12px 52px!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:not(:has(.pv-pg:nth-child(2))) canvas{
+ max-height:clamp(260px,calc(100dvh - 195px),1020px)!important;
+ max-width:100%!important;width:auto!important;height:auto!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:has(.pv-pg:nth-child(2)){
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
+ align-items:start!important;justify-items:center!important;align-content:start!important;
+ gap:14px 18px!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:has(.pv-pg:nth-child(2)) canvas{
+ max-height:clamp(240px,calc(100dvh - 215px),880px)!important;
+ max-width:100%!important;width:auto!important;height:auto!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pf_pv_add_pg{
+ grid-column:1!important;grid-row:2!important;width:auto!important;
+ height:32px!important;min-height:32px!important;padding:0 14px!important;font-size:12.5px!important;border-radius:8px!important;white-space:nowrap!important;
+}
+:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-scale-tip{
+ grid-column:2!important;grid-row:2!important;margin:0!important;padding:0!important;font-size:11.5px!important;
+}
+@media (max-width:719.98px){
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full{
+  inset:6px!important;padding:10px!important;border-radius:14px!important;gap:6px!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;gap:6px!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray{
+  flex-direction:row!important;align-items:center!important;gap:8px!important;
+  height:auto!important;padding:0 0 6px!important;border-right:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-hd{
+  flex:none!important;border-bottom:0!important;padding:0!important;white-space:nowrap!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-list{
+  flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:0!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item{
+  flex:0 0 auto!important;width:auto!important;min-width:132px!important;max-width:172px!important;
+  grid-template-columns:28px minmax(0,1fr)!important;padding:4px 6px!important;
+  border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;border-radius:8px!important;touch-action:pan-x!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-thumb{
+  width:28px!important;height:36px!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-dim{
+  display:none!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox{
+  padding:8px 46px 8px 8px!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-scale-tip{
+  display:none!important;
+ }
 }
 </style></head><body>
 
@@ -6085,7 +7425,7 @@ body.vs-fs-open{overflow:hidden!important}
 </div>
 </section>
 <div class="pf-doc-col">
-<div class="pf-doc-hd"><div class="pf-doc-hd-title"><span class="step">1</span><h2>Documents &amp; Crops</h2></div><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div></div>
+<div class="pf-doc-hd"><div class="pf-doc-hd-title"><span class="step">1</span><h2>Documents &amp; Crops</h2></div><div class="pf-doc-nav" id="pf_at_nav" hidden role="group" aria-label="Switch active document"><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_prev" aria-label="Previous document" title="Previous document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Prev</span></button><span class="pf-doc-nav-cnt" id="pf_at_title">1/1</span><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_next" aria-label="Next document" title="Next document"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div></div>
 <div id="list" class="col" style="margin-top:14px;margin-bottom:14px"></div>
 <section class="card pf-at-bar" id="pf_active_tools" hidden aria-label="Active document tools">
 <div class="pf-at-row">
@@ -6198,7 +7538,7 @@ body.vs-fs-open{overflow:hidden!important}
 <button type="button" class="desk-ws" id="pf_to_preview" style="margin-top:4px" hidden>Next: Preview &amp; Print →</button>
 </div>
 <div class="mcol">
-<section class="card" id="pvcard" style="display:none"><div class="pv-main-pane"><div class="hd"><span class="step">3</span><h2>Preview</h2><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn land-only-act">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn land-only-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button><button type="button" class="sm" id="pv_print" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div><div id="pvinfo"></div><div class="pv-quick-bar" id="pf_pv_qbar"><div class="pv-qb-grp"><span class="pv-qb-lbl">Layout:</span><button type="button" class="g sm" id="pf_lay_pack" title="Pack all documents cleanly onto minimum pages">Auto-pack</button><button type="button" class="g sm" id="pf_lay_1" title="Put 1 document per page, centered">1 / page</button><button type="button" class="g sm" id="pf_lay_2" title="Put 2 documents per page">2 / page</button><button type="button" class="g sm" id="pf_lay_dup" hidden title="Place Front on Page 1 and mirrored Back on Page 2 for double-sided printing">Duplex</button></div><span class="pv-qb-sep" aria-hidden="true"></span><div class="pv-qb-grp"><span class="pv-qb-lbl">Copies:</span><div class="pf-copy-pill" style="height:26px"><button type="button" id="pf_cp_dec" aria-label="Decrease copies">−</button><span id="pf_cp_val">1×</span><button type="button" id="pf_cp_inc" aria-label="Increase copies">+</button></div><button type="button" class="g sm" id="pf_cp_fill" title="Fill the print sheet with copies of the selected document">Fill sheet</button></div></div><div class="pv-workspace" id="pf_pv_ws"><aside class="pv-tray" id="pf_pv_tray" aria-label="Edited documents tray"><div class="pv-tray-hd"><span>Edited docs</span><b id="pf_tray_cnt">0</b></div><div class="pv-tray-list" id="pf_tray_list"></div></aside><div class="pv-canvas-col"><div class="pv-stage"><div id="pvbox"></div><button type="button" class="pv-ori-btn" id="pf_orient" aria-label="Page orientation: Vertical. Switch to Horizontal" title="Vertical page — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div><button type="button" class="g sm pv-add-pg-btn" id="pf_pv_add_pg" title="Add a new print page (or drop an image here)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Add page</span></button><div class="pv-scale-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span><b>Exact size tip:</b> In your printer dialog, choose <b>Scale: 100% / Actual size</b> (turn off Fit to page).</span></div></div></div></div>
+<section class="card" id="pvcard" style="display:none"><div class="pv-main-pane"><div class="hd"><span class="step">3</span><h2>Preview</h2><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn land-only-act">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn land-only-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button><button type="button" class="sm" id="pv_print" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div><div id="pvinfo"></div><div class="pv-quick-bar" id="pf_pv_qbar"><div class="pv-qb-grp"><span class="pv-qb-lbl">Layout:</span><button type="button" class="g sm" id="pf_lay_pack" title="Pack all documents cleanly onto minimum pages">Auto-pack</button><button type="button" class="g sm" id="pf_lay_1" title="Put 1 document per page, centered">1 / page</button><button type="button" class="g sm" id="pf_lay_2" title="Put 2 documents per page">2 / page</button><button type="button" class="g sm" id="pf_lay_dup" hidden title="Place Front on Page 1 and mirrored Back on Page 2 for double-sided printing">Duplex</button></div><span class="pv-qb-sep" aria-hidden="true"></span><div class="pv-qb-grp"><span class="pv-qb-lbl">Copies:</span><div class="pf-copy-pill" style="height:26px"><button type="button" id="pf_cp_dec" aria-label="Decrease copies">−</button><span id="pf_cp_val">1×</span><button type="button" id="pf_cp_inc" aria-label="Increase copies">+</button></div><button type="button" class="g sm" id="pf_cp_fill" title="Fill the print sheet with copies of the selected document">Fill sheet</button></div></div><div class="pv-workspace" id="pf_pv_ws"><aside class="pv-tray" id="pf_pv_tray" aria-label="Edited documents tray"><div class="pv-tray-hd"><span>Edited docs</span><b id="pf_tray_cnt">0</b></div><div class="pv-tray-list" id="pf_tray_list"></div></aside><div class="pv-canvas-col"><div class="pv-stage"><div id="pvbox"></div><button type="button" class="pv-ori-btn pv-fs-btn" id="pf_pv_fs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="pv-ori-btn" id="pf_orient" aria-label="Page orientation: Vertical. Switch to Horizontal" title="Vertical page — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div><button type="button" class="g sm pv-add-pg-btn" id="pf_pv_add_pg" title="Add a new print page (or drop an image here)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Add page</span></button><div class="pv-scale-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span><b>Exact size tip:</b> In your printer dialog, choose <b>Scale: 100% / Actual size</b> (turn off Fit to page).</span></div></div></div></div>
 <div id="pvsl" class="sl-box" hidden>
 <div class="pv-align-hd"><span>Align on page</span><small>or drag directly</small></div>
 <div class="pp-align-row">
@@ -7281,7 +8621,6 @@ body.vs-fs-open{overflow:hidden!important}
 
 <section class="view" id="v-vector" hidden>
 <section class="card">
-<div class="hd"><h2 data-i18n="t_vector">Vector Studio</h2><span class="vs-hd-meta" id="vs_meta_info">512×512 · 0 layers</span><button type="button" class="g sm tool-rst" data-rst="vector">Start over</button></div>
 <input id="vs_imp_f" type="file" accept=".svg,image/svg+xml,image/*" hidden>
 <div id="vs_ws" class="vs-shell">
  <div class="vs-top">
@@ -7302,7 +8641,9 @@ body.vs-fs-open{overflow:hidden!important}
     <button type="button" class="g sm ico-btn vs-pill-tog on" id="vs_lock_ar_top" title="Aspect Ratio Locked (perfect circles/squares & proportional resize) — click for free stretch" aria-label="Lock aspect ratio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
    </div>
   </div>
+  <span class="vs-hd-meta" id="vs_meta_info">512×512 · 0 layers</span>
   <div class="vs-top-acts">
+   <button type="button" class="g sm ico-btn tool-rst" data-rst="vector">Start over</button>
    <select id="vs_fmt" aria-label="Export format" title="Choose export format (SVG/EPS for Illustrator & Affinity, Layered PSD for Photoshop & Affinity Photo, Lossless TIFF, PDF, PNG, JPG, WebP, ICO)">
     <option value="svg" selected>SVG</option>
     <option value="eps">EPS</option>
@@ -8069,7 +9410,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=23"></script>
+<script src="vector-studio.js?v=25"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -8538,7 +9879,7 @@ const setPfOrient=(ori,quiet)=>{
 };
 if($('pf_orient'))$('pf_orient').onclick=()=>setPfOrient(pfOrient==='landscape'?'portrait':'landscape');
 const centerDefPos=()=>{};
-$('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=v==='csize'?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';if(v==='fitpage')centerDefPos();slots.forEach(sl=>{if(!sl.kind||sl.kind==='default'){const o=cur(sl);if(PF_PHOTO_MODES.has(v))o.userFree=false;if(PF_PHOTO_MODES.has(v)||o.cropMode==='fixed'){applyPresetCropForSide(sl,o,{fullFit:true});if(sl._apply)sl._apply();else if(sl.cv)draw(sl);}}});syncFitChips();};
+$('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=v==='csize'?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';if(v==='fitpage')centerDefPos();slots.forEach(sl=>{if(!sl.kind||sl.kind==='default'){const o=cur(sl);if(PF_PHOTO_MODES.has(v))o.userFree=false;if(PF_PHOTO_MODES.has(v)||o.cropMode==='fixed'){applyPresetCropForSide(sl,o,{fullFit:true});if(sl._apply)sl._apply();else if(sl.cv)draw(sl);}}});syncFitChips();if(typeof syncPfOutputFold==='function')syncPfOutputFold();};
 ['f','f2','f4'].forEach(id=>$(id).onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;st('Loading '+fs.length+' file(s)…');await loadBatch(fs);st('');e.target.value='';});
 const isDesktopOS=()=>document.documentElement.getAttribute('data-desktop')==='1';
 const pasteClipboardImages=async(onFiles,onMsg)=>{
@@ -9067,6 +10408,7 @@ const selectPfSlot=s=>{
  const changed=pfSelSlot!==s;
  pfSelSlot=s;
  slots.forEach(sl=>{if(sl._card)sl._card.classList.toggle('active',sl===s);});
+ if(!(s.side==='back'&&!s.back)&&s.cv)draw(s);
  syncActiveTools();
  if(changed)schedulePreview();
 };
@@ -9112,8 +10454,8 @@ const stepPfFs=delta=>{
  const keepUnlock=!(curO&&curO.locked);
  openPfFs(slots[(i+delta+slots.length)%slots.length],{unlock:keepUnlock});
 };
-if($('pf_u_prev'))$('pf_u_prev').onclick=()=>{if(pfFsSlot){stepPfFs(-1);return;}if(slots.length<2)return;const i=Math.max(0,slots.indexOf(pfSelSlot));selectPfSlot(slots[(i-1+slots.length)%slots.length]);if(pfSelSlot&&pfSelSlot._card)pfSelSlot._card.scrollIntoView({block:'nearest',behavior:'smooth'});};
-if($('pf_u_next'))$('pf_u_next').onclick=()=>{if(pfFsSlot){stepPfFs(1);return;}if(slots.length<2)return;const i=Math.max(0,slots.indexOf(pfSelSlot));selectPfSlot(slots[(i+1)%slots.length]);if(pfSelSlot&&pfSelSlot._card)pfSelSlot._card.scrollIntoView({block:'nearest',behavior:'smooth'});};
+if($('pf_u_prev'))$('pf_u_prev').onclick=()=>{if(pfFsSlot){stepPfFs(-1);return;}if(slots.length<2)return;const i=Math.max(0,slots.indexOf(pfSelSlot));selectPfSlot(slots[(i-1+slots.length)%slots.length]);if(window.innerWidth<960&&!document.documentElement.hasAttribute('data-land')&&pfSelSlot&&pfSelSlot._card)pfSelSlot._card.scrollIntoView({block:'nearest',behavior:'smooth'});};
+if($('pf_u_next'))$('pf_u_next').onclick=()=>{if(pfFsSlot){stepPfFs(1);return;}if(slots.length<2)return;const i=Math.max(0,slots.indexOf(pfSelSlot));selectPfSlot(slots[(i+1)%slots.length]);if(window.innerWidth<960&&!document.documentElement.hasAttribute('data-land')&&pfSelSlot&&pfSelSlot._card)pfSelSlot._card.scrollIntoView({block:'nearest',behavior:'smooth'});};
 if($('pf_u_fs'))$('pf_u_fs').onclick=()=>{
  const s=pfSelSlot;if(!s||!s._card)return;
  if(pfFsSlot===s)closePfFs();
@@ -9241,22 +10583,34 @@ document.addEventListener('keydown',e=>{
  stepPfFs(e.key==='ArrowLeft'?-1:1);
 });
 const syncPfMoreBtns=()=>{const lbl=dzOpen?'Hide upload box':'Add more';const dm=$('dz_more');if(dm){const sp=dm.querySelector('span');if(sp)sp.textContent=lbl;else dm.textContent=lbl;}document.querySelectorAll('.pf-more-btn').forEach(b=>{b.textContent=dzOpen?'Hide upload box':'+ Add more';});};
-$('dz_more').onclick=()=>{dzOpen=!dzOpen;$('dz_box').hidden=!dzOpen;syncPfMoreBtns();if(dzOpen){const card=document.querySelector('#v-add > section.card');if(card)card.scrollTop=0;}};
+$('dz_more').onclick=()=>{dzOpen=!dzOpen;$('dz_box').hidden=!dzOpen;syncPfMoreBtns();if(dzOpen){setPfPvFs(false);const card=document.querySelector('#v-add > section.card');if(card)card.scrollTop=0;}if(typeof syncPfOutputFold==='function')requestAnimationFrame(syncPfOutputFold);};
 document.querySelectorAll('.pf-more-btn').forEach(b=>{b.onclick=()=>$('dz_more').click();});
+function setPfPvFs(on){
+ const pane=document.querySelector('#pvcard .pv-main-pane');
+ const btn=$('pf_pv_fs');
+ const v=$('v-add');
+ const active=!!(on&&pane&&v&&!v.hidden&&v.dataset.pfStep==='preview');
+ if(pane)pane.classList.toggle('pv-full',active);
+ document.body.classList.toggle('pf-pv-fs-open',active);
+ if(btn&&typeof window._setFsBtn==='function')window._setFsBtn(btn,active);
+ if(pane&&lastItems.length){requestAnimationFrame(()=>{redraw();renderPvTray(false);});}
+}
+if($('pf_pv_fs'))$('pf_pv_fs').onclick=()=>{const pane=document.querySelector('#pvcard .pv-main-pane');setPfPvFs(!(pane&&pane.classList.contains('pv-full')));};
 const setPfStep=step=>{
  const v=$('v-add');if(!v)return;
  const s=(step==='preview'&&slots.length>0)?'preview':'crop';
- if(s==='preview')closePfFs();
+ if(s==='preview')closePfFs();else setPfPvFs(false);
  v.dataset.pfStep=s;
  document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{
   const on=b.dataset.pfstep===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');
  });
- if(s==='preview'){const fold=document.querySelector('#v-add details.card.fold');if(fold)fold.open=(window.innerWidth>=960);updatePreview();}
+ if(s==='preview'){updatePreview();}
  syncLandLayouts();
+ if(typeof syncPfOutputFold==='function')requestAnimationFrame(syncPfOutputFold);
 };
 document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{b.onclick=()=>setPfStep(b.dataset.pfstep);});
 if($('pf_to_preview'))$('pf_to_preview').onclick=()=>setPfStep('preview');
-const resetAddTool=()=>{closePfFs();closePfMore();pfSelSlot=null;pvSelIdx=0;pfExplicitPages=1;pfManualPages=1;pfPageModes={};pfZCounter=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='fitpage';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;if($('pf_mg'))$('pf_mg').value='auto';if($('pf_gap'))$('pf_gap').value='auto';if($('pf_border'))$('pf_border').value='outline';if(typeof updPfOptBadge==='function')updPfOptBadge();if($('pvsl'))$('pvsl').hidden=true;if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
+const resetAddTool=()=>{closePfFs();setPfPvFs(false);closePfMore();pfSelSlot=null;pvSelIdx=0;pfExplicitPages=1;pfManualPages=1;pfPageModes={};pfZCounter=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='fitpage';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;if($('pf_mg'))$('pf_mg').value='auto';if($('pf_gap'))$('pf_gap').value='auto';if($('pf_border'))$('pf_border').value='outline';if(typeof updPfOptBadge==='function')updPfOptBadge();if($('pvsl'))$('pvsl').hidden=true;if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
 document.querySelectorAll('.pf-rst-btn').forEach(b=>{b.onclick=()=>{resetAddTool();};});
@@ -9272,12 +10626,11 @@ function render(){
  if(!hasSlots){dzOpen=false;pfFsSlot=null;pfSelSlot=null;pfExplicitPages=1;pfManualPages=1;pfPageModes={};pfZCounter=0;lastPages=[];lastItems=[];pvSelIdx=0;setPfStep('crop');}
  else if(!hadSlots){
   setPfStep('crop');
-  const fold=document.querySelector('#v-add details.card.fold');
-  if(fold)fold.open=(window.innerWidth>=760&&window.innerHeight>=540);
  }else{
   syncLandLayouts();
  }
  if($('pf_to_preview'))$('pf_to_preview').hidden=!hasSlots;
+ if(typeof syncPfOutputFold==='function')requestAnimationFrame(syncPfOutputFold);
  $('dz_done').hidden=!hasSlots;
  $('dz_done').style.display=hasSlots?'flex':'none';
  $('dz_box').hidden=hasSlots&&!dzOpen;
@@ -11115,7 +12468,7 @@ window._setFsBtn=(btn,on)=>{
  btn.setAttribute('aria-label',lbl);btn.title=lbl;
  btn.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();if(typeof setPfPvFs==='function')setPfPvFs(false);[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}});
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
@@ -11520,6 +12873,54 @@ const syncLandMetrics=()=>{
  if(avail>0&&avail<340)root.setAttribute('data-land-scroll','1');
  else root.removeAttribute('data-land-scroll');
 };
+function syncPfOutputFold(){
+ const v=$('v-add');
+ if(!v)return;
+ const fold=v.querySelector('details.card.fold');
+ if(!fold)return;
+ if(!fold._inlineGuard){
+  fold._inlineGuard=true;
+  fold.addEventListener('toggle',()=>{
+   if(fold.hasAttribute('data-inline')&&!fold.open)fold.open=true;
+  });
+ }
+ const isLand=document.documentElement.hasAttribute('data-land');
+ const isLarge=window.innerWidth>=960||(isLand&&window.innerWidth>=560);
+ const hasSlots=v.dataset.pfHas==='1';
+ const dzBox=$('dz_box');
+ const dzExpanded=hasSlots&&dzBox&&!dzBox.hidden;
+ const cwb=$('cwb');
+ const customOpen=!!(cwb&&cwb.style.display&&cwb.style.display!=='none');
+ const neededH=customOpen?240:196;
+ let inline=false;
+ if(isLarge&&!dzExpanded){
+  if(isLand){
+   if(!document.documentElement.hasAttribute('data-land-scroll')){
+    const mainEl=v.querySelector(':scope > .main');
+    if(!v.hidden&&mainEl&&mainEl.clientHeight>0){
+     let extraH=0;
+     const toPv=$('pf_to_preview');
+     if(toPv&&!toPv.hidden&&toPv.offsetHeight>0)extraH+=toPv.offsetHeight+8;
+     const sl=$('pvsl');
+     if(sl&&!sl.hidden&&sl.parentElement&&sl.parentElement.closest('.main')===mainEl&&sl.offsetHeight>0)extraH+=sl.offsetHeight+8;
+     inline=(mainEl.clientHeight-extraH)>=neededH;
+    }else{
+     const inPv=hasSlots&&v.dataset.pfStep==='preview';
+     inline=window.innerHeight>=(inPv?510:(hasSlots?470:420));
+    }
+   }
+  }else{
+   inline=window.innerHeight>=500;
+  }
+ }
+ if(inline){
+  fold.setAttribute('data-inline','1');
+  if(!fold.open)fold.open=true;
+ }else if(fold.hasAttribute('data-inline')){
+  fold.removeAttribute('data-inline');
+  fold.open=false;
+ }
+}
 const syncLandLayouts=()=>{
  const isLand=document.documentElement.hasAttribute('data-land');
  syncPfLandLayout(isLand);
@@ -11530,6 +12931,7 @@ const syncLandLayouts=()=>{
  syncZipLandLayout(isLand);
  syncStudioLandLayout(isLand);
  syncLandMetrics();
+ syncPfOutputFold();
 };
 const updLand=()=>{
  const ae=document.activeElement,kb=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&window.innerWidth<600;
@@ -11549,6 +12951,7 @@ if($('tool_doc'))$('tool_doc').addEventListener('toggle',()=>requestAnimationFra
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{updLand();syncPfPreviewOnViewport();requestAnimationFrame(syncLandMetrics);});
 window.addEventListener('resize',()=>{placeTab();updLand();syncPfPreviewOnViewport();if(window._fitGrid)window._fitGrid();});updLand();
 function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
+ if(v!=='add'&&typeof setPfPvFs==='function')setPfPvFs(false);
  if(v!=='qr'&&window._stopQrCam)window._stopQrCam();
  const prev=_curView;_curView=v;
  const inTool=v==='add'||v==='out',anyTool=inTool||['ocr','conv','ms','comp','sign','pp','qr','red','lock','meta','inv','crop','pdfed','collage','imgedit','zip','bgrem','vector'].includes(v),inSetSub=v==='help'||v==='get';
@@ -11603,6 +13006,7 @@ function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_s
  $('backhome').hidden=v==='home'||inSetSub;$('backset').hidden=!inSetSub;closeD();
  placeTab();
  syncLandLayouts();
+ if(v==='add')requestAnimationFrame(syncPfOutputFold);
  if(v==='docs')renderHist();
  if(v==='home'&&window._fitGrid)requestAnimationFrame(window._fitGrid);
  if(location.hash!=='#'+v)location.hash=v;window.scrollTo(0,0);}
