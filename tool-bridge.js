@@ -83,6 +83,13 @@
 
  async function sendFileToTool(targetToolId, file) {
   if (!file || typeof window.openToolWithFile !== 'function') return;
+  if (typeof window._clearScrollLocks === 'function') window._clearScrollLocks();
+  else {
+   if (typeof window._exitVsFs === 'function') window._exitVsFs();
+   document.body.classList.remove('vs-fs-open', 'pf-pv-fs-open', 'pv-drag-active');
+   const vsWs = document.getElementById('vs_ws');
+   if (vsWs) vsWs.classList.remove('vs-full');
+  }
   let outFile = file;
   if (classifyFile(file) === 'svg' && !NATIVE_SVG_TOOLS.has(targetToolId)) {
    outFile = await rasterizeSvgFile(file, 2048);

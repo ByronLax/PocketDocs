@@ -1798,8 +1798,12 @@
   const FS_EXIT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
   function toggleFullscreen(force) {
    const ws = $('vs_ws');
-   if (!ws) return;
+   if (!ws) {
+    document.body.classList.remove('vs-fs-open');
+    return;
+   }
    const on = typeof force === 'boolean' ? force : !ws.classList.contains('vs-full');
+   if (on && host.hidden) return;
    ws.classList.toggle('vs-full', on);
    document.body.classList.toggle('vs-fs-open', on);
    if ($('vs_fs_btn')) {
@@ -1807,8 +1811,9 @@
     $('vs_fs_btn').title = on ? 'Exit full-screen edit (Esc)' : 'Full-screen edit (or double-tap stage)';
     $('vs_fs_btn').setAttribute('aria-label', on ? 'Exit full-screen edit' : 'Toggle full-screen edit');
    }
-   requestAnimationFrame(render);
+   if (on || !host.hidden) requestAnimationFrame(render);
   }
+  window._exitVsFs = () => toggleFullscreen(false);
 
   svg.addEventListener('dblclick', e => {
    if (tool === 'node') {
@@ -1834,12 +1839,24 @@
   });
 
   if (stageWrap) {
-   let lastTapTs = 0;
+   let lastTapTs = 0, tapStartX = 0, tapStartY = 0, tapMoved = false, multiTouch = false;
    stageWrap.addEventListener('dblclick', e => {
     if (e.target === stageWrap) toggleFullscreen();
    });
+   stageWrap.addEventListener('touchstart', e => {
+    if (e.touches && e.touches.length > 1) { multiTouch = true; lastTapTs = 0; return; }
+    multiTouch = false;
+    tapMoved = false;
+    const t = e.touches && e.touches[0];
+    if (t) { tapStartX = t.clientX; tapStartY = t.clientY; }
+   }, { passive: true });
+   stageWrap.addEventListener('touchmove', e => {
+    const t = e.touches && e.touches[0];
+    if (t && (Math.abs(t.clientX - tapStartX) > 10 || Math.abs(t.clientY - tapStartY) > 10)) tapMoved = true;
+   }, { passive: true });
    stageWrap.addEventListener('touchend', e => {
-    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (e.target && e.target.closest && e.target.closest('button,input,textarea,select,[contenteditable="true"]')) return;
+    if (multiTouch || tapMoved || (e.touches && e.touches.length > 0)) { lastTapTs = 0; return; }
     const now = Date.now();
     if (now - lastTapTs < 320 && now - lastTapTs > 40) {
      lastTapTs = 0;
@@ -3356,6 +3373,7 @@
   };
 
   window._toolResets.vector = () => {
+   toggleFullscreen(false);
    loadTemplate('blank');
    if ($('vs_st')) $('vs_st').textContent = '';
   };

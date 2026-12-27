@@ -733,6 +733,7 @@ body>*:not(#viewer){display:none!important}
 .fold[open]>summary::after,.typ[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .fold>:not(summary){margin-left:16px;margin-right:16px}.fold>:last-child{margin-bottom:14px}
 #v-add details.card.fold{padding:0!important;width:100%;max-width:100%;box-sizing:border-box}
+:root:not([data-land="1"]) #v-add:not(:has(#list > .card))>.main{margin-top:12px}
 #v-add details.card.fold>summary{padding:8px 12px;min-height:38px;font-size:13.5px;gap:8px}
 #v-add details.card.fold>summary>span:first-child{white-space:nowrap;flex:none}
 #v-add details.card.fold>summary .pf-opt-badge{font-size:11px;padding:2px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4433,7 +4434,7 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 .stage-bg-tog svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stage-bg-tog.vs-fs-btn{left:auto;right:8px}
 .stage-light .stage-bg-tog{background:rgba(255,255,255,.88)!important;color:#0f172a!important;border-color:rgba(15,23,42,.18)!important}
-body.vs-fs-open{overflow:hidden!important}
+body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!important}
 .vs-shell.vs-full{position:fixed!important;inset:10px!important;z-index:95!important;background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important;box-shadow:0 0 0 100vmax var(--bg),var(--sh)!important;padding:12px 14px!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow-y:auto!important}
 @media (max-width:640px){.vs-shell.vs-full{inset:6px!important;padding:10px!important;border-radius:14px!important}}
 .vs-shell.vs-full .vs-body{flex:1 1 auto;min-height:0;align-items:stretch}
@@ -10286,9 +10287,9 @@ html[data-land="1"][data-land-scroll="1"] body{
 <script src="downloads.js"></script>
 <script src="usb-print.js?v=2"></script>
 <script src="converter-engine.js"></script>
-<script src="tool-bridge.js?v=5"></script>
+<script src="tool-bridge.js?v=6"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=25"></script>
+<script src="vector-studio.js?v=26"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -13378,7 +13379,7 @@ window._setFsBtn=(btn,on)=>{
  btn.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
 };
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();setPfPvFs(false);[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}
+ if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();setPfPvFs(false);if(typeof window._exitVsFs==='function')window._exitVsFs();[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!pfFsSlot&&$('v-add')&&!$('v-add').hidden&&$('v-add').dataset.pfStep==='preview'&&lastPages.length>1){
   const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
   if($('dlg')&&$('dlg').classList.contains('on'))return;
@@ -13866,7 +13867,28 @@ const syncPfPreviewOnViewport=()=>{
 if($('tool_doc'))$('tool_doc').addEventListener('toggle',()=>requestAnimationFrame(syncLandMetrics));
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{updLand();syncPfPreviewOnViewport();requestAnimationFrame(syncLandMetrics);});
 window.addEventListener('resize',()=>{placeTab();updLand();syncPfPreviewOnViewport();if(window._fitGrid)window._fitGrid();});updLand();
-function go(v,noAnim){if(typeof setPfPvFs==='function')setPfPvFs(false);if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
+window._clearScrollLocks=()=>{
+ if(typeof closePfFs==='function')closePfFs();
+ if(typeof setPfPvFs==='function')setPfPvFs(false);
+ if(typeof window._exitVsFs==='function')window._exitVsFs();
+ if(window.PocketBridge&&typeof window.PocketBridge.closeMenu==='function')window.PocketBridge.closeMenu();
+ document.body.classList.remove('vs-fs-open','pf-pv-fs-open','pv-drag-active');
+ if($('vs_ws'))$('vs_ws').classList.remove('vs-full');
+ if($('pvbox'))$('pvbox').classList.remove('pv-scrolling-drag');
+ if(!dr||!dr.classList.contains('open')){
+  document.documentElement.classList.remove('drawer-open');
+  document.body.classList.remove('drawer-open');
+  document.body.style.top='';
+ }
+ [['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{
+  if($(b)&&$(b).classList.contains('full')){
+   $(b).classList.remove('full');
+   if(window._setFsBtn)window._setFsBtn($(t),false);
+   if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();
+  }
+ });
+};
+function go(v,noAnim){window._clearScrollLocks();if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
  if(v!=='qr'&&window._stopQrCam)window._stopQrCam();
  const prev=_curView;_curView=v;
  const inTool=v==='add'||v==='out',anyTool=inTool||['ocr','conv','ms','comp','sign','pp','qr','red','lock','meta','inv','crop','pdfed','collage','imgedit','zip','bgrem','vector'].includes(v),inSetSub=v==='help'||v==='get';
