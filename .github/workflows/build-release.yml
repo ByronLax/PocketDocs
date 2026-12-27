@@ -7,16 +7,44 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag name (e.g. v1.0.0)'
+        description: 'Release tag name in SemVer (e.g. v1.1.2 — no spaces or leading zeros)'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.2'
 
 permissions:
   contents: write
 
 jobs:
+  prepare:
+    name: Validate Release Tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - name: Validate SemVer tag & version
+        id: meta
+        env:
+          RAW_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const raw = String(process.env.RAW_TAG || "").trim();
+            const noV = raw.replace(/^v/i, "");
+            const semverRe = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/;
+            if (!semverRe.test(noV)) {
+              const suggestion = noV.replace(/\s+/g, ".").split(".").map(p => /^\d+$/.test(p) ? String(Number(p)) : p).join(".");
+              console.error(`::error::Invalid release tag "${raw}". Use strict SemVer with no spaces or leading zeros (e.g. v${suggestion || "1.1.2"}).`);
+              process.exit(1);
+            }
+            const tag = "v" + noV;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nversion=${noV}\n`);
+            console.log(`Validated release tag: ${tag} (version: ${noV})`);
+          '
+
   build-windows:
     name: Build Windows Installer (.exe)
+    needs: [prepare]
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -29,10 +57,10 @@ jobs:
 
       - name: Stage clean Electron app bundle
         shell: pwsh
+        env:
+          VER: ${{ needs.prepare.outputs.version }}
         run: |
-          $tag = "${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
-          $ver = $tag -replace '^v', ''
-          if (-not ($ver -match '^\d+\.\d+\.\d+')) { $ver = '1.0.3' }
+          $ver = $env:VER
           New-Item -ItemType Directory -Force -Path build-win | Out-Null
           $files = @(
             'index.html','downloads.js','usb-print.js','converter-engine.js',
@@ -87,6 +115,7 @@ jobs:
 
   build-android:
     name: Build Android App (.apk)
+    needs: [prepare]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -104,9 +133,9 @@ jobs:
           java-version: '21'
 
       - name: Stage Capacitor Android project
+        env:
+          VER: ${{ needs.prepare.outputs.version }}
         run: |
-          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
-          VER="${TAG#v}"
           mkdir -p build-android/www
           for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png; do
             [ -f "$f" ] && cp "$f" build-android/www/
@@ -200,6 +229,7 @@ jobs:
 
   build-linux:
     name: Build Linux & SteamOS (.AppImage, .deb, .rpm)
+    needs: [prepare]
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
@@ -214,9 +244,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y rpm
 
       - name: Stage clean Electron Linux bundle
+        env:
+          VER: ${{ needs.prepare.outputs.version }}
         run: |
-          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
-          VER="${TAG#v}"
           mkdir -p build-linux/build/icons
           for f in index.html downloads.js usb-print.js converter-engine.js tool-bridge.js vector-pathfinder.js vector-studio.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png logo.png electron-main.cjs; do
             [ -f "$f" ] && cp "$f" build-linux/
@@ -280,7 +310,7 @@ jobs:
   publish-release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
-    needs: [build-windows, build-android, build-linux]
+    needs: [prepare, build-windows, build-android, build-linux]
     steps:
       - name: Download Windows EXE
         uses: actions/download-artifact@v4
@@ -303,8 +333,8 @@ jobs:
       - name: Create GitHub Release & Upload Binaries
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-          name: PocketDocs ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: PocketDocs ${{ needs.prepare.outputs.tag }}
           body: |
             ## PocketDocs Offline App Release
             - **Windows Installer (`pocketdocs-setup.exe`)**: Offline desktop app for Windows 10/11 (x64).
