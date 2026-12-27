@@ -7046,18 +7046,23 @@ body.vs-fs-open{overflow:hidden!important}
   flex:1 1 0!important;min-height:0!important;height:100%!important;
  }
  :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox{
-  height:100%!important;min-height:0!important;padding:6px 0!important;
+  height:100%!important;min-height:0!important;padding:6px 4px!important;
+  container-type:size!important;
  }
  :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg{
   height:100%!important;max-height:100%!important;min-height:0!important;
-  justify-content:center!important;
+  max-width:100%!important;justify-content:center!important;
  }
  :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg-head{
   flex:0 0 auto!important;line-height:1.25!important;
  }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg-frame{
+  flex:0 0 auto!important;width:fit-content!important;height:fit-content!important;
+  max-width:100%!important;max-height:calc(100cqh - 32px)!important;
+ }
  :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox canvas{
-  max-height:calc(100% - 28px)!important;max-width:100%!important;
-  width:auto!important;height:auto!important;flex:0 1 auto!important;
+  max-height:calc(100cqh - 34px)!important;max-width:calc(100cqw - 8px)!important;
+  width:auto!important;height:auto!important;flex:0 0 auto!important;
  }
  :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pf_pv_rail{
   height:100%!important;min-height:0!important;max-height:100%!important;
@@ -7206,7 +7211,7 @@ body.pf-pv-fs-open #tab_stage{
 }
 @media (min-width:700px){
  :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox canvas{
-  max-height:calc(100% - 28px)!important;
+  max-height:calc(100cqh - 34px)!important;max-width:calc(100cqw - 8px)!important;
  }
 }
 /* In full-screen, the extra viewport width allows vertical Edited docs between Output options and Print Canvas starting at 900px */
@@ -7377,6 +7382,15 @@ html[data-land="1"][data-land-scroll="1"] body{
 }
 :root[data-land="1"][data-land-scroll="1"] #v-add:not([hidden]):has(#list > .card){
  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox{
+ container-type:normal!important;height:auto!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg-frame{
+ max-height:none!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox canvas{
+ max-height:clamp(220px,58dvh,460px)!important;max-width:100%!important;
 }
 /* Wide desktop (>= 1160px) Step 1 Crop: right rail splits into independently scrollable CROP/ADJUST (Row 2) + pinned DOCUMENT SIZE (Row 3) */
 @media (min-width:1160px){
@@ -7588,7 +7602,7 @@ html[data-land="1"][data-land-scroll="1"] body{
   flex:1 1 0!important;height:100%!important;min-height:0!important;
  }
  :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pvbox canvas{
-  max-height:calc(100% - 28px)!important;
+  max-height:calc(100cqh - 34px)!important;max-width:calc(100cqw - 8px)!important;
  }
  :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail{
   grid-column:2!important;grid-row:2!important;padding:0 0 4px 10px!important;gap:6px!important;
@@ -7661,6 +7675,7 @@ html[data-land="1"][data-land-scroll="1"] body{
  }
  :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane{
   grid-column:2!important;grid-row:1 / span 3!important;align-self:stretch!important;
+  display:flex!important;flex-direction:column!important;gap:6px!important;
   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;
  }
  :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .land-only-act{
