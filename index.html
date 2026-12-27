@@ -5465,6 +5465,87 @@ body.vs-fs-open{overflow:hidden!important}
 .vs-pen-bar button{
  flex:0 0 auto!important;width:auto!important;
 }
+/* Vector Studio Bottom-Right Floating Quick Layers Button & Slide-Out Drawer */
+.stage-bg-tog.vs-ql-btn{
+ top:auto!important;left:auto!important;bottom:8px!important;right:8px!important;
+ z-index:8!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+ position:absolute!important;overflow:visible!important;
+}
+.stage-bg-tog.vs-ql-btn.on{
+ background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
+ box-shadow:0 4px 14px -3px color-mix(in srgb,var(--acc) 65%,transparent)!important;
+}
+.vs-ql-cnt{
+ position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;
+ border-radius:999px;background:var(--acc);color:#fff;font-size:10px;font-weight:750;
+ line-height:16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);
+ pointer-events:none;font-variant-numeric:tabular-nums;
+}
+.stage-bg-tog.vs-ql-btn.on .vs-ql-cnt{background:#fff;color:var(--acc)}
+.vs-ql-cnt:empty,.vs-ql-cnt[data-zero="1"]{display:none}
+.vs-ql-drawer{
+ position:absolute;bottom:48px;right:8px;z-index:12;
+ width:min(232px,calc(100% - 16px));max-height:min(270px,calc(100% - 64px));
+ display:flex;flex-direction:column;gap:0;
+ border-radius:13px;overflow:hidden;
+ background:color-mix(in srgb,var(--card) 94%,rgba(15,23,42,.92));
+ border:1px solid color-mix(in srgb,var(--bd) 90%,rgba(255,255,255,.16));
+ box-shadow:0 14px 36px -8px rgba(0,0,0,.52);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ transform:translateX(14px);opacity:0;visibility:hidden;pointer-events:none;
+ transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .16s ease,visibility 0s linear .2s;
+}
+.vs-ql-drawer.open{
+ transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto;
+ transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s linear 0s;
+}
+.vs-ql-hd{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;
+ padding:7px 9px;border-bottom:1px solid var(--bd);
+ font-size:11.5px;font-weight:750;color:var(--fg);letter-spacing:.01em;
+}
+.vs-ql-hd small{color:var(--mut);font-weight:650;font-size:11px;margin-left:4px;font-variant-numeric:tabular-nums}
+.vs-ql-x{
+ width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:6px!important;
+ background:transparent!important;color:var(--mut)!important;font-size:12px!important;font-weight:700!important;
+ display:inline-grid!important;place-items:center!important;flex:0 0 auto!important;cursor:pointer;
+}
+.vs-ql-x:hover{background:var(--soft)!important;color:var(--fg)!important}
+.vs-ql-list{
+ display:flex;flex-direction:column;gap:4px;padding:6px;
+ overflow-y:auto;overscroll-behavior:contain;max-height:220px;
+}
+.vs-ql-empty{
+ padding:12px 8px;text-align:center;font-size:11.5px;color:var(--mut);
+}
+.vs-ql-item{
+ display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;
+ border:1px solid transparent;background:color-mix(in srgb,var(--soft) 72%,transparent);
+ cursor:pointer;font-size:12px;font-weight:600;color:var(--fg);
+ transition:background .12s ease,border-color .12s ease;min-width:0;
+}
+.vs-ql-item:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--bd))}
+.vs-ql-item.on{
+ border-color:var(--acc)!important;
+ background:color-mix(in srgb,var(--acc) 16%,var(--soft))!important;
+}
+.vs-ql-item.is-hid{opacity:.48}
+.vs-ql-sw{
+ width:12px;height:12px;border-radius:4px;flex:0 0 12px;
+ border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);box-sizing:border-box;
+}
+.vs-ql-nm{
+ flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ font-size:11.5px;line-height:1.25;
+}
+.vs-ql-act{
+ width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:6px!important;
+ background:transparent!important;color:var(--mut)!important;font-size:11px!important;
+ display:inline-grid!important;place-items:center!important;flex:0 0 auto!important;
+}
+.vs-ql-act:hover{background:color-mix(in srgb,var(--fg) 10%,transparent)!important;color:var(--fg)!important}
 </style></head><body>
 
 <div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
@@ -7150,6 +7231,11 @@ body.vs-fs-open{overflow:hidden!important}
      <button type="button" class="g sm" id="vs_nd_del" style="padding:3px 8px;min-height:26px;color:#fda4af" title="Delete selected point (Del)">− Point</button>
      <button type="button" class="g sm" id="vs_nd_done" style="padding:3px 8px;min-height:26px">Done</button>
     </div>
+    <button type="button" class="stage-bg-tog vs-ql-btn" id="vs_ql_btn" title="Quick Layers — switch active layer" aria-label="Quick Layers" aria-expanded="false" aria-controls="vs_ql_drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span class="vs-ql-cnt" id="vs_ql_cnt" data-zero="1"></span></button>
+    <div class="vs-ql-drawer" id="vs_ql_drawer" role="dialog" aria-label="Quick Layers">
+     <div class="vs-ql-hd"><span>Layers<small id="vs_ql_hd_cnt"></small></span><button type="button" class="vs-ql-x" id="vs_ql_close" aria-label="Close layers">✕</button></div>
+     <div class="vs-ql-list" id="vs_ql_list"></div>
+    </div>
    </div>
   </div>
 
@@ -7203,22 +7289,64 @@ body.vs-fs-open{overflow:hidden!important}
    </div>
    <div class="vs-row" id="vs_text_row" hidden>
     <input id="vs_txt_in" type="text" placeholder="Type logo or label text" style="flex:1 1 150px">
-    <select id="vs_font" aria-label="Font family" style="width:auto">
-     <option value="Outfit, Inter, system-ui, sans-serif">Modern Sans</option>
-     <option value="'Century Gothic', 'Trebuchet MS', Futura, sans-serif">Geometric</option>
-     <option value="Inter, system-ui, sans-serif">Clean UI</option>
-     <option value="'Trebuchet MS', 'Segoe UI', Verdana, sans-serif">Rounded Sans</option>
-     <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Condensed</option>
-     <option value="Impact, 'Arial Black', sans-serif">Bold Display</option>
-     <option value="'Arial Black', 'Segoe UI Black', sans-serif">Heavy Poster</option>
-     <option value="Georgia, 'Times New Roman', serif">Classic Serif</option>
-     <option value="'Palatino Linotype', 'Book Antiqua', Palatino, serif">Editorial Serif</option>
-     <option value="Garamond, 'Times New Roman', serif">Garamond</option>
-     <option value="Rockwell, 'Courier New', Georgia, serif">Vintage Slab</option>
-     <option value="'Brush Script MT', 'Segoe Script', cursive">Brush Script</option>
-     <option value="'Lucida Handwriting', 'Apple Chancery', cursive">Elegant Cursive</option>
-     <option value="'Comic Sans MS', 'Segoe Print', cursive">Handwritten</option>
-     <option value="Consolas, 'Courier New', monospace">Tech Mono</option>
+    <select id="vs_font" aria-label="Font family" style="width:auto;max-width:100%;min-width:0">
+     <optgroup label="MS Word — Sans-Serif">
+      <option value="'Calibri', 'Carlito', 'Inter', sans-serif">Calibri</option>
+      <option value="'Aptos', 'Segoe UI', 'Inter', system-ui, sans-serif">Aptos / Segoe UI</option>
+      <option value="'Arial', 'Arimo', 'Helvetica Neue', sans-serif">Arial</option>
+      <option value="'Arial Black', 'Archivo Black', 'Montserrat', sans-serif">Arial Black</option>
+      <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Arial Narrow</option>
+      <option value="'Verdana', 'Plus Jakarta Sans', 'Inter', sans-serif">Verdana</option>
+      <option value="'Tahoma', 'Arimo', 'Inter', sans-serif">Tahoma</option>
+      <option value="'Trebuchet MS', 'Fira Sans', sans-serif">Trebuchet MS</option>
+      <option value="'Century Gothic', 'Questrial', 'Poppins', sans-serif">Century Gothic</option>
+      <option value="'Franklin Gothic Medium', 'Libre Franklin', sans-serif">Franklin Gothic</option>
+      <option value="'Gill Sans', 'Candara', 'Lato', sans-serif">Gill Sans / Candara</option>
+      <option value="Outfit, Inter, system-ui, sans-serif">Modern Sans (Outfit)</option>
+      <option value="Inter, system-ui, sans-serif">Clean UI (Inter)</option>
+      <option value="'Poppins', 'Century Gothic', sans-serif">Poppins</option>
+      <option value="'Montserrat', 'Century Gothic', sans-serif">Montserrat</option>
+      <option value="'Roboto', 'Arial', sans-serif">Roboto</option>
+      <option value="'Nunito', 'Trebuchet MS', sans-serif">Rounded (Nunito)</option>
+     </optgroup>
+     <optgroup label="MS Word — Serif &amp; Official Seals">
+      <option value="'Times New Roman', 'Tinos', Georgia, serif">Times New Roman</option>
+      <option value="'Cambria', 'Caladea', Georgia, serif">Cambria</option>
+      <option value="'Georgia', 'Merriweather', 'Tinos', serif">Georgia</option>
+      <option value="'Garamond', 'EB Garamond', 'Times New Roman', serif">Garamond</option>
+      <option value="'Palatino Linotype', 'Book Antiqua', 'Libre Baskerville', Georgia, serif">Palatino / Book Antiqua</option>
+      <option value="'Bookman Old Style', 'Lora', Georgia, serif">Bookman Old Style</option>
+      <option value="'Baskerville', 'Libre Baskerville', Georgia, serif">Baskerville</option>
+      <option value="'Constantia', 'Lora', Georgia, serif">Constantia</option>
+      <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+      <option value="'Copperplate', 'Copperplate Gothic Light', 'Cinzel', serif">Copperplate</option>
+      <option value="'Cinzel', 'Copperplate', 'Times New Roman', serif">Engraved Seal (Cinzel)</option>
+      <option value="'Rockwell', 'Arvo', Georgia, serif">Rockwell</option>
+      <option value="'Roboto Slab', 'Rockwell', serif">Slab Serif</option>
+     </optgroup>
+     <optgroup label="Display, Poster &amp; Stamp">
+      <option value="'Impact', 'Anton', 'Arial Black', sans-serif">Impact</option>
+      <option value="'Oswald', 'Arial Narrow', sans-serif">Oswald Condensed</option>
+      <option value="'Bebas Neue', 'Oswald', 'Impact', sans-serif">Bebas Neue</option>
+      <option value="'Algerian', 'Rye', 'Cinzel', serif">Algerian / Vintage</option>
+      <option value="'Old English Text MT', 'UnifrakturMaguntia', serif">Old English / Gothic</option>
+      <option value="'Stencil', 'Black Ops One', 'Impact', sans-serif">Stencil</option>
+      <option value="'Cooper Black', 'Fredoka', 'Arial Black', sans-serif">Cooper Black</option>
+     </optgroup>
+     <optgroup label="Script &amp; Handwritten">
+      <option value="'Brush Script MT', 'Pacifico', cursive">Brush Script MT</option>
+      <option value="'Monotype Corsiva', 'Great Vibes', cursive">Monotype Corsiva</option>
+      <option value="'Edwardian Script ITC', 'Great Vibes', cursive">Edwardian Script</option>
+      <option value="'Dancing Script', 'Segoe Script', cursive">Dancing Script</option>
+      <option value="'Lucida Handwriting', 'Caveat', cursive">Lucida Handwriting</option>
+      <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans MS</option>
+      <option value="'Segoe Print', 'Patrick Hand', cursive">Segoe Print</option>
+     </optgroup>
+     <optgroup label="Monospace &amp; Typewriter">
+      <option value="'Courier New', 'Cousine', monospace">Courier New</option>
+      <option value="'Consolas', 'JetBrains Mono', 'Cousine', monospace">Consolas</option>
+      <option value="'Special Elite', 'Courier New', monospace">Typewriter</option>
+     </optgroup>
     </select>
     <select id="vs_fw" aria-label="Font weight" style="width:auto"><option value="400">Reg</option><option value="600">Semi</option><option value="700" selected>Bold</option><option value="800">Heavy</option></select>
     <span class="vs-zm-grp" title="Font size"><button type="button" id="vs_fsz_dec" aria-label="Smaller text">−</button><input id="vs_fsz" type="number" min="8" max="260" value="48" title="Font size" style="width:52px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_fsz_inc" aria-label="Larger text">+</button></span>
@@ -7233,6 +7361,7 @@ body.vs-fs-open{overflow:hidden!important}
     <label for="vs_tp_off">Path Pos</label>
     <input id="vs_tp_off" type="range" min="0" max="100" step="1" value="50">
     <b id="vs_tp_off_v" style="font-size:12px;min-width:34px">50%</b>
+    <button type="button" class="g sm vs-pill-tog" id="vs_tp_center" title="Center text horizontally along path (50%)">Center</button>
     <div class="ed-seg" id="vs_tp_valign" role="group" aria-label="Text position on path" style="margin:0;width:auto">
      <button type="button" class="on" data-pa="top" title="Sit text above the path">Top</button>
      <button type="button" data-pa="center" title="Center text right on the path">Center</button>
@@ -7761,7 +7890,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=17"></script>
+<script src="vector-studio.js?v=19"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>

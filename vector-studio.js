@@ -46,6 +46,175 @@
  const round1 = v => Math.round(v * 10) / 10;
  const escXml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+ // Metric-compatible & stylistic Google Fonts for MS Word and design families (loaded lazily on demand)
+ const VS_GFONTS = {
+  'Carlito': 'Carlito:wght@400;700',
+  'Arimo': 'Arimo:wght@400;600;700',
+  'Archivo Black': 'Archivo+Black',
+  'Roboto Condensed': 'Roboto+Condensed:wght@400;600;700',
+  'Plus Jakarta Sans': 'Plus+Jakarta+Sans:wght@400;600;700;800',
+  'Fira Sans': 'Fira+Sans:wght@400;600;700;800',
+  'Questrial': 'Questrial',
+  'Libre Franklin': 'Libre+Franklin:wght@400;600;700;800',
+  'Lato': 'Lato:wght@400;700;900',
+  'Poppins': 'Poppins:wght@400;600;700;800',
+  'Montserrat': 'Montserrat:wght@400;600;700;800',
+  'Roboto': 'Roboto:wght@400;500;700;900',
+  'Nunito': 'Nunito:wght@400;600;700;800',
+  'Tinos': 'Tinos:wght@400;700',
+  'Caladea': 'Caladea:wght@400;700',
+  'Merriweather': 'Merriweather:wght@400;700;900',
+  'EB Garamond': 'EB+Garamond:wght@400;600;700;800',
+  'Libre Baskerville': 'Libre+Baskerville:wght@400;700',
+  'Lora': 'Lora:wght@400;600;700',
+  'Playfair Display': 'Playfair+Display:wght@400;600;700;800',
+  'Cinzel': 'Cinzel:wght@400;600;700;800',
+  'Arvo': 'Arvo:wght@400;700',
+  'Roboto Slab': 'Roboto+Slab:wght@400;600;700;800',
+  'Anton': 'Anton',
+  'Oswald': 'Oswald:wght@400;600;700',
+  'Bebas Neue': 'Bebas+Neue',
+  'Rye': 'Rye',
+  'UnifrakturMaguntia': 'UnifrakturMaguntia',
+  'Black Ops One': 'Black+Ops+One',
+  'Fredoka': 'Fredoka:wght@400;600;700',
+  'Pacifico': 'Pacifico',
+  'Great Vibes': 'Great+Vibes',
+  'Dancing Script': 'Dancing+Script:wght@400;600;700',
+  'Caveat': 'Caveat:wght@400;600;700',
+  'Comic Neue': 'Comic+Neue:wght@400;700',
+  'Patrick Hand': 'Patrick+Hand',
+  'Cousine': 'Cousine:wght@400;700',
+  'JetBrains Mono': 'JetBrains+Mono:wght@400;600;700;800',
+  'Special Elite': 'Special+Elite',
+  'Inter': 'Inter:wght@400;600;700;800',
+  'Outfit': 'Outfit:wght@400;600;700;800'
+ };
+ const _vsFontLoaded = new Set(['Inter', 'Outfit']);
+ const _vsFontPending = new Map();
+ const _vsFontEmbedCache = new Map();
+
+ function extractGFonts(fontFamily) {
+  if (!fontFamily) return [];
+  const names = String(fontFamily).split(',').map(s => s.trim().replace(/^['"]|['"]$/g, ''));
+  const found = [];
+  for (const n of names) {
+   if (VS_GFONTS[n] && !found.includes(n)) found.push(n);
+  }
+  return found;
+ }
+
+ function ensureFontLoaded(fontFamily, fontWeight, onReady) {
+  const fams = extractGFonts(fontFamily);
+  if (!fams.length) return;
+  const toLoad = fams.filter(f => !_vsFontLoaded.has(f));
+  if (!toLoad.length) return;
+  const w = String(fontWeight || 700);
+  toLoad.forEach(fam => {
+   if (!_vsFontPending.has(fam)) {
+    const p = new Promise(resolve => {
+     try {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = `https://fonts.googleapis.com/css2?family=${VS_GFONTS[fam]}&display=swap`;
+      let settled = false;
+      const done = () => {
+       if (settled) return;
+       settled = true;
+       _vsFontLoaded.add(fam);
+       resolve();
+      };
+      link.onload = () => {
+       if (document.fonts && document.fonts.load) {
+        Promise.race([
+         Promise.all([
+          document.fonts.load(`400 24px "${fam}"`),
+          document.fonts.load(`${w} 24px "${fam}"`)
+         ]),
+         new Promise(r => setTimeout(r, 2000))
+        ]).then(done, done);
+       } else {
+        done();
+       }
+      };
+      link.onerror = done;
+      document.head.appendChild(link);
+      setTimeout(done, 4000);
+     } catch (e) {
+      _vsFontLoaded.add(fam);
+      resolve();
+     }
+    });
+    _vsFontPending.set(fam, p);
+   }
+   _vsFontPending.get(fam).then(() => {
+    if (typeof onReady === 'function') onReady();
+   });
+  });
+ }
+
+ async function fetchEmbeddedFontCss(fam) {
+  if (_vsFontEmbedCache.has(fam)) return _vsFontEmbedCache.get(fam);
+  const spec = VS_GFONTS[fam];
+  if (!spec) return '';
+  const prom = (async () => {
+   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+   const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+   try {
+    const cssRes = await fetch(`https://fonts.googleapis.com/css2?family=${spec}&display=swap`, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!cssRes.ok) return '';
+    let css = await cssRes.text();
+    const urls = [...new Set((css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"]+/g) || []))];
+    await Promise.all(urls.map(async u => {
+     try {
+      const r = await fetch(u, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!r.ok) return;
+      const buf = await r.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+       bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      const mime = u.endsWith('.woff2') ? 'font/woff2' : (u.endsWith('.woff') ? 'font/woff' : 'font/ttf');
+      css = css.split(u).join(`data:${mime};base64,${btoa(bin)}`);
+     } catch (e) {}
+    }));
+    return css;
+   } catch (e) {
+    return '';
+   } finally {
+    if (timer) clearTimeout(timer);
+   }
+  })();
+  _vsFontEmbedCache.set(fam, prom);
+  return prom;
+ }
+
+ async function getEmbeddedFontCssForItems(itemList) {
+  const fams = new Set();
+  (itemList || []).forEach(it => {
+   if (!it || it.hidden || it.type !== 'text') return;
+   extractGFonts(it.fontFamily).forEach(f => fams.add(f));
+  });
+  if (!fams.size) return '';
+  const parts = await Promise.all([...fams].map(f => fetchEmbeddedFontCss(f)));
+  return parts.filter(Boolean).join('\n');
+ }
+
+ function getImportFontCssForItems(itemList) {
+  const specs = [];
+  const seen = new Set();
+  (itemList || []).forEach(it => {
+   if (!it || it.hidden || it.type !== 'text') return;
+   extractGFonts(it.fontFamily).forEach(f => {
+    if (!seen.has(f) && VS_GFONTS[f]) { seen.add(f); specs.push('family=' + VS_GFONTS[f]); }
+   });
+  });
+  if (!specs.length) return '';
+  return `@import url('https://fonts.googleapis.com/css2?${specs.join('&')}&display=swap');`;
+ }
+
  function buildPolygonPoints(x, y, w, h, sides, isStar, innerRatio) {
   const cx = x + w / 2, cy = y + h / 2, rx = Math.abs(w) / 2, ry = Math.abs(h) / 2;
   const n = Math.max(3, Math.round(sides || 6));
@@ -232,9 +401,11 @@
    if (src.type === 'ellipse') {
     const cx = round1(src.x + src.w / 2), cy = round1(src.y + src.h / 2);
     const rx = round1(Math.max(2, src.w / 2)), ry = round1(Math.max(2, src.h / 2));
+    // Start at 6 o'clock (normal clockwise) so 50% sits centered at 12 o'clock top;
+    // start at 12 o'clock (flipped counter-clockwise) so 50% sits centered upright at 6 o'clock bottom.
     return flip
-     ? `M ${round1(cx - rx)} ${cy} A ${rx} ${ry} 0 1 0 ${round1(cx + rx)} ${cy} A ${rx} ${ry} 0 1 0 ${round1(cx - rx)} ${cy}`
-     : `M ${round1(cx - rx)} ${cy} A ${rx} ${ry} 0 1 1 ${round1(cx + rx)} ${cy} A ${rx} ${ry} 0 1 1 ${round1(cx - rx)} ${cy}`;
+     ? `M ${cx} ${round1(cy - ry)} A ${rx} ${ry} 0 1 0 ${cx} ${round1(cy + ry)} A ${rx} ${ry} 0 1 0 ${cx} ${round1(cy - ry)}`
+     : `M ${cx} ${round1(cy + ry)} A ${rx} ${ry} 0 1 1 ${cx} ${round1(cy - ry)} A ${rx} ${ry} 0 1 1 ${cx} ${round1(cy + ry)}`;
    }
    if (src.type === 'rect' || src.type === 'poly') {
     const nodes = window.VectorPathfinder ? window.VectorPathfinder.itemToEditableNodes(src) : null;
@@ -717,6 +888,7 @@
    artGroup.innerHTML = '';
    items.forEach(it => {
     if (it.hidden) return;
+    if (it.type === 'text' && it.fontFamily) ensureFontLoaded(it.fontFamily, it.fontWeight, render);
     const el = createSvgElementForItem(it, defsEl);
     if (el) artGroup.appendChild(el);
    });
@@ -1718,7 +1890,23 @@
    if ($('vs_text_row')) $('vs_text_row').hidden = !(it && it.type === 'text');
    if (it && it.type === 'text') {
     if ($('vs_txt_in')) $('vs_txt_in').value = it.text || '';
-    if ($('vs_font')) $('vs_font').value = it.fontFamily || 'Outfit, Inter, system-ui, sans-serif';
+    if ($('vs_font')) {
+     const sel = $('vs_font');
+     const want = it.fontFamily || 'Outfit, Inter, system-ui, sans-serif';
+     let matched = false;
+     for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === want) { sel.selectedIndex = i; matched = true; break; }
+     }
+     if (!matched) {
+      const primary = want.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+      for (let i = 0; i < sel.options.length; i++) {
+       const optPrimary = sel.options[i].value.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+       if (optPrimary === primary || sel.options[i].value.toLowerCase().includes(primary)) {
+        sel.selectedIndex = i; matched = true; break;
+       }
+      }
+     }
+    }
     if ($('vs_fsz')) $('vs_fsz').value = String(it.fontSize || 48);
     if ($('vs_fw')) $('vs_fw').value = String(it.fontWeight || 700);
     if ($('vs_lsp')) $('vs_lsp').value = String(it.letterSpacing || 0);
@@ -1733,6 +1921,7 @@
     const off = it.pathOffset != null ? it.pathOffset : 50;
     if ($('vs_tp_off')) $('vs_tp_off').value = String(off);
     if ($('vs_tp_off_v')) $('vs_tp_off_v').textContent = off + '%';
+    if ($('vs_tp_center')) $('vs_tp_center').classList.toggle('on', Math.round(off) === 50 && (it.align || 'middle') === 'middle');
     if ($('vs_tp_flip')) $('vs_tp_flip').classList.toggle('on', !!it.pathFlip);
     const pa = it.pathAlign || 'top';
     document.querySelectorAll('#vs_tp_valign button[data-pa]').forEach(b => b.classList.toggle('on', b.dataset.pa === pa));
@@ -1779,6 +1968,7 @@
    if (!box) return;
    if (!items.length) {
     box.innerHTML = '<div class="hint" style="margin:6px 0;text-align:center">No layers yet. Draw a shape, add text, or pick an icon/template.</div>';
+    renderQuickLayers();
     return;
    }
    box.innerHTML = '';
@@ -1861,6 +2051,59 @@
      renderOverlay(); syncInspector(); renderLayers();
     };
     box.appendChild(row);
+   }
+   renderQuickLayers();
+  }
+
+  function renderQuickLayers() {
+   const cnt = $('vs_ql_cnt');
+   const hdCnt = $('vs_ql_hd_cnt');
+   const list = $('vs_ql_list');
+   if (cnt) {
+    cnt.textContent = items.length ? String(items.length) : '';
+    cnt.setAttribute('data-zero', items.length ? '0' : '1');
+   }
+   if (hdCnt) hdCnt.textContent = items.length ? `(${items.length})` : '';
+   if (!list) return;
+   if (!items.length) {
+    list.innerHTML = '<div class="vs-ql-empty">No layers yet</div>';
+    return;
+   }
+   list.innerHTML = '';
+   for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i];
+    const row = document.createElement('div');
+    row.className = 'vs-ql-item' + (selIds.includes(it.id) ? ' on' : '') + (it.hidden ? ' is-hid' : '');
+    const sw = document.createElement('span');
+    sw.className = 'vs-ql-sw';
+    sw.style.background = it.type === 'image' ? 'linear-gradient(135deg,#0ea5e9,#6366f1)' : (it.fillNone ? 'transparent' : (it.grad ? `linear-gradient(135deg,${it.fill},${it.grad2})` : (it.fill || '#2563eb')));
+    if (it.fillNone && !it.strokeNone) sw.style.border = `2px solid ${it.stroke || '#0f172a'}`;
+
+    const nm = document.createElement('span');
+    nm.className = 'vs-ql-nm';
+    const baseLbl = it.type === 'text' ? ('T · ' + (it.text || 'Text').slice(0, 22)) : (it.name || it.type);
+    nm.textContent = (it.groupId ? '🔗 ' : '') + baseLbl;
+
+    const btnVis = document.createElement('button');
+    btnVis.type = 'button'; btnVis.className = 'vs-ql-act'; btnVis.title = it.hidden ? 'Show layer' : 'Hide layer';
+    btnVis.textContent = it.hidden ? '🙈' : '👁';
+    btnVis.onclick = e => { e.stopPropagation(); it.hidden = !it.hidden; pushHistory(); render(); renderLayers(); };
+
+    const btnLock = document.createElement('button');
+    btnLock.type = 'button'; btnLock.className = 'vs-ql-act'; btnLock.title = it.locked ? 'Unlock layer' : 'Lock layer';
+    btnLock.textContent = it.locked ? '🔒' : '🔓';
+    btnLock.onclick = e => { e.stopPropagation(); it.locked = !it.locked; pushHistory(); renderOverlay(); renderLayers(); };
+
+    row.append(sw, nm, btnVis, btnLock);
+    row.onclick = e => {
+     e.stopPropagation();
+     if (e.shiftKey) {
+      if (selIds.includes(it.id)) selIds = selIds.filter(x => x !== it.id);
+      else selIds.push(it.id);
+     } else selIds = [it.id];
+     renderOverlay(); syncInspector(); renderLayers();
+    };
+    list.appendChild(row);
    }
   }
 
@@ -2052,7 +2295,7 @@
   }
 
   // Export clean standalone SVG string
-  function buildCleanSvgString() {
+  function buildCleanSvgString(fontCss) {
    const tmpSvg = document.createElementNS(SVG_NS, 'svg');
    tmpSvg.setAttribute('xmlns', SVG_NS);
    tmpSvg.setAttribute('xmlns:xlink', XLINK_NS);
@@ -2061,6 +2304,11 @@
    tmpSvg.setAttribute('height', String(artH));
    const d = document.createElementNS(SVG_NS, 'defs');
    tmpSvg.appendChild(d);
+   if (fontCss) {
+    const st = document.createElementNS(SVG_NS, 'style');
+    st.textContent = fontCss;
+    d.appendChild(st);
+   }
    if (artBg !== 'transparent') {
     const bg = document.createElementNS(SVG_NS, 'rect');
     bg.setAttribute('width', String(artW));
@@ -2081,6 +2329,7 @@
   }
 
   async function renderSingleItemToCanvas(it, outW, outH) {
+   const fontCss = it && it.type === 'text' ? await getEmbeddedFontCssForItems([it]) : '';
    const tmpSvg = document.createElementNS(SVG_NS, 'svg');
    tmpSvg.setAttribute('xmlns', SVG_NS);
    tmpSvg.setAttribute('xmlns:xlink', XLINK_NS);
@@ -2089,6 +2338,11 @@
    tmpSvg.setAttribute('height', String(artH));
    const d = document.createElementNS(SVG_NS, 'defs');
    tmpSvg.appendChild(d);
+   if (fontCss) {
+    const st = document.createElementNS(SVG_NS, 'style');
+    st.textContent = fontCss;
+    d.appendChild(st);
+   }
    const el = createSvgElementForItem(it, d);
    if (el) { el.removeAttribute('data-id'); tmpSvg.appendChild(el); }
    if (!d.children.length) d.remove();
@@ -2208,7 +2462,8 @@
   async function renderToCanvas(fmt, scale) {
    const sc = Math.max(1, Math.min(4, Number(scale) || 2));
    const outW = Math.round(artW * sc), outH = Math.round(artH * sc);
-   const svgStr = buildCleanSvgString();
+   const fontCss = await getEmbeddedFontCssForItems(items);
+   const svgStr = buildCleanSvgString(fontCss);
    const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
    const url = URL.createObjectURL(svgBlob);
    try {
@@ -2243,7 +2498,7 @@
    const ext = (fmt || 'svg').toLowerCase();
    const base = (docTitle || 'vector-design').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-|-$/g, '') || 'vector-design';
    if (ext === 'svg') {
-    const str = buildCleanSvgString();
+    const str = buildCleanSvgString(getImportFontCssForItems(items));
     const blob = new Blob([str], { type: 'image/svg+xml;charset=utf-8' });
     return { blob, filename: base + '.svg', ext: 'svg', summary: `${artW} × ${artH} SVG · ${items.length} layer${items.length === 1 ? '' : 's'}` };
    }
@@ -2606,7 +2861,11 @@
 
   if ($('vs_txt_in')) $('vs_txt_in').oninput = e => updateSelected({ text: e.target.value }, false);
   if ($('vs_txt_in')) $('vs_txt_in').onchange = () => { pushHistory(); renderLayers(); };
-  if ($('vs_font')) $('vs_font').onchange = e => updateSelected({ fontFamily: e.target.value }, true);
+  if ($('vs_font')) $('vs_font').onchange = e => {
+   const fam = e.target.value;
+   ensureFontLoaded(fam, (getPrimary() && getPrimary().fontWeight) || 700, render);
+   updateSelected({ fontFamily: fam }, true);
+  };
   if ($('vs_fsz')) $('vs_fsz').oninput = e => updateSelected({ fontSize: Math.max(8, +e.target.value || 48) }, false);
   if ($('vs_fsz')) $('vs_fsz').onchange = () => pushHistory();
   if ($('vs_fsz_dec')) $('vs_fsz_dec').onclick = () => { const it = getPrimary(); if (!it || it.type !== 'text') return; const v = Math.max(8, (it.fontSize || 48) - 4); updateSelected({ fontSize: v }, true); syncInspector(); };
@@ -2684,15 +2943,51 @@
 
   if ($('vs_text_on_path')) $('vs_text_on_path').onclick = attachTextToPath;
   if ($('vs_tp_off')) $('vs_tp_off').oninput = e => {
-   const v = +e.target.value || 50;
+   const v = +e.target.value;
    if ($('vs_tp_off_v')) $('vs_tp_off_v').textContent = v + '%';
+   if ($('vs_tp_center')) $('vs_tp_center').classList.toggle('on', Math.round(v) === 50);
    updateSelected({ pathOffset: v }, false);
   };
   if ($('vs_tp_off')) $('vs_tp_off').onchange = () => pushHistory();
+  if ($('vs_tp_center')) $('vs_tp_center').onclick = () => {
+   const it = getPrimary();
+   if (!it || it.type !== 'text') return;
+   updateSelected({ pathOffset: 50, align: 'middle' }, true);
+   syncInspector();
+  };
   if ($('vs_tp_flip')) $('vs_tp_flip').onclick = () => {
    const it = getPrimary();
    if (it && it.type === 'text') { updateSelected({ pathFlip: !it.pathFlip }, true); syncInspector(); }
   };
+
+  // Bottom-right quick layers slide-out drawer
+  function setQuickLayersOpen(open) {
+   const dr = $('vs_ql_drawer');
+   const btn = $('vs_ql_btn');
+   if (!dr || !btn) return;
+   const next = !!open;
+   dr.classList.toggle('open', next);
+   btn.classList.toggle('on', next);
+   btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+   if (next) renderQuickLayers();
+  }
+  if ($('vs_ql_btn')) {
+   ['pointerdown', 'touchend'].forEach(ev => $('vs_ql_btn').addEventListener(ev, e => e.stopPropagation()));
+   $('vs_ql_btn').onclick = e => {
+    e.stopPropagation();
+    const dr = $('vs_ql_drawer');
+    setQuickLayersOpen(!(dr && dr.classList.contains('open')));
+   };
+  }
+  if ($('vs_ql_close')) $('vs_ql_close').onclick = e => { e.stopPropagation(); setQuickLayersOpen(false); };
+  if ($('vs_ql_drawer')) {
+   ['pointerdown', 'click', 'dblclick', 'touchend'].forEach(ev => $('vs_ql_drawer').addEventListener(ev, e => e.stopPropagation()));
+  }
+  document.addEventListener('keydown', e => {
+   if (e.key === 'Escape' && $('vs_ql_drawer') && $('vs_ql_drawer').classList.contains('open')) {
+    setQuickLayersOpen(false);
+   }
+  });
   document.querySelectorAll('#vs_tp_valign button[data-pa]').forEach(b => {
    b.onclick = () => {
     const it = getPrimary();
