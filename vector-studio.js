@@ -1942,6 +1942,7 @@
     }
    }
    if ($('vs_clone')) $('vs_clone').disabled = !selIds.length;
+   if ($('vs_del')) $('vs_del').disabled = !selIds.length;
   }
 
   function updateSelected(patch, recordHist) {
@@ -2780,7 +2781,15 @@
   });
 
   function switchDockTab(tabName) {
-   document.querySelectorAll('#vs_tabs button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === tabName));
+   let activeBtn = null;
+   document.querySelectorAll('#vs_tabs button[data-tab]').forEach(x => {
+    const isOn = x.dataset.tab === tabName;
+    x.classList.toggle('on', isOn);
+    if (isOn) activeBtn = x;
+   });
+   if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+    try { activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+   }
    ['style','shapes','arrange','layers','canvas'].forEach(k => {
     const p = $('vs_pan_' + k);
     if (p) p.hidden = k !== tabName;
@@ -3004,7 +3013,7 @@
   };
 
   if ($('vs_to_curves')) $('vs_to_curves').onclick = () => { const it = getPrimary(); if (it && convertItemToCurves(it, false)) setTool('node'); };
-  document.querySelectorAll('#vs_pf_bar button[data-pf]').forEach(b => {
+  document.querySelectorAll('#vs_tools button[data-pf], #vs_pf_bar button[data-pf]').forEach(b => {
    b.onclick = () => runPathfinder(b.dataset.pf);
   });
 

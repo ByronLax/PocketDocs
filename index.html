@@ -4365,34 +4365,44 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 /* Vector Studio & Universal Tool Bridge */
 .vs-shell{display:flex;flex-direction:column;gap:8px}
 .vs-hd-meta{font-size:11.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;margin-left:auto;margin-right:6px;white-space:nowrap}
-.vs-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
-.vs-top-meta{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
-.vs-top-acts{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin-left:auto}
-.vs-zm-grp{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:9px;background:var(--card);overflow:hidden;height:32px}
-.vs-zm-grp button{border:0!important;border-radius:0!important;height:30px!important;min-height:30px!important;padding:0 7px!important;background:transparent!important;color:var(--fg)!important;font-size:12px!important;font-weight:700!important}
+.vs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:var(--soft);border:1px solid var(--bd)}
+.vs-top-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.vs-top-grp{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.vs-top-sep{width:1px;height:20px;background:var(--bd);flex:0 0 1px;opacity:.75}
+.vs-top-acts{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-left:auto}
+.vs-zm-grp{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:9px;background:var(--card);overflow:hidden;height:34px}
+.vs-zm-grp button{border:0!important;border-radius:0!important;height:32px!important;min-height:32px!important;padding:0 7px!important;background:transparent!important;color:var(--fg)!important;font-size:12px!important;font-weight:700!important}
 .vs-zm-grp button:hover{background:var(--soft)!important}
-.vs-zm-grp #vs_zm_fit{padding:0 5px!important;font-size:11.5px!important;font-variant-numeric:tabular-nums;border-left:1px solid var(--bd)!important;border-right:1px solid var(--bd)!important}
-.vs-top select{width:auto;height:32px;min-height:32px;padding:0 22px 0 8px;font-size:12px;font-weight:650;border-radius:8px;margin:0;background-color:var(--card);border:1px solid var(--bd)}
-.vs-top button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:32px;min-height:32px!important;padding:0 10px!important;font-size:12px;border-radius:8px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;white-space:nowrap}
-.vs-top .ico-btn{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:8px!important;margin:0!important;display:inline-grid;place-items:center;flex:none}
+.vs-zm-grp #vs_zm_fit{padding:0 6px!important;font-size:11.5px!important;font-variant-numeric:tabular-nums;border-left:1px solid var(--bd)!important;border-right:1px solid var(--bd)!important}
+.vs-top select{width:auto;height:34px!important;min-height:34px!important;padding:0 24px 0 9px!important;font-size:12px!important;font-weight:650;border-radius:9px!important;margin:0;background-color:var(--card);border:1px solid var(--bd)}
+.vs-top button:not(.ico-btn):not(.tool-rst){flex:none;width:auto;height:34px;min-height:34px!important;padding:0 11px!important;font-size:12px;border-radius:9px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;white-space:nowrap}
+.vs-top .ico-btn{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:9px!important;margin:0!important;display:inline-grid;place-items:center;flex:none}
+.vs-top .ico-btn:disabled{opacity:.38!important;cursor:not-allowed}
 .vs-top button.g.sm{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .vs-top button.g.sm:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--bd));color:var(--acc-txt)}
 .vs-top button.g.sm svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .vs-body{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 @media (min-width:960px){.vs-body{grid-template-columns:minmax(0,1.45fr) minmax(320px,390px);gap:14px}}
 .vs-canvas-col{display:flex;flex-direction:column;gap:8px;min-width:0}
-.vs-tools{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:5px;border-radius:11px;background:var(--soft);border:1px solid var(--bd)}
-.vs-tbtn{width:100%!important;min-width:0!important;min-height:34px!important;height:34px;padding:0 4px!important;border-radius:8px!important;border:1px solid transparent!important;background:var(--card)!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0!important;transition:background .15s,border-color .15s,color .15s}
-.vs-tbtn span{display:none}
-@media (min-width:960px){
- .vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:6px 8px}
- .vs-tbtn{flex:none;width:auto!important;padding:0 9px!important;border-color:var(--bd)!important}
- .vs-tbtn span{display:inline}
+.vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 7px;border-radius:11px;background:var(--soft);border:1px solid var(--bd)}
+.vs-tbtn{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:32px!important;height:32px;padding:0 8px!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:color-mix(in srgb,var(--soft) 68%,var(--card))!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0!important;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.vs-tbtn:disabled{opacity:.38!important;cursor:not-allowed;pointer-events:none}
+.vs-tbtn span{display:inline;white-space:nowrap}
+.vs-tsep{width:1px;height:20px;background:var(--bd);margin:0 2px;flex:0 0 1px}
+.vs-tbtn.vs-tbtn-danger{color:#e11d48!important;border-color:color-mix(in srgb,#e11d48 28%,var(--bd))!important}
+.vs-tbtn.vs-tbtn-danger:hover{background:color-mix(in srgb,#e11d48 10%,var(--card))!important;border-color:#e11d48!important;color:#e11d48!important}
+@media (max-width:640px){
+ .vs-tools{flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;gap:4px!important;padding:5px 6px!important}
+ .vs-tools::-webkit-scrollbar{display:none}
+ .vs-tbtn{min-width:50px!important;height:44px!important;min-height:44px!important;padding:4px 7px!important;flex-direction:column!important;gap:2px!important;scroll-snap-align:start}
+ .vs-tbtn span{display:block!important;font-size:10px!important;line-height:1.1}
+ .vs-tsep{align-self:center;height:26px}
 }
 @media (max-width:520px){
- .vs-top{padding:5px 6px;gap:5px}
- .vs-top-meta{width:100%;justify-content:space-between}
- .vs-top-acts{width:100%;justify-content:flex-end}
+ .vs-top{padding:6px;gap:6px}
+ .vs-top-meta{width:100%;justify-content:space-between;gap:4px}
+ .vs-top-sep{display:none}
+ .vs-top-acts{width:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}
  .vs-top-acts .studio-save{flex:1 1 auto}
  .vs-hd-meta{font-size:11px}
 }
@@ -5425,14 +5435,6 @@ body.vs-fs-open{overflow:hidden!important}
  text-align:center!important;color:var(--fg)!important;
  -moz-appearance:textfield!important;appearance:textfield!important;
 }
-.view:not(#v-home) .vs-zm-grp input#vs_fsz,
-.view:not(#v-home) .vs-zm-grp input#vs_txt_sy{
- width:50px!important;min-width:50px!important;
-}
-.view:not(#v-home) .vs-zm-grp input#vs_lsp,
-.view:not(#v-home) .vs-zm-grp input#vs_wsp{
- width:42px!important;min-width:42px!important;
-}
 @media (max-width:520px){
  .view:not(#v-home) .vs-zm-grp button{
   min-width:26px!important;padding:0 7px!important;font-size:11.5px!important;
@@ -5464,6 +5466,10 @@ body.vs-fs-open{overflow:hidden!important}
 }
 .vs-pen-bar button{
  flex:0 0 auto!important;width:auto!important;
+}
+.view:not(#v-home) .vs-top select{
+ height:34px!important;min-height:34px!important;line-height:32px!important;
+ padding:0 24px 0 9px!important;font-size:12px!important;border-radius:9px!important;
 }
 /* Vector Studio Bottom-Right Floating Quick Layers Button & Slide-Out Drawer */
 .stage-bg-tog.vs-ql-btn{
@@ -5546,6 +5552,118 @@ body.vs-fs-open{overflow:hidden!important}
  display:inline-grid!important;place-items:center!important;flex:0 0 auto!important;
 }
 .vs-ql-act:hover{background:color-mix(in srgb,var(--fg) 10%,transparent)!important;color:var(--fg)!important}
+/* Vector Studio Dock Tabs (#vs_tabs): 5 equal columns on tablet/desktop, horizontal swipe row on small phones */
+.view:not(#v-home) #vs_tabs.studio-tabs{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:4px!important;padding:4px!important;
+}
+.view:not(#v-home) #vs_tabs .studio-tab{
+ min-width:0;white-space:nowrap;
+}
+@media (max-width:520px){
+ .view:not(#v-home) #vs_tabs.studio-tabs{
+  display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  scroll-snap-type:x proximity;gap:4px!important;padding:4px!important;
+ }
+ .view:not(#v-home) #vs_tabs.studio-tabs::-webkit-scrollbar{display:none}
+ .view:not(#v-home) #vs_tabs .studio-tab{
+  flex:0 0 auto!important;width:auto!important;min-width:74px!important;
+  padding:6px 10px!important;white-space:nowrap!important;
+  scroll-snap-align:center;
+ }
+}
+/* Vector Studio Organized Style & Canvas Tabs (matching Arrange card sections) */
+#vs_pan_style,#vs_pan_canvas{display:flex;flex-direction:column;gap:9px}
+#vs_pan_style[hidden],#vs_pan_canvas[hidden],.vs-arr-sec[hidden],#vs_grad_row[hidden]{display:none!important}
+.vs-fs-row{
+ display:grid;grid-template-columns:44px 34px minmax(0,1fr) minmax(0,1fr);
+ gap:6px;align-items:center;
+}
+.vs-fs-row>label{margin:0!important;font-size:11.5px!important;font-weight:700!important;color:var(--mut);white-space:nowrap}
+.vs-fs-row input[type="color"]{
+ width:34px!important;height:32px!important;padding:2px!important;
+ border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--card)!important;cursor:pointer;margin:0!important;
+}
+.vs-fs-row select{
+ width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;
+ padding:0 24px 0 8px!important;font-size:11.5px!important;font-weight:600;border-radius:8px!important;margin:0!important;
+ background-color:var(--card)!important;
+}
+.vs-grad-sub{
+ display:grid;grid-template-columns:44px 34px minmax(0,1fr) auto;
+ gap:6px;align-items:center;
+ padding-top:4px;border-top:1px dashed color-mix(in srgb,var(--bd) 75%,transparent);
+}
+.vs-grad-sub>label{margin:0!important;font-size:11px!important;font-weight:700!important;color:var(--mut)}
+.vs-grad-sub input[type="color"]{
+ width:34px!important;height:30px!important;padding:2px!important;
+ border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--card)!important;cursor:pointer;margin:0!important;
+}
+.vs-grad-sub input[type="range"]{width:100%;margin:0!important}
+.vs-grad-sub b{font-size:11.5px;font-variant-numeric:tabular-nums;min-width:32px;text-align:right;color:var(--fg)}
+.vs-sw-wrap{
+ padding-top:6px;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);
+}
+.vs-sl-row{
+ display:grid;grid-template-columns:56px minmax(0,1fr) 38px;
+ gap:8px;align-items:center;
+}
+.vs-sl-row>label{margin:0!important;font-size:11.5px!important;font-weight:650!important;color:var(--mut);white-space:nowrap}
+.vs-sl-row input[type="range"]{width:100%;margin:0!important}
+.vs-sl-row b{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:var(--fg)}
+.vs-txt-font-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:6px;align-items:center;
+}
+.vs-txt-font-row select{
+ width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+ padding:0 24px 0 9px!important;font-size:12px!important;font-weight:600;border-radius:9px!important;margin:0!important;
+}
+.vs-step-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+}
+.vs-step-cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vs-step-cell>span{font-size:10.5px;font-weight:700;color:var(--mut);padding-left:2px;letter-spacing:.02em}
+.view:not(#v-home) .vs-step-cell .vs-zm-grp{
+ width:100%!important;display:flex!important;height:32px!important;
+}
+.view:not(#v-home) .vs-step-cell .vs-zm-grp button{
+ height:30px!important;min-height:30px!important;min-width:28px!important;padding:0 7px!important;
+}
+.view:not(#v-home) .vs-step-cell .vs-zm-grp input[type="number"]{
+ flex:1 1 0!important;width:auto!important;min-width:34px!important;
+ height:30px!important;min-height:30px!important;line-height:30px!important;
+}
+.vs-arc-row{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;
+}
+.vs-arc-row .vs-xf-cell{margin:0}
+.vs-arc-row .vs-arr-btn{height:34px!important;min-height:34px!important}
+.vs-tp-pos-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;
+}
+.vs-tp-pos-row input[type="range"]{width:100%;margin:0!important}
+.vs-tp-pos-row .vs-arr-btn{width:auto!important;padding:0 10px!important;height:30px!important;min-height:30px!important}
+#vs_tp_valign{width:100%!important;margin:0!important}
+.vs-bg-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 34px;gap:5px;align-items:center;
+}
+.vs-bg-grid input[type="color"]{
+ width:34px!important;height:32px!important;padding:2px!important;
+ border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--card)!important;cursor:pointer;margin:0!important;
+}
+#vs_ab_presets{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:0!important;
+}
+#vs_ab_presets .studio-chip{
+ width:100%!important;min-width:0!important;padding:6px 7px!important;
+ font-size:11.5px!important;justify-content:center!important;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vs-arr-btn.vs-pill-tog.on{
+ background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
+}
 </style></head><body>
 
 <div class="net-pill" id="net_pill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span>Offline · All tools work locally</span></div>
@@ -7156,16 +7274,21 @@ body.vs-fs-open{overflow:hidden!important}
 <div id="vs_ws" class="vs-shell">
  <div class="vs-top">
   <div class="vs-top-meta">
-   <button type="button" class="g sm ico-btn" id="vs_undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-   <button type="button" class="g sm ico-btn" id="vs_redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+   <div class="vs-top-grp" role="group" aria-label="History">
+    <button type="button" class="g sm ico-btn" id="vs_undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="vs_redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+   </div>
+   <span class="vs-top-sep" aria-hidden="true"></span>
    <div class="vs-zm-grp" role="group" aria-label="Zoom">
     <button type="button" id="vs_zm_out" title="Zoom out" aria-label="Zoom out">−</button>
     <button type="button" id="vs_zm_fit" title="Reset zoom"><span id="vs_zoom_lbl">100%</span></button>
     <button type="button" id="vs_zm_in" title="Zoom in" aria-label="Zoom in">+</button>
    </div>
-   <button type="button" class="g sm ico-btn vs-pill-tog on" id="vs_lock_ar_top" title="Aspect Ratio Locked (perfect circles/squares & proportional resize) — click for free stretch" aria-label="Lock aspect ratio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
-   <button type="button" class="g sm ico-btn" id="vs_clone" title="Clone selected layer (Ctrl+D or Alt+Drag)" aria-label="Clone" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-   <button type="button" class="g sm ico-btn" id="vs_imp_btn" title="Insert image or SVG from device" aria-label="Insert image or SVG from device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+   <span class="vs-top-sep" aria-hidden="true"></span>
+   <div class="vs-top-grp" role="group" aria-label="Canvas options">
+    <button type="button" class="g sm ico-btn" id="vs_imp_btn" title="Insert image or SVG from device" aria-label="Insert image or SVG from device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+    <button type="button" class="g sm ico-btn vs-pill-tog on" id="vs_lock_ar_top" title="Aspect Ratio Locked (perfect circles/squares & proportional resize) — click for free stretch" aria-label="Lock aspect ratio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+   </div>
   </div>
   <div class="vs-top-acts">
    <select id="vs_fmt" aria-label="Export format" title="Choose export format (SVG/EPS for Illustrator & Affinity, Layered PSD for Photoshop & Affinity Photo, Lossless TIFF, PDF, PNG, JPG, WebP, ICO)">
@@ -7187,7 +7310,7 @@ body.vs-fs-open{overflow:hidden!important}
 
  <div class="vs-body">
   <div class="vs-canvas-col">
-   <div class="vs-tools" id="vs_tools" role="toolbar" aria-label="Vector drawing tools">
+   <div class="vs-tools" id="vs_tools" role="toolbar" aria-label="Vector drawing, pathfinder, transform and action tools">
     <button type="button" class="vs-tbtn on" data-vtool="select" title="Select & Transform (V)" aria-label="Select"><svg viewBox="0 0 24 24"><path d="m4 4 7 16 2.5-6.5L20 11z"/></svg><span>Select</span></button>
     <button type="button" class="vs-tbtn" data-vtool="node" title="Node / Direct Point Edit (A) — drag points & curves" aria-label="Node Edit"><svg viewBox="0 0 24 24"><path d="M5 17c2-6 5-10 14-12"/><rect x="3" y="15" width="4" height="4" rx=".8" fill="currentColor"/><rect x="17" y="3" width="4" height="4" rx=".8" fill="currentColor"/><circle cx="11" cy="7" r="2"/></svg><span>Nodes</span></button>
     <button type="button" class="vs-tbtn" data-vtool="rect" title="Rectangle / Rounded Box (R)" aria-label="Rect"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/></svg><span>Rect</span></button>
@@ -7197,6 +7320,21 @@ body.vs-fs-open{overflow:hidden!important}
     <button type="button" class="vs-tbtn" data-vtool="pen" title="Pen / Bezier Path (B)"><svg viewBox="0 0 24 24"><path d="m12 3 7 7-7 11-7-11 7-7z"/><circle cx="12" cy="10" r="2"/></svg><span>Pen</span></button>
     <button type="button" class="vs-tbtn" data-vtool="draw" title="Freehand Vector Brush (D)"><svg viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Brush</span></button>
     <button type="button" class="vs-tbtn" data-vtool="text" title="Add Vector Text (T)"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg><span>Text</span></button>
+    <span class="vs-tsep" aria-hidden="true"></span>
+    <button type="button" class="vs-tbtn" data-pf="unite" title="Unite / Add selected shapes into one"><svg viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H10v-6H4z"/></svg><span>Unite</span></button>
+    <button type="button" class="vs-tbtn" data-pf="subtract" title="Subtract top shape from bottom shape (cut out area)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><path d="M14 10h6v10H10v-6" stroke-dasharray="2.5 2"/></svg><span>Subtract</span></button>
+    <button type="button" class="vs-tbtn" data-pf="intersect" title="Keep only the overlapping area"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="4" height="4" fill="currentColor"/></svg><span>Intersect</span></button>
+    <button type="button" class="vs-tbtn" data-pf="exclude" title="Cut out the overlapping area (XOR)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><rect x="10" y="10" width="10" height="10" rx="1"/></svg><span>Exclude</span></button>
+    <button type="button" class="vs-tbtn" id="vs_to_curves" title="Convert selected shape to editable anchor nodes"><svg viewBox="0 0 24 24"><path d="M4 18C7 8 17 8 20 18"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="10" r="2"/></svg><span>To Curves</span></button>
+    <button type="button" class="vs-tbtn" id="vs_text_on_path" title="Attach text to follow any selected line, curve, circle, or shape"><svg viewBox="0 0 24 24"><path d="M3 17c4-8 14-8 18 0"/><path d="M9 10l3-6 3 6M10.2 8h3.6"/></svg><span>Text Path</span></button>
+    <span class="vs-tsep" aria-hidden="true"></span>
+    <button type="button" class="vs-tbtn" id="vs_fliph" title="Flip Horizontal"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z" opacity=".45"/></svg><span>Flip H</span></button>
+    <button type="button" class="vs-tbtn" id="vs_flipv" title="Flip Vertical"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l5-5 5 5H7z"/><path d="M7 16l5 5 5-5H7z" opacity=".45"/></svg><span>Flip V</span></button>
+    <button type="button" class="vs-tbtn" id="vs_rot90" title="Rotate 90° clockwise"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>90°</span></button>
+    <button type="button" class="vs-tbtn" id="vs_grp" title="Group selected layers (Ctrl+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M14 5h5v5M5 14v5h5" opacity=".6"/></svg><span>Group</span></button>
+    <button type="button" class="vs-tbtn" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 10l4 4" stroke-dasharray="2 2"/></svg><span>Ungroup</span></button>
+    <button type="button" class="vs-tbtn" id="vs_clone" title="Clone / Duplicate selected layer (Ctrl+D or Alt+Drag)" aria-label="Clone" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Clone</span></button>
+    <button type="button" class="vs-tbtn vs-tbtn-danger" id="vs_del" title="Delete selected layer (Del)" aria-label="Delete" disabled><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete</span></button>
    </div>
 
    <div class="vs-stage" id="vs_stage_wrap">
@@ -7248,129 +7386,174 @@ body.vs-fs-open{overflow:hidden!important}
     <button type="button" class="studio-tab" data-tab="canvas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><span>Canvas</span></button>
    </div>
   <div class="studio-panel" id="vs_pan_style">
-   <div class="vs-row">
-    <label for="vs_fill">Fill</label>
-    <input id="vs_fill" type="color" value="#2563eb" aria-label="Fill color">
-    <button type="button" class="g sm vs-pill-tog" id="vs_fill_none">No Fill</button>
-    <button type="button" class="g sm vs-pill-tog" id="vs_grad_on">Gradient</button>
-    <label for="vs_stroke" style="margin-left:6px">Stroke</label>
-    <input id="vs_stroke" type="color" value="#0f172a" aria-label="Stroke color">
-    <button type="button" class="g sm vs-pill-tog on" id="vs_stroke_none">No Stroke</button>
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Fill &amp; Stroke</span></div>
+    <div class="vs-fs-row">
+     <label for="vs_fill">Fill</label>
+     <input id="vs_fill" type="color" value="#2563eb" aria-label="Fill color">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_fill_none">No Fill</button>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_grad_on">Gradient</button>
+    </div>
+    <div class="vs-grad-sub" id="vs_grad_row" hidden>
+     <label for="vs_grad2">2nd</label>
+     <input id="vs_grad2" type="color" value="#7c3aed" aria-label="Gradient second color">
+     <input id="vs_grad_ang" type="range" min="0" max="360" step="15" value="45" aria-label="Gradient angle">
+     <b id="vs_grad_ang_v">45°</b>
+    </div>
+    <div class="vs-fs-row">
+     <label for="vs_stroke">Stroke</label>
+     <input id="vs_stroke" type="color" value="#0f172a" aria-label="Stroke color">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog on" id="vs_stroke_none">No Stroke</button>
+     <select id="vs_dash" aria-label="Stroke style"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select>
+    </div>
+    <div class="vs-sw-wrap">
+     <div class="vs-swatches" id="vs_swatches" aria-label="Quick brand color swatches"></div>
+    </div>
    </div>
-   <div class="vs-row" id="vs_grad_row" hidden>
-    <label for="vs_grad2">2nd Color</label>
-    <input id="vs_grad2" type="color" value="#7c3aed" aria-label="Gradient second color">
-    <label for="vs_grad_ang">Angle</label>
-    <input id="vs_grad_ang" type="range" min="0" max="360" step="15" value="45">
-    <b id="vs_grad_ang_v" style="font-size:12px;min-width:34px">45°</b>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Appearance</span></div>
+    <div class="vs-sl-row">
+     <label for="vs_sw">Stroke W</label>
+     <input id="vs_sw" type="range" min="0" max="32" step="1" value="4">
+     <b id="vs_sw_v">4px</b>
+    </div>
+    <div class="vs-sl-row">
+     <label for="vs_op">Opacity</label>
+     <input id="vs_op" type="range" min="5" max="100" step="5" value="100">
+     <b id="vs_op_v">100%</b>
+    </div>
    </div>
-   <div class="vs-row">
-    <label for="vs_sw">Stroke W</label>
-    <input id="vs_sw" type="range" min="0" max="32" step="1" value="4">
-    <b id="vs_sw_v" style="font-size:12px;min-width:34px">4px</b>
-    <select id="vs_dash" aria-label="Stroke dash" style="width:auto"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select>
-    <label for="vs_op" style="margin-left:4px">Opacity</label>
-    <input id="vs_op" type="range" min="5" max="100" step="5" value="100">
-    <b id="vs_op_v" style="font-size:12px;min-width:36px">100%</b>
+
+   <div class="vs-arr-sec" id="vs_rect_row" hidden>
+    <div class="vs-arr-hd"><span>Rectangle</span></div>
+    <div class="vs-sl-row">
+     <label for="vs_rx">Radius</label>
+     <input id="vs_rx" type="range" min="0" max="180" step="2" value="14">
+     <b id="vs_rx_v">14px</b>
+    </div>
    </div>
-   <div class="vs-row" id="vs_rect_row" hidden>
-    <label for="vs_rx">Corner Radius</label>
-    <input id="vs_rx" type="range" min="0" max="180" step="2" value="14">
-    <b id="vs_rx_v" style="font-size:12px;min-width:40px">14px</b>
+
+   <div class="vs-arr-sec" id="vs_poly_row" hidden>
+    <div class="vs-arr-hd"><span>Polygon &amp; Star</span></div>
+    <div class="vs-sl-row">
+     <label for="vs_sides">Sides</label>
+     <input id="vs_sides" type="range" min="3" max="12" step="1" value="6">
+     <b id="vs_sides_v">6</b>
+    </div>
+    <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_star_on">★ Star Mode</button>
    </div>
-   <div class="vs-row" id="vs_poly_row" hidden>
-    <label for="vs_sides">Sides / Points</label>
-    <input id="vs_sides" type="range" min="3" max="12" step="1" value="6">
-    <b id="vs_sides_v" style="font-size:12px;min-width:24px">6</b>
-    <button type="button" class="g sm vs-pill-tog" id="vs_star_on">★ Star Mode</button>
+
+   <div class="vs-arr-sec" id="vs_line_row" hidden>
+    <div class="vs-arr-hd"><span>Line</span></div>
+    <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_arrow_on">➔ Arrowhead</button>
    </div>
-   <div class="vs-row" id="vs_line_row" hidden>
-    <button type="button" class="g sm vs-pill-tog" id="vs_arrow_on">➔ Arrowhead</button>
+
+   <div class="vs-arr-sec" id="vs_text_row" hidden>
+    <div class="vs-arr-hd"><span>Typography</span></div>
+    <input id="vs_txt_in" type="text" placeholder="Type logo or label text" style="width:100%;margin:0">
+    <div class="vs-txt-font-row">
+     <select id="vs_font" aria-label="Font family">
+      <optgroup label="MS Word — Sans-Serif">
+       <option value="'Calibri', 'Carlito', 'Inter', sans-serif">Calibri</option>
+       <option value="'Aptos', 'Segoe UI', 'Inter', system-ui, sans-serif">Aptos / Segoe UI</option>
+       <option value="'Arial', 'Arimo', 'Helvetica Neue', sans-serif">Arial</option>
+       <option value="'Arial Black', 'Archivo Black', 'Montserrat', sans-serif">Arial Black</option>
+       <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Arial Narrow</option>
+       <option value="'Verdana', 'Plus Jakarta Sans', 'Inter', sans-serif">Verdana</option>
+       <option value="'Tahoma', 'Arimo', 'Inter', sans-serif">Tahoma</option>
+       <option value="'Trebuchet MS', 'Fira Sans', sans-serif">Trebuchet MS</option>
+       <option value="'Century Gothic', 'Questrial', 'Poppins', sans-serif">Century Gothic</option>
+       <option value="'Franklin Gothic Medium', 'Libre Franklin', sans-serif">Franklin Gothic</option>
+       <option value="'Gill Sans', 'Candara', 'Lato', sans-serif">Gill Sans / Candara</option>
+       <option value="Outfit, Inter, system-ui, sans-serif">Modern Sans (Outfit)</option>
+       <option value="Inter, system-ui, sans-serif">Clean UI (Inter)</option>
+       <option value="'Poppins', 'Century Gothic', sans-serif">Poppins</option>
+       <option value="'Montserrat', 'Century Gothic', sans-serif">Montserrat</option>
+       <option value="'Roboto', 'Arial', sans-serif">Roboto</option>
+       <option value="'Nunito', 'Trebuchet MS', sans-serif">Rounded (Nunito)</option>
+      </optgroup>
+      <optgroup label="MS Word — Serif &amp; Official Seals">
+       <option value="'Times New Roman', 'Tinos', Georgia, serif">Times New Roman</option>
+       <option value="'Cambria', 'Caladea', Georgia, serif">Cambria</option>
+       <option value="'Georgia', 'Merriweather', 'Tinos', serif">Georgia</option>
+       <option value="'Garamond', 'EB Garamond', 'Times New Roman', serif">Garamond</option>
+       <option value="'Palatino Linotype', 'Book Antiqua', 'Libre Baskerville', Georgia, serif">Palatino / Book Antiqua</option>
+       <option value="'Bookman Old Style', 'Lora', Georgia, serif">Bookman Old Style</option>
+       <option value="'Baskerville', 'Libre Baskerville', Georgia, serif">Baskerville</option>
+       <option value="'Constantia', 'Lora', Georgia, serif">Constantia</option>
+       <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+       <option value="'Copperplate', 'Copperplate Gothic Light', 'Cinzel', serif">Copperplate</option>
+       <option value="'Cinzel', 'Copperplate', 'Times New Roman', serif">Engraved Seal (Cinzel)</option>
+       <option value="'Rockwell', 'Arvo', Georgia, serif">Rockwell</option>
+       <option value="'Roboto Slab', 'Rockwell', serif">Slab Serif</option>
+      </optgroup>
+      <optgroup label="Display, Poster &amp; Stamp">
+       <option value="'Impact', 'Anton', 'Arial Black', sans-serif">Impact</option>
+       <option value="'Oswald', 'Arial Narrow', sans-serif">Oswald Condensed</option>
+       <option value="'Bebas Neue', 'Oswald', 'Impact', sans-serif">Bebas Neue</option>
+       <option value="'Algerian', 'Rye', 'Cinzel', serif">Algerian / Vintage</option>
+       <option value="'Old English Text MT', 'UnifrakturMaguntia', serif">Old English / Gothic</option>
+       <option value="'Stencil', 'Black Ops One', 'Impact', sans-serif">Stencil</option>
+       <option value="'Cooper Black', 'Fredoka', 'Arial Black', sans-serif">Cooper Black</option>
+      </optgroup>
+      <optgroup label="Script &amp; Handwritten">
+       <option value="'Brush Script MT', 'Pacifico', cursive">Brush Script MT</option>
+       <option value="'Monotype Corsiva', 'Great Vibes', cursive">Monotype Corsiva</option>
+       <option value="'Edwardian Script ITC', 'Great Vibes', cursive">Edwardian Script</option>
+       <option value="'Dancing Script', 'Segoe Script', cursive">Dancing Script</option>
+       <option value="'Lucida Handwriting', 'Caveat', cursive">Lucida Handwriting</option>
+       <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans MS</option>
+       <option value="'Segoe Print', 'Patrick Hand', cursive">Segoe Print</option>
+      </optgroup>
+      <optgroup label="Monospace &amp; Typewriter">
+       <option value="'Courier New', 'Cousine', monospace">Courier New</option>
+       <option value="'Consolas', 'JetBrains Mono', 'Cousine', monospace">Consolas</option>
+       <option value="'Special Elite', 'Courier New', monospace">Typewriter</option>
+      </optgroup>
+     </select>
+     <select id="vs_fw" aria-label="Font weight"><option value="400">Reg</option><option value="600">Semi</option><option value="700" selected>Bold</option><option value="800">Heavy</option></select>
+    </div>
+    <div class="vs-step-grid">
+     <div class="vs-step-cell">
+      <span>Size</span>
+      <span class="vs-zm-grp" title="Font size"><button type="button" id="vs_fsz_dec" aria-label="Smaller text">−</button><input id="vs_fsz" type="number" min="8" max="260" value="48" title="Font size"><button type="button" id="vs_fsz_inc" aria-label="Larger text">+</button></span>
+     </div>
+     <div class="vs-step-cell">
+      <span>Height %</span>
+      <span class="vs-zm-grp" title="Text height % (vertical stretch along path)"><button type="button" id="vs_sy_dec" aria-label="Decrease text height">H−</button><input id="vs_txt_sy" type="number" min="40" max="400" step="5" value="100" title="Text height %"><button type="button" id="vs_sy_inc" aria-label="Increase text height">H+</button></span>
+     </div>
+     <div class="vs-step-cell">
+      <span>Letter</span>
+      <span class="vs-zm-grp" title="Letter spacing"><button type="button" id="vs_lsp_dec" aria-label="Tighter letter spacing">A−</button><input id="vs_lsp" type="number" min="-10" max="40" value="0" title="Letter spacing"><button type="button" id="vs_lsp_inc" aria-label="Wider letter spacing">A+</button></span>
+     </div>
+     <div class="vs-step-cell">
+      <span>Word</span>
+      <span class="vs-zm-grp" title="Word spacing"><button type="button" id="vs_wsp_dec" aria-label="Tighter word spacing">W−</button><input id="vs_wsp" type="number" min="-10" max="80" value="0" title="Word spacing"><button type="button" id="vs_wsp_inc" aria-label="Wider word spacing">W+</button></span>
+     </div>
+    </div>
+    <div class="vs-arc-row">
+     <div class="vs-xf-cell"><label for="vs_arc_r" style="min-width:46px">Curve R</label><input id="vs_arc_r" type="number" min="0" max="400" value="0" title="Circular arc radius (0 = straight)"><span class="vs-xf-unit">px</span></div>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_arc_bot" title="Flip text to bottom arc">Bottom Arc</button>
+    </div>
    </div>
-   <div class="vs-row" id="vs_text_row" hidden>
-    <input id="vs_txt_in" type="text" placeholder="Type logo or label text" style="flex:1 1 150px">
-    <select id="vs_font" aria-label="Font family" style="width:auto;max-width:100%;min-width:0">
-     <optgroup label="MS Word — Sans-Serif">
-      <option value="'Calibri', 'Carlito', 'Inter', sans-serif">Calibri</option>
-      <option value="'Aptos', 'Segoe UI', 'Inter', system-ui, sans-serif">Aptos / Segoe UI</option>
-      <option value="'Arial', 'Arimo', 'Helvetica Neue', sans-serif">Arial</option>
-      <option value="'Arial Black', 'Archivo Black', 'Montserrat', sans-serif">Arial Black</option>
-      <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Arial Narrow</option>
-      <option value="'Verdana', 'Plus Jakarta Sans', 'Inter', sans-serif">Verdana</option>
-      <option value="'Tahoma', 'Arimo', 'Inter', sans-serif">Tahoma</option>
-      <option value="'Trebuchet MS', 'Fira Sans', sans-serif">Trebuchet MS</option>
-      <option value="'Century Gothic', 'Questrial', 'Poppins', sans-serif">Century Gothic</option>
-      <option value="'Franklin Gothic Medium', 'Libre Franklin', sans-serif">Franklin Gothic</option>
-      <option value="'Gill Sans', 'Candara', 'Lato', sans-serif">Gill Sans / Candara</option>
-      <option value="Outfit, Inter, system-ui, sans-serif">Modern Sans (Outfit)</option>
-      <option value="Inter, system-ui, sans-serif">Clean UI (Inter)</option>
-      <option value="'Poppins', 'Century Gothic', sans-serif">Poppins</option>
-      <option value="'Montserrat', 'Century Gothic', sans-serif">Montserrat</option>
-      <option value="'Roboto', 'Arial', sans-serif">Roboto</option>
-      <option value="'Nunito', 'Trebuchet MS', sans-serif">Rounded (Nunito)</option>
-     </optgroup>
-     <optgroup label="MS Word — Serif &amp; Official Seals">
-      <option value="'Times New Roman', 'Tinos', Georgia, serif">Times New Roman</option>
-      <option value="'Cambria', 'Caladea', Georgia, serif">Cambria</option>
-      <option value="'Georgia', 'Merriweather', 'Tinos', serif">Georgia</option>
-      <option value="'Garamond', 'EB Garamond', 'Times New Roman', serif">Garamond</option>
-      <option value="'Palatino Linotype', 'Book Antiqua', 'Libre Baskerville', Georgia, serif">Palatino / Book Antiqua</option>
-      <option value="'Bookman Old Style', 'Lora', Georgia, serif">Bookman Old Style</option>
-      <option value="'Baskerville', 'Libre Baskerville', Georgia, serif">Baskerville</option>
-      <option value="'Constantia', 'Lora', Georgia, serif">Constantia</option>
-      <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
-      <option value="'Copperplate', 'Copperplate Gothic Light', 'Cinzel', serif">Copperplate</option>
-      <option value="'Cinzel', 'Copperplate', 'Times New Roman', serif">Engraved Seal (Cinzel)</option>
-      <option value="'Rockwell', 'Arvo', Georgia, serif">Rockwell</option>
-      <option value="'Roboto Slab', 'Rockwell', serif">Slab Serif</option>
-     </optgroup>
-     <optgroup label="Display, Poster &amp; Stamp">
-      <option value="'Impact', 'Anton', 'Arial Black', sans-serif">Impact</option>
-      <option value="'Oswald', 'Arial Narrow', sans-serif">Oswald Condensed</option>
-      <option value="'Bebas Neue', 'Oswald', 'Impact', sans-serif">Bebas Neue</option>
-      <option value="'Algerian', 'Rye', 'Cinzel', serif">Algerian / Vintage</option>
-      <option value="'Old English Text MT', 'UnifrakturMaguntia', serif">Old English / Gothic</option>
-      <option value="'Stencil', 'Black Ops One', 'Impact', sans-serif">Stencil</option>
-      <option value="'Cooper Black', 'Fredoka', 'Arial Black', sans-serif">Cooper Black</option>
-     </optgroup>
-     <optgroup label="Script &amp; Handwritten">
-      <option value="'Brush Script MT', 'Pacifico', cursive">Brush Script MT</option>
-      <option value="'Monotype Corsiva', 'Great Vibes', cursive">Monotype Corsiva</option>
-      <option value="'Edwardian Script ITC', 'Great Vibes', cursive">Edwardian Script</option>
-      <option value="'Dancing Script', 'Segoe Script', cursive">Dancing Script</option>
-      <option value="'Lucida Handwriting', 'Caveat', cursive">Lucida Handwriting</option>
-      <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans MS</option>
-      <option value="'Segoe Print', 'Patrick Hand', cursive">Segoe Print</option>
-     </optgroup>
-     <optgroup label="Monospace &amp; Typewriter">
-      <option value="'Courier New', 'Cousine', monospace">Courier New</option>
-      <option value="'Consolas', 'JetBrains Mono', 'Cousine', monospace">Consolas</option>
-      <option value="'Special Elite', 'Courier New', monospace">Typewriter</option>
-     </optgroup>
-    </select>
-    <select id="vs_fw" aria-label="Font weight" style="width:auto"><option value="400">Reg</option><option value="600">Semi</option><option value="700" selected>Bold</option><option value="800">Heavy</option></select>
-    <span class="vs-zm-grp" title="Font size"><button type="button" id="vs_fsz_dec" aria-label="Smaller text">−</button><input id="vs_fsz" type="number" min="8" max="260" value="48" title="Font size" style="width:52px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_fsz_inc" aria-label="Larger text">+</button></span>
-    <span class="vs-zm-grp" title="Text height % (vertical stretch along path)"><button type="button" id="vs_sy_dec" aria-label="Decrease text height">H−</button><input id="vs_txt_sy" type="number" min="40" max="400" step="5" value="100" title="Text height %" style="width:52px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_sy_inc" aria-label="Increase text height">H+</button></span>
-    <span class="vs-zm-grp" title="Letter spacing"><button type="button" id="vs_lsp_dec" aria-label="Tighter letter spacing">A−</button><input id="vs_lsp" type="number" min="-10" max="40" value="0" title="Letter spacing" style="width:44px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_lsp_inc" aria-label="Wider letter spacing">A+</button></span>
-    <span class="vs-zm-grp" title="Word spacing"><button type="button" id="vs_wsp_dec" aria-label="Tighter word spacing">W−</button><input id="vs_wsp" type="number" min="-10" max="80" value="0" title="Word spacing" style="width:44px;height:32px;border:0;text-align:center;padding:0 3px;background:transparent"><button type="button" id="vs_wsp_inc" aria-label="Wider word spacing">W+</button></span>
-    <label for="vs_arc_r">Curve R</label>
-    <input id="vs_arc_r" type="number" min="0" max="400" value="0" title="Circular arc radius (0 = straight)" style="width:66px">
-    <button type="button" class="g sm vs-pill-tog" id="vs_arc_bot" title="Flip text to bottom arc">Bottom Arc</button>
-   </div>
-   <div class="vs-row" id="vs_tpath_row" hidden>
-    <label for="vs_tp_off">Path Pos</label>
-    <input id="vs_tp_off" type="range" min="0" max="100" step="1" value="50">
-    <b id="vs_tp_off_v" style="font-size:12px;min-width:34px">50%</b>
-    <button type="button" class="g sm vs-pill-tog" id="vs_tp_center" title="Center text horizontally along path (50%)">Center</button>
-    <div class="ed-seg" id="vs_tp_valign" role="group" aria-label="Text position on path" style="margin:0;width:auto">
+
+   <div class="vs-arr-sec" id="vs_tpath_row" hidden>
+    <div class="vs-arr-hd"><span>Text on Path</span><b id="vs_tp_off_v" style="font-size:11px;font-variant-numeric:tabular-nums;color:var(--fg)">50%</b></div>
+    <div class="vs-tp-pos-row">
+     <input id="vs_tp_off" type="range" min="0" max="100" step="1" value="50" aria-label="Path position">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_tp_center" title="Center text horizontally along path (50%)">Center</button>
+    </div>
+    <div class="ed-seg" id="vs_tp_valign" role="group" aria-label="Text position on path">
      <button type="button" class="on" data-pa="top" title="Sit text above the path">Top</button>
      <button type="button" data-pa="center" title="Center text right on the path">Center</button>
      <button type="button" data-pa="bottom" title="Hang text below the path">Bottom</button>
     </div>
-    <button type="button" class="g sm vs-pill-tog" id="vs_tp_flip" title="Reverse text direction along path">Flip</button>
-    <button type="button" class="g sm" id="vs_tp_detach" title="Detach text from path">Detach</button>
+    <div class="vs-arr-grid cols-2">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_tp_flip" title="Reverse text direction along path">Flip</button>
+     <button type="button" class="g sm vs-arr-btn" id="vs_tp_detach" title="Detach text from path">Detach</button>
+    </div>
    </div>
-   <div class="vs-swatches" id="vs_swatches" aria-label="Quick brand color swatches"></div>
   </div>
 
   <div class="studio-panel" id="vs_pan_shapes" hidden>
@@ -7443,37 +7626,6 @@ body.vs-fs-open{overflow:hidden!important}
      <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-z="back" title="Send to Back"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/><path d="M5 20h14"/></svg><span>Back</span></button>
     </div>
    </div>
-
-   <div class="vs-arr-sec" id="vs_pf_bar">
-    <div class="vs-arr-hd"><span>Pathfinder &amp; Paths</span></div>
-    <div class="vs-arr-grid cols-4">
-     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="unite" title="Unite / Add selected shapes into one"><svg viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H10v-6H4z"/></svg><span>Unite</span></button>
-     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="subtract" title="Subtract top shape from bottom shape (cut out area)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><path d="M14 10h6v10H10v-6" stroke-dasharray="2.5 2"/></svg><span>Subtract</span></button>
-     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="intersect" title="Keep only the overlapping area"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="10" height="10" rx="1" opacity=".4"/><rect x="10" y="10" width="4" height="4" fill="currentColor"/></svg><span>Intersect</span></button>
-     <button type="button" class="g sm vs-arr-btn vs-arr-tall" data-pf="exclude" title="Cut out the overlapping area (XOR)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="1"/><rect x="10" y="10" width="10" height="10" rx="1"/></svg><span>Exclude</span></button>
-    </div>
-    <div class="vs-arr-grid cols-2">
-     <button type="button" class="g sm vs-arr-btn" id="vs_to_curves" title="Convert selected shape to editable anchor nodes"><svg viewBox="0 0 24 24"><path d="M4 18C7 8 17 8 20 18"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="10" r="2"/></svg><span>To Curves</span></button>
-     <button type="button" class="g sm vs-arr-btn" id="vs_text_on_path" title="Attach text to follow any selected line, curve, circle, or shape"><svg viewBox="0 0 24 24"><path d="M3 17c4-8 14-8 18 0"/><path d="M9 10l3-6 3 6M10.2 8h3.6"/></svg><span>Text on Path</span></button>
-    </div>
-   </div>
-
-   <div class="vs-arr-sec">
-    <div class="vs-arr-hd"><span>Transform &amp; Actions</span></div>
-    <div class="vs-arr-grid cols-3">
-     <button type="button" class="g sm vs-arr-btn" id="vs_fliph" title="Flip Horizontal"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z" opacity=".45"/></svg><span>Flip H</span></button>
-     <button type="button" class="g sm vs-arr-btn" id="vs_flipv" title="Flip Vertical"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l5-5 5 5H7z"/><path d="M7 16l5 5 5-5H7z" opacity=".45"/></svg><span>Flip V</span></button>
-     <button type="button" class="g sm vs-arr-btn" id="vs_rot90" title="Rotate 90° clockwise"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>90°</span></button>
-    </div>
-    <div class="vs-arr-grid cols-2">
-     <button type="button" class="g sm vs-arr-btn" id="vs_grp" title="Group selected layers (Ctrl+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M14 5h5v5M5 14v5h5" opacity=".6"/></svg><span>Group</span></button>
-     <button type="button" class="g sm vs-arr-btn" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 10l4 4" stroke-dasharray="2 2"/></svg><span>Ungroup</span></button>
-    </div>
-    <div class="vs-arr-grid cols-2">
-     <button type="button" class="g sm vs-arr-btn" id="vs_dup" title="Duplicate selected"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Duplicate</span></button>
-     <button type="button" class="g sm vs-arr-btn vs-arr-danger" id="vs_del" title="Delete selected"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete</span></button>
-    </div>
-   </div>
   </div>
 
   <div class="studio-panel" id="vs_pan_layers" hidden>
@@ -7481,21 +7633,35 @@ body.vs-fs-open{overflow:hidden!important}
   </div>
 
   <div class="studio-panel" id="vs_pan_canvas" hidden>
-   <div class="studio-chips" id="vs_ab_presets" style="margin-bottom:8px"></div>
-   <div class="vs-row">
-    <label for="vs_aw">Width</label>
-    <input id="vs_aw" type="number" min="64" max="2400" value="512" style="width:82px">
-    <label for="vs_ah">Height</label>
-    <input id="vs_ah" type="number" min="64" max="2400" value="512" style="width:82px">
-    <button type="button" class="g sm vs-pill-tog on" id="vs_grid_tog">Grid</button>
-    <button type="button" class="g sm vs-pill-tog" id="vs_snap_tog">Snap</button>
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Artboard Presets</span></div>
+    <div class="studio-chips" id="vs_ab_presets"></div>
    </div>
-   <div class="vs-row" id="vs_bg_chips">
-    <label>Backdrop</label>
-    <button type="button" class="g sm vs-pill-tog on" data-bg="transparent">Transparent</button>
-    <button type="button" class="g sm vs-pill-tog" data-bg="#ffffff">White</button>
-    <button type="button" class="g sm vs-pill-tog" data-bg="#0f172a">Dark</button>
-    <input id="vs_bg_col" type="color" value="#ffffff" title="Custom background color" aria-label="Custom background color">
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Dimensions</span></div>
+    <div class="vs-xform-grid" style="margin-bottom:0">
+     <div class="vs-xf-cell"><label for="vs_aw">W</label><input id="vs_aw" type="number" min="64" max="2400" value="512"><span class="vs-xf-unit">px</span></div>
+     <div class="vs-xf-cell"><label for="vs_ah">H</label><input id="vs_ah" type="number" min="64" max="2400" value="512"><span class="vs-xf-unit">px</span></div>
+    </div>
+   </div>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Guides &amp; Snapping</span></div>
+    <div class="vs-arr-grid cols-2">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog on" id="vs_grid_tog">Grid</button>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" id="vs_snap_tog">Snap to Grid</button>
+    </div>
+   </div>
+
+   <div class="vs-arr-sec">
+    <div class="vs-arr-hd"><span>Backdrop</span></div>
+    <div class="vs-bg-grid" id="vs_bg_chips">
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog on" data-bg="transparent">Transparent</button>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" data-bg="#ffffff">White</button>
+     <button type="button" class="g sm vs-arr-btn vs-pill-tog" data-bg="#0f172a">Dark</button>
+     <input id="vs_bg_col" type="color" value="#ffffff" title="Custom background color" aria-label="Custom background color">
+    </div>
    </div>
   </div>
 
@@ -7890,7 +8056,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=19"></script>
+<script src="vector-studio.js?v=21"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
