@@ -6817,203 +6817,854 @@ body.vs-fs-open{overflow:hidden!important}
   padding-top:8px!important;margin-top:-8px!important;
  }
 }
-/* Preview responsive tray: collapse Edited docs into a slim horizontal strip on medium screens (720–1039px) when not full-screen so sheets get 100% width */
-@media (min-width:720px) and (max-width:1039.98px){
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-workspace{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr)!important;
-  gap:6px!important;min-height:0!important;
+/* PrintFit Preview Right Studio Inspector Rail (Layout · Copies · Align on page · Pages) */
+#pf_pv_rail{
+ display:flex;flex-direction:column;gap:8px;min-width:0;box-sizing:border-box;
+}
+#pf_pv_rail [hidden]{display:none!important}
+#pf_pv_rail .pv-rail-sec{
+ display:flex;flex-direction:column;gap:5px;min-width:0;
+ padding-top:8px;border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent);
+}
+#pf_pv_rail .pv-rail-sec:first-child{padding-top:0;border-top:0}
+#pf_pv_rail .pv-rail-lbl,
+#pf_pv_rail #pvsl .pv-align-hd span{
+ font-size:10px!important;font-weight:750!important;letter-spacing:.07em!important;
+ text-transform:uppercase!important;color:var(--mut)!important;line-height:1.2!important;
+}
+#pf_pv_rail #pvsl{
+ background:transparent!important;border:0!important;
+ border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ border-radius:0!important;box-shadow:none!important;
+ padding:8px 0 0!important;margin:0!important;display:flex;flex-direction:column;gap:5px;
+}
+#pf_pv_rail #pvsl[hidden]{display:none!important}
+#pf_pv_rail #pvsl .pv-align-hd{
+ display:flex!important;align-items:baseline!important;justify-content:space-between!important;
+ gap:4px!important;margin:0!important;padding:0!important;
+}
+#pf_pv_rail #pvsl .pv-align-hd small{
+ font-size:10px!important;color:var(--mut)!important;opacity:.85;white-space:nowrap;
+}
+#pf_pv_rail .pv-rail-grid,
+#pf_pv_rail #pvsl .pp-align-row{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:5px!important;width:100%!important;margin:0!important;
+}
+#pf_pv_rail .pv-rail-grid:has(#pf_lay_dup[hidden]) #pf_lay_pack{
+ grid-column:1 / -1!important;
+}
+#pf_pv_rail button.g.sm,
+#pf_pv_rail #pvsl .pp-align-row button{
+ width:100%!important;min-width:0!important;height:30px!important;min-height:30px!important;
+ padding:0 6px!important;margin:0!important;border-radius:8px!important;
+ font-size:11.5px!important;font-weight:600!important;line-height:1.1!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ background:color-mix(in srgb,var(--soft) 84%,transparent)!important;
+ border:1px solid color-mix(in srgb,var(--bd) 78%,transparent)!important;
+ color:var(--fg)!important;transition:border-color .14s,background .14s,color .14s;
+}
+#pf_pv_rail button.g.sm:hover,
+#pf_pv_rail #pvsl .pp-align-row button:hover{
+ background:color-mix(in srgb,var(--acc) 11%,var(--soft))!important;
+ border-color:color-mix(in srgb,var(--acc) 52%,var(--bd))!important;
+ color:var(--acc-txt)!important;
+}
+#pf_pv_rail .pf-copy-pill{
+ width:100%!important;height:30px!important;min-height:30px!important;
+ display:grid!important;grid-template-columns:30px minmax(0,1fr) 30px!important;
+ align-items:center!important;padding:0!important;border-radius:8px!important;
+ background:color-mix(in srgb,var(--soft) 84%,transparent)!important;
+ border:1px solid color-mix(in srgb,var(--bd) 78%,transparent)!important;
+ overflow:hidden!important;
+}
+#pf_pv_rail .pf-copy-pill button{
+ width:100%!important;height:100%!important;min-height:0!important;padding:0!important;
+ display:grid!important;place-items:center!important;font-size:14px!important;font-weight:700!important;
+ background:transparent!important;border:0!important;color:var(--fg)!important;cursor:pointer;
+}
+#pf_pv_rail .pf-copy-pill button:hover:not(:disabled){
+ background:color-mix(in srgb,var(--acc) 14%,transparent)!important;color:var(--acc-txt)!important;
+}
+#pf_pv_rail .pf-copy-pill span{
+ text-align:center!important;font-size:12px!important;font-weight:700!important;color:var(--fg)!important;
+}
+#pf_pv_rail #pf_pv_add_pg{
+ grid-column:auto!important;grid-row:auto!important;
+ border-style:dashed!important;
+ border-color:color-mix(in srgb,var(--acc) 50%,var(--bd))!important;
+ background:color-mix(in srgb,var(--acc) 8%,var(--soft))!important;
+ color:var(--acc-txt)!important;
+}
+#pf_pv_rail #pf_pv_add_pg:hover{
+ border-style:solid!important;
+ background:color-mix(in srgb,var(--acc) 16%,var(--soft))!important;
+ border-color:var(--acc)!important;
+}
+#pf_pv_rail #pf_pv_del_pg.danger{
+ color:#ef4444!important;
+ border-color:color-mix(in srgb,#ef4444 38%,var(--bd))!important;
+ background:color-mix(in srgb,#ef4444 8%,var(--soft))!important;
+}
+#pf_pv_rail #pf_pv_del_pg.danger:hover{
+ color:#fff!important;background:#dc2626!important;border-color:#dc2626!important;
+}
+#pf_pv_rail .pv-rail-pages-row{
+ display:flex;flex-direction:column;gap:5px;width:100%;
+}
+/* Active page subtle highlight when multiple pages exist */
+#pvbox .pv-pg.pv-pg-active .pv-pg-lbl{
+ color:var(--acc-txt)!important;font-weight:750!important;
+}
+#pvbox .pv-pg.pv-pg-active canvas{
+ outline:2px solid color-mix(in srgb,var(--acc) 70%,transparent);outline-offset:2px;
+}
+/* Mobile / narrow (< 720px): clean 2-column grid for right rail below full-width canvas */
+@media (max-width:719.98px){
+ #pf_pv_rail{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px 12px!important;padding-top:10px!important;
+  border-top:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray{
+ #pf_pv_rail .pv-rail-sec,
+ #pf_pv_rail #pvsl{
+  padding-top:0!important;border-top:0!important;
+ }
+ #pf_pv_rail #pvsl .pv-align-hd small{display:none!important}
+}
+/* PrintFit Crop: Next/Prev icons beside the crop canvas (normal + fullscreen) */
+#v-add #pf_at_nav #pf_u_prev,
+#v-add #pf_at_nav #pf_u_next{display:none!important}
+:root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-crop-stage{
+ width:100%!important;max-width:100%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+}
+:root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-crop-stage:has(.pf-fs-side) .pf-cv-wrap{
+ flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 84px)!important;
+}
+:root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-fs-side{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:none!important;width:34px!important;min-width:34px!important;height:44px!important;min-height:44px!important;
+ padding:0!important;margin:0!important;border-radius:999px!important;
+ background:color-mix(in srgb,var(--card) 92%,transparent)!important;
+ border:1px solid var(--bd)!important;color:var(--fg)!important;
+ box-shadow:0 3px 12px rgba(15,23,42,.18)!important;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;
+ transition:border-color .14s,background .14s,color .14s,transform .12s;
+}
+:root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-fs-side:hover{
+ border-color:var(--acc)!important;color:var(--acc-txt)!important;
+ background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;
+}
+:root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-fs-side svg{
+ width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+@media (max-width:640px){
+ :root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-crop-stage:has(.pf-fs-side) .pf-cv-wrap{max-width:calc(100% - 68px)!important}
+ :root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-fs-side{width:28px!important;min-width:28px!important;height:38px!important;min-height:38px!important}
+ :root #v-add:has(#list > .card) #list > .card.active:not(.full) .pf-fs-side svg{width:16px;height:16px}
+}
+/* PrintFit Preview: open unboxed print page, single-page non-scrolling pager with Prev/Next beside canvas, Edited docs on right */
+#pvinfo,.pv-scale-tip{display:none!important}
+:root #v-add #pvcard #pf_pv_pane .pv-stage{
+ position:relative!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;min-width:0!important;width:100%!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+:root #v-add #pvcard #pf_pv_pane #pvbox{
+ flex:1 1 0!important;min-width:0!important;width:auto!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:2px 0!important;margin:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;max-height:none!important;scroll-snap-type:none!important;
+}
+:root #v-add #pvcard #pf_pv_pane #pvbox .pv-pg{
+ width:auto!important;max-width:100%!important;padding:0!important;gap:6px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+}
+:root #v-add #pvcard #pf_pv_pane #pvbox .pv-pg[hidden]{display:none!important}
+:root #v-add #pvcard #pf_pv_pane #pvbox .pv-pg-head{
+ padding:0!important;margin:0!important;width:auto!important;justify-content:center!important;
+}
+:root #v-add #pvcard #pf_pv_pane #pvbox .pv-pg-lbl{
+ color:var(--mut)!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.03em;
+}
+:root #v-add #pvcard #pf_pv_pane #pvbox canvas{
+ outline:none!important;border:1px solid color-mix(in srgb,var(--bd) 85%,transparent)!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.28)!important;background:#fff!important;
+ width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+}
+.pv-side-nav[hidden]{display:none!important}
+.pv-side-nav{
+ flex:none!important;width:34px!important;min-width:34px!important;height:44px!important;min-height:44px!important;
+ padding:0!important;margin:0!important;border-radius:999px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ background:color-mix(in srgb,var(--card) 92%,transparent)!important;
+ border:1px solid var(--bd)!important;color:var(--fg)!important;
+ box-shadow:0 3px 12px rgba(15,23,42,.18)!important;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;z-index:4;
+ transition:border-color .14s,background .14s,color .14s,transform .12s;
+}
+.pv-side-nav:hover{
+ border-color:var(--acc)!important;color:var(--acc-txt)!important;
+ background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;
+}
+.pv-side-nav svg{
+ width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+@media (max-width:640px){
+ .pv-side-nav{width:28px!important;min-width:28px!important;height:38px!important;min-height:38px!important}
+ .pv-side-nav svg{width:16px;height:16px}
+}
+/* Top-right stage corner buttons side-by-side so they never collide with vertically centered Next arrow */
+:root #v-add #pvcard #pf_pv_pane .pv-stage #pf_pv_fs{
+ top:4px!important;right:4px!important;z-index:5!important;
+}
+:root #v-add #pvcard #pf_pv_pane .pv-stage #pf_orient{
+ top:4px!important;right:44px!important;z-index:5!important;
+}
+:root #v-add #pvcard #pf_pv_pane .pv-stage #pf_pv_fs.on{
+ background:color-mix(in srgb,var(--acc) 18%,var(--card))!important;
+ color:var(--acc-txt)!important;
+ border-color:color-mix(in srgb,var(--acc) 55%,transparent)!important;
+}
+#pf_pv_fs_exit[hidden],#pf_crop_fs_exit[hidden]{display:none!important}
+#pf_pv_fs_exit,#pf_crop_fs_exit{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap!important;
+}
+/* Preview (>= 700px): Canvas-first + right inspector rail; dynamic fit so page & label never clip */
+@media (min-width:700px){
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-canvas-col{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  min-height:0!important;height:100%!important;min-width:0!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-stage{
+  flex:1 1 0!important;min-height:0!important;height:100%!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox{
+  height:100%!important;min-height:0!important;padding:6px 0!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg{
+  height:100%!important;max-height:100%!important;min-height:0!important;
+  justify-content:center!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox .pv-pg-head{
+  flex:0 0 auto!important;line-height:1.25!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox canvas{
+  max-height:calc(100% - 28px)!important;max-width:100%!important;
+  width:auto!important;height:auto!important;flex:0 1 auto!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pf_pv_rail{
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-y:auto!important;overscroll-behavior:contain;
+  padding:2px 2px 4px 10px!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+}
+/* Medium / split-screen (720px–1059px): compact horizontal Edited docs strip on top + Print Canvas + Right Inspector Rail */
+@media (min-width:720px) and (max-width:1059.98px){
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(128px,24%,156px)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  column-gap:10px!important;row-gap:6px!important;
+  min-height:0!important;flex:1 1 0!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(128px,24%,156px)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-tray{
+  display:none!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray{
+  grid-column:1 / -1!important;grid-row:1!important;
   display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;
   height:auto!important;max-height:none!important;
-  padding:0 0 6px!important;border-right:0!important;
+  padding:0 0 6px!important;border-left:0!important;border-right:0!important;
   border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-hd{
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-hd{
   flex:none!important;flex-direction:row!important;gap:5px!important;
   border-bottom:0!important;padding:0!important;white-space:nowrap!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-list{
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-list{
   display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;
   gap:6px!important;padding:0!important;align-items:center!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-item{
-  flex:0 0 auto!important;width:auto!important;min-width:136px!important;max-width:176px!important;
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-item{
+  flex:0 0 auto!important;width:auto!important;min-width:132px!important;max-width:172px!important;
   grid-template-columns:28px minmax(0,1fr)!important;
   padding:4px 6px!important;border-bottom:0!important;
   border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;
   border-radius:8px!important;touch-action:pan-x!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-thumb{
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-thumb{
   width:28px!important;height:36px!important;
  }
- :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane:not(.pv-full) .pv-tray-dim{
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-dim{
+  display:none!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-canvas-col{
+  grid-column:1!important;grid-row:2!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-canvas-col{
+  grid-row:1!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail{
+  grid-column:2!important;grid-row:2!important;
+  padding:0 0 4px 8px!important;gap:6px!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item #pf_pv_rail{
+  grid-row:1!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail button.g.sm,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail #pvsl .pp-align-row button{
+  height:28px!important;min-height:28px!important;font-size:10.5px!important;padding:0 4px!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail #pvsl .pv-align-hd small{
   display:none!important;
  }
 }
-/* Full-Screen Preview button stacked cleanly above Orientation button in .pv-stage top-right gutter */
-.pv-stage .pv-ori-btn.pv-fs-btn{top:8px!important;right:8px!important;z-index:5}
-.pv-stage #pf_orient{top:46px!important;right:8px!important;z-index:5}
-.pv-stage.pv-multi .pv-ori-btn.pv-fs-btn{top:10px!important;right:12px!important}
-.pv-stage.pv-multi #pf_orient{top:50px!important;right:12px!important}
-@media (min-width:720px){
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn.pv-fs-btn,
- :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage .pv-ori-btn.pv-fs-btn{
-  top:10px!important;right:10px!important;
+/* Large screen (>= 1060px): Edited docs vertical (left, between Output options & canvas) | Print Canvas (center) | Controls Rail (right) */
+@media (min-width:1060px){
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item{
+  display:grid!important;
+  grid-template-columns:clamp(142px,17%,172px) minmax(0,1fr) 164px!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:10px!important;min-height:0!important;flex:1 1 0!important;
  }
- :root[data-land="1"] #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage #pf_orient,
- :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .pv-stage #pf_orient{
-  top:50px!important;right:10px!important;
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-tray{
+  grid-column:1!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:100%!important;max-height:none!important;min-height:0!important;overflow:hidden!important;
+  padding:0 10px 0 0!important;border-left:0!important;border-bottom:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-hd{
+  padding:0 2px 5px!important;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-list{
+  display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;flex:1 1 0!important;min-height:0!important;
+  gap:2px!important;padding:2px 0!important;align-items:stretch!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-item{
+  flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  padding:6px 5px!important;border:0!important;border-radius:7px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
+  touch-action:pan-y!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-thumb{
+  width:34px!important;height:44px!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-dim{
+  display:block!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-canvas-col,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-canvas-col{
+  grid-column:2!important;grid-row:1!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item #pf_pv_rail{
+  grid-column:3!important;grid-row:1!important;
  }
 }
-.pv-ori-btn.pv-fs-btn.on{
- background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
- box-shadow:0 3px 12px color-mix(in srgb,var(--acc) 38%,transparent)!important;
+/* Full-Screen Tool Mode (expands the ENTIRE PrintFit workspace — sidebar + canvas + right rails — to 100% viewport) */
+:root:has(body.pf-pv-fs-open){
+ --land-h:calc(100dvh - 16px)!important;
+ --pf-chrome:16px!important;
+ --app-dock-clear:0px!important;
+ --app-dock-h:0px!important;
+ --app-dock-sticky:0px!important;
 }
-/* PrintFit Full-Screen Preview Studio Overlay (matching Vector Studio .vs-shell.vs-full; high specificity beats landscape :has(#list) rules) */
-body.pf-pv-fs-open{overflow:hidden!important}
-body.pf-pv-fs-open .studio-rail,
 body.pf-pv-fs-open .site-nav,
-body.pf-pv-fs-open .mob-dock{
- visibility:hidden!important;pointer-events:none!important;
+body.pf-pv-fs-open .studio-rail,
+body.pf-pv-fs-open .app-dock,
+body.pf-pv-fs-open #page_head,
+body.pf-pv-fs-open .site-foot{
+ display:none!important;
 }
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full{
- position:fixed!important;inset:10px!important;z-index:75!important;
- width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
- display:flex!important;flex-direction:column!important;gap:8px!important;
- background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important;
- box-shadow:0 0 0 100vmax var(--bg),var(--sh)!important;
- padding:12px 16px!important;overflow:hidden!important;box-sizing:border-box!important;
+body.pf-pv-fs-open .app{
+ padding-left:0!important;
 }
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full > .hd{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
- flex-shrink:0!important;padding:0 2px 8px!important;margin:0!important;
- border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+body.pf-pv-fs-open #tab_stage{
+ max-width:none!important;width:100%!important;
+ padding:8px 12px!important;margin:0!important;
 }
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvinfo{
- flex-shrink:0!important;font-size:12px!important;line-height:1.25!important;margin:0!important;padding:0 2px!important;color:var(--mut)!important;
+@media (max-width:640px){
+ body.pf-pv-fs-open #tab_stage{padding:6px 8px!important}
 }
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-quick-bar{
- flex-shrink:0!important;padding:0 2px 6px!important;margin:0!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace{
- flex:1 1 0!important;min-height:0!important;height:auto!important;
- display:grid!important;grid-template-columns:clamp(160px,18vw,206px) minmax(0,1fr)!important;
- grid-template-rows:minmax(0,1fr)!important;
- gap:12px!important;align-items:stretch!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace.pv-single-item{
- display:flex!important;flex-direction:column!important;grid-template-columns:none!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray{
- height:100%!important;max-height:none!important;min-height:0!important;
- display:flex!important;flex-direction:column!important;gap:4px!important;
- padding:0 12px 0 0!important;border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
- border-bottom:0!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-list{
- flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;
- overflow-y:auto!important;overflow-x:hidden!important;gap:2px!important;padding:2px 0!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item{
- width:100%!important;min-width:0!important;max-width:none!important;
- display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
- column-gap:7px!important;row-gap:3px!important;align-items:center!important;
- padding:6px 5px!important;border-radius:7px!important;
- background:transparent!important;border:0!important;
- border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
- box-shadow:none!important;touch-action:pan-y!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item.sel{
- background:color-mix(in srgb,var(--acc) 12%,transparent)!important;
- box-shadow:inset 2.5px 0 0 var(--acc)!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-thumb{
- grid-column:1!important;grid-row:1 / span 2!important;
- width:36px!important;height:46px!important;background:transparent!important;border:0!important;border-radius:4px!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-top{
- grid-column:2!important;grid-row:1!important;gap:3px!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-foot{
- grid-column:2!important;grid-row:2!important;gap:4px!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-canvas-col{
- display:grid!important;grid-template-rows:minmax(0,1fr) auto!important;
- grid-template-columns:auto minmax(0,1fr)!important;gap:8px 12px!important;
- align-items:center!important;height:100%!important;min-height:0!important;flex:1 1 0!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-stage{
- grid-column:1/-1!important;grid-row:1!important;height:100%!important;min-height:0!important;
- display:flex!important;flex-direction:column!important;flex:1 1 0!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox{
- flex:1 1 0!important;height:100%!important;min-height:0!important;max-height:none!important;
- padding:12px 52px 12px 16px!important;border-radius:12px!important;
- overflow-y:auto!important;overflow-x:hidden!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:not(:has(.pv-pg:nth-child(2))){
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- padding:12px 52px!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:not(:has(.pv-pg:nth-child(2))) canvas{
- max-height:clamp(260px,calc(100dvh - 195px),1020px)!important;
- max-width:100%!important;width:auto!important;height:auto!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:has(.pv-pg:nth-child(2)){
- display:grid!important;
- grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
- align-items:start!important;justify-items:center!important;align-content:start!important;
- gap:14px 18px!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox:has(.pv-pg:nth-child(2)) canvas{
- max-height:clamp(240px,calc(100dvh - 215px),880px)!important;
- max-width:100%!important;width:auto!important;height:auto!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pf_pv_add_pg{
- grid-column:1!important;grid-row:2!important;width:auto!important;
- height:32px!important;min-height:32px!important;padding:0 14px!important;font-size:12.5px!important;border-radius:8px!important;white-space:nowrap!important;
-}
-:root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-scale-tip{
- grid-column:2!important;grid-row:2!important;margin:0!important;padding:0!important;font-size:11.5px!important;
-}
-@media (max-width:719.98px){
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full{
-  inset:6px!important;padding:10px!important;border-radius:14px!important;gap:6px!important;
+@media (min-width:700px){
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox canvas{
+  max-height:calc(100% - 28px)!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-workspace{
+}
+/* In full-screen, the extra viewport width allows vertical Edited docs between Output options and Print Canvas starting at 900px */
+@media (min-width:900px) and (max-width:1059.98px){
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace,
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item{
+  display:grid!important;
+  grid-template-columns:clamp(132px,17%,160px) minmax(0,1fr) 156px!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:10px!important;min-height:0!important;flex:1 1 0!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray,
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-tray{
+  grid-column:1!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:100%!important;max-height:none!important;min-height:0!important;overflow:hidden!important;
+  padding:0 8px 0 0!important;border-left:0!important;border-bottom:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-hd{
+  padding:0 2px 5px!important;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-list{
+  display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;flex:1 1 0!important;min-height:0!important;
+  gap:2px!important;padding:2px 0!important;align-items:stretch!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-item{
+  flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;
+  grid-template-columns:32px minmax(0,1fr)!important;
+  padding:5px 4px!important;border:0!important;border-radius:7px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 48%,transparent)!important;
+  touch-action:pan-y!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-thumb{
+  width:32px!important;height:40px!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-canvas-col,
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-canvas-col{
+  grid-column:2!important;grid-row:1!important;
+ }
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail,
+ :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item #pf_pv_rail{
+  grid-column:3!important;grid-row:1!important;padding:0 0 4px 8px!important;
+ }
+}
+
+/* =========================================================================
+   PrintFit: Zero-Padding Floating Bottom Create File Button (ALL devices),
+   Independent Multi-Pane Scrolling, and Clean Tablet Portrait Layout
+   ========================================================================= */
+
+/* 1. Floating Create file button (#v-add > .dock): zero padding/border/chrome everywhere */
+:root #v-add > .dock,
+:root[data-land="1"] #v-add:not([hidden]) > .dock,
+:root[data-land="1"] #v-add:not([hidden]):has(#list > .card) > .dock,
+:root[data-land="1"] #v-add:not([hidden]):not(:has(#list > .card)) > .dock{
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;gap:0!important;z-index:32!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+:root #v-add > .dock #st:empty,
+:root #v-add > .dock #out:empty{
+ display:none!important;margin:0!important;padding:0!important;
+}
+:root #v-add > .dock #st:not(:empty),
+:root #v-add > .dock #out:not(:empty){
+ margin:0 0 6px!important;padding:7px 10px!important;border-radius:10px!important;
+ background:var(--card)!important;border:1px solid var(--bd)!important;
+ box-shadow:0 6px 18px rgba(0,0,0,.22)!important;
+}
+:root #v-add > .dock #go{
+ width:100%!important;margin:0!important;min-height:44px!important;padding:10px 14px!important;
+ border-radius:10px!important;font-size:14px!important;
+ box-shadow:0 8px 22px -6px color-mix(in srgb,var(--acc) 55%,rgba(15,23,42,.55))!important;
+}
+/* Mobile portrait (< 700px): flush fixed floating Create file button attached at bottom with zero padding around it */
+@media (max-width:699.98px){
+ :root:not([data-land="1"]) #v-add:not([hidden]){
+  padding-bottom:60px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]) > .dock{
+  position:fixed!important;left:0!important;right:0!important;
+  bottom:var(--app-dock-h,0px)!important;width:100%!important;max-width:100%!important;
+  z-index:38!important;padding:0!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]) > .dock #st:not(:empty),
+ :root:not([data-land="1"]) #v-add:not([hidden]) > .dock #out:not(:empty){
+  margin:0 8px 6px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]) > .dock #go{
+  border-radius:0!important;min-height:46px!important;
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+
+/* 2. Independent Scrolling Lock across Left, Canvas, Edited docs, and Right Rails (Tablet & Desktop >= 700px or Landscape) */
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add:not([hidden]):has(#list > .card) > .main{
+ min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+}
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add:not([hidden]):has(#list > .card) .pf-doc-col,
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add:not([hidden]):has(#list > .card) #pvcard .pv-main-pane{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ overflow:hidden!important;overscroll-behavior:none!important;
+}
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pf_pv_rail,
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add:not([hidden]):has(#list > .card) #pf_active_tools:not([hidden]){
+ min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+}
+:root[data-land="1"]:not([data-land-scroll="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-tray-list{
+ min-height:0!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+}
+@media (min-width:700px){
+ html:has(#v-add:not([hidden]):has(#list > .card)),
+ body:has(#v-add:not([hidden]):has(#list > .card)){
+  overflow:hidden!important;overscroll-behavior:none!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card){
+  height:calc(100dvh - var(--pf-chrome,120px))!important;
+  max-height:calc(100dvh - var(--pf-chrome,120px))!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) > .main{
+  min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) .pf-doc-col,
+ :root #v-add:not([hidden]):has(#list > .card) #pvcard .pv-main-pane{
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) #list > .card.active:not(.full) .pf-crop-stage{
+  min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) #pf_active_tools:not([hidden]){
+  min-height:0!important;max-height:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) #list > .card.active:not(.full) .pf-card-foot{
+  min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-tray-list{
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane .pv-canvas-col,
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pvbox{
+  min-height:0!important;overflow:hidden!important;overscroll-behavior:contain!important;
+ }
+ :root #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard #pf_pv_pane #pf_pv_rail{
+  display:flex!important;flex-direction:column!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+ }
+ :root #v-add:not([hidden]):has(#list > .card) > .dock{
+  position:sticky!important;bottom:0!important;align-self:end!important;
+ }
+}
+/* Landscape ultra-short screens fallback (allow scroll only when data-land-scroll="1") */
+html[data-land="1"][data-land-scroll="1"],
+html[data-land="1"][data-land-scroll="1"] body{
+ overflow:auto!important;
+}
+:root[data-land="1"][data-land-scroll="1"] #v-add:not([hidden]):has(#list > .card){
+ height:auto!important;max-height:none!important;overflow:visible!important;
+}
+/* Wide desktop (>= 1160px) Step 1 Crop: right rail splits into independently scrollable CROP/ADJUST (Row 2) + pinned DOCUMENT SIZE (Row 3) */
+@media (min-width:1160px){
+ :root #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  grid-column:2!important;grid-row:2!important;align-self:stretch!important;height:100%!important;
+ }
+ :root #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  grid-column:2!important;grid-row:3!important;align-self:end!important;max-height:42%!important;
+ }
+}
+
+/* 3. Tablet Portrait (700px - 959.98px, non-landscape): Clean spacious vertical studio cockpit */
+@media (min-width:700px) and (max-width:959.98px){
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card){
+  display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr)!important;gap:6px!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto!important;
+  gap:8px!important;align-items:stretch!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray{
-  flex-direction:row!important;align-items:center!important;gap:8px!important;
-  height:auto!important;padding:0 0 6px!important;border-right:0!important;
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > section.card{
+  grid-column:1!important;grid-row:1!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0 0 8px!important;margin:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > section.card > .hd{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done{
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs{
+  order:1!important;flex:1 1 260px!important;width:auto!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done .dz-top{
+  order:2!important;flex:1 1 180px!important;min-width:0!important;padding:4px 8px!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done .dz-acts{
+  order:3!important;width:auto!important;flex:none!important;display:flex!important;gap:6px!important;margin:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main{
+  grid-column:1!important;grid-row:2!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  max-height:36dvh!important;padding:0!important;margin:0!important;border:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main .mcol:first-child{
+  display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main .mcol:nth-child(2),
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #pf_to_preview{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) details.card.fold{
+  grid-column:auto!important;grid-row:auto!important;margin:0!important;padding:0!important;
+  border-radius:10px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) details.card.fold > summary{
+  padding:7px 10px!important;min-height:34px!important;font-size:13px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) details.card.fold > :not(summary){
+  margin:0 10px 8px!important;
+ }
+ /* Step 1 (Crop) on Tablet Portrait: full-height single active canvas + right icon tool rail + Document Size bar */
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col:not(:has(#list > .card.full)){
+  grid-column:1!important;grid-row:3!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 104px!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  column-gap:10px!important;row-gap:0!important;align-items:stretch!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd{
+  grid-column:1 / -1!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  padding:0 0 6px!important;margin:0 0 6px!important;background:transparent!important;border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;border-radius:0!important;box-shadow:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd .pf-pv-acts .pf-more-btn,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-hd .pf-pv-acts .pf-rst-btn{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list:not(:has(> .card.full)){
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card:not(.active):not(.full){
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full){
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;max-width:100%!important;height:100%!important;min-height:0!important;
+  aspect-ratio:auto!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-cv-wrap{
+  width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-crop-stage canvas{
+  max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;margin:auto!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools:not([hidden]){
+  grid-column:2!important;grid-row:2 / span 2!important;align-self:stretch!important;
+  position:static!important;width:100%!important;max-width:100%!important;margin:0!important;
+  padding:2px 0 4px 8px!important;background:transparent!important;border:0!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-row{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:first-of-type::before{
+  content:"CROP";grid-column:1/-1;font-size:9.5px;font-weight:750;letter-spacing:.06em;color:var(--mut);
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-grp:nth-of-type(2)::before{
+  content:"ADJUST";grid-column:1/-1;font-size:9.5px;font-weight:750;letter-spacing:.06em;color:var(--mut);
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-sep{
+  display:block!important;width:100%!important;height:1px!important;margin:2px 0!important;
+  background:color-mix(in srgb,var(--bd) 60%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-ic,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.fs-btn{
+  width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0!important;gap:0!important;border-radius:8px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn .pf-btn-txt{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_more_btn .pf-btn-txt{
+  display:inline!important;font-size:11px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select.pf-enh-sel,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_cflip,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-rot-ctrl,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-wrap{
+  grid-column:1 / -1!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #list > .card.active:not(.full) .pf-card-foot{
+  grid-column:1!important;grid-row:3!important;align-self:end!important;
+  width:100%!important;max-width:100%!important;margin:6px 0 0!important;padding:6px 0 0!important;
+  border-left:0!important;border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ /* Step 2 (Preview) on Tablet Portrait: full-height unboxed Print Canvas + compact horizontal Edited docs + Right Controls Rail */
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane{
+  grid-column:1!important;grid-row:3!important;
+  display:flex!important;flex-direction:column!important;gap:6px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane > .hd{
+  padding:0 0 6px!important;margin:0!important;flex-shrink:0!important;
   border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-hd{
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(142px,24%,168px)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  column-gap:10px!important;row-gap:6px!important;min-height:0!important;flex:1 1 0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item{
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-tray{
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray{
+  grid-column:1 / -1!important;grid-row:1!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;
+  height:auto!important;max-height:none!important;padding:0 0 6px!important;
+  border:0!important;border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-hd{
   flex:none!important;border-bottom:0!important;padding:0!important;white-space:nowrap!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-list{
-  flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:0!important;
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-list{
+  display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;
+  gap:6px!important;padding:0!important;align-items:center!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-item{
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-item{
   flex:0 0 auto!important;width:auto!important;min-width:132px!important;max-width:172px!important;
   grid-template-columns:28px minmax(0,1fr)!important;padding:4px 6px!important;
-  border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;border-radius:8px!important;touch-action:pan-x!important;
+  border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)!important;border-radius:8px!important;
+  touch-action:pan-x!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-thumb{
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-thumb{
   width:28px!important;height:36px!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-tray-dim{
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-tray-dim{
   display:none!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full #pvbox{
-  padding:8px 46px 8px 8px!important;
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-canvas-col{
+  grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;
  }
- :root body.pf-pv-fs-open #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane.pv-full .pv-scale-tip{
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item .pv-canvas-col{
+  grid-row:1!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-stage{
+  flex:1 1 0!important;height:100%!important;min-height:0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pvbox canvas{
+  max-height:calc(100% - 28px)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail{
+  grid-column:2!important;grid-row:2!important;padding:0 0 4px 10px!important;gap:6px!important;
+  border-left:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane .pv-workspace.pv-single-item #pf_pv_rail{
+  grid-row:1!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane #pf_pv_rail #pvsl{
+  grid-column:auto!important;grid-row:auto!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .dock{
+  grid-column:1!important;grid-row:4!important;width:100%!important;
+ }
+}
+
+/* 4. Large Tablet Portrait & Tall Desktop (>= 960px, non-landscape, e.g., iPad Pro 1024x1366): Unified 2-Column Studio matching Landscape */
+@media (min-width:960px){
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card){
+  display:grid!important;
+  grid-template-columns:clamp(212px,23vw,262px) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  row-gap:0!important;column-gap:14px!important;align-items:stretch!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > section.card{
+  grid-column:1!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0 12px 8px 0!important;margin:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > section.card > .hd,
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done .dz-acts{
   display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done{
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs{
+  order:1!important;display:flex!important;width:100%!important;gap:3px!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #pf_ws_tabs button{
+  flex:1 1 0!important;min-width:0!important;padding:5px 6px!important;
+  font-size:11.5px!important;white-space:normal!important;line-height:1.18!important;text-align:center!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) #dz_done .dz-top{
+  order:2!important;display:flex!important;align-items:center!important;gap:8px!important;
+  padding:6px 8px!important;border-radius:10px!important;background:var(--soft)!important;border:1px solid var(--bd)!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main{
+  grid-column:1!important;grid-row:2!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;
+  height:100%!important;padding:0 12px 8px 0!important;margin:0!important;
+  border-right:1px solid color-mix(in srgb,var(--bd) 65%,transparent)!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main .mcol:first-child{
+  display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .main .mcol:nth-child(2){
+  display:none!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card) > .dock{
+  grid-column:1!important;grid-row:3!important;width:100%!important;
+ }
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) .pf-doc-col{
+  grid-column:2!important;grid-row:1 / span 3!important;align-self:stretch!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard{
+  display:contents!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) #pvcard .pv-main-pane{
+  grid-column:2!important;grid-row:1 / span 3!important;align-self:stretch!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;
+ }
+ :root:not([data-land="1"]) #v-add[data-pf-step="preview"]:has(#list > .card) .land-only-act{
+  display:inline-flex!important;
  }
 }
 </style></head><body>
@@ -7425,7 +8076,7 @@ body.pf-pv-fs-open .mob-dock{
 </div>
 </section>
 <div class="pf-doc-col">
-<div class="pf-doc-hd"><div class="pf-doc-hd-title"><span class="step">1</span><h2>Documents &amp; Crops</h2></div><div class="pf-doc-nav" id="pf_at_nav" hidden role="group" aria-label="Switch active document"><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_prev" aria-label="Previous document" title="Previous document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Prev</span></button><span class="pf-doc-nav-cnt" id="pf_at_title">1/1</span><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_next" aria-label="Next document" title="Next document"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button></div></div>
+<div class="pf-doc-hd"><div class="pf-doc-hd-title"><span class="step">1</span><h2>Documents &amp; Crops</h2></div><div class="pf-doc-nav" id="pf_at_nav" hidden role="group" aria-label="Switch active document"><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_prev" aria-label="Previous document" title="Previous document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Prev</span></button><span class="pf-doc-nav-cnt" id="pf_at_title">1/1</span><button type="button" class="g sm pf-doc-nav-btn" id="pf_u_next" aria-label="Next document" title="Next document"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button><button type="button" class="g sm pv-fs-exit-btn" id="pf_crop_fs_exit" hidden aria-label="Exit full-screen" title="Exit full-screen (Esc)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span>Exit full screen</span></button></div></div>
 <div id="list" class="col" style="margin-top:14px;margin-bottom:14px"></div>
 <section class="card pf-at-bar" id="pf_active_tools" hidden aria-label="Active document tools">
 <div class="pf-at-row">
@@ -7538,17 +8189,7 @@ body.pf-pv-fs-open .mob-dock{
 <button type="button" class="desk-ws" id="pf_to_preview" style="margin-top:4px" hidden>Next: Preview &amp; Print →</button>
 </div>
 <div class="mcol">
-<section class="card" id="pvcard" style="display:none"><div class="pv-main-pane"><div class="hd"><span class="step">3</span><h2>Preview</h2><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn land-only-act">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn land-only-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button><button type="button" class="sm" id="pv_print" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div><div id="pvinfo"></div><div class="pv-quick-bar" id="pf_pv_qbar"><div class="pv-qb-grp"><span class="pv-qb-lbl">Layout:</span><button type="button" class="g sm" id="pf_lay_pack" title="Pack all documents cleanly onto minimum pages">Auto-pack</button><button type="button" class="g sm" id="pf_lay_1" title="Put 1 document per page, centered">1 / page</button><button type="button" class="g sm" id="pf_lay_2" title="Put 2 documents per page">2 / page</button><button type="button" class="g sm" id="pf_lay_dup" hidden title="Place Front on Page 1 and mirrored Back on Page 2 for double-sided printing">Duplex</button></div><span class="pv-qb-sep" aria-hidden="true"></span><div class="pv-qb-grp"><span class="pv-qb-lbl">Copies:</span><div class="pf-copy-pill" style="height:26px"><button type="button" id="pf_cp_dec" aria-label="Decrease copies">−</button><span id="pf_cp_val">1×</span><button type="button" id="pf_cp_inc" aria-label="Increase copies">+</button></div><button type="button" class="g sm" id="pf_cp_fill" title="Fill the print sheet with copies of the selected document">Fill sheet</button></div></div><div class="pv-workspace" id="pf_pv_ws"><aside class="pv-tray" id="pf_pv_tray" aria-label="Edited documents tray"><div class="pv-tray-hd"><span>Edited docs</span><b id="pf_tray_cnt">0</b></div><div class="pv-tray-list" id="pf_tray_list"></div></aside><div class="pv-canvas-col"><div class="pv-stage"><div id="pvbox"></div><button type="button" class="pv-ori-btn pv-fs-btn" id="pf_pv_fs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="pv-ori-btn" id="pf_orient" aria-label="Page orientation: Vertical. Switch to Horizontal" title="Vertical page — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div><button type="button" class="g sm pv-add-pg-btn" id="pf_pv_add_pg" title="Add a new print page (or drop an image here)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Add page</span></button><div class="pv-scale-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span><b>Exact size tip:</b> In your printer dialog, choose <b>Scale: 100% / Actual size</b> (turn off Fit to page).</span></div></div></div></div>
-<div id="pvsl" class="sl-box" hidden>
-<div class="pv-align-hd"><span>Align on page</span><small>or drag directly</small></div>
-<div class="pp-align-row">
-<button type="button" class="g sm" id="pf_al_tl">Top-left</button>
-<button type="button" class="g sm" id="pf_al_tc">Top-centre</button>
-<button type="button" class="g sm" id="pf_al_mid">Centre</button>
-<button type="button" class="g sm" id="posr">Reset</button>
-</div>
-</div>
-</section>
+<section class="card" id="pvcard" style="display:none"><div class="pv-main-pane" id="pf_pv_pane"><div class="hd"><span class="step">3</span><h2>Preview</h2><div class="pf-pv-acts"><button type="button" class="g sm pf-more-btn land-only-act">+ Add more</button><button type="button" class="g sm rst-btn pf-rst-btn land-only-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start over</span></button><button type="button" class="g sm pv-fs-exit-btn" id="pf_pv_fs_exit" hidden aria-label="Exit full-screen preview" title="Exit full-screen preview (Esc)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span>Exit full screen</span></button><button type="button" class="sm" id="pv_print" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>Print</button></div></div><div class="pv-workspace" id="pf_pv_ws"><aside class="pv-tray" id="pf_pv_tray" aria-label="Edited documents tray"><div class="pv-tray-hd"><span>Edited docs</span><b id="pf_tray_cnt">0</b></div><div class="pv-tray-list" id="pf_tray_list"></div></aside><div class="pv-canvas-col"><div class="pv-stage"><button type="button" class="g sm pv-side-nav pv-side-prev" id="pf_pv_prev" hidden aria-label="Previous page" title="Previous page (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div id="pvbox"></div><button type="button" class="g sm pv-side-nav pv-side-next" id="pf_pv_next" hidden aria-label="Next page" title="Next page (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><button type="button" class="pv-ori-btn pv-fs-btn" id="pf_pv_fs" aria-label="Full-screen tool view" title="Full-screen tool view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="pv-ori-btn" id="pf_orient" aria-label="Page orientation: Vertical. Switch to Horizontal" title="Vertical page — click to switch to Horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="10" height="16" rx="1.8"/><path d="M19 10a4.5 4.5 0 0 0-2.5-4"/><path d="M19 6.5V10h-3.5"/></svg></button></div></div><aside class="pv-right-rail" id="pf_pv_rail" aria-label="Layout, copies, alignment and page controls"><div class="pv-rail-sec pv-rail-layout" id="pf_pv_qbar"><span class="pv-rail-lbl">Layout</span><div class="pv-rail-grid"><button type="button" class="g sm" id="pf_lay_pack" title="Pack all documents cleanly onto minimum pages">Auto-pack</button><button type="button" class="g sm" id="pf_lay_1" title="Put 1 document per page, centered">1 / page</button><button type="button" class="g sm" id="pf_lay_2" title="Put 2 documents per page">2 / page</button><button type="button" class="g sm" id="pf_lay_dup" hidden title="Place Front on Page 1 and mirrored Back on Page 2 for double-sided printing">Duplex</button></div></div><div class="pv-rail-sec pv-rail-copies"><span class="pv-rail-lbl">Copies</span><div class="pf-copy-pill"><button type="button" id="pf_cp_dec" aria-label="Decrease copies">−</button><span id="pf_cp_val">1×</span><button type="button" id="pf_cp_inc" aria-label="Increase copies">+</button></div><button type="button" class="g sm pv-rail-btn" id="pf_cp_fill" title="Fill the print sheet with copies of the selected document">Fill sheet</button></div><div id="pvsl" class="pv-rail-sec pv-rail-align sl-box" hidden><div class="pv-align-hd"><span>Align on page</span><small>or drag</small></div><div class="pp-align-row"><button type="button" class="g sm" id="pf_al_tl">Top-left</button><button type="button" class="g sm" id="pf_al_tc">Top-centre</button><button type="button" class="g sm" id="pf_al_mid">Centre</button><button type="button" class="g sm" id="posr">Reset</button></div></div><div class="pv-rail-sec pv-rail-pages" id="pf_pv_pages_sec"><span class="pv-rail-lbl">Pages</span><div class="pv-rail-pages-row"><button type="button" class="g sm pv-add-pg-btn pv-rail-btn" id="pf_pv_add_pg" title="Add a new print page (or drop an image here)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add page</span></button><button type="button" class="g sm pv-del-pg-btn pv-rail-btn danger" id="pf_pv_del_pg" hidden title="Delete active page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg><span>Delete page</span></button></div></div></aside></div></div></section>
 </div>
 </div>
 <div class="dock"><div id="st"></div><div id="out"></div><button id="go" disabled>Add a photo to begin</button></div>
@@ -9878,6 +10519,39 @@ const setPfOrient=(ori,quiet)=>{
  if(!quiet){syncFitChips();saveChoices();if(slots.length)updatePreview();}
 };
 if($('pf_orient'))$('pf_orient').onclick=()=>setPfOrient(pfOrient==='landscape'?'portrait':'landscape');
+function setPfPvFs(force){
+ const on=typeof force==='boolean'?force:!document.body.classList.contains('pf-pv-fs-open');
+ document.body.classList.toggle('pf-pv-fs-open',on);
+ const btn=$('pf_pv_fs'),ex=$('pf_pv_fs_exit'),cex=$('pf_crop_fs_exit');
+ if(btn){
+  btn.classList.toggle('on',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  const lbl=on?'Exit full-screen (Esc)':'Full-screen tool view';
+  btn.title=lbl;btn.setAttribute('aria-label',lbl);
+  btn.innerHTML=on
+   ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>'
+   :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+ }
+ if(ex)ex.hidden=!on;
+ if(cex)cex.hidden=!on;
+ requestAnimationFrame(()=>{
+  if(typeof syncLandMetrics==='function')syncLandMetrics();
+  if(typeof syncPfOutputFold==='function')syncPfOutputFold();
+  if(typeof redraw==='function'&&lastItems.length)redraw();
+ });
+}
+function stepPfPvPage(delta){
+ const n=lastPages.length;
+ if(n<=1)return;
+ pvActivePg=(pvActivePg+delta+n)%n;
+ pvPgExplicit=true;
+ syncPvPageActions();
+}
+if($('pf_pv_fs'))$('pf_pv_fs').onclick=()=>setPfPvFs();
+if($('pf_pv_fs_exit'))$('pf_pv_fs_exit').onclick=()=>setPfPvFs(false);
+if($('pf_crop_fs_exit'))$('pf_crop_fs_exit').onclick=()=>setPfPvFs(false);
+if($('pf_pv_prev'))$('pf_pv_prev').onclick=()=>stepPfPvPage(-1);
+if($('pf_pv_next'))$('pf_pv_next').onclick=()=>stepPfPvPage(1);
 const centerDefPos=()=>{};
 $('mode').onchange=()=>{const v=$('mode').value;$('cwb').style.display=v==='csize'?'grid':'none';$('chb').style.display=v==='csize'?'block':'none';if(v==='fitpage')centerDefPos();slots.forEach(sl=>{if(!sl.kind||sl.kind==='default'){const o=cur(sl);if(PF_PHOTO_MODES.has(v))o.userFree=false;if(PF_PHOTO_MODES.has(v)||o.cropMode==='fixed'){applyPresetCropForSide(sl,o,{fullFit:true});if(sl._apply)sl._apply();else if(sl.cv)draw(sl);}}});syncFitChips();if(typeof syncPfOutputFold==='function')syncPfOutputFold();};
 ['f','f2','f4'].forEach(id=>$(id).onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;st('Loading '+fs.length+' file(s)…');await loadBatch(fs);st('');e.target.value='';});
@@ -10582,24 +11256,13 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();
  stepPfFs(e.key==='ArrowLeft'?-1:1);
 });
-const syncPfMoreBtns=()=>{const lbl=dzOpen?'Hide upload box':'Add more';const dm=$('dz_more');if(dm){const sp=dm.querySelector('span');if(sp)sp.textContent=lbl;else dm.textContent=lbl;}document.querySelectorAll('.pf-more-btn').forEach(b=>{b.textContent=dzOpen?'Hide upload box':'+ Add more';});};
-$('dz_more').onclick=()=>{dzOpen=!dzOpen;$('dz_box').hidden=!dzOpen;syncPfMoreBtns();if(dzOpen){setPfPvFs(false);const card=document.querySelector('#v-add > section.card');if(card)card.scrollTop=0;}if(typeof syncPfOutputFold==='function')requestAnimationFrame(syncPfOutputFold);};
-document.querySelectorAll('.pf-more-btn').forEach(b=>{b.onclick=()=>$('dz_more').click();});
-function setPfPvFs(on){
- const pane=document.querySelector('#pvcard .pv-main-pane');
- const btn=$('pf_pv_fs');
- const v=$('v-add');
- const active=!!(on&&pane&&v&&!v.hidden&&v.dataset.pfStep==='preview');
- if(pane)pane.classList.toggle('pv-full',active);
- document.body.classList.toggle('pf-pv-fs-open',active);
- if(btn&&typeof window._setFsBtn==='function')window._setFsBtn(btn,active);
- if(pane&&lastItems.length){requestAnimationFrame(()=>{redraw();renderPvTray(false);});}
-}
-if($('pf_pv_fs'))$('pf_pv_fs').onclick=()=>{const pane=document.querySelector('#pvcard .pv-main-pane');setPfPvFs(!(pane&&pane.classList.contains('pv-full')));};
+const syncPfMoreBtns=()=>{const dm=$('dz_more');if(dm){const sp=dm.querySelector('span');if(sp)sp.textContent='Add more';else dm.textContent='Add more';}document.querySelectorAll('.pf-more-btn').forEach(b=>{b.textContent='+ Add more';});};
+$('dz_more').onclick=()=>{dzOpen=false;if($('dz_box')&&slots.length)$('dz_box').hidden=true;syncPfMoreBtns();openChooser('add');};
+document.querySelectorAll('.pf-more-btn').forEach(b=>{b.onclick=()=>{dzOpen=false;if($('dz_box')&&slots.length)$('dz_box').hidden=true;syncPfMoreBtns();openChooser('add');};});
 const setPfStep=step=>{
  const v=$('v-add');if(!v)return;
  const s=(step==='preview'&&slots.length>0)?'preview':'crop';
- if(s==='preview')closePfFs();else setPfPvFs(false);
+ if(s==='preview')closePfFs();
  v.dataset.pfStep=s;
  document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{
   const on=b.dataset.pfstep===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');
@@ -10610,7 +11273,7 @@ const setPfStep=step=>{
 };
 document.querySelectorAll('#pf_ws_tabs button[data-pfstep]').forEach(b=>{b.onclick=()=>setPfStep(b.dataset.pfstep);});
 if($('pf_to_preview'))$('pf_to_preview').onclick=()=>setPfStep('preview');
-const resetAddTool=()=>{closePfFs();setPfPvFs(false);closePfMore();pfSelSlot=null;pvSelIdx=0;pfExplicitPages=1;pfManualPages=1;pfPageModes={};pfZCounter=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='fitpage';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;if($('pf_mg'))$('pf_mg').value='auto';if($('pf_gap'))$('pf_gap').value='auto';if($('pf_border'))$('pf_border').value='outline';if(typeof updPfOptBadge==='function')updPfOptBadge();if($('pvsl'))$('pvsl').hidden=true;if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
+const resetAddTool=()=>{closePfFs();setPfPvFs(false);closePfMore();pfSelSlot=null;pvSelIdx=0;pvActivePg=0;pvPgExplicit=false;pfExplicitPages=1;pfManualPages=1;pfPageModes={};pfZCounter=0;lastPages=[];slots.length=0;dzOpen=false;lastItems=[];pvTok++;if($('f'))$('f').value='';if($('f2'))$('f2').value='';if($('f4'))$('f4').value='';$('out').innerHTML='';st('');setPfOrient('portrait',true);$('mode').value='fitpage';$('mode').onchange();$('cw').value='85.6';$('ch').value='54';$('cunit').value='mm';prevCU='mm';$('paper').selectedIndex=0;$('fmt').selectedIndex=0;if($('pf_mg'))$('pf_mg').value='auto';if($('pf_gap'))$('pf_gap').value='auto';if($('pf_border'))$('pf_border').value='outline';if(typeof updPfOptBadge==='function')updPfOptBadge();if($('pvsl'))$('pvsl').hidden=true;if($('pf_pv_del_pg'))$('pf_pv_del_pg').hidden=true;if($('viewer'))$('viewer').hidden=true;setPfStep('crop');render();schedulePreview();};
 window._toolResets.add=resetAddTool;
 $('dz_clr').onclick=()=>{resetAddTool();};
 document.querySelectorAll('.pf-rst-btn').forEach(b=>{b.onclick=()=>{resetAddTool();};});
@@ -11015,8 +11678,8 @@ function render(){
    if(opt==='loupe'){togglePfLoupe();syncActiveTools();return;}
    if(opt==='autolock'){togglePfAutoLock();syncActiveTools();return;}
    if(opt==='fitpage'){toggleSlotFitPage(s);return;}
-   if(a==='fsprev'){stepPfFs(-1);return;}
-   if(a==='fsnext'){stepPfFs(1);return;}
+   if(a==='fsprev'){if(pfFsSlot)stepPfFs(-1);else if($('pf_u_prev'))$('pf_u_prev').click();return;}
+   if(a==='fsnext'){if(pfFsSlot)stepPfFs(1);else if($('pf_u_next'))$('pf_u_next').click();return;}
    if(a==='fs'){if(pfFsSlot===s)closePfFs();else openPfFs(s);return;}
    if(a==='fsdone'){o.locked=true;closePfFs();s._apply();schedulePreview();return;}
    if(a==='x'){if(pfFsSlot===s)pfFsSlot=null;slots.splice(idx,1);if(pfSelSlot===s)pfSelSlot=slots[Math.min(idx,slots.length-1)]||null;}
@@ -11517,7 +12180,7 @@ function layout(items,opts){
   return pages;
 }
 
-let pvT=null,pvTok=0,lastItems=[],lastPages=[],pvSelIdx=0,pfDragIdx=null,pfTouchDragging=false;
+let pvT=null,pvTok=0,lastItems=[],lastPages=[],pvSelIdx=0,pvActivePg=0,pvPgExplicit=false,pfDragIdx=null,pfTouchDragging=false;
 const getPvLayoutItem=(idx=pvSelIdx)=>{
  for(const p of lastPages){
   for(const it of p.items){if(it._pvIdx===idx)return it;}
@@ -11654,8 +12317,9 @@ const createPvGhostTracker=(idx,it,sourcePgIdx,x,y)=>{
   }
   if(overBox&&box){
    let bestPg=null,bestD=18;
-   box.querySelectorAll('.pv-pg').forEach(pg=>{
+   box.querySelectorAll('.pv-pg:not([hidden])').forEach(pg=>{
     const r=pg.getBoundingClientRect();
+    if(r.width<=0||r.height<=0)return;
     const d=pxY<r.top?(r.top-pxY):(pxY>r.bottom?(pxY-r.bottom):0);
     if(d<bestD){bestD=d;bestPg=pg;}
    });
@@ -11916,6 +12580,42 @@ function renderPvTray(forceRebuild){
   });
  }
 }
+function syncPvPageActions(){
+ const del=$('pf_pv_del_pg'),prevB=$('pf_pv_prev'),nextB=$('pf_pv_next');
+ const pgCount=lastPages.length;
+ if(!pgCount){
+  pvActivePg=0;pvPgExplicit=false;
+  if(del)del.hidden=true;
+  if(prevB)prevB.hidden=true;
+  if(nextB)nextB.hidden=true;
+  return;
+ }
+ const curIt=getPvLayoutItem(pvSelIdx);
+ if(!pvPgExplicit&&curIt&&typeof curIt._pgIdx==='number'&&curIt._pgIdx>=0&&curIt._pgIdx<pgCount){
+  pvActivePg=curIt._pgIdx;
+ }
+ if(pvActivePg<0||pvActivePg>=pgCount)pvActivePg=Math.max(0,pgCount-1);
+ const box=$('pvbox');
+ if(box){
+  box.querySelectorAll('.pv-pg').forEach((w,idx)=>{
+   const active=idx===pvActivePg;
+   w.hidden=!active;
+   w.classList.toggle('pv-pg-active',pgCount>1&&active);
+  });
+ }
+ const multiPg=pgCount>1;
+ if(prevB)prevB.hidden=!multiPg;
+ if(nextB)nextB.hidden=!multiPg;
+ if(!del)return;
+ del.hidden=!multiPg;
+ del.classList.toggle('danger',multiPg);
+ if(multiPg){
+  const sp=del.querySelector('span');
+  const lbl='Delete page '+(pvActivePg+1);
+  if(sp)sp.textContent=lbl;else del.textContent=lbl;
+  del.title='Delete page '+(pvActivePg+1)+' and move any docs back to Edited docs';
+ }
+}
 const syncPvTargetUI=(scrollPg)=>{
  if(pvSelIdx>=lastItems.length)pvSelIdx=Math.max(0,lastItems.length-1);
  const curIt=getPvLayoutItem(pvSelIdx);
@@ -11925,14 +12625,14 @@ const syncPvTargetUI=(scrollPg)=>{
   const canMove=!!(curIt&&(curIt.availX>0.5||curIt.availY>0.5));
   $('pvsl').hidden=!canMove;
  }
- renderPvTray(false);
  if(scrollPg){
-  const pgToScroll=curIt?curIt._pgIdx:((curSd&&typeof curSd._pgIdx==='number'&&curSd._pgIdx>=0)?curSd._pgIdx:-1);
-  if(pgToScroll>=0){
-   const pgs=$('pvbox').querySelectorAll('.pv-pg'),tp=pgs[pgToScroll];
-   if(tp)tp.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const pgToShow=curIt?curIt._pgIdx:((curSd&&typeof curSd._pgIdx==='number'&&curSd._pgIdx>=0)?curSd._pgIdx:-1);
+  if(pgToShow>=0&&pgToShow<lastPages.length){
+   pvActivePg=pgToShow;pvPgExplicit=true;
   }
  }
+ syncPvPageActions();
+ renderPvTray(false);
 };
 function bindPvDrag(c){
  let drag=null;
@@ -12031,6 +12731,7 @@ function redraw(){
   let wrap=reuse?oldPgs[i]:null,frame=wrap?wrap.querySelector('.pv-pg-frame'):null,c=wrap?wrap.querySelector('canvas'):null;
   if(!wrap){
    wrap=document.createElement('div');wrap.className='pv-pg';wrap.dataset.pgIdx=String(i);
+   wrap.addEventListener('pointerdown',()=>{const pi=+wrap.dataset.pgIdx;if(!isNaN(pi)){pvActivePg=pi;pvPgExplicit=true;syncPvPageActions();}});
    bindPgDrop(wrap,i,false);
    const hd=document.createElement('div');hd.className='pv-pg-head';
    const lb=document.createElement('div');lb.className='pv-pg-lbl';hd.appendChild(lb);
@@ -12041,6 +12742,8 @@ function redraw(){
    wrap.appendChild(frame);
    bindPvDrag(c);
    box.appendChild(wrap);
+  }else{
+   wrap.dataset.pgIdx=String(i);
   }
   const lb=wrap.querySelector('.pv-pg-lbl');
   if(lb)lb.textContent='Page '+(i+1)+' of '+pages.length;
@@ -12049,20 +12752,13 @@ function redraw(){
    hd.hidden=false;
    const oldMs=hd.querySelector('.pv-pg-mode-seg');
    if(oldMs)oldMs.remove();
-   let rm=hd.querySelector('.pv-pg-rm');
-   const canDeletePg=pages.length>1,canClearPg=pages.length===1&&p.items.length>0;
-   if(canDeletePg||canClearPg){
-    if(!rm){rm=document.createElement('button');rm.type='button';hd.appendChild(rm);}
-    rm.className='g sm pv-pg-rm'+(canDeletePg?' danger':'');
-    rm.textContent=canDeletePg?'Delete page':'Clear page';
-    rm.title=canDeletePg?'Delete this page and move any docs back to Edited docs':'Remove all docs from this page back to Edited docs';
-    rm.onclick=()=>canDeletePg?deletePgAt(i):clearPgAt(i);
-   }else if(rm)rm.remove();
+   const oldRm=hd.querySelector('.pv-pg-rm');
+   if(oldRm)oldRm.remove();
   }
   if(!c)return;
   const dragMeta=p.drag||{movable:false};
   c._pvMeta={pw:p.w,ph:p.h,movable:dragMeta.movable,multi,items:p.items,pgIdx:i,layoutMode:p.layoutMode};
-  const touchAct=dragMeta.movable?(multi?'pan-y':'none'):'auto';
+  const touchAct=dragMeta.movable?'none':'auto';
   if(!reuse){
    c.style.cssText='display:block;width:auto;height:auto;max-width:100%;margin:0 auto;border:1px solid var(--bd);box-shadow:0 1px 6px #0003;background:#fff;touch-action:'+touchAct+';cursor:'+(p.items.length?'grab':'default');
   }else{
@@ -12135,17 +12831,13 @@ function redraw(){
  const ws=$('pf_pv_ws');
  if(ws)ws.classList.toggle('pv-single-item',lastItems.length<=1&&placedCnt===lastItems.length&&pages.length<=1);
  if(typeof syncPvQuickBar==='function')syncPvQuickBar();
- const fm=$('fmt').selectedOptions[0].text.split(' (')[0],pp=$('paper').selectedOptions[0].text.split(' (')[0],ori=pfOrient==='landscape'?'Horizontal':'Vertical';
- $('pvinfo').textContent=placedCnt===0
-  ?(pages.length+' page'+(pages.length>1?'s':'')+' (0 placed) · '+pp+' ('+ori+') · '+fm+' · Drag from Edited docs onto a page')
-  :(pages.length+' page'+(pages.length>1?'s':'')+' ('+placedCnt+' placed) · '+pp+' ('+ori+') · '+fm+(lastItems.length>1?' · Drag docs to arrange or tap a Layout preset':' · Ready to print or download'));
 }
 
 function schedulePreview(){clearTimeout(pvT);pvT=setTimeout(updatePreview,300);}
 async function updatePreview(){
  const card=$('pvcard'),box=$('pvbox'),tok=++pvTok,outSlots=getOutputSlots();
- if(!outSlots.length){card.style.display='none';box.innerHTML='';lastPages=[];if($('pf_tray_list'))$('pf_tray_list').innerHTML='';if(box.parentElement)box.parentElement.classList.remove('pv-multi');return;}
- card.style.display='block';$('pvinfo').textContent='Updating preview…';
+ if(!outSlots.length){setPfPvFs(false);card.style.display='none';box.innerHTML='';lastPages=[];if($('pf_tray_list'))$('pf_tray_list').innerHTML='';if(box.parentElement)box.parentElement.classList.remove('pv-multi');return;}
+ card.style.display='block';
  const dpi=window.innerWidth>=960?110:80,px=v=>Math.max(1,Math.round(v/25.4*dpi)),items=[];
  for(const sl of outSlots){
   const slotNum=slots.indexOf(sl)+1,copies=Math.max(1,sl.copies||1);
@@ -12468,7 +13160,14 @@ window._setFsBtn=(btn,on)=>{
  btn.setAttribute('aria-label',lbl);btn.title=lbl;
  btn.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();if(typeof setPfPvFs==='function')setPfPvFs(false);[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeNavPops();closeD();closePfMore();if($('viewer')&&!$('viewer').hidden)$('viewer').hidden=true;closePfFs();setPfPvFs(false);[['sig_pad_box','sig_pad_full'],['sig_pvwrap','sig_pv_full'],['red_wrap','red_full'],['pp_crop_box','pp_crop_full']].forEach(([b,t])=>{if($(b)&&$(b).classList.contains('full')){$(b).classList.remove('full');window._setFsBtn($(t),false);if(b==='pp_crop_box'&&window._onPpFsClose)window._onPpFsClose();}});}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!pfFsSlot&&$('v-add')&&!$('v-add').hidden&&$('v-add').dataset.pfStep==='preview'&&lastPages.length>1){
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if($('dlg')&&$('dlg').classList.contains('on'))return;
+  e.preventDefault();stepPfPvPage(e.key==='ArrowLeft'?-1:1);
+ }
+});
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
@@ -12652,17 +13351,15 @@ const TOOL_DOCS={
 };
 function placeTab(){$('upd').style.left='50%';}
 const syncPfLandLayout=isLand=>{
- const v=$('v-add'),pv=$('pvcard'),sl=$('pvsl');
- if(!v||!pv||!sl)return;
+ const v=$('v-add'),pv=$('pvcard');
+ if(!v||!pv)return;
  const mcols=v.querySelectorAll(':scope > .main > .mcol'),c1=mcols[0],c2=mcols[1];
  if(!c1||!c2)return;
- const inPv=isLand&&v.dataset.pfHas==='1'&&v.dataset.pfStep==='preview';
+ const inPv=(isLand||window.innerWidth>=700)&&v.dataset.pfHas==='1'&&v.dataset.pfStep==='preview';
  if(inPv){
-  if(sl.parentElement!==c1)c1.appendChild(sl);
   if(pv.parentElement!==v)v.insertBefore(pv,v.querySelector(':scope > .main'));
  }else{
   if(pv.parentElement!==c2)c2.appendChild(pv);
-  if(sl.parentElement!==pv)pv.appendChild(sl);
  }
 };
 const syncPpLandLayout=isLand=>{
@@ -12848,25 +13545,27 @@ const syncStudioLandLayout=isLand=>{
 };
 const syncLandMetrics=()=>{
  const root=document.documentElement;
+ const fsOpen=document.body.classList.contains('pf-pv-fs-open');
  const dock=$('app_dock');
- const dockH=dock&&dock.offsetHeight>0?Math.ceil(dock.offsetHeight):0;
+ const dockH=!fsOpen&&dock&&dock.offsetHeight>0?Math.ceil(dock.offsetHeight):0;
  if(dockH>0)root.style.setProperty('--app-dock-h',dockH+'px');
  else root.style.removeProperty('--app-dock-h');
+ const nav=$('site_nav'),ph=$('page_head'),st=$('tab_stage');
+ const navH=!fsOpen&&nav?Math.ceil(nav.getBoundingClientRect().height):0;
+ let phH=0;
+ if(!fsOpen&&ph&&!ph.hidden){
+  const cs=getComputedStyle(ph);
+  phH=Math.ceil(ph.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0));
+ }
+ const stTop=st?(parseFloat(getComputedStyle(st).paddingTop)||8):8;
+ const botClear=fsOpen?8:(dockH>0?(dockH+12):10);
+ const chrome=navH+phH+stTop+botClear;
+ root.style.setProperty('--pf-chrome',chrome+'px');
  if(!root.hasAttribute('data-land')){
   root.style.removeProperty('--land-chrome');
   root.removeAttribute('data-land-scroll');
   return;
  }
- const nav=$('site_nav'),ph=$('page_head'),st=$('tab_stage');
- const navH=nav?Math.ceil(nav.getBoundingClientRect().height):60;
- let phH=0;
- if(ph&&!ph.hidden){
-  const cs=getComputedStyle(ph);
-  phH=Math.ceil(ph.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0));
- }
- const stTop=st?(parseFloat(getComputedStyle(st).paddingTop)||8):8;
- const botClear=dockH>0?(dockH+20):14;
- const chrome=navH+phH+stTop+botClear;
  root.style.setProperty('--land-chrome',chrome+'px');
  const vh=window.innerHeight||(root.clientHeight||0);
  const avail=vh-chrome;
@@ -12950,8 +13649,7 @@ const syncPfPreviewOnViewport=()=>{
 if($('tool_doc'))$('tool_doc').addEventListener('toggle',()=>requestAnimationFrame(syncLandMetrics));
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{updLand();syncPfPreviewOnViewport();requestAnimationFrame(syncLandMetrics);});
 window.addEventListener('resize',()=>{placeTab();updLand();syncPfPreviewOnViewport();if(window._fitGrid)window._fitGrid();});updLand();
-function go(v,noAnim){if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
- if(v!=='add'&&typeof setPfPvFs==='function')setPfPvFs(false);
+function go(v,noAnim){if(typeof setPfPvFs==='function')setPfPvFs(false);if($('tab_stage')){$('tab_stage').style.height='';$('tab_stage').style.minHeight='';}if(v==='out')v='add';if(v==='done'&&!window._curResult)v='home';if(!VIEWS[v])v='home';
  if(v!=='qr'&&window._stopQrCam)window._stopQrCam();
  const prev=_curView;_curView=v;
  const inTool=v==='add'||v==='out',anyTool=inTool||['ocr','conv','ms','comp','sign','pp','qr','red','lock','meta','inv','crop','pdfed','collage','imgedit','zip','bgrem','vector'].includes(v),inSetSub=v==='help'||v==='get';
@@ -14362,9 +15060,20 @@ if($('pf_pv_add_pg')){
  $('pf_pv_add_pg').onclick=()=>{
   pfManualPages=Math.max(pfManualPages,lastPages.length)+1;
   pfExplicitPages=Math.max(pfExplicitPages,pfManualPages);
+  pvActivePg=pfManualPages-1;pvPgExplicit=true;
   redraw();
   const pgs=$('pvbox').querySelectorAll('.pv-pg'),lastPg=pgs[pgs.length-1];
   if(lastPg)lastPg.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+}
+if($('pf_pv_del_pg')){
+ $('pf_pv_del_pg').onclick=()=>{
+  if(lastPages.length>1){
+   const target=Math.max(0,Math.min(pvActivePg,lastPages.length-1));
+   pvActivePg=Math.max(0,Math.min(target,lastPages.length-2));
+   pvPgExplicit=true;
+   deletePgAt(target);
+  }
  };
 }
 const setPfAlign=(px,py)=>setSelectedPvPos(px,py);
