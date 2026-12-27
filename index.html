@@ -4384,19 +4384,31 @@ select:not(.pf-enh-sel){padding-right:34px!important;background-position:right 9
 .vs-body{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 @media (min-width:960px){.vs-body{grid-template-columns:minmax(0,1.45fr) minmax(320px,390px);gap:14px}}
 .vs-canvas-col{display:flex;flex-direction:column;gap:8px;min-width:0}
-.vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 7px;border-radius:11px;background:var(--soft);border:1px solid var(--bd)}
+.vs-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--bd);min-width:0}
+.vs-tools.is-single{flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+.vs-tools.is-single::-webkit-scrollbar{display:none}
+.vs-tools.is-multi{flex-wrap:wrap!important;align-items:center!important;overflow-x:visible!important;overflow-y:visible!important}
 .vs-tbtn{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:32px!important;height:32px;padding:0 8px!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:color-mix(in srgb,var(--soft) 68%,var(--card))!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0!important;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s}
 .vs-tbtn:disabled{opacity:.38!important;cursor:not-allowed;pointer-events:none}
 .vs-tbtn span{display:inline;white-space:nowrap}
-.vs-tsep{width:1px;height:20px;background:var(--bd);margin:0 2px;flex:0 0 1px}
+.vs-tsep{width:1px;height:20px;background:var(--bd);margin:0 2px;flex:0 0 1px;align-self:center}
 .vs-tbtn.vs-tbtn-danger{color:#e11d48!important;border-color:color-mix(in srgb,#e11d48 28%,var(--bd))!important}
 .vs-tbtn.vs-tbtn-danger:hover{background:color-mix(in srgb,#e11d48 10%,var(--card))!important;border-color:#e11d48!important;color:#e11d48!important}
+.vs-tlayout-btn{flex:0 0 auto;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:8px!important;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd))!important;background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;color:var(--acc-txt)!important;display:inline-flex;align-items:center;justify-content:center;margin:0!important;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.vs-tlayout-btn:hover{background:color-mix(in srgb,var(--acc) 20%,var(--card))!important;border-color:var(--acc)!important}
+.vs-tlayout-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vs-tools.is-single .vs-tlayout-btn{position:sticky;right:0;z-index:2;margin-left:auto!important;box-shadow:-10px 0 10px -4px var(--card),6px 0 0 0 var(--card)}
 @media (max-width:640px){
- .vs-tools{flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;gap:4px!important;padding:5px 6px!important}
- .vs-tools::-webkit-scrollbar{display:none}
- .vs-tbtn{min-width:50px!important;height:44px!important;min-height:44px!important;padding:4px 7px!important;flex-direction:column!important;gap:2px!important;scroll-snap-align:start}
- .vs-tbtn span{display:block!important;font-size:10px!important;line-height:1.1}
- .vs-tsep{align-self:center;height:26px}
+ .vs-tools{padding:5px 6px}
+ .vs-tools.is-single .vs-tbtn{min-width:50px!important;height:44px!important;min-height:44px!important;padding:4px 7px!important;flex-direction:column!important;gap:2px!important;scroll-snap-align:start}
+ .vs-tools.is-single .vs-tbtn span{display:block!important;font-size:10px!important;line-height:1.1}
+ .vs-tools.is-single .vs-tsep{height:26px}
+ .vs-tools.is-single .vs-tlayout-btn{width:36px!important;min-width:36px!important;height:44px!important;min-height:44px!important}
+ .vs-tools.is-multi{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px!important}
+ .vs-tools.is-multi .vs-tbtn{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:4px 2px!important;flex-direction:column!important;gap:2px!important}
+ .vs-tools.is-multi .vs-tbtn span{display:block!important;font-size:9.5px!important;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .vs-tools.is-multi .vs-tsep{display:none!important}
+ .vs-tools.is-multi .vs-tlayout-btn{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important}
 }
 @media (max-width:520px){
  .vs-top{padding:6px;gap:6px}
@@ -5046,7 +5058,7 @@ body.vs-fs-open{overflow:hidden!important}
 }
 .vs-tools{
  background:var(--card)!important;border:1px solid var(--bd)!important;
- border-radius:14px!important;padding:6px!important;
+ border-radius:14px!important;
 }
 .vs-tbtn{border-radius:10px!important;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
 .vs-tbtn.on{
@@ -7310,7 +7322,7 @@ body.vs-fs-open{overflow:hidden!important}
 
  <div class="vs-body">
   <div class="vs-canvas-col">
-   <div class="vs-tools" id="vs_tools" role="toolbar" aria-label="Vector drawing, pathfinder, transform and action tools">
+   <div class="vs-tools is-multi" id="vs_tools" role="toolbar" aria-label="Vector drawing, pathfinder, transform and action tools">
     <button type="button" class="vs-tbtn on" data-vtool="select" title="Select & Transform (V)" aria-label="Select"><svg viewBox="0 0 24 24"><path d="m4 4 7 16 2.5-6.5L20 11z"/></svg><span>Select</span></button>
     <button type="button" class="vs-tbtn" data-vtool="node" title="Node / Direct Point Edit (A) — drag points & curves" aria-label="Node Edit"><svg viewBox="0 0 24 24"><path d="M5 17c2-6 5-10 14-12"/><rect x="3" y="15" width="4" height="4" rx=".8" fill="currentColor"/><rect x="17" y="3" width="4" height="4" rx=".8" fill="currentColor"/><circle cx="11" cy="7" r="2"/></svg><span>Nodes</span></button>
     <button type="button" class="vs-tbtn" data-vtool="rect" title="Rectangle / Rounded Box (R)" aria-label="Rect"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/></svg><span>Rect</span></button>
@@ -7335,6 +7347,7 @@ body.vs-fs-open{overflow:hidden!important}
     <button type="button" class="vs-tbtn" id="vs_ungrp" title="Ungroup layers (Ctrl+Shift+G)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 10l4 4" stroke-dasharray="2 2"/></svg><span>Ungroup</span></button>
     <button type="button" class="vs-tbtn" id="vs_clone" title="Clone / Duplicate selected layer (Ctrl+D or Alt+Drag)" aria-label="Clone" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Clone</span></button>
     <button type="button" class="vs-tbtn vs-tbtn-danger" id="vs_del" title="Delete selected layer (Del)" aria-label="Delete" disabled><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span>Delete</span></button>
+    <button type="button" class="vs-tlayout-btn" id="vs_tools_layout" title="Switch toolbar to a single scrollable row" aria-label="Switch toolbar to a single scrollable row" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M8.5 8v8M15.5 8v8"/></svg></button>
    </div>
 
    <div class="vs-stage" id="vs_stage_wrap">
@@ -8056,7 +8069,7 @@ body.vs-fs-open{overflow:hidden!important}
 <script src="converter-engine.js"></script>
 <script src="tool-bridge.js?v=5"></script>
 <script src="vector-pathfinder.js?v=1"></script>
-<script src="vector-studio.js?v=21"></script>
+<script src="vector-studio.js?v=23"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
