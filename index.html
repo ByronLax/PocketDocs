@@ -5224,7 +5224,7 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
  .pe-page-rail .pdf-pg-ind{width:100%!important;min-width:0!important;padding:3px 2px!important;font-size:10.5px!important}
  .pe-page-rail #pe_pg_jump{width:40px!important;min-width:0!important;height:26px!important;min-height:26px!important;padding:0 2px!important;font-size:10.5px!important}
  .pe-page-rail #pe_zm_val{position:relative;width:100%;min-width:0;font-size:10px;padding:3px 0}
- .pe-page-rail .pe-rail-end{margin-top:auto}
+ .pe-page-rail .pe-rail-end{margin-top:0}
 
  /* Minor horizontal hairlines between stacked buttons in 1-column mode */
  .pe-page-rail:not(.pe-cols-2) .pe-rail-grp>.ico-btn:not(:first-child)::before,
@@ -5349,7 +5349,7 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
   width:1px;height:16px;background:var(--pe-sep);pointer-events:none;
  }
  .pe-rail-sep{width:1px!important;height:22px!important;margin:0 4px!important;background:var(--pe-sep)!important;opacity:1!important}
- .pe-page-rail .pe-rail-end{margin-top:0;margin-left:auto}
+ .pe-page-rail .pe-rail-end{margin-top:0;margin-left:0}
  .pe-page-rail .ico-btn[data-tip]::after,
  .pe-page-rail .tool-rst[data-tip]::after{display:none!important}
 }
@@ -9539,6 +9539,11 @@ html[data-land="1"][data-land-scroll="1"] body{
   <aside class="pe-page-rail" id="pe_page_rail" data-noswipe="1" aria-label="Page and zoom toolbar">
    <button type="button" class="g sm ico-btn" id="pe_rail_cols" aria-label="Switch toolbar columns" aria-pressed="false" title="Switch to 2 columns" data-tip="2 columns"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></button>
    <span class="pe-rail-sep pe-rail-col-sep" aria-hidden="true"></span>
+   <div class="pe-rail-grp pe-rail-end" aria-label="View and reset">
+    <button type="button" class="g sm ico-btn fs-btn" id="pe_full" aria-label="Full screen" title="Full screen" data-tip="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+    <button type="button" class="g sm ico-btn rst-btn tool-rst" data-rst="pdfed" aria-label="Start over" title="Start over" data-tip="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+   </div>
+   <span class="pe-rail-sep" aria-hidden="true"></span>
    <div class="pe-rail-grp" aria-label="Page indicator">
     <span class="pdf-pg-ind" id="pe_pg_ind" title="Page 1 of 1">1/1</span>
     <select id="pe_pg_jump" hidden aria-label="Jump to page" title="Jump to page"></select>
@@ -9546,8 +9551,8 @@ html[data-land="1"][data-land-scroll="1"] body{
    <span class="pe-rail-sep" aria-hidden="true"></span>
    <div class="pe-rail-grp" aria-label="Page actions">
     <button type="button" class="g sm ico-btn" id="pe_pg_rot" title="Rotate page 90°" aria-label="Rotate page 90°" data-tip="Rotate 90°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
-    <button type="button" class="g sm ico-btn" id="pe_pg_left" title="Move page earlier" aria-label="Move page earlier" data-tip="Move earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
-    <button type="button" class="g sm ico-btn" id="pe_pg_right" title="Move page later" aria-label="Move page later" data-tip="Move later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_left" title="Move page earlier" aria-label="Move page earlier" data-tip="Move earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="13" y="4" width="7" height="16" rx="1.5"/><path d="M10 12H4M7 9l-3 3 3 3"/></svg></button>
+    <button type="button" class="g sm ico-btn" id="pe_pg_right" title="Move page later" aria-label="Move page later" data-tip="Move later"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="16" rx="1.5"/><path d="M14 12h6M17 9l3 3-3 3"/></svg></button>
     <button type="button" class="g sm ico-btn" id="pe_pg_dup" title="Duplicate page" aria-label="Duplicate page" data-tip="Duplicate page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
     <button type="button" class="g sm ico-btn" id="pe_pg_blank" title="Add blank page" aria-label="Insert blank page" data-tip="Add blank page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14h6"/></svg></button>
     <button type="button" class="g sm ico-btn" id="pe_pg_ins" title="Append PDF or image" aria-label="Append PDF or image" data-tip="Append file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></button>
@@ -9558,11 +9563,6 @@ html[data-land="1"][data-land-scroll="1"] body{
     <button type="button" class="g sm ico-btn" id="pe_zm_in" aria-label="Zoom in" title="Zoom in" data-tip="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <span id="pe_zm_val" title="Click to reset zoom to 100%">100%</span>
     <button type="button" class="g sm ico-btn" id="pe_zm_out" aria-label="Zoom out" title="Zoom out" data-tip="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-   </div>
-   <span class="pe-rail-sep" aria-hidden="true"></span>
-   <div class="pe-rail-grp pe-rail-end" aria-label="View and reset">
-    <button type="button" class="g sm ico-btn fs-btn" id="pe_full" aria-label="Full screen" title="Full screen" data-tip="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
-    <button type="button" class="g sm ico-btn rst-btn tool-rst" data-rst="pdfed" aria-label="Start over" title="Start over" data-tip="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
    </div>
   </aside>
  </div>
