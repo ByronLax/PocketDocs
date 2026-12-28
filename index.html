@@ -4943,6 +4943,14 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
 :root[data-theme="light"] .pe-stamp-pill[data-st="CONFIDENTIAL"]{color:#be123c!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="VERIFIED"]{color:#0f766e!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="DRAFT"]{color:#b45309!important}
+/* PDF Editor Font & Style Toolbar Controls */
+#pe_sub_edittext .pe-font-sel,#pe_sub_text .pe-font-sel{flex:1 1 155px;min-width:128px;max-width:100%}
+#pe_sub_edittext .pe-sz-inp,#pe_sub_text .pe-sz-inp{width:66px;padding:7px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.pe-sty-btn{min-width:34px!important;padding:6px 9px!important;font-size:13.5px!important;line-height:1!important}
+.pe-sty-btn.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.pe-font-hint{font-size:11.5px;color:var(--mut);flex-basis:100%;line-height:1.35}
+.pe-font-hint b{color:var(--fg);font-weight:650}
+.pe-font-hint .pe-hint-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc-txt);margin-left:4px;vertical-align:middle}
 
 /* ============================================================================
    ALL 19 TOOLS — UNIFIED ADOBE × CANVA × POCKETDOCS STUDIO WORKSPACE POLISH
@@ -9055,20 +9063,22 @@ html[data-land="1"][data-land-scroll="1"] body{
   </div>
   <div class="ed-bar" id="pe_sub_edittext" hidden>
    <input id="pe_et_val" type="text" placeholder="Tap any text on the PDF page to modify it…" style="flex:1 1 200px;padding:7px 10px;font-size:13.5px">
-   <select id="pe_et_font" aria-label="Replacement font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select>
-   <input id="pe_et_sz" type="number" min="6" max="72" value="12" title="Font size (pt)" style="width:64px;padding:7px 8px;font-size:13px">
-   <button type="button" class="g sm" id="pe_et_bold" title="Bold"><b>B</b></button>
+   <select id="pe_et_font" class="pe-font-sel" aria-label="Replacement font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
+   <input id="pe_et_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="12" title="Font size (pt)">
+   <button type="button" class="g sm pe-sty-btn" id="pe_et_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+   <button type="button" class="g sm pe-sty-btn" id="pe_et_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
    <input id="pe_et_col" type="color" value="#111827" title="Text ink color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
    <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
    <button type="button" class="g sm ico-btn danger" id="pe_et_erase" title="Erase selected PDF text" aria-label="Erase text" data-tip="Erase text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg></button>
-   <button type="button" class="g sm ico-btn" id="pe_et_rst" title="Restore original text" aria-label="Restore" data-tip="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-   <span id="pe_et_hint" style="font-size:12px;color:var(--mut);flex-basis:100%"></span>
+   <button type="button" class="g sm ico-btn" id="pe_et_rst" title="Restore original text, font &amp; size" aria-label="Restore" data-tip="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+   <span id="pe_et_hint" class="pe-font-hint"></span>
   </div>
   <div class="ed-bar" id="pe_sub_text" hidden>
    <input id="pe_txt_val" type="text" placeholder="Type text, then tap page…" value="Approved" style="flex:1 1 170px;padding:7px 10px;font-size:13.5px">
-   <select id="pe_txt_font" aria-label="Font"><option value="sans">Sans (Helvetica)</option><option value="serif">Serif (Times)</option><option value="mono">Mono (Courier)</option></select>
-   <input id="pe_txt_sz" type="number" min="8" max="72" value="18" title="Font size" style="width:68px;padding:7px 8px;font-size:13px">
-   <button type="button" class="g sm" id="pe_txt_bold"><b>B</b></button>
+   <select id="pe_txt_font" class="pe-font-sel" aria-label="Font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
+   <input id="pe_txt_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="18" title="Font size (pt)">
+   <button type="button" class="g sm pe-sty-btn" id="pe_txt_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+   <button type="button" class="g sm pe-sty-btn" id="pe_txt_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
    <label class="lock" style="margin:0;padding:4px 8px;font-size:12px"><input id="pe_txt_bg" type="checkbox"><span>White box behind</span></label>
   </div>
   <div class="ed-bar" id="pe_sub_shape" hidden>
@@ -21169,8 +21179,250 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
 (function(){
  // 11. PDF Editor
  let peSrcs=[],pePages=[],peCur=0,peTool='select',peZoom=1,peSel=-1,peEditIdx=-1,peDrag=null;
- let peColor='#111827',peLw=3,peBold=false,peCurName='edited.pdf',peOutBlob=null;
+ let peColor='#111827',peLw=3,peBold=false,peItalic=false,peCurName='edited.pdf',peOutBlob=null;
  const cv=$('pe_cv'),cx=cv.getContext('2d');
+
+ // Curated font catalog: PDF Standard (vector offline) + Microsoft Word + Google Docs & Google Fonts
+ const PE_FONTS=[
+  // PDF Standard (always instant & embedded as crisp vector fonts in PDF)
+  {id:'sans',label:'Helvetica (Sans)',group:'PDF Standard (Vector Offline)',css:'"Helvetica Neue", Helvetica, Arial, sans-serif',std:true,pdfBase:'sans'},
+  {id:'serif',label:'Times Roman (Serif)',group:'PDF Standard (Vector Offline)',css:'"Times New Roman", Times, Georgia, serif',std:true,pdfBase:'serif'},
+  {id:'mono',label:'Courier (Mono)',group:'PDF Standard (Vector Offline)',css:'"Courier New", Courier, monospace',std:true,pdfBase:'mono'},
+  // Microsoft Word Fonts (uses installed system font first + metric-matched Google Font fallback)
+  {id:'calibri',label:'Calibri',group:'Microsoft Word Fonts',css:'"Calibri", "Carlito", sans-serif',gf:'Carlito:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'arial',label:'Arial',group:'Microsoft Word Fonts',css:'"Arial", "Arimo", sans-serif',gf:'Arimo:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'tnr',label:'Times New Roman',group:'Microsoft Word Fonts',css:'"Times New Roman", "Tinos", serif',gf:'Tinos:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'cambria',label:'Cambria',group:'Microsoft Word Fonts',css:'"Cambria", "Caladea", serif',gf:'Caladea:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'georgia',label:'Georgia',group:'Microsoft Word Fonts',css:'"Georgia", "Gelasio", serif',gf:'Gelasio:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'verdana',label:'Verdana',group:'Microsoft Word Fonts',css:'"Verdana", "Open Sans", sans-serif',gf:'Open+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'tahoma',label:'Tahoma',group:'Microsoft Word Fonts',css:'"Tahoma", "Open Sans", sans-serif',gf:'Open+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'trebuchet',label:'Trebuchet MS',group:'Microsoft Word Fonts',css:'"Trebuchet MS", "Fira Sans", sans-serif',gf:'Fira+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'garamond',label:'Garamond',group:'Microsoft Word Fonts',css:'"Garamond", "EB Garamond", serif',gf:'EB+Garamond:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'palatino',label:'Palatino Linotype',group:'Microsoft Word Fonts',css:'"Palatino Linotype", "Book Antiqua", Palatino, "EB Garamond", serif',gf:'EB+Garamond:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'consolas',label:'Consolas',group:'Microsoft Word Fonts',css:'"Consolas", "Inconsolata", monospace',gf:'Inconsolata:wght@400;700',pdfBase:'mono'},
+  {id:'segoe',label:'Segoe UI',group:'Microsoft Word Fonts',css:'"Segoe UI", "Inter", sans-serif',gf:'Inter:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'candara',label:'Candara',group:'Microsoft Word Fonts',css:'"Candara", "Source Sans 3", sans-serif',gf:'Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'corbel',label:'Corbel',group:'Microsoft Word Fonts',css:'"Corbel", "Work Sans", sans-serif',gf:'Work+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'century',label:'Century Gothic',group:'Microsoft Word Fonts',css:'"Century Gothic", "Poppins", sans-serif',gf:'Poppins:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'franklin',label:'Franklin Gothic',group:'Microsoft Word Fonts',css:'"Franklin Gothic Medium", "Libre Franklin", sans-serif',gf:'Libre+Franklin:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'arialblack',label:'Arial Black',group:'Microsoft Word Fonts',css:'"Arial Black", "Archivo Black", sans-serif',gf:'Archivo+Black',pdfBase:'sans',forceBold:true},
+  {id:'comic',label:'Comic Sans MS',group:'Microsoft Word Fonts',css:'"Comic Sans MS", "Comic Neue", cursive',gf:'Comic+Neue:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  // Google Docs & Google Fonts — Sans Serif
+  {id:'roboto',label:'Roboto',group:'Google Docs & Fonts — Sans',css:'"Roboto", sans-serif',gf:'Roboto:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'opensans',label:'Open Sans',group:'Google Docs & Fonts — Sans',css:'"Open Sans", sans-serif',gf:'Open+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'lato',label:'Lato',group:'Google Docs & Fonts — Sans',css:'"Lato", sans-serif',gf:'Lato:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'montserrat',label:'Montserrat',group:'Google Docs & Fonts — Sans',css:'"Montserrat", sans-serif',gf:'Montserrat:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'poppins',label:'Poppins',group:'Google Docs & Fonts — Sans',css:'"Poppins", sans-serif',gf:'Poppins:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'inter',label:'Inter',group:'Google Docs & Fonts — Sans',css:'"Inter", sans-serif',gf:'Inter:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'sourcesans',label:'Source Sans 3',group:'Google Docs & Fonts — Sans',css:'"Source Sans 3", sans-serif',gf:'Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'nunito',label:'Nunito',group:'Google Docs & Fonts — Sans',css:'"Nunito", sans-serif',gf:'Nunito:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'raleway',label:'Raleway',group:'Google Docs & Fonts — Sans',css:'"Raleway", sans-serif',gf:'Raleway:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'worksans',label:'Work Sans',group:'Google Docs & Fonts — Sans',css:'"Work Sans", sans-serif',gf:'Work+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'dmsans',label:'DM Sans',group:'Google Docs & Fonts — Sans',css:'"DM Sans", sans-serif',gf:'DM+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'ubuntu',label:'Ubuntu',group:'Google Docs & Fonts — Sans',css:'"Ubuntu", sans-serif',gf:'Ubuntu:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'lexend',label:'Lexend',group:'Google Docs & Fonts — Sans',css:'"Lexend", sans-serif',gf:'Lexend:wght@400;700',pdfBase:'sans'},
+  {id:'comfortaa',label:'Comfortaa',group:'Google Docs & Fonts — Sans',css:'"Comfortaa", cursive',gf:'Comfortaa:wght@400;700',pdfBase:'sans'},
+  {id:'ptsans',label:'PT Sans',group:'Google Docs & Fonts — Sans',css:'"PT Sans", sans-serif',gf:'PT+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'notosans',label:'Noto Sans',group:'Google Docs & Fonts — Sans',css:'"Noto Sans", sans-serif',gf:'Noto+Sans:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'sans'},
+  {id:'oswald',label:'Oswald',group:'Google Docs & Fonts — Sans',css:'"Oswald", sans-serif',gf:'Oswald:wght@400;700',pdfBase:'sans'},
+  // Google Docs & Google Fonts — Serif
+  {id:'merriweather',label:'Merriweather',group:'Google Docs & Fonts — Serif',css:'"Merriweather", serif',gf:'Merriweather:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'playfair',label:'Playfair Display',group:'Google Docs & Fonts — Serif',css:'"Playfair Display", serif',gf:'Playfair+Display:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'lora',label:'Lora',group:'Google Docs & Fonts — Serif',css:'"Lora", serif',gf:'Lora:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'ebgaramond',label:'EB Garamond',group:'Google Docs & Fonts — Serif',css:'"EB Garamond", serif',gf:'EB+Garamond:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'librebask',label:'Libre Baskerville',group:'Google Docs & Fonts — Serif',css:'"Libre Baskerville", serif',gf:'Libre+Baskerville:ital,wght@0,400;0,700;1,400',pdfBase:'serif'},
+  {id:'sourceserif',label:'Source Serif 4',group:'Google Docs & Fonts — Serif',css:'"Source Serif 4", serif',gf:'Source+Serif+4:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'ptserif',label:'PT Serif',group:'Google Docs & Fonts — Serif',css:'"PT Serif", serif',gf:'PT+Serif:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'crimson',label:'Crimson Text',group:'Google Docs & Fonts — Serif',css:'"Crimson Text", serif',gf:'Crimson+Text:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'spectral',label:'Spectral',group:'Google Docs & Fonts — Serif',css:'"Spectral", serif',gf:'Spectral:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  {id:'notoserif',label:'Noto Serif',group:'Google Docs & Fonts — Serif',css:'"Noto Serif", serif',gf:'Noto+Serif:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'serif'},
+  // Google Docs & Google Fonts — Monospace
+  {id:'robotomono',label:'Roboto Mono',group:'Google Docs & Fonts — Mono',css:'"Roboto Mono", monospace',gf:'Roboto+Mono:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'mono'},
+  {id:'sourcecode',label:'Source Code Pro',group:'Google Docs & Fonts — Mono',css:'"Source Code Pro", monospace',gf:'Source+Code+Pro:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'mono'},
+  {id:'jetbrains',label:'JetBrains Mono',group:'Google Docs & Fonts — Mono',css:'"JetBrains Mono", monospace',gf:'JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'mono'},
+  {id:'firacode',label:'Fira Code',group:'Google Docs & Fonts — Mono',css:'"Fira Code", monospace',gf:'Fira+Code:wght@400;700',pdfBase:'mono'},
+  {id:'ibmplexmono',label:'IBM Plex Mono',group:'Google Docs & Fonts — Mono',css:'"IBM Plex Mono", monospace',gf:'IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700',pdfBase:'mono'},
+  // Google Docs & Google Fonts — Script & Display
+  {id:'caveat',label:'Caveat',group:'Google Docs & Fonts — Script & Display',css:'"Caveat", cursive',gf:'Caveat:wght@400;700',pdfBase:'sans'},
+  {id:'pacifico',label:'Pacifico',group:'Google Docs & Fonts — Script & Display',css:'"Pacifico", cursive',gf:'Pacifico',pdfBase:'sans'},
+  {id:'dancing',label:'Dancing Script',group:'Google Docs & Fonts — Script & Display',css:'"Dancing Script", cursive',gf:'Dancing+Script:wght@400;700',pdfBase:'sans'},
+  {id:'lobster',label:'Lobster',group:'Google Docs & Fonts — Script & Display',css:'"Lobster", cursive',gf:'Lobster',pdfBase:'sans'},
+  {id:'greatvibes',label:'Great Vibes',group:'Google Docs & Fonts — Script & Display',css:'"Great Vibes", cursive',gf:'Great+Vibes',pdfBase:'serif'},
+  {id:'satisfy',label:'Satisfy',group:'Google Docs & Fonts — Script & Display',css:'"Satisfy", cursive',gf:'Satisfy',pdfBase:'sans'},
+  {id:'indie',label:'Indie Flower',group:'Google Docs & Fonts — Script & Display',css:'"Indie Flower", cursive',gf:'Indie+Flower',pdfBase:'sans'}
+ ];
+ const PE_FONT_MAP=Object.fromEntries(PE_FONTS.map(f=>[f.id,f]));
+ const getPeFont=id=>PE_FONT_MAP[id]||PE_FONT_MAP.sans;
+ const getPeFontCss=id=>getPeFont(id).css;
+ const getPeFontSpec=(fontId,sizePx,bold,italic)=>{
+  const f=getPeFont(fontId);
+  const w=(f.forceBold||bold)?'700':'400';
+  return (italic?'italic ':'')+w+' '+sizePx+'px '+f.css;
+ };
+ const peLoadedGf=new Map();
+ const ensurePeFontLoaded=(fontId,bold,italic,onDone)=>{
+  const f=getPeFont(fontId);
+  if(!f||!f.gf){if(onDone)onDone();return Promise.resolve();}
+  const key=f.gf;
+  let p=peLoadedGf.get(key);
+  if(!p){
+   p=new Promise(res=>{
+    const id='pe_gf_'+key.replace(/[^a-z0-9]+/gi,'_');
+    let settled=false;
+    const finish=()=>{if(!settled){settled=true;res();}};
+    const tm=setTimeout(finish,4500);
+    if(!document.getElementById(id)){
+     const lk=document.createElement('link');
+     lk.id=id;lk.rel='stylesheet';
+     lk.href='https://fonts.googleapis.com/css2?family='+key+'&display=swap';
+     lk.onload=()=>{
+      if(document.fonts&&document.fonts.load){
+       Promise.allSettled([
+        document.fonts.load('400 16px '+f.css),
+        document.fonts.load('700 16px '+f.css),
+        document.fonts.load('italic 400 16px '+f.css),
+        document.fonts.load('italic 700 16px '+f.css)
+       ]).finally(()=>{clearTimeout(tm);finish();});
+      }else{clearTimeout(tm);finish();}
+     };
+     lk.onerror=()=>{clearTimeout(tm);finish();};
+     document.head.appendChild(lk);
+    }else{clearTimeout(tm);finish();}
+   });
+   peLoadedGf.set(key,p);
+  }
+  const resP=p.then(()=>{
+   if(document.fonts&&document.fonts.load){
+    return document.fonts.load(getPeFontSpec(fontId,16,bold,italic)).catch(()=>{});
+   }
+  });
+  if(onDone)resP.then(()=>onDone());
+  return resP;
+ };
+ const populatePeFontSelect=sel=>{
+  if(!sel)return;
+  const curVal=sel.value||'sans';
+  const groups=[];
+  const byGroup=new Map();
+  PE_FONTS.forEach(f=>{
+   if(!byGroup.has(f.group)){byGroup.set(f.group,[]);groups.push(f.group);}
+   byGroup.get(f.group).push(f);
+  });
+  sel.innerHTML='';
+  groups.forEach(gn=>{
+   const og=document.createElement('optgroup');og.label=gn;
+   byGroup.get(gn).forEach(f=>{
+    const op=document.createElement('option');
+    op.value=f.id;op.textContent=f.label;op.style.fontFamily=f.css;
+    og.appendChild(op);
+   });
+   sel.appendChild(og);
+  });
+  sel.value=PE_FONT_MAP[curVal]?curVal:'sans';
+ };
+ populatePeFontSelect($('pe_et_font'));
+ populatePeFontSelect($('pe_txt_font'));
+
+ // Ordered PDF font matching table (handles subset prefixes, MS Word, Google Docs, Liberation/DejaVu, Adobe aliases)
+ const PE_FONT_RULES=[
+  [/arial\s*black|archivoblack/,'arialblack'],
+  [/comicsans|comicneue/,'comic'],
+  [/calibri|carlito/,'calibri'],
+  [/cambria|caladea/,'cambria'],
+  [/timesnewroman|tinos|liberationserif|nimbusroman/,'tnr'],
+  [/georgia|gelasio/,'georgia'],
+  [/verdana/,'verdana'],
+  [/tahoma/,'tahoma'],
+  [/trebuchet/,'trebuchet'],
+  [/ebgaramond/,'ebgaramond'],
+  [/garamond|minion/,'garamond'],
+  [/palatino|bookantiqua|palladio/,'palatino'],
+  [/consolas|inconsolata/,'consolas'],
+  [/segoe/,'segoe'],
+  [/candara/,'candara'],
+  [/corbel/,'corbel'],
+  [/centurygothic|avantgarde|futura|avenir/,'century'],
+  [/franklingothic|librefranklin/,'franklin'],
+  [/robotomono/,'robotomono'],
+  [/sourcecode/,'sourcecode'],
+  [/jetbrains/,'jetbrains'],
+  [/firacode/,'firacode'],
+  [/ibmplexmono/,'ibmplexmono'],
+  [/firasans/,'trebuchet'],
+  [/sourcesans/,'sourcesans'],
+  [/sourceserif/,'sourceserif'],
+  [/opensans/,'opensans'],
+  [/librebask|baskerville/,'librebask'],
+  [/playfair/,'playfair'],
+  [/merriweather/,'merriweather'],
+  [/montserrat/,'montserrat'],
+  [/poppins/,'poppins'],
+  [/roboto/,'roboto'],
+  [/inter\b/,'inter'],
+  [/lato/,'lato'],
+  [/nunito/,'nunito'],
+  [/raleway/,'raleway'],
+  [/worksans/,'worksans'],
+  [/dmsans/,'dmsans'],
+  [/ubuntu/,'ubuntu'],
+  [/lexend/,'lexend'],
+  [/comfortaa/,'comfortaa'],
+  [/ptsans/,'ptsans'],
+  [/ptserif/,'ptserif'],
+  [/notosans|dejavusans|freesans/,'notosans'],
+  [/notoserif|dejavuserif|freeserif/,'notoserif'],
+  [/oswald/,'oswald'],
+  [/lora/,'lora'],
+  [/crimson/,'crimson'],
+  [/spectral/,'spectral'],
+  [/caveat/,'caveat'],
+  [/pacifico/,'pacifico'],
+  [/dancingscript/,'dancing'],
+  [/lobster/,'lobster'],
+  [/greatvibes/,'greatvibes'],
+  [/satisfy/,'satisfy'],
+  [/indieflower/,'indie'],
+  [/arial|arimo|liberationsans/,'arial'],
+  [/helvetica|nimbussans|texgyreheros|myriad/,'sans'],
+  [/courier|dejavusansmono|freemono|liberationmono|lucida\s*console|monospace|\bmono\b/,'mono'],
+  [/times|\bserif\b/,'serif']
+ ];
+ const cleanPdfFontName=raw=>String(raw||'').replace(/^[A-Z]{6}\+/,'').trim();
+ const matchPdfFont=(rawName,styleFamily,fontObj)=>{
+  const primary=cleanPdfFontName(rawName);
+  const full=[primary,fontObj&&fontObj.name?cleanPdfFontName(fontObj.name):'',styleFamily||''].filter(Boolean).join(' ');
+  const low=full.toLowerCase();
+  const compact=primary.toLowerCase().replace(/[^a-z0-9]/g,'')||'';
+  const lowCompact=low.replace(/[^a-z0-9]/g,'');
+  // Split off style suffix after '-' or ',' when present (e.g. "TimesNewRomanPS-BoldItalicMT" -> "BoldItalicMT")
+  const sufM=primary.match(/[-,]([A-Za-z0-9_-]+)$/);
+  const suf=sufM?sufM[1]:'';
+  const sufLow=suf.toLowerCase().replace(/(psmt|mt|ps|std|pro)$/g,'');
+  let bold=!!(fontObj&&fontObj.bold)
+   ||/(semibold|demibold|extrabold|ultrabold|bold|heavy|black|700|800|900)/i.test(full)
+   ||/(^|[^a-z])(bd|bdit|blk)([^a-z]|$)/i.test(full)
+   ||/^(b|bi|bd|bdit|blk|sb|sbit|eb|ebit|hv)$/i.test(sufLow)
+   ||/(^|[-_])(bd|bold|blk|heavy|black|semi|demi|extra|ultra)/i.test(sufLow);
+  let italic=!!(fontObj&&fontObj.italic)
+   ||/(italic|ital|oblique|slanted)/i.test(full)
+   ||/(^|[^a-z])(obl|bdit)([^a-z]|$)/i.test(full)
+   ||/^(i|it|bi|ob|obl|bdit|sl|lit|mit|sbit|ebit)$/i.test(sufLow)
+   ||/(it|bi|obl|slanted|italic|oblique)$/i.test(sufLow);
+  let font='sans';
+  for(const[re,id] of PE_FONT_RULES){
+   if(re.test(compact)||re.test(low)||re.test(lowCompact)){font=id;break;}
+  }
+  if(font==='arialblack')bold=true;
+  const fMeta=getPeFont(font);
+  // Strip style & PostScript suffixes for a clean display name
+  let niceBase=primary.replace(/[-,](?:[a-z0-9_-]*(?:regular|roman|normal|bold|italic|ital|oblique|obl|semibold|demibold|extrabold|ultrabold|medium|light|thin|black|heavy|slanted|psmt|mt|ps|std|pro|bdit|blk|bi|bd|it|b|i)[a-z0-9_-]*)+$/i,'');
+  niceBase=niceBase.replace(/(psmt|mt|ps)$/i,'').replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Za-z])(\d)/g,'$1 $2').replace(/\s+/g,' ').trim();
+  const useMeta=!niceBase||/^g_d\d+_f\d+$/i.test(niceBase)||/^(times new roman|courier new|open sans|dm sans|pt sans|pt serif|ibm plex mono|source sans 3|source serif 4|source code pro|jet brains mono|libre baskerville|playfair display|eb garamond|arial black|comic sans ms|century gothic|franklin gothic|trebuchet ms|palatino linotype|noto sans|noto serif|work sans|fira code|dancing script|great vibes|indie flower|deja vu)/i.test(niceBase);
+  const displayName=useMeta?fMeta.label:niceBase;
+  return{font,bold,italic,rawLabel:displayName};
+ };
+ const fmtPt=v=>{const n=Math.round((+v||12)*2)/2;return n%1===0?String(n):n.toFixed(1);};
+ const syncStyleBtn=(btn,on)=>{if(!btn)return;btn.classList.toggle('on',!!on);btn.setAttribute('aria-pressed',on?'true':'false');};
 
  const curPage=()=>pePages[peCur]||null;
  const rgbHex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -21210,72 +21462,163 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
   const blocks=pg&&pg.textBlocks?pg.textBlocks:[];
   const b=(peEditIdx>=0&&blocks[peEditIdx])?blocks[peEditIdx]:null;
   const dis=!b;
-  ['pe_et_val','pe_et_font','pe_et_sz','pe_et_bold','pe_et_col','pe_et_bg','pe_et_erase','pe_et_rst'].forEach(id=>{if($(id))$(id).disabled=dis;});
+  ['pe_et_val','pe_et_font','pe_et_sz','pe_et_bold','pe_et_italic','pe_et_col','pe_et_bg','pe_et_erase','pe_et_rst'].forEach(id=>{if($(id))$(id).disabled=dis;});
   if(b){
-   $('pe_et_val').value=b.newText;
-   $('pe_et_font').value=b.font||'sans';
-   $('pe_et_sz').value=String(b.fs||12);
-   $('pe_et_bold').style.background=b.bold?'var(--acc)':'';
-   $('pe_et_bold').style.color=b.bold?'#fff':'';
+   const valEl=$('pe_et_val');if(valEl&&valEl.value!==b.newText)valEl.value=b.newText;
+   $('pe_et_font').value=PE_FONT_MAP[b.font]?b.font:'sans';
+   const szEl=$('pe_et_sz'),szStr=fmtPt(b.fs||12);if(szEl&&document.activeElement!==szEl)szEl.value=szStr;
+   syncStyleBtn($('pe_et_bold'),b.bold);
+   syncStyleBtn($('pe_et_italic'),b.italic);
    $('pe_et_col').value=b.color||'#111827';
    $('pe_et_bg').value=b.bgColor||'#ffffff';
-   $('pe_et_hint').textContent=`Editing "${b.origText.slice(0,48)}${b.origText.length>48?'…':''}" — type above to replace, or click Erase text / Restore.`;
+   const styleTags=[];
+   if(b.origBold)styleTags.push('Bold');
+   if(b.origItalic)styleTags.push('Italic');
+   const origDesc=`${b.origFontName||getPeFont(b.origFont||b.font).label}${styleTags.length?' '+styleTags.join(' '):''} · ${fmtPt(b.origFs||b.fs)} pt`;
+   const customized=(b.font!==b.origFont||Math.abs((b.fs||12)-(b.origFs||12))>0.01||!!b.bold!==!!b.origBold||!!b.italic!==!!b.origItalic);
+   const h=$('pe_et_hint');
+   h.textContent='';
+   const lbl=document.createElement('span');lbl.textContent='Detected: ';
+   const strong=document.createElement('b');strong.textContent=origDesc;
+   h.append(lbl,strong);
+   const tag=document.createElement('span');tag.className='pe-hint-tag';
+   tag.textContent=customized?'Custom override':'Matched';
+   h.appendChild(tag);
   }else{
    $('pe_et_val').value='';
-   $('pe_et_bold').style.background='';$('pe_et_bold').style.color='';
+   syncStyleBtn($('pe_et_bold'),false);
+   syncStyleBtn($('pe_et_italic'),false);
    if(!pg)$('pe_et_hint').textContent='';
-   else if(blocks.length)$('pe_et_hint').textContent=`${blocks.length} editable text line${blocks.length===1?'':'s'} found — tap any outlined text on the page to edit it.`;
+   else if(blocks.length)$('pe_et_hint').textContent=`${blocks.length} editable text line${blocks.length===1?'':'s'} found — tap any outlined text to edit (keeps its original font & size).`;
    else $('pe_et_hint').textContent='No selectable PDF text found on this page (scanned photo or blank page). Use Add Text or Whiteout.';
   }
  };
 
+ const syncTextBarForSelected=()=>{
+  const pg=curPage();
+  const a=(peTool==='select'&&pg&&peSel>=0&&pg.annots[peSel]&&pg.annots[peSel].type==='text')?pg.annots[peSel]:null;
+  if(a){
+   $('pe_txt_val').value=a.text||'';
+   $('pe_txt_font').value=PE_FONT_MAP[a.font]?a.font:'sans';
+   $('pe_txt_sz').value=fmtPt(a.sizePt||18);
+   syncStyleBtn($('pe_txt_bold'),a.bold);
+   syncStyleBtn($('pe_txt_italic'),a.italic);
+   $('pe_txt_bg').checked=!!a.bg;
+  }else{
+   syncStyleBtn($('pe_txt_bold'),peBold);
+   syncStyleBtn($('pe_txt_italic'),peItalic);
+  }
+ };
+
+ const getSelTextAnnot=()=>{
+  const pg=curPage();
+  return(peTool==='select'&&pg&&peSel>=0&&pg.annots[peSel]&&pg.annots[peSel].type==='text')?pg.annots[peSel]:null;
+ };
+
  const syncSubBars=()=>{
   document.querySelectorAll('#pe_tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===peTool));
+  const selTxt=getSelTextAnnot();
   $('pe_sub_edittext').hidden=peTool!=='edittext';
-  $('pe_sub_text').hidden=peTool!=='text';
+  $('pe_sub_text').hidden=!(peTool==='text'||selTxt);
   $('pe_sub_shape').hidden=peTool!=='shape';
   $('pe_sub_stamp').hidden=peTool!=='stamp';
   cv.style.cursor=peTool==='select'?'default':(peTool==='text'||peTool==='edittext'?'text':'crosshair');
   if(peTool==='edittext')syncEditTextBar();
+  if(peTool==='text'||selTxt)syncTextBarForSelected();
  };
  document.querySelectorAll('#pe_tools button').forEach(b=>b.onclick=()=>{peTool=b.dataset.t||'select';peSel=-1;if(peTool!=='edittext')peEditIdx=-1;syncSubBars();renderPeCanvas();});
- $('pe_txt_bold').onclick=()=>{peBold=!peBold;$('pe_txt_bold').style.background=peBold?'var(--acc)':'';$('pe_txt_bold').style.color=peBold?'#fff':'';};
+ $('pe_txt_val').oninput=()=>{const a=getSelTextAnnot();if(a){a.text=$('pe_txt_val').value;renderPeCanvas();}};
+ $('pe_txt_font').onchange=()=>{
+  const fid=$('pe_txt_font').value,a=getSelTextAnnot();
+  if(a){a.font=fid;ensurePeFontLoaded(fid,a.bold,a.italic,()=>renderPeCanvas());renderPeCanvas();}
+  else ensurePeFontLoaded(fid,peBold,peItalic);
+ };
+ $('pe_txt_sz').oninput=()=>{const a=getSelTextAnnot();if(a){a.sizePt=Math.max(4,Math.min(144,+$('pe_txt_sz').value||18));renderPeCanvas();}};
+ $('pe_txt_bold').onclick=()=>{
+  const a=getSelTextAnnot();
+  if(a){a.bold=!a.bold;syncTextBarForSelected();ensurePeFontLoaded(a.font,a.bold,a.italic,()=>renderPeCanvas());renderPeCanvas();}
+  else{peBold=!peBold;syncStyleBtn($('pe_txt_bold'),peBold);}
+ };
+ $('pe_txt_italic').onclick=()=>{
+  const a=getSelTextAnnot();
+  if(a){a.italic=!a.italic;syncTextBarForSelected();ensurePeFontLoaded(a.font,a.bold,a.italic,()=>renderPeCanvas());renderPeCanvas();}
+  else{peItalic=!peItalic;syncStyleBtn($('pe_txt_italic'),peItalic);}
+ };
+ $('pe_txt_bg').onchange=()=>{const a=getSelTextAnnot();if(a){a.bg=$('pe_txt_bg').checked;renderPeCanvas();}};
 
  const getEditBlock=()=>{const pg=curPage();return(pg&&pg.textBlocks&&peEditIdx>=0)?pg.textBlocks[peEditIdx]:null;};
- $('pe_et_val').oninput=()=>{const b=getEditBlock();if(!b)return;b.newText=$('pe_et_val').value;b.edited=true;renderPeCanvas();};
- $('pe_et_font').onchange=()=>{const b=getEditBlock();if(!b)return;b.font=$('pe_et_font').value;b.edited=true;renderPeCanvas();};
- $('pe_et_sz').oninput=()=>{const b=getEditBlock();if(!b)return;b.fs=Math.max(6,Math.min(72,+$('pe_et_sz').value||12));b.edited=true;renderPeCanvas();};
- $('pe_et_bold').onclick=()=>{const b=getEditBlock();if(!b)return;b.bold=!b.bold;b.edited=true;syncEditTextBar();renderPeCanvas();};
+ $('pe_et_val').oninput=()=>{const b=getEditBlock();if(!b)return;b.newText=$('pe_et_val').value;b.edited=true;ensurePeFontLoaded(b.font,b.bold,b.italic,()=>renderPeCanvas());renderPeCanvas();};
+ $('pe_et_font').onchange=()=>{const b=getEditBlock();if(!b)return;b.font=$('pe_et_font').value;b.manualStyle=true;b.edited=true;ensurePeFontLoaded(b.font,b.bold,b.italic,()=>renderPeCanvas());syncEditTextBar();renderPeCanvas();};
+ $('pe_et_sz').oninput=()=>{const b=getEditBlock();if(!b)return;b.fs=Math.max(4,Math.min(144,+$('pe_et_sz').value||12));b.manualStyle=true;b.edited=true;syncEditTextBar();renderPeCanvas();};
+ $('pe_et_bold').onclick=()=>{const b=getEditBlock();if(!b)return;b.bold=!b.bold;b.manualStyle=true;b.edited=true;ensurePeFontLoaded(b.font,b.bold,b.italic,()=>renderPeCanvas());syncEditTextBar();renderPeCanvas();};
+ $('pe_et_italic').onclick=()=>{const b=getEditBlock();if(!b)return;b.italic=!b.italic;b.manualStyle=true;b.edited=true;ensurePeFontLoaded(b.font,b.bold,b.italic,()=>renderPeCanvas());syncEditTextBar();renderPeCanvas();};
  $('pe_et_col').oninput=()=>{const b=getEditBlock();if(!b)return;b.color=$('pe_et_col').value;b.edited=true;renderPeCanvas();};
  $('pe_et_bg').oninput=()=>{const b=getEditBlock();if(!b)return;b.bgColor=$('pe_et_bg').value;b.edited=true;renderPeCanvas();};
  $('pe_et_erase').onclick=()=>{const b=getEditBlock();if(!b)return;b.newText='';b.edited=true;syncEditTextBar();renderPeCanvas();};
- $('pe_et_rst').onclick=()=>{const b=getEditBlock();if(!b)return;b.newText=b.origText;b.edited=false;syncEditTextBar();renderPeCanvas();};
+ $('pe_et_rst').onclick=()=>{
+  const b=getEditBlock();if(!b)return;
+  b.newText=b.origText;
+  b.font=b.origFont||b.font;
+  b.fs=b.origFs||b.fs;
+  b.bold=!!b.origBold;
+  b.italic=!!b.origItalic;
+  b.color=b.origColor||b.color;
+  b.bgColor=b.origBgColor||b.bgColor;
+  b.manualStyle=false;
+  b.edited=false;
+  syncEditTextBar();renderPeCanvas();
+ };
 
  document.querySelectorAll('#pe_col_sw .ed-sw').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#pe_col_sw .ed-sw').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');peColor=b.dataset.c;$('pe_col').value=peColor;
+  const a=getSelTextAnnot();if(a){a.color=peColor;renderPeCanvas();}
  });
  $('pe_col').oninput=()=>{
   peColor=$('pe_col').value;
   document.querySelectorAll('#pe_col_sw .ed-sw').forEach(x=>x.classList.remove('on'));
+  const a=getSelTextAnnot();if(a){a.color=peColor;renderPeCanvas();}
  };
  $('pe_lw').oninput=()=>{peLw=+$('pe_lw').value||3;$('pe_lw_val').textContent=peLw+'px';};
 
  const extractTextBlocks=async(pg,pdfPg,vp1)=>{
   try{
+   // Ensure PDF.js populates commonObjs with embedded font descriptors (real font names like Calibri-Bold, Roboto-Italic)
+   try{await pdfPg.getOperatorList();}catch(e){}
    const tc=await pdfPg.getTextContent();
    const raw=[];
+   const resolvedFonts=new Map();
+   const getFontInfo=it=>{
+    const key=it.fontName||'';
+    if(resolvedFonts.has(key))return resolvedFonts.get(key);
+    let fObj=null;
+    if(key&&pdfPg.commonObjs){
+     try{
+      if(typeof pdfPg.commonObjs.has!=='function'||pdfPg.commonObjs.has(key))fObj=pdfPg.commonObjs.get(key);
+     }catch(e){}
+    }
+    const st=(tc.styles&&tc.styles[key])||{};
+    const rawName=(fObj&&fObj.name)||st.fontFamily||key;
+    const info=matchPdfFont(rawName,st.fontFamily,fObj);
+    resolvedFonts.set(key,info);
+    return info;
+   };
    (tc.items||[]).forEach(it=>{
     if(!it.str||!it.str.trim())return;
     const m=pdfjsLib.Util.transform(vp1.transform,it.transform);
-    const fh=Math.max(6,Math.hypot(m[2],m[3])||Math.hypot(m[0],m[1])||it.height||12);
+    const sx=Math.hypot(m[0],m[1]);
+    const sy=Math.hypot(m[2],m[3]);
+    const fh=Math.max(4,sy||sx||it.height||12);
     const fw=Math.max(6,(typeof it.width==='number'&&it.width>0)?it.width:(it.str.length*fh*0.5));
     const xPt=m[4],baseY=m[5],yPt=baseY-fh*0.86,hPt=fh*1.16;
-    const st=(tc.styles&&tc.styles[it.fontName])||{};
-    const fnLow=((st.fontFamily||'')+' '+(it.fontName||'')).toLowerCase();
-    const font=(fnLow.includes('mono')||fnLow.includes('courier'))?'mono':((fnLow.includes('serif')||fnLow.includes('times'))?'serif':'sans');
-    const bold=/bold|black|heavy|700|800/i.test(fnLow);
-    raw.push({str:it.str,x1:xPt,y1:yPt,x2:xPt+fw,y2:yPt+hPt,baseY,fh,font,bold});
+    const fInfo=getFontInfo(it);
+    const wt=it.str.trim().length;
+    raw.push({
+     str:it.str,x1:xPt,y1:yPt,x2:xPt+fw,y2:yPt+hPt,baseY,fh,
+     font:fInfo.font,bold:fInfo.bold,italic:fInfo.italic,rawLabel:fInfo.rawLabel,
+     wt,
+     runs:[{wt,fh,font:fInfo.font,bold:fInfo.bold,italic:fInfo.italic,rawLabel:fInfo.rawLabel,baseY}]
+    });
    });
    raw.sort((a,b)=>Math.abs(a.baseY-b.baseY)<Math.max(4,Math.min(a.fh,b.fh)*0.45)?(a.x1-b.x1):(a.baseY-b.baseY));
    const lines=[];
@@ -21288,18 +21631,39 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
      prev.x1=Math.min(prev.x1,it.x1);prev.y1=Math.min(prev.y1,it.y1);
      prev.x2=Math.max(prev.x2,it.x2);prev.y2=Math.max(prev.y2,it.y2);
      prev.fh=Math.max(prev.fh,it.fh);
+     prev.runs.push(it.runs[0]);
     }else{
-     lines.push(Object.assign({},it));
+     lines.push(Object.assign({},it,{runs:it.runs.slice()}));
     }
    });
+   const fontsToPreload=new Set();
    pg.textBlocks=lines.map(ln=>{
+    // Pick dominant font, bold, italic, and font size weighted by non-space character count
+    const styleW=new Map();let bestKey='',bestW=-1,dom=ln.runs[0];
+    ln.runs.forEach(r=>{
+     const k=r.font+'|'+(r.bold?1:0)+'|'+(r.italic?1:0)+'|'+(Math.round(r.fh*2)/2);
+     const nw=(styleW.get(k)||0)+r.wt;styleW.set(k,nw);
+     if(nw>bestW){bestW=nw;bestKey=k;dom=r;}
+    });
+    const exactFs=Math.max(4,Math.min(144,Math.round(dom.fh*2)/2));
     const nx=Math.max(0,ln.x1/Math.max(1,pg.wPt)),ny=Math.max(0,ln.y1/Math.max(1,pg.hPt));
     const nw=Math.max(0.01,Math.min(1-nx,(ln.x2-ln.x1)/Math.max(1,pg.wPt)));
     const nh=Math.max(0.01,Math.min(1-ny,(ln.y2-ln.y1)/Math.max(1,pg.hPt)));
+    const baseYFrac=Math.max(0,Math.min(1,dom.baseY/Math.max(1,pg.hPt)));
     const cols=sampleBoxColors(pg.bgCv,nx,ny,nw,nh);
     const txt=ln.str.trim();
-    return{x:nx,y:ny,w:nw,h:nh,origText:txt,newText:txt,fs:Math.max(6,Math.min(72,Math.round(ln.fh))),font:ln.font,bold:ln.bold,color:cols.fg,bgColor:cols.bg,edited:false};
+    if(PE_FONT_MAP[dom.font]&&PE_FONT_MAP[dom.font].gf)fontsToPreload.add(dom.font);
+    return{
+     x:nx,y:ny,w:nw,h:nh,baseYFrac,
+     origText:txt,newText:txt,
+     fs:exactFs,font:dom.font,bold:!!dom.bold,italic:!!dom.italic,color:cols.fg,bgColor:cols.bg,
+     origFs:exactFs,origFont:dom.font,origBold:!!dom.bold,origItalic:!!dom.italic,origColor:cols.fg,origBgColor:cols.bg,
+     origFontName:dom.rawLabel||getPeFont(dom.font).label,
+     manualStyle:false,edited:false
+    };
    });
+   // Warm up matched Google Fonts for this page in background without blocking interaction
+   fontsToPreload.forEach(fid=>ensurePeFontLoaded(fid,false,false));
    pg.textExtracted=true;
   }catch(e){pg.textBlocks=[];pg.textExtracted=true;}
  };
@@ -21364,8 +21728,7 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
   g.save();
   if(a.type==='text'){
    const fs=(a.sizePt||18)*ptScale;
-   const fam=a.font==='serif'?'Georgia, serif':(a.font==='mono'?'"Courier New", monospace':'system-ui, -apple-system, sans-serif');
-   g.font=(a.bold?'700 ':'500 ')+fs+'px '+fam;
+   g.font=getPeFontSpec(a.font,fs,a.bold,a.italic);
    g.textBaseline='top';
    if(a.bg){
     const m=g.measureText(a.text);
@@ -21420,15 +21783,21 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
   const ptScale=W/Math.max(1,wPt),pad=1.6*ptScale;
   const rx=b.x*W-pad,ry=b.y*H-pad,rw=b.w*W+pad*2,rh=b.h*H+pad*2;
   g.save();
-  g.fillStyle=b.bgColor||'#ffffff';
-  g.fillRect(rx,ry,rw,rh);
+  if(!b.noBg){
+   g.fillStyle=b.bgColor||'#ffffff';
+   g.fillRect(rx,ry,rw,rh);
+  }
   if(b.newText){
    const fs=(b.fs||12)*ptScale;
-   const fam=b.font==='serif'?'Georgia, serif':(b.font==='mono'?'"Courier New", monospace':'system-ui, -apple-system, sans-serif');
-   g.font=(b.bold?'700 ':'500 ')+fs+'px '+fam;
-   g.textBaseline='top';
+   g.font=getPeFontSpec(b.font,fs,b.bold,b.italic);
    g.fillStyle=b.color||'#111827';
-   g.fillText(b.newText,b.x*W,b.y*H+pad*0.35);
+   if(typeof b.baseYFrac==='number'&&!b.fromAnnot){
+    g.textBaseline='alphabetic';
+    g.fillText(b.newText,b.x*W,b.baseYFrac*H);
+   }else{
+    g.textBaseline='top';
+    g.fillText(b.newText,b.x*W,b.y*H+pad*0.35);
+   }
   }
   g.restore();
  };
@@ -21513,6 +21882,7 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
     if(nx>=b.x-padX&&nx<=b.x+b.w+padX&&ny>=b.y-padY&&ny<=b.y+b.h+padY){hit=i;break;}
    }
    peEditIdx=hit;syncEditTextBar();renderPeCanvas();
+   if(hit>=0&&blocks[hit]){ensurePeFontLoaded(blocks[hit].font,blocks[hit].bold,blocks[hit].italic,()=>renderPeCanvas());}
    if(hit>=0&&$('pe_et_val')){setTimeout(()=>{$('pe_et_val').focus();$('pe_et_val').select();},20);}
    return;
   }
@@ -21532,12 +21902,13 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
    }
    peSel=hit;
    if(hit>=0){peDrag={type:'move',start:[nx,ny],orig:JSON.parse(JSON.stringify(pg.annots[hit]))};cv.setPointerCapture(e.pointerId);}
-   renderPeCanvas();return;
+   syncSubBars();renderPeCanvas();return;
   }
   if(peTool==='text'){
    const txt=($('pe_txt_val').value||'').trim()||'Text';
-   pg.annots.push({type:'text',x:nx,y:ny,text:txt,font:$('pe_txt_font').value,sizePt:+$('pe_txt_sz').value||18,bold:peBold,bg:$('pe_txt_bg').checked,color:peColor});
-   peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();return;
+   const fid=$('pe_txt_font').value||'sans';
+   pg.annots.push({type:'text',x:nx,y:ny,text:txt,font:fid,sizePt:+$('pe_txt_sz').value||18,bold:peBold,italic:peItalic,bg:$('pe_txt_bg').checked,color:peColor});
+   peSel=pg.annots.length-1;peTool='select';ensurePeFontLoaded(fid,peBold,peItalic,()=>renderPeCanvas());syncSubBars();renderPeCanvas();return;
   }
   if(peTool==='stamp'){
    const lbl=$('pe_stamp_kind').value||'APPROVED',wN=0.26,hN=wN*(pg.wPt/Math.max(1,pg.hPt))*0.34;
@@ -21609,7 +21980,7 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
  $('pe_clr_pg').onclick=()=>{
   const pg=curPage();if(!pg)return;
   pg.annots=[];peSel=-1;peEditIdx=-1;
-  (pg.textBlocks||[]).forEach(b=>{b.edited=false;b.newText=b.origText;});
+  (pg.textBlocks||[]).forEach(b=>{b.edited=false;b.newText=b.origText;b.font=b.origFont||b.font;b.fs=b.origFs||b.fs;b.bold=!!b.origBold;b.italic=!!b.origItalic;b.color=b.origColor||b.color;b.bgColor=b.origBgColor||b.bgColor;b.manualStyle=false;});
   if(peTool==='edittext')syncEditTextBar();
   renderPeCanvas();
  };
@@ -21707,6 +22078,13 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
   if(!pePages.length||!window.PDFLib)return;
   $('pe_go').disabled=true;$('pe_st').textContent='Building edited PDF…';
   try{
+   // Ensure all Google/Word fonts used across edited text blocks and annotations finish loading before export
+   const needFonts=[];
+   pePages.forEach(pg=>{
+    (pg.textBlocks||[]).forEach(b=>{if(b.edited&&b.newText&&!getPeFont(b.font).std)needFonts.push(ensurePeFontLoaded(b.font,b.bold,b.italic));});
+    (pg.annots||[]).forEach(a=>{if(a.type==='text'&&a.text&&!getPeFont(a.font).std)needFonts.push(ensurePeFontLoaded(a.font,a.bold,a.italic));});
+   });
+   if(needFonts.length)await Promise.allSettled(needFonts);
    const outDoc=await PDFLib.PDFDocument.create();
    const loadedSrcs=[];
    for(const s of peSrcs){
@@ -21718,10 +22096,20 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
    const fonts={
     sans:await outDoc.embedFont(PDFLib.StandardFonts.Helvetica),
     sansB:await outDoc.embedFont(PDFLib.StandardFonts.HelveticaBold),
+    sansI:await outDoc.embedFont(PDFLib.StandardFonts.HelveticaOblique),
+    sansBI:await outDoc.embedFont(PDFLib.StandardFonts.HelveticaBoldOblique),
     serif:await outDoc.embedFont(PDFLib.StandardFonts.TimesRoman),
     serifB:await outDoc.embedFont(PDFLib.StandardFonts.TimesRomanBold),
+    serifI:await outDoc.embedFont(PDFLib.StandardFonts.TimesRomanItalic),
+    serifBI:await outDoc.embedFont(PDFLib.StandardFonts.TimesRomanBoldItalic),
     mono:await outDoc.embedFont(PDFLib.StandardFonts.Courier),
-    monoB:await outDoc.embedFont(PDFLib.StandardFonts.CourierBold)
+    monoB:await outDoc.embedFont(PDFLib.StandardFonts.CourierBold),
+    monoI:await outDoc.embedFont(PDFLib.StandardFonts.CourierOblique),
+    monoBI:await outDoc.embedFont(PDFLib.StandardFonts.CourierBoldOblique)
+   };
+   const pickStdFont=(id,bold,italic)=>{
+    const base=getPeFont(id).pdfBase||'sans';
+    return fonts[base+(bold?'B':'')+(italic?'I':'')]||fonts.sans;
    };
    for(let i=0;i<pePages.length;i++){
     $('pe_st').textContent=`Exporting page ${i+1} of ${pePages.length}…`;
@@ -21749,12 +22137,14 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
      const pad=1.6;
      outPg.drawRectangle({x:Math.max(0,b.x*W-pad),y:Math.max(0,H-(b.y+b.h)*H-pad),width:b.w*W+pad*2,height:b.h*H+pad*2,color:hexRgb(b.bgColor||'#ffffff')});
      if(b.newText){
-      if(isWinAnsi(b.newText)){
-       const fn=fonts[(b.font||'sans')+(b.bold?'B':'')]||fonts.sans;
+      const fMeta=getPeFont(b.font);
+      if(fMeta.std&&isWinAnsi(b.newText)){
+       const fn=pickStdFont(b.font,b.bold,b.italic);
        const fs=b.fs||12;
-       outPg.drawText(b.newText,{x:b.x*W,y:H-b.y*H-fs*0.92,size:fs,font:fn,color:hexRgb(b.color||'#111827')});
+       const yBase=(typeof b.baseYFrac==='number')?(H-b.baseYFrac*H):(H-b.y*H-fs*0.92);
+       outPg.drawText(b.newText,{x:b.x*W,y:yBase,size:fs,font:fn,color:hexRgb(b.color||'#111827')});
       }else{
-       overlayList.push({type:'text',x:b.x,y:b.y,text:b.newText,font:b.font||'sans',sizePt:b.fs||12,bold:!!b.bold,bg:false,color:b.color||'#111827'});
+       overlayList.push({type:'textBlock',x:b.x,y:b.y,w:b.w,h:b.h,baseYFrac:b.baseYFrac,newText:b.newText,font:b.font||'sans',fs:b.fs||12,bold:!!b.bold,italic:!!b.italic,bgColor:b.bgColor||'#ffffff',color:b.color||'#111827',noBg:true,edited:true});
       }
      }
     }
@@ -21773,8 +22163,8 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
       for(let k=1;k<a.pts.length;k++){
        outPg.drawLine({start:{x:a.pts[k-1][0]*W,y:H-a.pts[k-1][1]*H},end:{x:a.pts[k][0]*W,y:H-a.pts[k][1]*H},thickness:lw,color:col});
       }
-     }else if(a.type==='text'&&isWinAnsi(a.text)){
-      const fn=fonts[(a.font||'sans')+(a.bold?'B':'')]||fonts.sans;
+     }else if(a.type==='text'&&getPeFont(a.font).std&&isWinAnsi(a.text)){
+      const fn=pickStdFont(a.font,a.bold,a.italic);
       const fs=a.sizePt||18;
       if(a.bg){
        const tw=fn.widthOfTextAtSize(a.text,fs);
@@ -21789,9 +22179,12 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
      }
     }
     if(overlayList.length){
-     const sc=2,oc=document.createElement('canvas');oc.width=Math.round(W*sc);oc.height=Math.round(H*sc);
+     const sc=3,oc=document.createElement('canvas');oc.width=Math.round(W*sc);oc.height=Math.round(H*sc);
      const og=oc.getContext('2d');
-     overlayList.forEach(a=>drawAnnot(og,a,oc.width,oc.height,W));
+     overlayList.forEach(a=>{
+      if(a.type==='textBlock')drawTextBlockEdit(og,a,oc.width,oc.height,W);
+      else drawAnnot(og,a,oc.width,oc.height,W);
+     });
      const pb=await new Promise(r=>oc.toBlob(r,'image/png'));
      const em=await outDoc.embedPng(await pb.arrayBuffer());
      outPg.drawImage(em,{x:0,y:0,width:W,height:H});
@@ -21819,7 +22212,7 @@ if(!isCapNative&&'serviceWorker' in navigator&&location.protocol.startsWith('htt
  const resetPdfEd=()=>{
   if(peDlUrl){URL.revokeObjectURL(peDlUrl);peDlUrl=null;}
   peSrcs.forEach(s=>{if(s.pdfDoc)try{s.pdfDoc.destroy();}catch(e){}});
-  peSrcs=[];pePages=[];peCur=0;peTool='select';peZoom=1;peSel=-1;peEditIdx=-1;peOutBlob=null;
+  peSrcs=[];pePages=[];peCur=0;peTool='select';peZoom=1;peSel=-1;peEditIdx=-1;peBold=false;peItalic=false;peOutBlob=null;
   if($('pe_f'))$('pe_f').value='';$('pe_ws').style.display='none';$('pe_out').style.display='none';$('pe_st').textContent='';
   if($('pe_out_pv')){$('pe_out_pv').hidden=true;$('pe_out_pv').innerHTML='';}
   syncSubBars();expandDz('pe_dz');syncLandLayouts();
