@@ -9451,7 +9451,7 @@ html[data-land="1"][data-land-scroll="1"] body{
 <div class="field" id="lk_pw2_wrap"><label for="lk_pw2">Confirm password</label><input id="lk_pw2" type="password" placeholder="Re-enter password" style="margin:0"></div>
 <div class="lk-pw-meta" id="lk_pw_meta" hidden></div>
 <details class="typ" open id="lk_opts" style="margin:0 0 10px"><summary>Protection options</summary><div class="typ-body"><label class="lock" style="margin:0"><input id="lk_print" type="checkbox" checked><span>Allow printing</span></label></div></details>
-<div class="hint" style="margin:0 0 10px">Note: Offline locking/unlocking flattens PDF pages as high-resolution images.</div>
+<div class="hint" id="lk_note" style="margin:0 0 10px">Offline locking encrypts pages locally at high resolution on your device.</div>
 <button type="button" id="lk_go" disabled>Lock PDF</button>
 <div class="hint" id="lk_st" style="margin-top:10px"></div>
 <div id="lk_out" style="margin-top:12px;display:none"><div id="lk_out_pv" class="pdf-pv" style="margin-top:0;margin-bottom:10px" hidden></div><div class="two"><a class="pick" id="lk_dl" download="protected.pdf" href="#">Download PDF</a><button type="button" class="g" id="lk_save">Save to My documents</button></div></div>
@@ -9600,7 +9600,7 @@ html[data-land="1"][data-land-scroll="1"] body{
     <div class="field" style="margin:0"><label for="cp_w">Width (px)</label><input id="cp_w" type="number" min="1" step="1"></div>
     <div class="field" style="margin:0"><label for="cp_h">Height (px)</label><input id="cp_h" type="number" min="1" step="1"></div>
    </div>
-   <div id="cp_q_row" hidden style="margin-top:10px"><div class="ed-sl" style="margin:0"><label for="cp_q">Quality <b id="cp_q_val">92%</b></label><input id="cp_q" type="range" min="50" max="100" step="2" value="92"></div></div>
+   <div id="cp_q_row" hidden style="margin-top:10px"><div class="ed-sl" style="margin:0"><label for="cp_q">Quality <b id="cp_q_val">100%</b></label><input id="cp_q" type="range" min="50" max="100" step="2" value="100"></div></div>
    <label class="lock" id="cp_allpg_row" hidden style="margin-top:10px;margin-bottom:0"><input id="cp_allpg" type="checkbox"><span>Apply crop box to all PDF pages &amp; export PDF</span></label>
   </div>
   <div class="studio-tabs" id="cp_tabs">
@@ -9858,7 +9858,7 @@ html[data-land="1"][data-land-scroll="1"] body{
     <div class="sl-item" data-slpan="gap"><label for="cg_gap"><span>Gap</span><b id="cg_gap_val">16px</b></label><input id="cg_gap" type="range" min="0" max="48" value="16"></div>
     <div class="sl-item" data-slpan="pad" hidden><label for="cg_pad"><span>Border</span><b id="cg_pad_val">20px</b></label><input id="cg_pad" type="range" min="0" max="64" value="20"></div>
     <div class="sl-item" data-slpan="rad" hidden><label for="cg_rad"><span>Corners</span><b id="cg_rad_val">12px</b></label><input id="cg_rad" type="range" min="0" max="40" value="12"></div>
-    <div class="sl-item" data-slpan="q" hidden><label for="cg_q"><span>JPG Quality</span><b id="cg_q_val">92%</b></label><input id="cg_q" type="range" min="55" max="100" step="2" value="92"></div>
+    <div class="sl-item" data-slpan="q" hidden><label for="cg_q"><span>JPG Quality</span><b id="cg_q_val">100%</b></label><input id="cg_q" type="range" min="55" max="100" step="2" value="100"></div>
    </div>
    <div class="two" style="align-items:center">
     <div class="ed-sw-row" id="cg_bg_sw">
@@ -9903,8 +9903,8 @@ html[data-land="1"][data-land-scroll="1"] body{
    <button type="button" class="g sm rst-btn tool-rst land-only-act" data-rst="imgedit">Start over</button>
   </div>
   <div class="studio-top-acts">
-   <select id="ie_fmt" aria-label="Output format"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select>
-   <div id="ie_q_row" style="display:inline-flex;align-items:center;gap:5px"><input id="ie_q" type="range" min="50" max="100" step="2" value="92" aria-label="Export quality" style="width:66px;margin:0"><b id="ie_q_val" style="font-size:11.5px;min-width:30px">92%</b></div>
+   <select id="ie_fmt" aria-label="Output format"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
+   <div id="ie_q_row" hidden style="display:inline-flex;align-items:center;gap:5px"><input id="ie_q" type="range" min="50" max="100" step="2" value="100" aria-label="Export quality" style="width:66px;margin:0"><b id="ie_q_val" style="font-size:11.5px;min-width:30px">100%</b></div>
    <button type="button" class="studio-save" id="ie_go">Save Photo</button>
   </div>
  </div>
@@ -10157,7 +10157,7 @@ html[data-land="1"][data-land-scroll="1"] body{
      <button type="button" role="tab" id="bg_q_row" data-sltab="q" aria-selected="false" hidden>Quality</button>
     </div>
     <div class="sl-item" data-slpan="pad"><label for="bg_pad"><span>Trim padding</span><b id="bg_pad_v">16 px</b></label><input id="bg_pad" type="range" min="0" max="80" step="4" value="16"></div>
-    <div class="sl-item" data-slpan="q" hidden><label for="bg_q"><span>Export quality</span><b id="bg_q_v">92%</b></label><input id="bg_q" type="range" min="55" max="100" step="2" value="92"></div>
+    <div class="sl-item" data-slpan="q" hidden><label for="bg_q"><span>Export quality</span><b id="bg_q_v">100%</b></label><input id="bg_q" type="range" min="55" max="100" step="2" value="100"></div>
    </div>
   </div>
   <div class="studio-tabs" id="bg_tabs">
@@ -11822,7 +11822,7 @@ function load(file,target,skipRender){
     const maxP=target?1:pdf.numPages;
     for(let i=1;i<=maxP;i++){
      const pg=await pdf.getPage(i),vp1=pg.getViewport({scale:1});
-     const sc=Math.min(2.5,2400/Math.max(1,vp1.width,vp1.height));
+     const sc=Math.min(4.167,Math.max(2.5,3600/Math.max(1,vp1.width,vp1.height)));
      const vp=pg.getViewport({scale:Math.max(1,sc)});
      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
      const cx=c.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,c.width,c.height);
@@ -11839,8 +11839,7 @@ function load(file,target,skipRender){
   const objUrl=URL.createObjectURL(file);
   const im=new Image();im.onload=()=>{
    URL.revokeObjectURL(objUrl);
-   const m=Math.min(1,3000/Math.max(im.width,im.height));
-   const c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);
+   const c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth||im.width);c.height=Math.max(1,im.naturalHeight||im.height);
    const cx=c.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0,c.width,c.height);
    pushCanvas(c,file.name);
    if(!skipRender){render();if((location.hash||'#add')!=='#add')go('add');}
@@ -12908,6 +12907,146 @@ function pdfBuild(pages){
  return new Blob(parts,{type:'application/pdf'});
 }
 
+// Shared lossless media helpers: preserve original bytes & native pixels across all tools
+window._embedOriginalImageInPdf=async function(doc,fileOrBytes,mimeHint){
+ let u8;
+ if(fileOrBytes instanceof Uint8Array)u8=fileOrBytes;
+ else if(fileOrBytes instanceof ArrayBuffer)u8=new Uint8Array(fileOrBytes);
+ else u8=new Uint8Array(await fileOrBytes.arrayBuffer());
+ const isJpg=u8.length>3&&u8[0]===0xFF&&u8[1]===0xD8&&u8[2]===0xFF;
+ const isPng=u8.length>8&&u8[0]===0x89&&u8[1]===0x50&&u8[2]===0x4E&&u8[3]===0x47&&u8[4]===0x0D&&u8[5]===0x0A&&u8[6]===0x1A&&u8[7]===0x0A;
+ if(isJpg){
+  try{
+   const img=await doc.embedJpg(u8);
+   return{img,width:img.width,height:img.height};
+  }catch(_){}
+ }
+ if(isPng){
+  try{
+   const img=await doc.embedPng(u8);
+   return{img,width:img.width,height:img.height};
+  }catch(_){}
+ }
+ const blob=new Blob([u8],{type:mimeHint||(fileOrBytes&&fileOrBytes.type)||'image/png'});
+ const url=URL.createObjectURL(blob);
+ let im;
+ try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});}
+ finally{URL.revokeObjectURL(url);}
+ const cv=document.createElement('canvas');
+ cv.width=Math.max(1,im.naturalWidth||im.width);
+ cv.height=Math.max(1,im.naturalHeight||im.height);
+ cv.getContext('2d').drawImage(im,0,0);
+ const pb=await new Promise(r=>cv.toBlob(r,'image/png'));
+ const img=await doc.embedPng(await pb.arrayBuffer());
+ return{img,width:cv.width,height:cv.height};
+};
+
+window._stripJpegMetadataLossless=function(u8){
+ if(!u8||u8.length<4||u8[0]!==0xFF||u8[1]!==0xD8)return{bytes:null,needsRotate:false};
+ const readOrientation=(seg)=>{
+  if(seg.length<14)return 1;
+  if(seg[0]!==0x45||seg[1]!==0x78||seg[2]!==0x69||seg[3]!==0x66||seg[4]!==0||seg[5]!==0)return 1;
+  const tiff=6,le=seg[tiff]===0x49&&seg[tiff+1]===0x49,be=seg[tiff]===0x4D&&seg[tiff+1]===0x4D;
+  if(!le&&!be)return 1;
+  const r16=o=>le?(seg[o]|(seg[o+1]<<8)):((seg[o]<<8)|seg[o+1]);
+  const r32=o=>le?((seg[o]|(seg[o+1]<<8)|(seg[o+2]<<16)|(seg[o+3]<<24))>>>0):(((seg[o]<<24)|(seg[o+1]<<16)|(seg[o+2]<<8)|seg[o+3])>>>0);
+  const ifdOff=tiff+r32(tiff+4);
+  if(ifdOff+2>seg.length)return 1;
+  const count=r16(ifdOff);
+  for(let k=0;k<count;k++){
+   const e=ifdOff+2+k*12;
+   if(e+12>seg.length)break;
+   if(r16(e)===0x0112)return r16(e+8);
+  }
+  return 1;
+ };
+ const chunks=[u8.subarray(0,2)];
+ let pos=2,total=2;
+ while(pos<u8.length){
+  if(u8[pos]!==0xFF)return{bytes:null,needsRotate:false};
+  while(pos<u8.length&&u8[pos]===0xFF)pos++;
+  if(pos>=u8.length)break;
+  const marker=u8[pos++];
+  if(marker===0xD9){chunks.push(new Uint8Array([0xFF,0xD9]));total+=2;break;}
+  if(marker===0xDA){
+   const rest=u8.subarray(pos-2);
+   chunks.push(rest);total+=rest.length;
+   break;
+  }
+  if((marker>=0xD0&&marker<=0xD7)||marker===0x01){
+   chunks.push(new Uint8Array([0xFF,marker]));total+=2;
+   continue;
+  }
+  if(pos+2>u8.length)return{bytes:null,needsRotate:false};
+  const segLen=(u8[pos]<<8)|u8[pos+1];
+  if(segLen<2||pos+segLen>u8.length)return{bytes:null,needsRotate:false};
+  const segPayload=u8.subarray(pos+2,pos+segLen);
+  if(marker===0xE1){
+   const ori=readOrientation(segPayload);
+   if(ori>1&&ori<=8)return{bytes:null,needsRotate:true};
+  }
+  const drop=(marker===0xE1||marker===0xFE||(marker>=0xE3&&marker<=0xED)||marker===0xEF);
+  if(!drop){
+   const full=u8.subarray(pos-2,pos+segLen);
+   chunks.push(full);total+=full.length;
+  }
+  pos+=segLen;
+ }
+ const out=new Uint8Array(total);
+ let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}
+ return{bytes:out,needsRotate:false};
+};
+
+window._stripPngMetadataLossless=function(u8){
+ if(!u8||u8.length<33)return null;
+ const sig=[0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A];
+ for(let i=0;i<8;i++)if(u8[i]!==sig[i])return null;
+ const dropTypes=new Set(['tEXt','zTXt','iTXt','eXIf','tIME']);
+ const chunks=[u8.subarray(0,8)];
+ let pos=8,total=8;
+ while(pos+12<=u8.length){
+  const len=((u8[pos]<<24)|(u8[pos+1]<<16)|(u8[pos+2]<<8)|u8[pos+3])>>>0;
+  const type=String.fromCharCode(u8[pos+4],u8[pos+5],u8[pos+6],u8[pos+7]);
+  const end=pos+12+len;
+  if(end>u8.length)return null;
+  if(!dropTypes.has(type)){
+   const slice=u8.subarray(pos,end);
+   chunks.push(slice);total+=slice.length;
+  }
+  pos=end;
+  if(type==='IEND')break;
+ }
+ const out=new Uint8Array(total);
+ let off=0;for(const c of chunks){out.set(c,off);off+=c.length;}
+ return out;
+};
+
+window._stripImageMetadataLossless=async function(file,extHint){
+ const u8=new Uint8Array(await file.arrayBuffer());
+ const isJpg=u8.length>3&&u8[0]===0xFF&&u8[1]===0xD8&&u8[2]===0xFF;
+ const isPng=u8.length>8&&u8[0]===0x89&&u8[1]===0x50&&u8[2]===0x4E&&u8[3]===0x47;
+ if(isJpg){
+  const res=window._stripJpegMetadataLossless(u8);
+  if(res&&res.bytes)return new Blob([res.bytes],{type:'image/jpeg'});
+ }else if(isPng){
+  const clean=window._stripPngMetadataLossless(u8);
+  if(clean)return new Blob([clean],{type:'image/png'});
+ }
+ // Fallback for WebP or EXIF-rotated JPEG: decode upright at native resolution without resizing
+ const u=URL.createObjectURL(file);
+ let im;
+ try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}
+ finally{URL.revokeObjectURL(u);}
+ const cv=document.createElement('canvas');
+ cv.width=im.naturalWidth||im.width;cv.height=im.naturalHeight||im.height;
+ const cx=cv.getContext('2d');
+ const ext=extHint||(/\.png$/i.test(file.name)?'png':(/\.webp$/i.test(file.name)?'webp':'jpg'));
+ const mime=ext==='png'?'image/png':(ext==='webp'?'image/webp':'image/jpeg');
+ if(ext==='jpg'){cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);}
+ cx.drawImage(im,0,0);
+ return new Promise(r=>cv.toBlob(r,mime,1.0));
+};
+
 const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return ~c>>>0;};
 function zipBuild(files,type){
@@ -12930,7 +13069,7 @@ async function renderPage(p,type){
   x.drawImage(im,px(it.x),px(it.y),px(it.w),px(it.h));URL.revokeObjectURL(u);
   if(it.line==='marks')drawCutMarksCanvas(x,px(it.x),px(it.y),px(it.w),px(it.h),px(3.5),2.5);
   else if(it.line&&it.line!=='none'){x.strokeStyle='#999';x.lineWidth=2;x.strokeRect(px(it.x),px(it.y),px(it.w),px(it.h));}}
- return new Promise(r=>cv.toBlob(r,type,.92));
+ return new Promise(r=>cv.toBlob(r,type,type==='image/png'?undefined:.98));
 }
 async function docxBuild(pages){
  const enc=new TextEncoder(),tw=v=>Math.round(v*56.6929),emu=v=>Math.round(v*36000),media=[],rels=[];let body='';
@@ -15471,34 +15610,82 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
   const file=files[0];
   renderOcrPreview(file);
   try{
+   const drawInvisibleWords=(page,words,pw,ph,wPt,hPt,font)=>{
+    if(!words||!words.length)return;
+    for(const w of words){
+     const txt=String(w.text||'').replace(/[^\x20-\x7E\xA0-\xFF]/g,' ').trim();
+     if(!txt)continue;
+     const x=(w.x0/Math.max(1,pw))*wPt;
+     const y=hPt-(w.y1/Math.max(1,ph))*hPt;
+     const h=Math.max(4,((w.y1-w.y0)/Math.max(1,ph))*hPt);
+     try{page.drawText(txt,{x,y,size:h,font,opacity:0});}catch(_){}
+    }
+   };
    if(files.length===1&&(file.type==='application/pdf'||/\.pdf$/i.test(file.name))){
     ocrSrcKind='pdf';ocrSrcExt='pdf';
     if(!window.pdfjsLib)throw new Error('PDF engine is unavailable offline until cached.');
     setSt('Opening PDF…',10);
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-    const chunks=[],pgs=[];
+    const rawPdfBuf=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:rawPdfBuf.slice(0)}).promise;
+    const chunks=[],pgs=[],ocrPages=[];
     for(let i=1;i<=pdf.numPages;i++){
      if(tok!==ocrRunTok){setSt('Scan cancelled.',null);return;}
      setSt('Processing PDF page '+i+' of '+pdf.numPages+'…',Math.round((i-1)/pdf.numPages*100));
      const pg=await pdf.getPage(i),vp1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:2});
-     const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-     const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
-     await pg.render({canvasContext:cx,viewport:vp}).promise;
      const tc=await pg.getTextContent();
-     let txt=tc.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim(),words=[];
-     if(txt.length<25){const r=await runOCR(cv,'Page '+i+'/'+pdf.numPages,tok);if(tok!==ocrRunTok){setSt('Scan cancelled.',null);return;}txt=r.text.trim();words=r.words;}
-     else{words=tc.items.map(it=>{const tx=it.transform[4]*2,ty=cv.height-it.transform[5]*2,h=Math.max(10,(it.height||12)*2),w=Math.max(8,(it.width||20)*2);return{text:it.str,x0:tx,y0:ty-h,x1:tx+w,y1:ty};});}
-     pgs.push({pw:cv.width,ph:cv.height,wPt:vp1.width,hPt:vp1.height,bytes:await canvasToJpg(cv),words});
+     let txt=tc.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim(),words=[],usedOcr=false;
+     let cv=null;
+     if(txt.length<25){
+      cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+      const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx,viewport:vp}).promise;
+      const r=await runOCR(cv,'Page '+i+'/'+pdf.numPages,tok);
+      if(tok!==ocrRunTok){setSt('Scan cancelled.',null);return;}
+      txt=r.text.trim();words=r.words;usedOcr=true;
+     }else{
+      words=tc.items.map(it=>{const tx=it.transform[4]*2,ty=vp.height-it.transform[5]*2,h=Math.max(10,(it.height||12)*2),w=Math.max(8,(it.width||20)*2);return{text:it.str,x0:tx,y0:ty-h,x1:tx+w,y1:ty};});
+     }
+     ocrPages.push({pageIdx:i-1,pw:vp.width,ph:vp.height,wPt:vp1.width,hPt:vp1.height,words,usedOcr,cv});
      if(txt)chunks.push('--- Page '+i+' ---\n'+txt);
     }
-    ocrPdfBlob=buildSearchablePdf(pgs);ocrPageMeta=pgs;
+    // Build searchable PDF losslessly on top of the untouched original PDF document
+    let builtLossless=false;
+    if(window.PDFLib){
+     try{
+      const outDoc=await PDFLib.PDFDocument.load(rawPdfBuf,{ignoreEncryption:true});
+      const font=await outDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      for(const op of ocrPages){
+       if(op.usedOcr&&op.words.length&&op.pageIdx<outDoc.getPageCount()){
+        const page=outDoc.getPage(op.pageIdx);
+        const sz=page.getSize();
+        drawInvisibleWords(page,op.words,op.pw,op.ph,sz.width,sz.height,font);
+       }
+      }
+      ocrPdfBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
+      ocrPageMeta=ocrPages.map(op=>({wPt:op.wPt,hPt:op.hPt,bytes:null}));
+      builtLossless=true;
+     }catch(_){builtLossless=false;}
+    }
+    if(!builtLossless){
+     for(const op of ocrPages){
+      let c=op.cv;
+      if(!c){
+       const pg=await pdf.getPage(op.pageIdx+1),vp=pg.getViewport({scale:2});
+       c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+       const cx=c.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,c.width,c.height);
+       await pg.render({canvasContext:cx,viewport:vp}).promise;
+      }
+      pgs.push({pw:c.width,ph:c.height,wPt:op.wPt,hPt:op.hPt,bytes:await canvasToJpg(c),words:op.words});
+     }
+     ocrPdfBlob=buildSearchablePdf(pgs);ocrPageMeta=pgs;
+    }
     $('ocr_out').value=chunks.join('\n\n');
-    setSt('Searchable PDF ready ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+').',null);updOutNow();if(window.innerWidth<700&&window._wsTabs&&window._wsTabs.ocr)window._wsTabs.ocr('text');return;
+    setSt('Searchable PDF ready ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+(builtLossless?' · original quality preserved':'')+').',null);updOutNow();if(window.innerWidth<700&&window._wsTabs&&window._wsTabs.ocr)window._wsTabs.ocr('text');return;
    }
    const imgFiles=files.filter(f=>/^image\//i.test(f.type)||/\.(png|jpe?g|webp|bmp|gif)$/i.test(f.name));
    if(imgFiles.length){
     ocrSrcKind=imgFiles.length>1?'pdf':'img';ocrSrcExt=imgFiles.length>1?'pdf':'txt';
-    const chunks=[],pgs=[];
+    const chunks=[],pgs=[],imgEntries=[];
     for(let idx=0;idx<imgFiles.length;idx++){
      if(tok!==ocrRunTok){setSt('Scan cancelled.',null);return;}
      const f=imgFiles[idx];
@@ -15507,18 +15694,38 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
      let im;
      try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=objUrl;});}
      finally{URL.revokeObjectURL(objUrl);}
-     const sc=Math.min(1,2400/Math.max(1,im.width,im.height));
-     const cv=document.createElement('canvas');cv.width=Math.max(16,Math.round(im.width*sc));cv.height=Math.max(16,Math.round(im.height*sc));
+     // Working canvas for OCR speed only; original image bytes are embedded untouched in the exported PDF
+     const sc=Math.min(1,2400/Math.max(1,im.naturalWidth||im.width,im.naturalHeight||im.height));
+     const cv=document.createElement('canvas');cv.width=Math.max(16,Math.round((im.naturalWidth||im.width)*sc));cv.height=Math.max(16,Math.round((im.naturalHeight||im.height)*sc));
      const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
      const r=await runOCR(cv,imgFiles.length>1?('Image '+(idx+1)+'/'+imgFiles.length):'Image',tok);
      if(tok!==ocrRunTok){setSt('Scan cancelled.',null);return;}
-     const wPt=595.28,hPt=595.28*(cv.height/Math.max(1,cv.width));
-     pgs.push({pw:cv.width,ph:cv.height,wPt,hPt,bytes:await canvasToJpg(cv),words:r.words});
+     const wPt=595.28,hPt=595.28*((im.naturalHeight||im.height)/Math.max(1,im.naturalWidth||im.width));
+     imgEntries.push({file:f,ocrW:cv.width,ocrH:cv.height,wPt,hPt,words:r.words,cv});
      if(r.text.trim())chunks.push(imgFiles.length>1?('--- Image '+(idx+1)+' ('+f.name+') ---\n'+r.text.trim()):r.text.trim());
     }
-    ocrPdfBlob=buildSearchablePdf(pgs);ocrPageMeta=pgs;
+    let builtLossless=false;
+    if(window.PDFLib){
+     try{
+      const outDoc=await PDFLib.PDFDocument.create();
+      const font=await outDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      for(const e of imgEntries){
+       const{img}=await window._embedOriginalImageInPdf(outDoc,e.file);
+       const page=outDoc.addPage([e.wPt,e.hPt]);
+       page.drawImage(img,{x:0,y:0,width:e.wPt,height:e.hPt});
+       drawInvisibleWords(page,e.words,e.ocrW,e.ocrH,e.wPt,e.hPt,font);
+      }
+      ocrPdfBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
+      ocrPageMeta=imgEntries.map(e=>({wPt:e.wPt,hPt:e.hPt,bytes:null}));
+      builtLossless=true;
+     }catch(_){builtLossless=false;}
+    }
+    if(!builtLossless){
+     for(const e of imgEntries)pgs.push({pw:e.ocrW,ph:e.ocrH,wPt:e.wPt,hPt:e.hPt,bytes:await canvasToJpg(e.cv),words:e.words});
+     ocrPdfBlob=buildSearchablePdf(pgs);ocrPageMeta=pgs;
+    }
     $('ocr_out').value=chunks.join('\n\n');
-    setSt('Searchable PDF ready ('+pgs.length+' page'+(pgs.length>1?'s':'')+').',null);updOutNow();if(window.innerWidth<700&&window._wsTabs&&window._wsTabs.ocr)window._wsTabs.ocr('text');return;
+    setSt('Searchable PDF ready ('+imgEntries.length+' page'+(imgEntries.length>1?'s':'')+(builtLossless?' · original quality preserved':'')+').',null);updOutNow();if(window.innerWidth<700&&window._wsTabs&&window._wsTabs.ocr)window._wsTabs.ocr('text');return;
    }
    setSt('Unsupported file type. Choose an image or PDF.',null);
   }catch(e){setSt('Could not process file: '+(e.message||e),null);}
@@ -15540,7 +15747,7 @@ function showProfile(){const p=store.get('prd_profile')||{},n=(p.name||'').trim(
  $('ocr_save').onclick=async()=>{const t=$('ocr_out').value.trim();if(!t&&!ocrPdfBlob){setSt('Process a file first.',null);return;}
   const isPdf=ocrSrcKind==='pdf'&&!!ocrPdfBlob;
   const ext=isPdf?'pdf':(ocrSrcKind==='doc'?ocrSrcExt:'txt');
-  const pages=isPdf?ocrPageMeta.map(p=>({w:p.wPt*25.4/72,h:p.hPt*25.4/72,items:[{blob:new Blob([p.bytes],{type:'image/jpeg'}),x:0,y:0,w:p.wPt*25.4/72,h:p.hPt*25.4/72,line:false}]})):[];
+  const pages=isPdf?ocrPageMeta.filter(p=>p.bytes).map(p=>({w:p.wPt*25.4/72,h:p.hPt*25.4/72,items:[{blob:new Blob([p.bytes],{type:'image/jpeg'}),x:0,y:0,w:p.wPt*25.4/72,h:p.hPt*25.4/72,line:false}]})):[];
   const rec={id:Date.now(),ts:Date.now(),n:isPdf?Math.max(1,ocrPageMeta.length):1,ext,tool:'OCR Scanner',paper:isPdf?'Searchable PDF':ext.toUpperCase(),pdf:isPdf?ocrPdfBlob:new Blob([t],{type:'text/plain'}),text:isPdf?null:t,pages};
   try{await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();setSt('Saved to My documents.',null);}catch(e){setSt('Could not save.',null);}
  };
@@ -16371,7 +16578,7 @@ const buildPfExportItems=async(onProgress)=>{
     let enc=rotCache.get(rot);
     if(!enc){
      const cv=rot?rotateCanvas90(rawCv,rot):rawCv;
-     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.98));
      enc={pw:cv.width,ph:cv.height,bytes:new Uint8Array(await b.arrayBuffer())};
      rotCache.set(rot,enc);
     }
@@ -17722,8 +17929,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
    w=Math.max(1,Math.round(w||im.naturalWidth||800));
    h=Math.max(1,Math.round(h||im.naturalHeight||600));
-   const sc=Math.max(1,Math.min(4,1200/Math.max(w,h)));
-   const cv=document.createElement('canvas');cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
    const cx=cv.getContext('2d');if(!keepAlpha){cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);}
    cx.drawImage(im,0,0,cv.width,cv.height);
    return cv;
@@ -17750,7 +17956,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(to==='ico')return canvasToIcoBlob(cv);
   if(to==='svg')return canvasToSvgBlob(cv);
   const mime=to==='png'?'image/png':(to==='webp'?'image/webp':'image/jpeg');
-  return new Promise(r=>cv.toBlob(r,mime,.92));
+  return new Promise(r=>cv.toBlob(r,mime,mime==='image/png'?undefined:1.0));
  }
  function textToRtf(txt){
   const rtfEsc=s=>{let out='';for(const ch of String(s||'')){const cp=ch.codePointAt(0);if(ch==='\\'||ch==='{'||ch==='}')out+='\\'+ch;else if(ch==='\t')out+='\\tab ';else if(cp<128)out+=ch;else if(cp<=32767)out+='\\u'+cp+'?';else if(cp<=65535)out+='\\u'+(cp-65536)+'?';else out+='?';}return out;};
@@ -18156,28 +18362,48 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     return '<table><thead><tr>'+hd.map(h=>'<th>'+xmlEsc(h)+'</th>').join('')+'</tr></thead><tbody>'+trs+'</tbody></table>';
    };
    if(isVisualKind(cKind)){
-    const keepAlpha=(to==='png'||to==='webp'||to==='ico'||to==='svg'||to==='psd');
-    const canvases=[];
-    for(let i=0;i<cFiles.length;i++){
-     $('conv_st').textContent=cFiles.length>1?('Processing file '+(i+1)+' of '+cFiles.length+'…'):'Decoding & converting…';
-     canvases.push(await visualFileToCanvas(cFiles[i],keepAlpha));
-    }
-    if(to==='pdf'||to==='docx'||to==='pptx'){
-     const pages=[];
-     for(const cv of canvases){
-      const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),bytes=new Uint8Array(await jb.arrayBuffer());
-      const w=210,h=210*(cv.height/Math.max(1,cv.width));
-      pages.push({w,h,items:[{w,h,pw:cv.width,ph:cv.height,x:0,y:0,line:false,bytes,blob:jb}]});
+    if(to==='pdf'&&window.PDFLib){
+     const outDoc=await PDFLib.PDFDocument.create();
+     for(let i=0;i<cFiles.length;i++){
+      $('conv_st').textContent=cFiles.length>1?('Embedding image '+(i+1)+' of '+cFiles.length+'…'):'Embedding original image…';
+      const cf=cFiles[i],fk=detectKind(cf);
+      let emb,iw,ih;
+      if(fk==='psd'||fk==='svg'||fk==='af'){
+       const cv=await visualFileToCanvas(cf,true);
+       const pb=await new Promise(r=>cv.toBlob(r,'image/png'));
+       emb=await outDoc.embedPng(await pb.arrayBuffer());iw=cv.width;ih=cv.height;
+      }else{
+       const res=await window._embedOriginalImageInPdf(outDoc,cf);
+       emb=res.img;iw=res.width;ih=res.height;
+      }
+      const ptW=595.28,ptH=ptW*(ih/Math.max(1,iw));
+      outDoc.addPage([ptW,ptH]).drawImage(emb,{x:0,y:0,width:ptW,height:ptH});
      }
-     cPages=pages;
-     cBlob=to==='pdf'?pdfBuild(pages):(to==='docx'?await docxBuild(pages):pagesToPptx(pages));
-    }else if(to==='html'){
-     const tags=canvases.map((cv,i)=>'<figure><img src="'+cv.toDataURL('image/png')+'" alt="Image '+(i+1)+'"></figure>').join('\n');
-     cText=wrapHtmlDoc(base,tags);cBlob=new Blob([cText],{type:'text/html'});
+     cBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
     }else{
-     const rs=[];for(const cv of canvases)rs.push(await exportCanvasAs(cv,to));
-     if(rs.length===1)cBlob=rs[0];
-     else{const fl=[];for(let i=0;i<rs.length;i++)fl.push({name:'image-'+(i+1)+'.'+to,data:new Uint8Array(await rs[i].arrayBuffer())});cBlob=zipBuild(fl,'application/zip');cExt='zip';}
+     const keepAlpha=(to==='png'||to==='webp'||to==='ico'||to==='svg'||to==='psd');
+     const canvases=[];
+     for(let i=0;i<cFiles.length;i++){
+      $('conv_st').textContent=cFiles.length>1?('Processing file '+(i+1)+' of '+cFiles.length+'…'):'Decoding & converting…';
+      canvases.push(await visualFileToCanvas(cFiles[i],keepAlpha));
+     }
+     if(to==='pdf'||to==='docx'||to==='pptx'){
+      const pages=[];
+      for(const cv of canvases){
+       const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.98)),bytes=new Uint8Array(await jb.arrayBuffer());
+       const w=210,h=210*(cv.height/Math.max(1,cv.width));
+       pages.push({w,h,items:[{w,h,pw:cv.width,ph:cv.height,x:0,y:0,line:false,bytes,blob:jb}]});
+      }
+      cPages=pages;
+      cBlob=to==='pdf'?pdfBuild(pages):(to==='docx'?await docxBuild(pages):pagesToPptx(pages));
+     }else if(to==='html'){
+      const tags=canvases.map((cv,i)=>'<figure><img src="'+cv.toDataURL('image/png')+'" alt="Image '+(i+1)+'"></figure>').join('\n');
+      cText=wrapHtmlDoc(base,tags);cBlob=new Blob([cText],{type:'text/html'});
+     }else{
+      const rs=[];for(const cv of canvases)rs.push(await exportCanvasAs(cv,to));
+      if(rs.length===1)cBlob=rs[0];
+      else{const fl=[];for(let i=0;i<rs.length;i++)fl.push({name:'image-'+(i+1)+'.'+to,data:new Uint8Array(await rs[i].arrayBuffer())});cBlob=zipBuild(fl,'application/zip');cExt='zip';}
+     }
     }
    }else if(cKind==='pdf'){
     if(!window.pdfjsLib)throw new Error('PDF engine is unavailable offline.');
@@ -18235,12 +18461,13 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
      const pages=[],rs=[],keepAlpha=(to==='png'||to==='webp'||to==='svg'||to==='psd');
      for(let i=1;i<=pdf.numPages;i++){
       $('conv_st').textContent='Rendering page '+i+' of '+pdf.numPages+'…';
-      const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2});
-      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+      const pg=await pdf.getPage(i),vp1=pg.getViewport({scale:1});
+      const sc=Math.min(4.167,Math.max(3,3600/Math.max(1,vp1.width,vp1.height))),vp=pg.getViewport({scale:sc});
+      const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
       const cx=cv.getContext('2d');if(!keepAlpha){cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);}
       await pg.render({canvasContext:cx,viewport:vp}).promise;
       if(to==='docx'||to==='pptx'){
-       const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),bytes=new Uint8Array(await jb.arrayBuffer());
+       const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.98)),bytes=new Uint8Array(await jb.arrayBuffer());
        const w=210,h=210*(cv.height/Math.max(1,cv.width));
        pages.push({w,h,items:[{w,h,pw:cv.width,ph:cv.height,x:0,y:0,line:false,bytes,blob:jb}]});
       }else{
@@ -18680,16 +18907,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
      const copied=await out.copyPages(src,src.getPageIndices());
      copied.forEach(p=>out.addPage(p));
     }else{
-     const objUrl=URL.createObjectURL(f);
-     let im;
-     try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=objUrl;});}
-     finally{URL.revokeObjectURL(objUrl);}
-     const nw=im.naturalWidth||im.width,nh=im.naturalHeight||im.height;
-     const sc=Math.min(1,2200/Math.max(1,nw,nh));
-     const cv=document.createElement('canvas');cv.width=Math.max(16,Math.round(nw*sc));cv.height=Math.max(16,Math.round(nh*sc));
-     const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
-     const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
-     const img=await out.embedJpg(await jb.arrayBuffer());
+     const{img,width:nw,height:nh}=await window._embedOriginalImageInPdf(out,f);
      const isLand=nw>nh,pw=isLand?841.89:595.28,ph=isLand?595.28:841.89;
      const fit=Math.min(pw/Math.max(1,nw),ph/Math.max(1,nh));
      const dw=nw*fit,dh=nh*fit;
@@ -19224,16 +19442,8 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    if(sFile.type==='application/pdf'||/\.pdf$/i.test(sFile.name)){doc=await PDFLib.PDFDocument.load(await sFile.arrayBuffer());}
    else{
     doc=await PDFLib.PDFDocument.create();
-    const u=URL.createObjectURL(sFile);
-    let im;
-    try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}
-    finally{URL.revokeObjectURL(u);}
-    const cv=document.createElement('canvas');cv.width=im.naturalWidth||im.width;cv.height=im.naturalHeight||im.height;
-    const icx=cv.getContext('2d');icx.fillStyle='#ffffff';icx.fillRect(0,0,cv.width,cv.height);
-    icx.drawImage(im,0,0);
-    const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
-    const img=await doc.embedJpg(await jb.arrayBuffer());
-    doc.addPage([cv.width,cv.height]).drawImage(img,{x:0,y:0,width:cv.width,height:cv.height});
+    const{img,width:iw,height:ih}=await window._embedOriginalImageInPdf(doc,sFile);
+    doc.addPage([iw,ih]).drawImage(img,{x:0,y:0,width:iw,height:ih});
    }
    for(const item of list){
     const sigPng=await (await new Promise(r=>item.cv.toBlob(r,'image/png'))).arrayBuffer();
@@ -19539,8 +19749,8 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  const commitCropToPerson=per=>{
   if(!per||!per.img)return null;
   clampCropFor(per);
-  const c=per.crop,sc=Math.min(1,1800/Math.max(1,c.w,c.h));
-  const cw=Math.max(40,Math.round(c.w*sc)),ch=Math.max(40,Math.round(c.h*sc));
+  const c=per.crop;
+  const cw=Math.max(40,Math.round(c.w)),ch=Math.max(40,Math.round(c.h));
   const out=document.createElement('canvas');out.width=cw;out.height=ch;
   const g=out.getContext('2d');
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
@@ -20234,7 +20444,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);
    drawCroppedPerson(per,cx,0,0,cw,ch);
-   const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.94))).arrayBuffer());
+   const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.98))).arrayBuffer());
    bytesById.set(per.id,bytes);
   }
   const builtPages=sheet.pages.map(pg=>({
@@ -20936,33 +21146,69 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(!rImg)return;
   $('red_go').disabled=true;$('red_st').textContent='Exporting redacted PDF…';
   try{
-   const pages=[];
-   if(rPdf&&rNumPages>1){
+   let outCount=1,flattenedCount=0;
+   if(rPdf&&rFile&&window.PDFLib){
+    const srcDoc=await PDFLib.PDFDocument.load(await rFile.arrayBuffer(),{ignoreEncryption:true});
+    const outDoc=await PDFLib.PDFDocument.create();
+    outCount=rNumPages;
     for(let p=1;p<=rNumPages;p++){
-     $('red_st').textContent='Flattening page '+p+' of '+rNumPages+'…';
-     const srcCanvas=await renderRedPdfPage(p);
-     const exp=document.createElement('canvas');exp.width=srcCanvas.width;exp.height=srcCanvas.height;
-     const ex=exp.getContext('2d');ex.fillStyle='#ffffff';ex.fillRect(0,0,exp.width,exp.height);ex.drawImage(srcCanvas,0,0);
-     (rBoxesByPage[p]||[]).forEach(b=>paintBox(ex,srcCanvas,exp.width,exp.height,b));
-     const bytes=new Uint8Array(await (await new Promise(r=>exp.toBlob(r,'image/jpeg',.92))).arrayBuffer());
-     const w=210,h=210*(exp.height/Math.max(1,exp.width));
-     pages.push({w,h,items:[{w,h,pw:exp.width,ph:exp.height,x:0,y:0,line:false,bytes}]});
+     const boxes=rBoxesByPage[p]||[];
+     if(!boxes.length){
+      $('red_st').textContent='Copying page '+p+' of '+rNumPages+' losslessly…';
+      const[cp]=await outDoc.copyPages(srcDoc,[p-1]);
+      outDoc.addPage(cp);
+     }else{
+      flattenedCount++;
+      $('red_st').textContent='Securing redacted page '+p+' of '+rNumPages+'…';
+      const pg=await rPdf.getPage(p),vp1=pg.getViewport({scale:1});
+      const sc=Math.min(4.167,Math.max(3,3600/Math.max(1,vp1.width,vp1.height)));
+      const vp=pg.getViewport({scale:sc});
+      const srcCanvas=document.createElement('canvas');srcCanvas.width=Math.round(vp.width);srcCanvas.height=Math.round(vp.height);
+      const scx=srcCanvas.getContext('2d');scx.fillStyle='#ffffff';scx.fillRect(0,0,srcCanvas.width,srcCanvas.height);
+      await pg.render({canvasContext:scx,viewport:vp}).promise;
+      const exp=document.createElement('canvas');exp.width=srcCanvas.width;exp.height=srcCanvas.height;
+      const ex=exp.getContext('2d');ex.fillStyle='#ffffff';ex.fillRect(0,0,exp.width,exp.height);ex.drawImage(srcCanvas,0,0);
+      const ratio=sc/2;
+      boxes.forEach(b=>paintBox(ex,srcCanvas,exp.width,exp.height,{...b,x:b.x*ratio,y:b.y*ratio,w:b.w*ratio,h:b.h*ratio,str:(b.str||14)*ratio}));
+      const pb=await new Promise(r=>exp.toBlob(r,'image/png'));
+      const em=await outDoc.embedPng(await pb.arrayBuffer());
+      outDoc.addPage([vp1.width,vp1.height]).drawImage(em,{x:0,y:0,width:vp1.width,height:vp1.height});
+     }
     }
+    rBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
+   }else if(!rPdf&&rFile&&window.PDFLib){
+    const outDoc=await PDFLib.PDFDocument.create();
+    const boxes=rBoxesByPage[1]||[];
+    if(!boxes.length){
+     const{img,width:iw,height:ih}=await window._embedOriginalImageInPdf(outDoc,rFile);
+     const ptW=595.28,ptH=ptW*(ih/Math.max(1,iw));
+     outDoc.addPage([ptW,ptH]).drawImage(img,{x:0,y:0,width:ptW,height:ptH});
+    }else{
+     flattenedCount=1;
+     draw();
+     const pb=await new Promise(r=>cv.toBlob(r,'image/png'));
+     const em=await outDoc.embedPng(await pb.arrayBuffer());
+     const ptW=595.28,ptH=ptW*(cv.height/Math.max(1,cv.width));
+     outDoc.addPage([ptW,ptH]).drawImage(em,{x:0,y:0,width:ptW,height:ptH});
+    }
+    rBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
    }else{
+    const pages=[];
     draw();
-    const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))).arrayBuffer());
+    const bytes=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.98))).arrayBuffer());
     const w=210,h=210*(cv.height/Math.max(1,cv.width));
     pages.push({w,h,items:[{w,h,pw:cv.width,ph:cv.height,x:0,y:0,line:false,bytes}]});
+    rBlob=pdfBuild(pages);
    }
-   rBlob=pdfBuild(pages);
    const dlName=(rFile?rFile.name.replace(/\.[^.]+$/,''):'document')+'-redacted.pdf';
    $('red_dl').download=dlName;$('red_dl').href=URL.createObjectURL(rBlob);$('red_out').style.display='block';
-   $('red_st').textContent='Redacted PDF ready ('+pages.length+' flattened page'+(pages.length>1?'s':'')+').';
+   const redSummary=outCount+' page'+(outCount>1?'s':'')+(flattenedCount?(' · '+flattenedCount+' redacted'):'');
+   $('red_st').textContent='Redacted PDF ready ('+redSummary+').';
    renderBlobPreview($('red_out_pv'),rBlob,dlName,{title:'Redacted Output PDF'});
    showToolResult({
     toolId:'red',toolName:'Redact & Mask PDF',blob:rBlob,filename:dlName,ext:'pdf',
     headline:'Your redacted PDF is ready',
-    summary:pages.length+' flattened page'+(pages.length>1?'s':''),
+    summary:redSummary,
     onSave:async title=>{
      const rec={id:Date.now(),ts:Date.now(),n:rNumPages,ext:'pdf',tool:'Redact & Mask',paper:'Redacted PDF',title,pdf:rBlob,text:null,pages:[]};
      await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();return rec;
@@ -21005,6 +21251,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   $('lk_pwlab').textContent=m==='lock'?'Set password':'Enter PDF password';
   if($('lk_pw2_wrap'))$('lk_pw2_wrap').hidden=m!=='lock';
   $('lk_opts').hidden=m!=='lock';
+  if($('lk_note'))$('lk_note').textContent=m==='lock'
+   ?'Offline locking encrypts pages locally at high resolution on your device.'
+   :'Password removal is lossless — preserves original text, fonts & crisp vector quality.';
   $('lk_go').textContent=m==='lock'?'Lock PDF':'Unlock PDF';
   $('lk_out').style.display='none';if($('lk_out_pv')){$('lk_out_pv').hidden=true;$('lk_out_pv').innerHTML='';}$('lk_st').textContent='';
  };
@@ -21033,47 +21282,459 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  $('lk_dz').onclick=()=>$('lk_f').click();
  $('lk_f').onchange=e=>{const f=e.target.files[0];e.target.value='';handleLkFile(f);};
  wireDropZone($('v-lock'),fs=>handleLkFile(fs[0]),isPdfFile,'lk_dz',()=>{$('lk_st').textContent='Drop a PDF file to lock or unlock.';});
+ // True lossless PDF decryptor (ISO 32000-1/2: RC4-40, RC4-128, AES-128-CBC, AES-256-CBC R=5/6 + encrypted /ObjStm)
+ const decryptPdfLossless=async(rawBytes,password)=>{
+  if(!window.PDFLib||!PDFLib.PDFParser||!PDFLib.PDFWriter)throw new Error('PDFLib parser unavailable');
+  const PDF_PAD=new Uint8Array([0x28,0xBF,0x4E,0x5E,0x4E,0x75,0x8A,0x41,0x64,0x00,0x4E,0x56,0xFF,0xFA,0x01,0x08,0x2E,0x2E,0x00,0xB6,0xD0,0x68,0x3E,0x80,0x2F,0x0C,0xA9,0xFE,0x64,0x53,0x69,0x7A]);
+  const md5=input=>{
+   const bytes=input instanceof Uint8Array?input:new Uint8Array(input),len=bytes.length,bitLen=len*8;
+   const paddedLen=(((len+8)>>6)+1)<<6,buf=new Uint8Array(paddedLen);
+   buf.set(bytes);buf[len]=0x80;
+   const dv=new DataView(buf.buffer);
+   dv.setUint32(paddedLen-8,bitLen>>>0,true);dv.setUint32(paddedLen-4,Math.floor(bitLen/0x100000000)>>>0,true);
+   const K=new Uint32Array(64);for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*0x100000000)>>>0;
+   const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+   let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+   const M=new Uint32Array(16);
+   for(let off=0;off<paddedLen;off+=64){
+    for(let j=0;j<16;j++)M[j]=dv.getUint32(off+j*4,true);
+    let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){
+     let F,g;
+     if(i<16){F=(B&C)|(~B&D);g=i;}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)&15;}
+     else if(i<48){F=B^C^D;g=(3*i+5)&15;}else{F=C^(B|~D);g=(7*i)&15;}
+     F=(F+A+K[i]+M[g])>>>0;A=D;D=C;C=B;B=(B+((F<<S[i])|(F>>>(32-S[i]))))>>>0;
+    }
+    a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0;
+   }
+   const out=new Uint8Array(16),odv=new DataView(out.buffer);
+   odv.setUint32(0,a0,true);odv.setUint32(4,b0,true);odv.setUint32(8,c0,true);odv.setUint32(12,d0,true);
+   return out;
+  };
+  const rc4=(key,data)=>{
+   const s=new Uint8Array(256);for(let i=0;i<256;i++)s[i]=i;
+   let j=0;for(let i=0;i<256;i++){j=(j+s[i]+key[i%key.length])&255;const t=s[i];s[i]=s[j];s[j]=t;}
+   const out=new Uint8Array(data.length);let i=0;j=0;
+   for(let k=0;k<data.length;k++){i=(i+1)&255;j=(j+s[i])&255;const t=s[i];s[i]=s[j];s[j]=t;out[k]=data[k]^s[(s[i]+s[j])&255];}
+   return out;
+  };
+  const cat=(...arrs)=>{let n=0;for(const a of arrs)if(a)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arrs)if(a){o.set(a,p);p+=a.length;}return o;};
+  const eq=(a,b,len)=>{const n=len||Math.min(a.length,b.length);if(a.length<n||b.length<n)return false;for(let i=0;i<n;i++)if(a[i]!==b[i])return false;return true;};
+  const lat=str=>{const o=new Uint8Array(str.length);for(let i=0;i<str.length;i++)o[i]=str.charCodeAt(i)&255;return o;};
+  const padPw=b=>{const o=new Uint8Array(32),n=Math.min(32,b.length);o.set(b.subarray(0,n),0);if(n<32)o.set(PDF_PAD.subarray(0,32-n),n);return o;};
+  const toHex=b=>{let s='';for(let i=0;i<b.length;i++)s+=b[i].toString(16).padStart(2,'0');return s;};
+  const litBytes=raw=>{
+   const out=[];
+   for(let i=0;i<raw.length;i++){
+    const ch=raw.charCodeAt(i);if(ch!==0x5c){out.push(ch&255);continue;}
+    i++;if(i>=raw.length)break;
+    const nx=raw.charCodeAt(i);
+    if(nx===0x0a)continue;
+    if(nx===0x0d){if(raw.charCodeAt(i+1)===0x0a)i++;continue;}
+    if(nx===0x6e)out.push(0x0a);else if(nx===0x72)out.push(0x0d);else if(nx===0x74)out.push(0x09);
+    else if(nx===0x62)out.push(0x08);else if(nx===0x66)out.push(0x0c);
+    else if(nx===0x28||nx===0x29||nx===0x5c)out.push(nx);
+    else if(nx>=0x30&&nx<=0x37){
+     let oct=raw[i];
+     if(i+1<raw.length&&raw.charCodeAt(i+1)>=0x30&&raw.charCodeAt(i+1)<=0x37){
+      oct+=raw[++i];
+      if(i+1<raw.length&&raw.charCodeAt(i+1)>=0x30&&raw.charCodeAt(i+1)<=0x37)oct+=raw[++i];
+     }
+     out.push(parseInt(oct,8)&255);
+    }else out.push(nx&255);
+   }
+   return new Uint8Array(out);
+  };
+  const strObjBytes=obj=>obj instanceof PDFLib.PDFHexString?obj.asBytes():(obj instanceof PDFLib.PDFString?litBytes(obj.asString()):new Uint8Array(0));
+  const subtle=window.crypto&&window.crypto.subtle;
+  const sha=async(alg,data)=>{if(!subtle)throw new Error('WebCrypto unavailable');return new Uint8Array(await subtle.digest(alg,data));};
+  const aesDec=async(k,iv,ct)=>{if(!subtle)throw new Error('WebCrypto unavailable');const key=await subtle.importKey('raw',k,{name:'AES-CBC'},false,['decrypt']);return new Uint8Array(await subtle.decrypt({name:'AES-CBC',iv},key,ct));};
+  const aesEncNoPad=async(k,iv,pt)=>{if(!subtle)throw new Error('WebCrypto unavailable');const key=await subtle.importKey('raw',k,{name:'AES-CBC'},false,['encrypt']);return new Uint8Array(await subtle.encrypt({name:'AES-CBC',iv},key,pt)).subarray(0,pt.length);};
+  const aesDecNoPad=async(k,iv,ct)=>{if(!subtle)throw new Error('WebCrypto unavailable');const key=await subtle.importKey('raw',k,{name:'AES-CBC'},false,['encrypt','decrypt']);const lb=ct.subarray(ct.length-16);const pb=new Uint8Array(await subtle.encrypt({name:'AES-CBC',iv:lb},key,new Uint8Array(0)));return new Uint8Array(await subtle.decrypt({name:'AES-CBC',iv},key,cat(ct,pb)));};
+  const hashR6=async(pwB,salt,uKey)=>{
+   const u=uKey||new Uint8Array(0);
+   let K=await sha('SHA-256',cat(pwB,salt,u)),round=0,E=null;
+   while(round<64||E[E.length-1]>round-32){
+    const ch=cat(pwB,K,u),K1=new Uint8Array(ch.length*64);
+    for(let i=0;i<64;i++)K1.set(ch,i*ch.length);
+    E=await aesEncNoPad(K.subarray(0,16),K.subarray(16,32),K1);
+    let sm=0;for(let i=0;i<16;i++)sm+=E[i];
+    const m3=sm%3;
+    K=await sha(m3===0?'SHA-256':(m3===1?'SHA-384':'SHA-512'),E);
+    if(++round>2000)throw new Error('R6 hash limit');
+   }
+   return K.subarray(0,32);
+  };
+  const deferred=[];let lastRef=null;
+  const origHdr=PDFLib.PDFParser.prototype.parseIndirectObjectHeader;
+  const origForStm=PDFLib.PDFObjectStreamParser.forStream;
+  let context;
+  PDFLib.PDFParser.prototype.parseIndirectObjectHeader=function(){lastRef=origHdr.apply(this,arguments);return lastRef;};
+  PDFLib.PDFObjectStreamParser.forStream=function(rawStream,sw){deferred.push({ref:lastRef,stream:rawStream,sw});return{parseIntoContext:async()=>{}};};
+  try{context=await PDFLib.PDFParser.forBytesWithOptions(rawBytes,100,false,true).parseDocument();}
+  finally{PDFLib.PDFParser.prototype.parseIndirectObjectHeader=origHdr;PDFLib.PDFObjectStreamParser.forStream=origForStm;}
+  const encEntry=context.trailerInfo.Encrypt;
+  if(!encEntry){
+   for(const d of deferred)await origForStm(d.stream,d.sw).parseIntoContext();
+   return rawBytes;
+  }
+  const encRef=encEntry instanceof PDFLib.PDFRef?encEntry:null;
+  const encDict=context.lookup(encEntry);
+  if(!(encDict instanceof PDFLib.PDFDict))throw new Error('Missing Encrypt dictionary');
+  const flt=encDict.lookup(PDFLib.PDFName.of('Filter'));
+  if(flt&&flt!==PDFLib.PDFName.of('Standard'))throw new Error('Unsupported security handler');
+  const gNum=(k,def)=>{const v=encDict.lookup(PDFLib.PDFName.of(k));return v instanceof PDFLib.PDFNumber?v.asNumber():def;};
+  const gByt=k=>{const v=encDict.lookup(PDFLib.PDFName.of(k));return v?strObjBytes(v):new Uint8Array(0);};
+  const V=gNum('V',0),R=gNum('R',2),P=gNum('P',0);
+  const emObj=encDict.lookup(PDFLib.PDFName.of('EncryptMetadata'));
+  const encMeta=!(emObj instanceof PDFLib.PDFBool&&!emObj.asBoolean());
+  const O=gByt('O'),U=gByt('U'),OE=gByt('OE'),UE=gByt('UE');
+  const idArr=context.lookup(context.trailerInfo.ID);
+  const id0=(idArr instanceof PDFLib.PDFArray&&idArr.size()>0)?strObjBytes(idArr.lookup(0)):new Uint8Array(0);
+  let keyLen=V===1?5:(V===5?32:Math.round(gNum('Length',V===4?128:40)/8));
+  let stmMethod=V<4?'V2':'Identity',strMethod=V<4?'V2':'Identity';
+  if(V===4||V===5){
+   const cf=encDict.lookup(PDFLib.PDFName.of('CF'));
+   const resMeth=fk=>{
+    const fn=encDict.lookup(PDFLib.PDFName.of(fk));
+    if(!fn||fn===PDFLib.PDFName.of('Identity')||!(cf instanceof PDFLib.PDFDict))return'Identity';
+    const cfd=cf.lookup(fn);if(!(cfd instanceof PDFLib.PDFDict))return'Identity';
+    const cfm=cfd.lookup(PDFLib.PDFName.of('CFM'));
+    const cl=cfd.lookup(PDFLib.PDFName.of('Length'));
+    if(cl instanceof PDFLib.PDFNumber){const lv=cl.asNumber();keyLen=lv<=32?lv:Math.round(lv/8);}
+    return cfm instanceof PDFLib.PDFName?cfm.asString().replace(/^\//,''):'Identity';
+   };
+   stmMethod=resMeth('StmF');strMethod=resMeth('StrF');
+  }
+  let fileKey=null;
+  if(R<=4){
+   const pBuf=new Uint8Array(4);new DataView(pBuf.buffer).setInt32(0,P|0,true);
+   const mTail=(R>=4&&!encMeta)?new Uint8Array([0xff,0xff,0xff,0xff]):new Uint8Array(0);
+   const derU=pwB=>{let h=md5(cat(padPw(pwB),O.subarray(0,32),pBuf,id0,mTail));if(R>=3)for(let i=0;i<50;i++)h=md5(h.subarray(0,keyLen));return h.subarray(0,keyLen);};
+   const chkU=k=>{
+    if(R===2)return eq(rc4(k,PDF_PAD),U,32);
+    let d=rc4(k,md5(cat(PDF_PAD,id0)));
+    for(let i=1;i<=19;i++){const ki=new Uint8Array(k.length);for(let j=0;j<k.length;j++)ki[j]=k[j]^i;d=rc4(ki,d);}
+    return eq(d,U,16);
+   };
+   const tryU=pwB=>{const k=derU(pwB);return chkU(k)?k:null;};
+   const pwLat=lat(password||'');
+   fileKey=tryU(pwLat)||tryU(new Uint8Array(0));
+   if(!fileKey&&O.length>=32){
+    let ok=md5(padPw(pwLat));if(R>=3)for(let i=0;i<50;i++)ok=md5(ok);
+    ok=ok.subarray(0,R===2?5:keyLen);
+    let recU=O.subarray(0,32);
+    if(R===2)recU=rc4(ok,recU);
+    else{for(let i=19;i>=0;i--){const ki=new Uint8Array(ok.length);for(let j=0;j<ok.length;j++)ki[j]=ok[j]^i;recU=rc4(ki,recU);}}
+    fileKey=tryU(recU);
+   }
+  }else if(R===5||R===6){
+   const hFn=R===6?hashR6:(p,s,u)=>sha('SHA-256',cat(p,s,u||new Uint8Array(0)));
+   const zIv=new Uint8Array(16);
+   const try56=async pwS=>{
+    const pwB=new TextEncoder().encode(pwS||'').subarray(0,127);
+    if(U.length>=48&&UE.length>=32&&eq(await hFn(pwB,U.subarray(32,40),null),U,32)){
+     return aesDecNoPad(await hFn(pwB,U.subarray(40,48),null),zIv,UE.subarray(0,32));
+    }
+    if(O.length>=48&&OE.length>=32&&U.length>=48){
+     const u48=U.subarray(0,48);
+     if(eq(await hFn(pwB,O.subarray(32,40),u48),O,32)){
+      return aesDecNoPad(await hFn(pwB,O.subarray(40,48),u48),zIv,OE.subarray(0,32));
+     }
+    }
+    return null;
+   };
+   fileKey=(await try56(password||''))||(await try56(''));
+  }
+  if(!fileKey)throw new Error('Could not verify encryption key');
+  const decData=async(data,meth,on,gn)=>{
+   if(!data||!data.length||meth==='Identity'||meth==='None')return data;
+   if(meth==='AESV3'||R>=5){if(data.length<=16)return new Uint8Array(0);return aesDec(fileKey,data.subarray(0,16),data.subarray(16));}
+   const isAes=meth==='AESV2';
+   const suf=isAes?new Uint8Array([on&255,(on>>8)&255,(on>>16)&255,gn&255,(gn>>8)&255,0x73,0x41,0x6c,0x54]):new Uint8Array([on&255,(on>>8)&255,(on>>16)&255,gn&255,(gn>>8)&255]);
+   const oKey=md5(cat(fileKey,suf)).subarray(0,Math.min(16,keyLen+5));
+   if(!isAes)return rc4(oKey,data);
+   if(data.length<=16)return new Uint8Array(0);
+   return aesDec(oKey,data.subarray(0,16),data.subarray(16));
+  };
+  const stripCryptIdentity=dict=>{
+   const f=dict.lookup(PDFLib.PDFName.of('Filter')),dp=dict.lookup(PDFLib.PDFName.of('DecodeParms'));
+   const isId=(fn,d)=>fn===PDFLib.PDFName.of('Crypt')&&(!(d instanceof PDFLib.PDFDict)||!d.lookup(PDFLib.PDFName.of('Name'))||d.lookup(PDFLib.PDFName.of('Name'))===PDFLib.PDFName.of('Identity'));
+   if(f instanceof PDFLib.PDFName&&isId(f,dp)){dict.delete(PDFLib.PDFName.of('Filter'));dict.delete(PDFLib.PDFName.of('DecodeParms'));return true;}
+   if(f instanceof PDFLib.PDFArray){
+    for(let i=0;i<f.size();i++){
+     if(isId(f.lookup(i),dp instanceof PDFLib.PDFArray?dp.lookup(i):dp)){
+      f.remove(i);if(dp instanceof PDFLib.PDFArray&&i<dp.size())dp.remove(i);
+      if(f.size()===0){dict.delete(PDFLib.PDFName.of('Filter'));dict.delete(PDFLib.PDFName.of('DecodeParms'));}
+      return true;
+     }
+    }
+   }
+   return false;
+  };
+  const decObj=async(obj,on,gn)=>{
+   if(obj instanceof PDFLib.PDFString||obj instanceof PDFLib.PDFHexString){
+    if(strMethod==='Identity'||strMethod==='None')return obj;
+    return PDFLib.PDFHexString.of(toHex(await decData(strObjBytes(obj),strMethod,on,gn)));
+   }
+   if(obj instanceof PDFLib.PDFArray){
+    for(let i=0;i<obj.size();i++){const it=obj.get(i);if(!(it instanceof PDFLib.PDFRef)){const d=await decObj(it,on,gn);if(d!==it)obj.set(i,d);}}
+    return obj;
+   }
+   if(obj instanceof PDFLib.PDFDict){
+    for(const[k,v] of obj.entries()){if(!(v instanceof PDFLib.PDFRef)){const d=await decObj(v,on,gn);if(d!==v)obj.set(k,d);}}
+    return obj;
+   }
+   if(obj instanceof PDFLib.PDFRawStream){
+    await decObj(obj.dict,on,gn);
+    const t=obj.dict.lookup(PDFLib.PDFName.of('Type'));
+    if(t===PDFLib.PDFName.of('XRef'))return obj;
+    if(!encMeta&&t===PDFLib.PDFName.of('Metadata'))return obj;
+    if(stripCryptIdentity(obj.dict))return obj;
+    const db=await decData(obj.contents,stmMethod,on,gn);
+    obj.dict.set(PDFLib.PDFName.of('Length'),PDFLib.PDFNumber.of(db.length));
+    return PDFLib.PDFRawStream.of(obj.dict,db);
+   }
+   return obj;
+  };
+  for(const[ref,obj] of context.enumerateIndirectObjects()){
+   if(encRef&&ref.objectNumber===encRef.objectNumber&&ref.generationNumber===encRef.generationNumber)continue;
+   const d=await decObj(obj,ref.objectNumber,ref.generationNumber);
+   if(d!==obj)context.assign(ref,d);
+  }
+  for(const d of deferred){
+   const db=await decData(d.stream.contents,stmMethod,d.ref.objectNumber,d.ref.generationNumber);
+   d.stream.dict.set(PDFLib.PDFName.of('Length'),PDFLib.PDFNumber.of(db.length));
+   await origForStm(PDFLib.PDFRawStream.of(d.stream.dict,db),d.sw).parseIntoContext();
+  }
+  context.trailerInfo.Encrypt=undefined;
+  if(encRef)context.delete(encRef);
+  return PDFLib.PDFWriter.forContext(context,100).serializeToBuffer();
+ };
+ // True lossless PDF encryptor (ISO 32000-1 Standard Security Handler V=2, R=3, RC4-128) — zero rasterization
+ const encryptPdfLossless=async(rawBytes,userPw,ownerPw,allowPrint)=>{
+  if(!window.PDFLib||!PDFLib.PDFParser||!PDFLib.PDFWriter)throw new Error('PDFLib writer unavailable');
+  const PDF_PAD=new Uint8Array([0x28,0xBF,0x4E,0x5E,0x4E,0x75,0x8A,0x41,0x64,0x00,0x4E,0x56,0xFF,0xFA,0x01,0x08,0x2E,0x2E,0x00,0xB6,0xD0,0x68,0x3E,0x80,0x2F,0x0C,0xA9,0xFE,0x64,0x53,0x69,0x7A]);
+  const md5=input=>{
+   const bytes=input instanceof Uint8Array?input:new Uint8Array(input),len=bytes.length,bitLen=len*8;
+   const paddedLen=(((len+8)>>6)+1)<<6,buf=new Uint8Array(paddedLen);
+   buf.set(bytes);buf[len]=0x80;
+   const dv=new DataView(buf.buffer);
+   dv.setUint32(paddedLen-8,bitLen>>>0,true);dv.setUint32(paddedLen-4,Math.floor(bitLen/0x100000000)>>>0,true);
+   const K=new Uint32Array(64);for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*0x100000000)>>>0;
+   const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+   let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+   const M=new Uint32Array(16);
+   for(let off=0;off<paddedLen;off+=64){
+    for(let j=0;j<16;j++)M[j]=dv.getUint32(off+j*4,true);
+    let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){
+     let F,g;
+     if(i<16){F=(B&C)|(~B&D);g=i;}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)&15;}
+     else if(i<48){F=B^C^D;g=(3*i+5)&15;}else{F=C^(B|~D);g=(7*i)&15;}
+     F=(F+A+K[i]+M[g])>>>0;A=D;D=C;C=B;B=(B+((F<<S[i])|(F>>>(32-S[i]))))>>>0;
+    }
+    a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0;
+   }
+   const out=new Uint8Array(16),odv=new DataView(out.buffer);
+   odv.setUint32(0,a0,true);odv.setUint32(4,b0,true);odv.setUint32(8,c0,true);odv.setUint32(12,d0,true);
+   return out;
+  };
+  const rc4=(key,data)=>{
+   const s=new Uint8Array(256);for(let i=0;i<256;i++)s[i]=i;
+   let j=0;for(let i=0;i<256;i++){j=(j+s[i]+key[i%key.length])&255;const t=s[i];s[i]=s[j];s[j]=t;}
+   const out=new Uint8Array(data.length);let i=0;j=0;
+   for(let k=0;k<data.length;k++){i=(i+1)&255;j=(j+s[i])&255;const t=s[i];s[i]=s[j];s[j]=t;out[k]=data[k]^s[(s[i]+s[j])&255];}
+   return out;
+  };
+  const cat=(...arrs)=>{let n=0;for(const a of arrs)if(a)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arrs)if(a){o.set(a,p);p+=a.length;}return o;};
+  const lat=str=>{const o=new Uint8Array(str.length);for(let i=0;i<str.length;i++)o[i]=str.charCodeAt(i)&255;return o;};
+  const padPw=b=>{const o=new Uint8Array(32),n=Math.min(32,b.length);o.set(b.subarray(0,n),0);if(n<32)o.set(PDF_PAD.subarray(0,32-n),n);return o;};
+  const toHex=b=>{let s='';for(let i=0;i<b.length;i++)s+=b[i].toString(16).padStart(2,'0');return s;};
+  const litBytes=raw=>{
+   const out=[];
+   for(let i=0;i<raw.length;i++){
+    const ch=raw.charCodeAt(i);if(ch!==0x5c){out.push(ch&255);continue;}
+    i++;if(i>=raw.length)break;
+    const nx=raw.charCodeAt(i);
+    if(nx===0x0a)continue;
+    if(nx===0x0d){if(raw.charCodeAt(i+1)===0x0a)i++;continue;}
+    if(nx===0x6e)out.push(0x0a);else if(nx===0x72)out.push(0x0d);else if(nx===0x74)out.push(0x09);
+    else if(nx===0x62)out.push(0x08);else if(nx===0x66)out.push(0x0c);
+    else if(nx===0x28||nx===0x29||nx===0x5c)out.push(nx);
+    else if(nx>=0x30&&nx<=0x37){
+     let oct=raw[i];
+     if(i+1<raw.length&&raw.charCodeAt(i+1)>=0x30&&raw.charCodeAt(i+1)<=0x37){
+      oct+=raw[++i];
+      if(i+1<raw.length&&raw.charCodeAt(i+1)>=0x30&&raw.charCodeAt(i+1)<=0x37)oct+=raw[++i];
+     }
+     out.push(parseInt(oct,8)&255);
+    }else out.push(nx&255);
+   }
+   return new Uint8Array(out);
+  };
+  const strObjBytes=obj=>obj instanceof PDFLib.PDFHexString?obj.asBytes():(obj instanceof PDFLib.PDFString?litBytes(obj.asString()):new Uint8Array(0));
+
+  // Re-save cleanly through PDFDocument first so all object streams are expanded and structure is clean
+  const doc=await PDFLib.PDFDocument.load(rawBytes);
+  const cleanBytes=await doc.save({useObjectStreams:false});
+  const context=await PDFLib.PDFParser.forBytesWithOptions(cleanBytes,100,false,false).parseDocument();
+
+  // Generate 16-byte /ID
+  const id0=new Uint8Array(16);
+  if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(id0);
+  else for(let i=0;i<16;i++)id0[i]=Math.floor(Math.random()*256);
+
+  // Permissions P (ISO 32000-1 Table 22): -1836 = print + copy + high-res print; -3904 = restricted
+  const P=allowPrint?-1836:-3904;
+  const pBytes=new Uint8Array([P&255,(P>>8)&255,(P>>16)&255,(P>>24)&255]);
+
+  // Algorithm 3: Compute /O (32 bytes)
+  const uPad=padPw(lat(userPw||''));
+  const oPad=padPw(lat(ownerPw||userPw||''));
+  let oKey=md5(oPad);
+  for(let i=0;i<50;i++)oKey=md5(oKey);
+  let O=uPad;
+  for(let i=0;i<20;i++){
+   const k=new Uint8Array(16);for(let j=0;j<16;j++)k[j]=oKey[j]^i;
+   O=rc4(k,O);
+  }
+
+  // Algorithm 2: Compute 16-byte file encryption key (V=2, R=3, Length=128)
+  let fk=md5(cat(uPad,O,pBytes,id0));
+  for(let i=0;i<50;i++)fk=md5(fk);
+
+  // Algorithm 5: Compute /U (32 bytes)
+  let uHash=md5(cat(PDF_PAD,id0));
+  for(let i=0;i<20;i++){
+   const k=new Uint8Array(16);for(let j=0;j<16;j++)k[j]=fk[j]^i;
+   uHash=rc4(k,uHash);
+  }
+  const U=new Uint8Array(32);U.set(uHash,0);
+
+  // Per-object RC4 encryption (Algorithm 1)
+  const objKey=(on,gn)=>{
+   const m=new Uint8Array(fk.length+5);m.set(fk,0);
+   m[fk.length]=on&255;m[fk.length+1]=(on>>8)&255;m[fk.length+2]=(on>>16)&255;
+   m[fk.length+3]=gn&255;m[fk.length+4]=(gn>>8)&255;
+   return md5(m).subarray(0,16);
+  };
+  const walkEnc=(val,key)=>{
+   if(!val||val instanceof PDFLib.PDFRef)return val;
+   if(val instanceof PDFLib.PDFString||val instanceof PDFLib.PDFHexString){
+    const raw=strObjBytes(val);
+    return PDFLib.PDFHexString.of(toHex(rc4(key,raw)));
+   }
+   if(val instanceof PDFLib.PDFArray){
+    for(let i=0;i<val.size();i++)val.set(i,walkEnc(val.get(i),key));
+    return val;
+   }
+   if(val instanceof PDFLib.PDFDict){
+    for(const[k,v]of val.entries())val.set(k,walkEnc(v,key));
+    return val;
+   }
+   if(val instanceof PDFLib.PDFStream){
+    const raw=val instanceof PDFLib.PDFRawStream?val.contents:val.getContents();
+    const enc=rc4(key,raw);
+    walkEnc(val.dict,key);
+    val.dict.set(PDFLib.PDFName.of('Length'),PDFLib.PDFNumber.of(enc.length));
+    return PDFLib.PDFRawStream.of(val.dict,enc);
+   }
+   return val;
+  };
+  for(const[ref,obj]of context.enumerateIndirectObjects()){
+   const k=objKey(ref.objectNumber,ref.generationNumber);
+   const nextObj=walkEnc(obj,k);
+   if(nextObj!==obj)context.assign(ref,nextObj);
+  }
+
+  // Register /Encrypt dictionary and /ID in trailer
+  const encDict=PDFLib.PDFDict.withContext(context);
+  encDict.set(PDFLib.PDFName.of('Filter'),PDFLib.PDFName.of('Standard'));
+  encDict.set(PDFLib.PDFName.of('V'),PDFLib.PDFNumber.of(2));
+  encDict.set(PDFLib.PDFName.of('R'),PDFLib.PDFNumber.of(3));
+  encDict.set(PDFLib.PDFName.of('Length'),PDFLib.PDFNumber.of(128));
+  encDict.set(PDFLib.PDFName.of('P'),PDFLib.PDFNumber.of(P));
+  encDict.set(PDFLib.PDFName.of('O'),PDFLib.PDFHexString.of(toHex(O)));
+  encDict.set(PDFLib.PDFName.of('U'),PDFLib.PDFHexString.of(toHex(U)));
+  const encRef=context.register(encDict);
+  const idHex=PDFLib.PDFHexString.of(toHex(id0));
+  const idArr=PDFLib.PDFArray.withContext(context);idArr.push(idHex);idArr.push(idHex);
+  context.trailerInfo.Encrypt=encRef;
+  context.trailerInfo.ID=idArr;
+  return PDFLib.PDFWriter.forContext(context,100).serializeToBuffer();
+ };
  $('lk_go').onclick=async()=>{
   const pw=$('lk_pw').value;
   if(!lkFile){$('lk_st').textContent='Choose a PDF file first.';return;}
-  if(!pw){$('lk_st').textContent='Enter a password first.';return;}
+  if(lkMode==='lock'&&!pw){$('lk_st').textContent='Enter a password first.';return;}
   if(lkMode==='lock'&&$('lk_pw2')&&$('lk_pw2').value!==pw){$('lk_st').textContent='Passwords do not match. Please re-enter to confirm.';$('lk_pw2').focus();return;}
   if(!window.pdfjsLib){$('lk_st').textContent='PDF engine unavailable offline.';return;}
   $('lk_go').disabled=true;$('lk_st').textContent=lkMode==='lock'?'Encrypting PDF…':'Unlocking PDF…';
   try{
    const buf=await lkFile.arrayBuffer();
    if(lkMode==='lock'){
-    if(!window.jspdf||!window.jspdf.jsPDF){$('lk_st').textContent='Encryption engine unavailable offline.';$('lk_go').disabled=false;return;}
     let pdf;
-    try{pdf=await pdfjsLib.getDocument({data:buf}).promise;}
+    try{pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;}
     catch(err){$('lk_st').textContent=(err&&err.name==='PasswordException')?'This PDF is already password-protected. Switch to Unlock PDF first.':'Could not open PDF: '+(err.message||err);$('lk_go').disabled=false;return;}
     try{
-     const perms=$('lk_print').checked?['print','copy']:[];
-     let doc=null;
-     for(let i=1;i<=pdf.numPages;i++){
-      $('lk_st').textContent='Encrypting page '+i+' of '+pdf.numPages+'…';
-      const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:2});
-      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-      const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
-      await pg.render({canvasContext:cx,viewport:vp}).promise;
-      const ori=vp0.width>vp0.height?'l':'p';
-      if(i===1){doc=new window.jspdf.jsPDF({orientation:ori,unit:'pt',format:[vp0.width,vp0.height],encryption:{userPassword:pw,ownerPassword:pw+'-own',userPermissions:perms}});}
-      else{doc.addPage([vp0.width,vp0.height],ori);}
-      doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,vp0.width,vp0.height);
+     const allowPrint=!!($('lk_print')&&$('lk_print').checked);
+     let lockedBytes=null,wasLossless=false;
+     // 1. Try true lossless vector PDF encryption first (preserves 100% original quality, fonts & selectable text)
+     if(window.PDFLib){
+      try{
+       $('lk_st').textContent='Encrypting PDF losslessly…';
+       const cand=await encryptPdfLossless(new Uint8Array(buf),pw,pw+'-own',allowPrint);
+       // Verify encrypted PDF requires password and opens cleanly with the password
+       let rejectedNoPw=false;
+       try{const t0=await pdfjsLib.getDocument({data:cand.slice(0)}).promise;t0.destroy().catch(()=>{});}
+       catch(pe){if(pe&&pe.name==='PasswordException')rejectedNoPw=true;}
+       if(rejectedNoPw){
+        const vPdf=await pdfjsLib.getDocument({data:cand.slice(0),password:pw}).promise;
+        try{
+         if(vPdf.numPages===pdf.numPages&&vPdf.numPages>0){
+          const vp1=await vPdf.getPage(1);
+          await vp1.getOperatorList();
+          lockedBytes=cand;wasLossless=true;
+         }
+        }finally{vPdf.destroy().catch(()=>{});}
+       }
+      }catch(_){lockedBytes=null;}
      }
-     lkBlob=doc.output('blob');
+     // 2. Fallback to high-res jsPDF encryption only if PDF structure is non-standard
+     if(lockedBytes){
+      lkBlob=new Blob([lockedBytes],{type:'application/pdf'});
+     }else{
+      if(!window.jspdf||!window.jspdf.jsPDF){$('lk_st').textContent='Encryption engine unavailable offline.';$('lk_go').disabled=false;return;}
+      const perms=allowPrint?['print','copy']:[];
+      let doc=null;
+      for(let i=1;i<=pdf.numPages;i++){
+       $('lk_st').textContent='Encrypting page '+i+' of '+pdf.numPages+'…';
+       const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1});
+       const sc=Math.min(4.167,Math.max(3,3600/Math.max(1,vp0.width,vp0.height)));
+       const vp=pg.getViewport({scale:sc});
+       const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+       const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+       await pg.render({canvasContext:cx,viewport:vp}).promise;
+       const ori=vp0.width>vp0.height?'l':'p';
+       if(i===1){doc=new window.jspdf.jsPDF({orientation:ori,unit:'pt',format:[vp0.width,vp0.height],encryption:{userPassword:pw,ownerPassword:pw+'-own',userPermissions:perms}});}
+       else{doc.addPage([vp0.width,vp0.height],ori);}
+       doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,vp0.width,vp0.height);
+      }
+      lkBlob=doc.output('blob');
+     }
      const dlName=lkFile.name.replace(/\.pdf$/i,'')+'-locked.pdf';
      if(lkDlUrl){URL.revokeObjectURL(lkDlUrl);lkDlUrl=null;}
      lkDlUrl=URL.createObjectURL(lkBlob);
      $('lk_dl').download=dlName;
      $('lk_dl').href=lkDlUrl;
      $('lk_out').style.display='block';
-     $('lk_st').textContent='PDF locked with password ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+').';
+     $('lk_st').textContent='PDF locked with password ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+(wasLossless?' · original quality preserved':'')+').';
      renderBlobPreview($('lk_out_pv'),lkBlob,dlName,{password:pw,title:'Locked PDF Preview'});
      showToolResult({
       toolId:'lock',toolName:'PDF Lock & Unlock',blob:lkBlob,filename:dlName,ext:'pdf',
       headline:'Your PDF is password-protected',
-      summary:pdf.numPages+' page'+(pdf.numPages>1?'s':'')+' · Encrypted',
+      summary:pdf.numPages+' page'+(pdf.numPages>1?'s':'')+(wasLossless?' · Original quality':' · Encrypted'),
       encrypted:true,
       previewOpts:{password:pw,encryptedHint:true},
       onSave:async title=>{
@@ -21085,33 +21746,65 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    }else{
     if(!window.PDFLib){$('lk_st').textContent='PDF engine unavailable offline.';$('lk_go').disabled=false;return;}
     let pdf;
-    try{pdf=await pdfjsLib.getDocument({data:buf,password:pw}).promise;}
-    catch(err){$('lk_st').textContent=(err&&err.name==='PasswordException')?'Incorrect password. Please try again.':'Could not open PDF: '+(err.message||err);$('lk_go').disabled=false;return;}
+    try{pdf=await pdfjsLib.getDocument({data:buf.slice(0),password:pw}).promise;}
+    catch(err){$('lk_st').textContent=(err&&err.name==='PasswordException')?(pw?'Incorrect password. Please try again.':'Enter the PDF password first.'):'Could not open PDF: '+(err.message||err);$('lk_go').disabled=false;return;}
     try{
-     const out=await PDFLib.PDFDocument.create();
-     for(let i=1;i<=pdf.numPages;i++){
-      $('lk_st').textContent='Unlocking page '+i+' of '+pdf.numPages+'…';
-      const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:2});
-      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-      const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
-      await pg.render({canvasContext:cx,viewport:vp}).promise;
-      const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
-      const img=await out.embedJpg(await jb.arrayBuffer());
-      out.addPage([vp0.width,vp0.height]).drawImage(img,{x:0,y:0,width:vp0.width,height:vp0.height});
+     let unlockedBytes=null,wasLossless=false;
+     // 1. Try true lossless PDF decryption first (preserves 100% original vectors, fonts, selectable text & sharpness)
+     try{
+      $('lk_st').textContent='Removing password losslessly…';
+      const cand=await decryptPdfLossless(new Uint8Array(buf),pw);
+      // Verify decrypted PDF opens cleanly without password and renders valid page content
+      const vPdf=await pdfjsLib.getDocument({data:cand.slice(0)}).promise;
+      try{
+       if(vPdf.numPages===pdf.numPages&&vPdf.numPages>0){
+        const vp1=await vPdf.getPage(1);
+        await vp1.getOperatorList();
+        unlockedBytes=cand;wasLossless=true;
+       }
+      }finally{vPdf.destroy().catch(()=>{});}
+     }catch(decErr){
+      unlockedBytes=null;
      }
-     lkBlob=new Blob([await out.save()],{type:'application/pdf'});
+     // 2. Crisp 300 DPI fallback only if the PDF uses a non-standard/proprietary security handler
+     if(!unlockedBytes){
+      const out=await PDFLib.PDFDocument.create();
+      const usePng=pdf.numPages<=8;
+      for(let i=1;i<=pdf.numPages;i++){
+       $('lk_st').textContent='Unlocking page '+i+' of '+pdf.numPages+'…';
+       const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1});
+       const sc=Math.min(4.167,Math.max(3,3500/Math.max(1,vp0.width,vp0.height)));
+       const vp=pg.getViewport({scale:sc});
+       const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+       const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+       await pg.render({canvasContext:cx,viewport:vp}).promise;
+       if(usePng){
+        const pb=await new Promise(r=>cv.toBlob(r,'image/png'));
+        const img=await out.embedPng(await pb.arrayBuffer());
+        out.addPage([vp0.width,vp0.height]).drawImage(img,{x:0,y:0,width:vp0.width,height:vp0.height});
+       }else{
+        const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.97));
+        const img=await out.embedJpg(await jb.arrayBuffer());
+        out.addPage([vp0.width,vp0.height]).drawImage(img,{x:0,y:0,width:vp0.width,height:vp0.height});
+       }
+      }
+      unlockedBytes=await out.save();
+     }
+     lkBlob=new Blob([unlockedBytes],{type:'application/pdf'});
      const dlName=lkFile.name.replace(/\.pdf$/i,'')+'-unlocked.pdf';
      if(lkDlUrl){URL.revokeObjectURL(lkDlUrl);lkDlUrl=null;}
      lkDlUrl=URL.createObjectURL(lkBlob);
      $('lk_dl').download=dlName;
      $('lk_dl').href=lkDlUrl;
      $('lk_out').style.display='block';
-     $('lk_st').textContent='PDF unlocked ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+').';
+     $('lk_st').textContent=wasLossless
+      ?'PDF unlocked losslessly ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+' · original quality preserved).'
+      :'PDF unlocked ('+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+' · high resolution).';
      renderBlobPreview($('lk_out_pv'),lkBlob,dlName,{title:'Unlocked PDF Preview'});
      showToolResult({
       toolId:'lock',toolName:'PDF Lock & Unlock',blob:lkBlob,filename:dlName,ext:'pdf',
       headline:'Your PDF is unlocked',
-      summary:pdf.numPages+' page'+(pdf.numPages>1?'s':'')+' · Password removed',
+      summary:pdf.numPages+' page'+(pdf.numPages>1?'s':'')+(wasLossless?' · Lossless original quality':' · Password removed'),
       encrypted:false,
       onSave:async title=>{
        const rec={id:Date.now(),ts:Date.now(),n:pdf.numPages,ext:'pdf',tool:'PDF Lock & Unlock',paper:'Unlocked PDF',title,pdf:lkBlob,text:null,pages:[]};
@@ -21217,16 +21910,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    if(isBatchImgs){
     const zfiles=[];
     for(let idx=0;idx<mtFiles.length;idx++){
-     const f=mtFiles[idx],u=URL.createObjectURL(f);
-     let im;
-     try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}
-     finally{URL.revokeObjectURL(u);}
+     const f=mtFiles[idx];
      const ext=/\.png$/i.test(f.name)?'png':(/\.webp$/i.test(f.name)?'webp':'jpg');
-     const mime=ext==='png'?'image/png':(ext==='webp'?'image/webp':'image/jpeg');
-     const cv=document.createElement('canvas');cv.width=im.naturalWidth||im.width;cv.height=im.naturalHeight||im.height;
-     const cx=cv.getContext('2d');if(ext==='jpg'){cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);}
-     cx.drawImage(im,0,0);
-     const b=await new Promise(r=>cv.toBlob(r,mime,0.94));
+     const b=await window._stripImageMetadataLossless(f,ext);
      zfiles.push({name:f.name.replace(/\.[^.]+$/,'')+'-clean.'+ext,data:new Uint8Array(await b.arrayBuffer())});
     }
     mtBlob=zipBuild(zfiles,'application/zip');mtExt='zip';outName='clean-photos.zip';
@@ -21253,16 +21939,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     mtBlob=new Blob([await doc.save()],{type:'application/pdf'});
     $('mt_dl').download=outName;$('mt_dl').textContent=isEdit?'Download Updated PDF':'Download Clean File';
    }else{
-    const u=URL.createObjectURL(mtFile);
-    let im;
-    try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}
-    finally{URL.revokeObjectURL(u);}
-    const cv=document.createElement('canvas');cv.width=im.naturalWidth||im.width;cv.height=im.naturalHeight||im.height;
-    const cx=cv.getContext('2d');
-    if(mtExt==='jpg'){cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);}
-    cx.drawImage(im,0,0);
-    const mime=mtExt==='png'?'image/png':(mtExt==='webp'?'image/webp':'image/jpeg');
-    mtBlob=await new Promise(r=>cv.toBlob(r,mime,0.94));
+    mtBlob=await window._stripImageMetadataLossless(mtFile,mtExt);
     outName=mtFile.name.replace(/\.[^.]+$/,'')+'-clean.'+mtExt;
     $('mt_dl').download=outName;$('mt_dl').textContent='Download Clean File';
    }
@@ -22008,8 +22685,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     const u=URL.createObjectURL(f);
     let im;try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});}finally{URL.revokeObjectURL(u);}
     const nw=im.naturalWidth||im.width,nh=im.naturalHeight||im.height;
-    const cap=3200,sc=Math.min(1,cap/Math.max(1,nw,nh));
-    const c=document.createElement('canvas');c.width=Math.max(16,Math.round(nw*sc));c.height=Math.max(16,Math.round(nh*sc));
+    const c=document.createElement('canvas');c.width=Math.max(1,nw);c.height=Math.max(1,nh);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     cpOrigCv=c;rebuildWork(false);
    }
@@ -22026,38 +22702,76 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(!cpWorkCv)return;
   $('cp_go').disabled=true;$('cp_st').textContent='Processing crop…';
   try{
-   const fmt=$('cp_fmt').value,q=(+$('cp_q').value||92)/100;
+   const fmt=$('cp_fmt').value,q=(+$('cp_q').value||100)/100;
    const applyAllPdf=cpPdfDoc&&cpNumPages>1&&$('cp_allpg').checked&&cpMode!=='quad';
    let outBlob,outExt=fmt,summary='';
    if(fmt==='pdf'||applyAllPdf){
     outExt='pdf';
     if(!window.PDFLib)throw new Error('PDF engine unavailable offline.');
+    const nb={x:cpBox.x/cpWorkCv.width,y:cpBox.y/cpWorkCv.height,w:cpBox.w/cpWorkCv.width,h:cpBox.h/cpWorkCv.height};
+    const canLosslessPdfCrop=!!(cpPdfDoc&&cpFile&&cpMode==='rect'&&cpAng===0&&!cpFlipH&&!cpFlipV);
+    let losslessDone=false;
     const outDoc=await PDFLib.PDFDocument.create();
-    if(applyAllPdf){
-     const nb={x:cpBox.x/cpWorkCv.width,y:cpBox.y/cpWorkCv.height,w:cpBox.w/cpWorkCv.width,h:cpBox.h/cpWorkCv.height};
-     for(let p=1;p<=cpNumPages;p++){
-      $('cp_st').textContent=`Cropping page ${p} of ${cpNumPages}…`;
-      const pg=await cpPdfDoc.getPage(p),vp1=pg.getViewport({scale:1});
-      const sc=Math.min(2.2,Math.max(1.2,1600/Math.max(1,vp1.width,vp1.height))),vp=pg.getViewport({scale:sc});
-      const raw=document.createElement('canvas');raw.width=Math.round(vp.width);raw.height=Math.round(vp.height);
-      const rg=raw.getContext('2d');rg.fillStyle='#ffffff';rg.fillRect(0,0,raw.width,raw.height);
-      await pg.render({canvasContext:rg,viewport:vp}).promise;
-      cpOrigCv=raw;rebuildWork(true);
-      const resCv=renderCroppedCanvas(cpWorkCv,nb);
-      const jb=await new Promise(r=>resCv.toBlob(r,'image/jpeg',0.92));
-      const em=await outDoc.embedJpg(await jb.arrayBuffer());
+    if(canLosslessPdfCrop){
+     try{
+      const srcDoc=await PDFLib.PDFDocument.load(await cpFile.arrayBuffer(),{ignoreEncryption:true});
+      const idxs=applyAllPdf?srcDoc.getPageIndices():[Math.max(0,Math.min(srcDoc.getPageCount()-1,cpCurPage-1))];
+      const copied=await outDoc.copyPages(srcDoc,idxs);
+      const mapUvToOrig=(u,v,rot)=>{
+       if(rot===1)return[v,1-u];
+       if(rot===2)return[1-u,1-v];
+       if(rot===3)return[1-v,u];
+       return[u,v];
+      };
+      const mapOrigToPdf=(u0,v0,cb,origRot)=>{
+       if(origRot===90)return[cb.x+v0*cb.width,cb.y+u0*cb.height];
+       if(origRot===180)return[cb.x+(1-u0)*cb.width,cb.y+v0*cb.height];
+       if(origRot===270)return[cb.x+(1-v0)*cb.width,cb.y+(1-u0)*cb.height];
+       return[cb.x+u0*cb.width,cb.y+(1-v0)*cb.height];
+      };
+      copied.forEach(pg=>{
+       const cb=pg.getCropBox()||pg.getMediaBox();
+       const origRot=((pg.getRotation()&&pg.getRotation().angle)||0)%360;
+       const normOrigRot=(origRot+360)%360;
+       const c1=mapUvToOrig(nb.x,nb.y,cpRot),c2=mapUvToOrig(nb.x+nb.w,nb.y+nb.h,cpRot);
+       const p1=mapOrigToPdf(c1[0],c1[1],cb,normOrigRot),p2=mapOrigToPdf(c2[0],c2[1],cb,normOrigRot);
+       const nx=Math.min(p1[0],p2[0]),ny=Math.min(p1[1],p2[1]);
+       const nw=Math.max(1,Math.abs(p2[0]-p1[0])),nh=Math.max(1,Math.abs(p2[1]-p1[1]));
+       pg.setCropBox(nx,ny,nw,nh);
+       pg.setMediaBox(nx,ny,nw,nh);
+       if(cpRot)pg.setRotation(PDFLib.degrees((normOrigRot+cpRot*90)%360));
+       outDoc.addPage(pg);
+      });
+      summary=applyAllPdf?`${idxs.length} pages cropped (original quality)`:`Cropped PDF (original quality)`;
+      losslessDone=true;
+     }catch(_){losslessDone=false;}
+    }
+    if(!losslessDone){
+     if(applyAllPdf){
+      for(let p=1;p<=cpNumPages;p++){
+       $('cp_st').textContent=`Cropping page ${p} of ${cpNumPages}…`;
+       const pg=await cpPdfDoc.getPage(p),vp1=pg.getViewport({scale:1});
+       const sc=Math.min(4.167,Math.max(3,3200/Math.max(1,vp1.width,vp1.height))),vp=pg.getViewport({scale:sc});
+       const raw=document.createElement('canvas');raw.width=Math.round(vp.width);raw.height=Math.round(vp.height);
+       const rg=raw.getContext('2d');rg.fillStyle='#ffffff';rg.fillRect(0,0,raw.width,raw.height);
+       await pg.render({canvasContext:rg,viewport:vp}).promise;
+       cpOrigCv=raw;rebuildWork(true);
+       const resCv=renderCroppedCanvas(cpWorkCv,nb);
+       const pb=await new Promise(r=>resCv.toBlob(r,'image/png'));
+       const em=await outDoc.embedPng(await pb.arrayBuffer());
+       const ptW=resCv.width/sc,ptH=resCv.height/sc;
+       outDoc.addPage([ptW,ptH]).drawImage(em,{x:0,y:0,width:ptW,height:ptH});
+      }
+      await loadPdfPageForCrop(cpCurPage);
+      summary=`${cpNumPages} pages cropped`;
+     }else{
+      const resCv=renderCroppedCanvas(cpWorkCv);
+      const pb=await new Promise(r=>resCv.toBlob(r,'image/png'));
+      const em=await outDoc.embedPng(await pb.arrayBuffer());
       const ptW=resCv.width*72/150,ptH=resCv.height*72/150;
       outDoc.addPage([ptW,ptH]).drawImage(em,{x:0,y:0,width:ptW,height:ptH});
+      summary=`${resCv.width} × ${resCv.height} px`;
      }
-     await loadPdfPageForCrop(cpCurPage);
-     summary=`${cpNumPages} pages cropped`;
-    }else{
-     const resCv=renderCroppedCanvas(cpWorkCv);
-     const jb=await new Promise(r=>resCv.toBlob(r,'image/jpeg',0.92));
-     const em=await outDoc.embedJpg(await jb.arrayBuffer());
-     const ptW=resCv.width*72/150,ptH=resCv.height*72/150;
-     outDoc.addPage([ptW,ptH]).drawImage(em,{x:0,y:0,width:ptW,height:ptH});
-     summary=`${resCv.width} × ${resCv.height} px`;
     }
     outBlob=new Blob([await outDoc.save()],{type:'application/pdf'});
    }else{
@@ -24707,9 +25421,16 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
      else if(r===90)outPg.drawPage(emb,{x:0,y:mw,rotate:PDFLib.degrees(-90)});
      else if(r===180)outPg.drawPage(emb,{x:mw,y:mh,rotate:PDFLib.degrees(180)});
      else outPg.drawPage(emb,{x:mh,y:0,rotate:PDFLib.degrees(90)});
+    }else if(src.kind==='img'&&src.bytes){
+     const{img:em}=await window._embedOriginalImageInPdf(outDoc,src.bytes,src.mime);
+     const r=((pg.rot||0)%360+360)%360;
+     if(r===0)outPg.drawImage(em,{x:0,y:0,width:W,height:H});
+     else if(r===90)outPg.drawImage(em,{x:0,y:H,width:H,height:W,rotate:PDFLib.degrees(-90)});
+     else if(r===180)outPg.drawImage(em,{x:W,y:H,width:W,height:H,rotate:PDFLib.degrees(180)});
+     else outPg.drawImage(em,{x:W,y:0,width:H,height:W,rotate:PDFLib.degrees(90)});
     }else if(src.kind!=='blank'){
-     const jb=await new Promise(r=>pg.bgCv.toBlob(r,'image/jpeg',0.92));
-     const em=await outDoc.embedJpg(await jb.arrayBuffer());
+     const pb=await new Promise(r=>pg.bgCv.toBlob(r,'image/png'));
+     const em=await outDoc.embedPng(await pb.arrayBuffer());
      outPg.drawImage(em,{x:0,y:0,width:W,height:H});
     }
     const overlayList=[];
@@ -24987,7 +25708,12 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
 
  const renderCollage=async(forExport=false)=>{
-  const baseW=forExport?1800:760;
+  let baseW=760;
+  if(forExport){
+   const maxNative=cgItems.reduce((m,it)=>Math.max(m,(it.img&&it.img.naturalWidth)||0,(it.img&&it.img.naturalHeight)||0),0);
+   const gridMul=cgItems.length<=1?1:(cgItems.length<=4?1.6:2.2);
+   baseW=maxNative?Math.max(320,Math.min(4096,Math.round(maxNative*gridMul))):1800;
+  }
   const[W,H]=getCanvasDims(baseW);
   const k=W/760;
   const gap=(+$('cg_gap').value||0)*k,pad=(+$('cg_pad').value||0)*k,rad=(+$('cg_rad').value||0)*k;
@@ -25134,18 +25860,18 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   $('cg_go').disabled=true;$('cg_st').textContent='Rendering collage…';
   try{
    const resCv=await renderCollage(true);
-   const fmt=$('cg_fmt').value,q=(+$('cg_q').value||92)/100;
+   const fmt=$('cg_fmt').value,q=(+$('cg_q').value||100)/100;
    let blob,ext=fmt;
    if(fmt==='pdf'){
     if(!window.PDFLib)throw new Error('PDF engine unavailable offline.');
-    const jb=await new Promise(r=>resCv.toBlob(r,'image/jpeg',0.93));
+    const pb=await new Promise(r=>resCv.toBlob(r,'image/png'));
     const doc=await PDFLib.PDFDocument.create();
-    const em=await doc.embedJpg(await jb.arrayBuffer());
+    const em=await doc.embedPng(await pb.arrayBuffer());
     const ptW=595.28,ptH=ptW*(resCv.height/Math.max(1,resCv.width));
     doc.addPage([ptW,ptH]).drawImage(em,{x:0,y:0,width:ptW,height:ptH});
     blob=new Blob([await doc.save()],{type:'application/pdf'});
    }else{
-    blob=await new Promise(r=>resCv.toBlob(r,fmt==='png'?'image/png':'image/jpeg',q));
+    blob=await new Promise(r=>resCv.toBlob(r,fmt==='png'?'image/png':'image/jpeg',fmt==='png'?undefined:q));
    }
    cgBlob=blob;
    const dlName='collage.'+ext;
@@ -25382,7 +26108,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
  if($('ie_crop_go'))$('ie_crop_go').onclick=async()=>{
   if(!ieImg)return;
-  const fullBase=buildOriented(ieImg,3000),resCv=processCanvas(fullBase);
+  const fullBase=buildOriented(ieImg,0),resCv=processCanvas(fullBase);
   const b=await new Promise(r=>resCv.toBlob(r,'image/png'));
   if(!b)return;
   const nf=new File([b],(ieFile?ieFile.name.replace(/\.[^.]+$/,''):'photo')+'-edited.png',{type:'image/png'});
@@ -25454,7 +26180,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  window._toolOpeners.imgedit=handleIeFile;
  window._toolExporters.imgedit=async()=>{
   if(!ieImg)return null;
-  const fullBase=buildOriented(ieImg,3000),resCv=processCanvas(fullBase);
+  const fullBase=buildOriented(ieImg,0),resCv=processCanvas(fullBase);
   const b=await new Promise(r=>resCv.toBlob(r,'image/png'));
   return b?new File([b],(ieFile?ieFile.name.replace(/\.[^.]+$/,''):'photo')+'-edited.png',{type:'image/png'}):null;
  };
@@ -25468,28 +26194,36 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   $('ie_go').disabled=true;$('ie_st').textContent='Exporting image…';
   try{
    ieComparing=false;
-   const fullBase=buildOriented(ieImg,3600);
-   const resCv=processCanvas(fullBase);
-   const fmt=$('ie_fmt').value,q=(+$('ie_q').value||92)/100;
+   const fmt=$('ie_fmt').value,q=(+$('ie_q').value||100)/100;
    const mime=fmt==='png'?'image/png':(fmt==='webp'?'image/webp':'image/jpeg');
-   let outCv=resCv;
-   if(mime==='image/jpeg'){
-    outCv=document.createElement('canvas');outCv.width=resCv.width;outCv.height=resCv.height;
-    const ox=outCv.getContext('2d');ox.fillStyle='#ffffff';ox.fillRect(0,0,outCv.width,outCv.height);ox.drawImage(resCv,0,0);
+   const isUnedited=!ieRot&&!ieFlipH&&!ieFlipV&&iePreset==='none'&&!ieStrokes.length&&!ieTexts.length&&!ieVals.bri&&!ieVals.con&&!ieVals.sat&&!ieVals.wrm&&!ieVals.shrp;
+   const sameFormat=ieFile&&((fmt==='png'&&/png/i.test(ieFile.type||ieFile.name))||(fmt==='jpg'&&/jpe?g/i.test(ieFile.type||ieFile.name))||(fmt==='webp'&&/webp/i.test(ieFile.type||ieFile.name)));
+   let blob,outW=ieImg.naturalWidth||ieImg.width,outH=ieImg.naturalHeight||ieImg.height;
+   if(isUnedited&&sameFormat){
+    blob=ieFile;
+   }else{
+    const fullBase=buildOriented(ieImg,0);
+    const resCv=processCanvas(fullBase);
+    outW=resCv.width;outH=resCv.height;
+    let outCv=resCv;
+    if(mime==='image/jpeg'){
+     outCv=document.createElement('canvas');outCv.width=resCv.width;outCv.height=resCv.height;
+     const ox=outCv.getContext('2d');ox.fillStyle='#ffffff';ox.fillRect(0,0,outCv.width,outCv.height);ox.drawImage(resCv,0,0);
+    }
+    blob=await new Promise(r=>outCv.toBlob(r,mime,mime==='image/png'?undefined:q));
    }
-   const blob=await new Promise(r=>outCv.toBlob(r,mime,q));
    const dlName=(ieFile?ieFile.name.replace(/\.[^.]+$/,''):'photo')+'-edited.'+fmt;
    if(ieDlUrl){URL.revokeObjectURL(ieDlUrl);ieDlUrl=null;}
    ieDlUrl=URL.createObjectURL(blob);
    $('ie_dl').href=ieDlUrl;$('ie_dl').download=dlName;
-   $('ie_out').style.display='block';$('ie_st').textContent=`Exported (${resCv.width} × ${resCv.height} px).`;
+   $('ie_out').style.display='block';$('ie_st').textContent=`Exported (${outW} × ${outH} px).`;
    renderBlobPreview($('ie_out_pv'),blob,dlName,{title:'Edited Image'});
    showToolResult({
     toolId:'imgedit',toolName:'Image Editor',blob,filename:dlName,ext:fmt,
     headline:'Your edited image is ready',
-    summary:`${resCv.width} × ${resCv.height} px · ${fmt.toUpperCase()}`,
+    summary:`${outW} × ${outH} px · ${fmt.toUpperCase()}`,
     onSave:async title=>{
-     const rec={id:Date.now(),ts:Date.now(),n:1,ext:fmt,tool:'Image Editor',paper:`${resCv.width}×${resCv.height}`,title,pdf:blob,text:null,pages:[]};
+     const rec={id:Date.now(),ts:Date.now(),n:1,ext:fmt,tool:'Image Editor',paper:`${outW}×${outH}`,title,pdf:blob,text:null,pages:[]};
      await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();return rec;
     }
    });
@@ -26952,7 +27686,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   try{
    bgImg=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
    if(jobId!==bgJobId)return;
-   bgFullCv=buildCanvasMax(bgImg,2400);
+   const fullCv=document.createElement('canvas');
+   fullCv.width=Math.max(1,bgImg.naturalWidth||bgImg.width);
+   fullCv.height=Math.max(1,bgImg.naturalHeight||bgImg.height);
+   fullCv.getContext('2d').drawImage(bgImg,0,0,fullCv.width,fullCv.height);
+   bgFullCv=fullCv;
    bgWorkCv=buildCanvasMax(bgImg,880);
    mw=bgWorkCv.width;mh=bgWorkCv.height;
    bgOrigData=bgWorkCv.getContext('2d').getImageData(0,0,mw,mh).data;
@@ -27012,9 +27750,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    og.drawImage(fg,sx,sy,sw,sh,pad,pad,sw,sh);
    og.restore();
 
-   const q=(+$('bg_q').value||92)/100;
+   const q=(+$('bg_q').value||100)/100;
    const mime=fmt==='png'?'image/png':(fmt==='webp'?'image/webp':'image/jpeg');
-   const blob=await new Promise(r=>outCv.toBlob(r,mime,q));
+   const blob=await new Promise(r=>outCv.toBlob(r,mime,mime==='image/png'?undefined:q));
    const dlName=(bgFile?bgFile.name.replace(/\.[^.]+$/,''):'cutout')+'-nobg.'+fmt;
    $('bg_dl').href=URL.createObjectURL(blob);$('bg_dl').download=dlName;
    $('bg_out').style.display='block';$('bg_st').textContent=`Exported (${outW} × ${outH} px).`;

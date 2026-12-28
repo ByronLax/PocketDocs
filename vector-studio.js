@@ -2508,7 +2508,7 @@
   async function renderToRasterBlob(fmt, scale) {
    const cv = await renderToCanvas(fmt, scale);
    const mime = fmt === 'jpg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
-   const blob = await new Promise(r => cv.toBlob(r, mime, 0.95));
+   const blob = await new Promise(r => cv.toBlob(r, mime, mime === 'image/png' ? undefined : 1.0));
    return { blob, width: cv.width, height: cv.height };
   }
 
