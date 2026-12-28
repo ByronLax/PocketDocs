@@ -193,7 +193,8 @@ function startLocalServer(rootDir) {
     const ext = path.extname(safePath).toLowerCase();
     res.writeHead(200, {
      'Content-Type': MIME[ext] || 'application/octet-stream',
-     'Cache-Control': 'no-cache'
+     'Cache-Control': 'no-cache',
+     'Access-Control-Allow-Origin': '*'
     });
     res.end(data);
    });

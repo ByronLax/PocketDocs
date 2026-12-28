@@ -63,23 +63,32 @@
       throw new Error('OCR engine is unavailable offline until cached.');
     }
     const useLang = lang || 'eng';
-    const ocrBase = new URL('vendor/ocr/', global.location.href).href;
-    const opts = {
-      workerPath: ocrBase + 'worker.min.js',
-      corePath: ocrBase,
-      workerBlobURL: false,
-      gzip: true,
-      logger: (m) => {
-        if (onProgress && m && m.status === 'recognizing text') {
-          onProgress((pageLabel ? pageLabel + ': ' : '') + 'OCR reading text… ' + Math.round((m.progress || 0) * 100) + '%');
-        }
-      },
+    const logger = (m) => {
+      if (onProgress && m && m.status === 'recognizing text') {
+        onProgress((pageLabel ? pageLabel + ': ' : '') + 'OCR reading text… ' + Math.round((m.progress || 0) * 100) + '%');
+      }
     };
-    if (useLang === 'eng') opts.langPath = ocrBase.replace(/\/$/, '');
     let worker = null;
     try {
-      worker = await global.Tesseract.createWorker(useLang, 1, opts);
-      const res = await worker.recognize(canvas, {}, { text: true, blocks: true });
+      if (typeof global._createLocalOcrWorker === 'function') {
+        worker = await global._createLocalOcrWorker(useLang, logger);
+      } else {
+        const ocrBase = new URL('vendor/ocr/', global.location.href).href;
+        const opts = {
+          workerPath: ocrBase + 'worker.min.js',
+          corePath: ocrBase,
+          workerBlobURL: false,
+          gzip: true,
+          cacheMethod: useLang === 'eng' ? 'none' : 'write',
+          logger,
+        };
+        if (useLang === 'eng') opts.langPath = ocrBase.replace(/\/$/, '');
+        worker = await global.Tesseract.createWorker(useLang, 1, opts);
+      }
+      const input = typeof global._ocrInputFromSource === 'function'
+        ? await global._ocrInputFromSource(canvas)
+        : canvas;
+      const res = await worker.recognize(input, {}, { text: true, blocks: true });
       return (res && res.data) || {};
     } catch (err) {
       if (useLang !== 'eng' && global.navigator && global.navigator.onLine === false) {
