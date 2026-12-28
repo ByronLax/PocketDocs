@@ -4905,7 +4905,7 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
 
 /* PDF Editor Studio Tool Strip (#pe_tools) — works cleanly with :root[data-land="1"] (controls left, uploaded doc preview right) */
 #v-pdfed .pe-rail{
- display:grid!important;grid-template-columns:repeat(auto-fit,minmax(78px,1fr))!important;gap:5px!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
  background:var(--soft)!important;border:1px solid var(--bd)!important;border-radius:13px!important;padding:5px!important;
 }
 #v-pdfed .pe-rail button{
@@ -4943,14 +4943,55 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
 :root[data-theme="light"] .pe-stamp-pill[data-st="CONFIDENTIAL"]{color:#be123c!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="VERIFIED"]{color:#0f766e!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="DRAFT"]{color:#b45309!important}
-/* PDF Editor Font & Style Toolbar Controls */
-#pe_sub_edittext .pe-font-sel,#pe_sub_text .pe-font-sel{flex:1 1 155px;min-width:128px;max-width:100%}
-#pe_sub_edittext .pe-sz-inp,#pe_sub_text .pe-sz-inp{width:66px;padding:7px 7px;font-size:13px;font-variant-numeric:tabular-nums}
-.pe-sty-btn{min-width:34px!important;padding:6px 9px!important;font-size:13.5px!important;line-height:1!important}
+/* PDF Editor Organized Sidebar Panels & Font Controls */
+#v-pdfed #pe_tools button:last-child{grid-column:span 2}
+@media (max-width:359.98px){
+ #v-pdfed .pe-rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #v-pdfed #pe_tools button:last-child{grid-column:1 / -1}
+}
+#pe_sub_edittext,#pe_sub_text,#pe_sub_shape,#pe_sub_stamp,#pe_style_bar{
+ display:flex;flex-direction:column;align-items:stretch;gap:8px;
+}
+#pe_sub_edittext[hidden],#pe_sub_text[hidden],#pe_sub_shape[hidden],#pe_sub_stamp[hidden]{display:none!important}
+.pe-row{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.pe-row-sp{justify-content:space-between}
+.pe-row-lbl{
+ font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+ color:var(--mut);flex:none;width:44px;user-select:none;
+}
+.pe-row-lbl-sm{
+ font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap;flex:none;
+}
+.pe-txt-inp{flex:1 1 0;min-width:0;width:100%;padding:7px 10px!important;font-size:13.5px!important;margin:0!important}
+#pe_sub_edittext .pe-font-sel,#pe_sub_text .pe-font-sel{
+ flex:1 1 0;min-width:0;width:100%;margin:0!important;padding:7px 26px 7px 9px!important;font-size:13px!important;
+}
+.pe-sz-wrap{display:inline-flex;align-items:center;gap:4px;flex:none}
+#pe_sub_edittext .pe-sz-inp,#pe_sub_text .pe-sz-inp{
+ width:62px;padding:6px 6px!important;font-size:13px!important;font-variant-numeric:tabular-nums;margin:0!important;
+}
+.pe-sz-unit{font-size:11.5px;font-weight:600;color:var(--mut);user-select:none}
+.pe-sty-grp{display:inline-flex;align-items:center;gap:4px;flex:none}
+.pe-sty-btn{width:34px!important;min-width:34px!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:13.5px!important;line-height:1!important}
 .pe-sty-btn.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
-.pe-font-hint{font-size:11.5px;color:var(--mut);flex-basis:100%;line-height:1.35}
+.pe-col-pick{display:inline-flex;align-items:center;gap:5px;flex:none}
+.pe-col-pick input[type="color"]{width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+.pe-act-grp{display:inline-flex;align-items:center;gap:5px;flex:none;margin-left:auto}
+.pe-chk-inline{margin:0 0 0 auto!important;padding:5px 8px!important;font-size:12px!important;flex:none;white-space:nowrap}
+.pe-font-hint{
+ font-size:11.5px;color:var(--mut);line-height:1.35;padding-top:6px;
+ border-top:1px solid color-mix(in srgb,var(--bd) 80%,transparent);width:100%;
+}
+.pe-font-hint:empty{display:none}
 .pe-font-hint b{color:var(--fg);font-weight:650}
 .pe-font-hint .pe-hint-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc-txt);margin-left:4px;vertical-align:middle}
+.pe-stamp-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+.pe-stamp-acts button{width:100%!important;font-size:12px!important;padding:6px 8px!important}
+.pe-sub-note{font-size:12px;color:var(--mut);line-height:1.35}
+.pe-lw-wrap{display:flex;align-items:center;gap:7px;flex:1 1 0;min-width:0}
+.pe-lw-wrap label{margin:0;font-size:12px;white-space:nowrap;flex:none}
+.pe-lw-wrap input[type="range"]{flex:1 1 0;min-width:56px;width:100%;margin:0}
+#pe_style_bar .ed-sw-row{flex:1 1 0;justify-content:flex-start;gap:7px}
 /* PDF Editor Canvas Zoom & Aspect-Ratio Protection (never squash sides or top/bottom; 4-way scroll when zoomed) */
 #pe_stage,
 :root[data-land="1"] #pe_stage{
@@ -9255,35 +9296,77 @@ html[data-land="1"][data-land-scroll="1"] body{
    <button type="button" data-t="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14"/><path d="M6 16h12v-2a2 2 0 0 0-2-2h-2V9a3 3 0 1 0-4 0v3H8a2 2 0 0 0-2 2z"/></svg><span>Stamp</span></button>
   </div>
   <div class="ed-bar" id="pe_sub_edittext" hidden>
-   <input id="pe_et_val" type="text" placeholder="Tap any text on the PDF page to modify it…" style="flex:1 1 200px;padding:7px 10px;font-size:13.5px">
-   <select id="pe_et_font" class="pe-font-sel" aria-label="Replacement font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
-   <input id="pe_et_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="12" title="Font size (pt)">
-   <button type="button" class="g sm pe-sty-btn" id="pe_et_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
-   <button type="button" class="g sm pe-sty-btn" id="pe_et_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
-   <input id="pe_et_col" type="color" value="#111827" title="Text ink color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
-   <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd)">
-   <button type="button" class="g sm ico-btn danger" id="pe_et_erase" title="Erase selected PDF text" aria-label="Erase text" data-tip="Erase text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg></button>
-   <button type="button" class="g sm ico-btn" id="pe_et_rst" title="Restore original text, font &amp; size" aria-label="Restore" data-tip="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+   <div class="pe-row">
+    <span class="pe-row-lbl">Text</span>
+    <input id="pe_et_val" class="pe-txt-inp" type="text" placeholder="Tap any text on the PDF to edit…">
+   </div>
+   <div class="pe-row">
+    <span class="pe-row-lbl">Font</span>
+    <select id="pe_et_font" class="pe-font-sel" aria-label="Replacement font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
+   </div>
+   <div class="pe-row pe-row-sp">
+    <span class="pe-row-lbl">Size</span>
+    <div class="pe-sz-wrap">
+     <input id="pe_et_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="12" title="Font size (pt)">
+     <span class="pe-sz-unit">pt</span>
+    </div>
+    <div class="pe-sty-grp" aria-label="Text style">
+     <button type="button" class="g sm pe-sty-btn" id="pe_et_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+     <button type="button" class="g sm pe-sty-btn" id="pe_et_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
+    </div>
+   </div>
+   <div class="pe-row pe-row-sp">
+    <span class="pe-row-lbl">Color</span>
+    <div class="pe-col-pick">
+     <input id="pe_et_col" type="color" value="#111827" title="Text ink color" aria-label="Text ink color">
+     <span class="pe-row-lbl-sm">Ink</span>
+    </div>
+    <div class="pe-col-pick">
+     <input id="pe_et_bg" type="color" value="#ffffff" title="Cover background color" aria-label="Cover background color">
+     <span class="pe-row-lbl-sm">Fill</span>
+    </div>
+    <div class="pe-act-grp">
+     <button type="button" class="g sm ico-btn danger" id="pe_et_erase" title="Erase selected PDF text" aria-label="Erase text" data-tip="Erase text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg></button>
+     <button type="button" class="g sm ico-btn" id="pe_et_rst" title="Restore original text, font &amp; size" aria-label="Restore" data-tip="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    </div>
+   </div>
    <span id="pe_et_hint" class="pe-font-hint"></span>
   </div>
   <div class="ed-bar" id="pe_sub_text" hidden>
-   <input id="pe_txt_val" type="text" placeholder="Type text, then tap page…" value="Approved" style="flex:1 1 170px;padding:7px 10px;font-size:13.5px">
-   <select id="pe_txt_font" class="pe-font-sel" aria-label="Font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
-   <input id="pe_txt_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="18" title="Font size (pt)">
-   <button type="button" class="g sm pe-sty-btn" id="pe_txt_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
-   <button type="button" class="g sm pe-sty-btn" id="pe_txt_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
-   <label class="lock" style="margin:0;padding:4px 8px;font-size:12px"><input id="pe_txt_bg" type="checkbox"><span>White box behind</span></label>
+   <div class="pe-row">
+    <span class="pe-row-lbl">Text</span>
+    <input id="pe_txt_val" class="pe-txt-inp" type="text" placeholder="Type text, then tap page…" value="Approved">
+   </div>
+   <div class="pe-row">
+    <span class="pe-row-lbl">Font</span>
+    <select id="pe_txt_font" class="pe-font-sel" aria-label="Font"><option value="sans">Helvetica (Sans)</option><option value="serif">Times Roman (Serif)</option><option value="mono">Courier (Mono)</option></select>
+   </div>
+   <div class="pe-row pe-row-sp" style="flex-wrap:wrap">
+    <span class="pe-row-lbl">Size</span>
+    <div class="pe-sz-wrap">
+     <input id="pe_txt_sz" class="pe-sz-inp" type="number" min="4" max="144" step="0.5" value="18" title="Font size (pt)">
+     <span class="pe-sz-unit">pt</span>
+    </div>
+    <div class="pe-sty-grp" aria-label="Text style">
+     <button type="button" class="g sm pe-sty-btn" id="pe_txt_bold" title="Bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+     <button type="button" class="g sm pe-sty-btn" id="pe_txt_italic" title="Italic" aria-label="Italic" aria-pressed="false"><i style="font-family:Georgia,serif">I</i></button>
+    </div>
+    <label class="lock pe-chk-inline"><input id="pe_txt_bg" type="checkbox"><span>White box</span></label>
+   </div>
   </div>
   <div class="ed-bar" id="pe_sub_shape" hidden>
-   <select id="pe_shape_kind" aria-label="Shape type">
-    <option value="whiteout">Whiteout Cover-Up Box</option>
-    <option value="rect">Rectangle Outline</option>
-    <option value="fillrect">Filled Rectangle</option>
-    <option value="ellipse">Circle / Ellipse</option>
-    <option value="line">Straight Line</option>
-    <option value="arrow">Arrow</option>
-   </select>
-   <span style="font-size:12.5px;color:var(--mut)">Drag on the page to draw the selected shape.</span>
+   <div class="pe-row">
+    <span class="pe-row-lbl">Shape</span>
+    <select id="pe_shape_kind" aria-label="Shape type" style="flex:1 1 0;min-width:0;margin:0">
+     <option value="whiteout">Whiteout Cover-Up Box</option>
+     <option value="rect">Rectangle Outline</option>
+     <option value="fillrect">Filled Rectangle</option>
+     <option value="ellipse">Circle / Ellipse</option>
+     <option value="line">Straight Line</option>
+     <option value="arrow">Arrow</option>
+    </select>
+   </div>
+   <span class="pe-sub-note">Drag on the page to draw the selected shape.</span>
   </div>
   <div class="ed-bar" id="pe_sub_stamp" hidden>
    <div class="pe-stamp-pills" id="pe_stamp_pills" aria-label="Quick stamp presets">
@@ -9302,26 +9385,35 @@ html[data-land="1"][data-land-scroll="1"] body{
     <option value="VERIFIED">VERIFIED</option>
     <option value="COPY">COPY</option>
    </select>
-   <button type="button" class="g sm" id="pe_stamp_img_btn">Insert image / logo…</button>
-   <button type="button" class="g sm" id="pe_stamp_sig_btn" title="Insert your saved signature from Sign &amp; Stamp">Insert saved signature</button>
-   <span style="font-size:12.5px;color:var(--mut)">Tap page to place stamp.</span>
-  </div>
-  <div class="ed-bar" style="justify-content:space-between">
-   <div class="ed-sw-row" id="pe_col_sw">
-    <button type="button" class="ed-sw on" data-c="#111827" style="background:#111827" title="Ink Black"></button>
-    <button type="button" class="ed-sw" data-c="#2563eb" style="background:#2563eb" title="Blue"></button>
-    <button type="button" class="ed-sw" data-c="#dc2626" style="background:#dc2626" title="Red"></button>
-    <button type="button" class="ed-sw" data-c="#059669" style="background:#059669" title="Green"></button>
-    <button type="button" class="ed-sw" data-c="#facc15" style="background:#facc15" title="Yellow"></button>
-    <input id="pe_col" type="color" value="#111827" title="Custom color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card)">
+   <div class="pe-stamp-acts">
+    <button type="button" class="g sm" id="pe_stamp_img_btn">Insert image / logo</button>
+    <button type="button" class="g sm" id="pe_stamp_sig_btn" title="Insert your saved signature from Sign &amp; Stamp">Saved signature</button>
    </div>
-   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <label style="margin:0;font-size:12px">Size <b id="pe_lw_val">3px</b></label>
-    <input id="pe_lw" type="range" min="1" max="32" value="3" style="width:92px;margin:0">
-    <button type="button" class="g sm ico-btn" id="pe_undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
-    <button type="button" class="g sm ico-btn" id="pe_redo" disabled title="Redo (Ctrl+Y)" aria-label="Redo" data-tip="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
-    <button type="button" class="g sm ico-btn danger" id="pe_del" disabled title="Delete selected" aria-label="Delete selected" data-tip="Delete selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
-    <button type="button" class="g sm ico-btn danger" id="pe_clr_pg" title="Clear page edits" aria-label="Clear page edits" data-tip="Clear edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button>
+   <span class="pe-sub-note">Tap page to place stamp.</span>
+  </div>
+  <div class="ed-bar" id="pe_style_bar">
+   <div class="pe-row pe-row-sp">
+    <span class="pe-row-lbl">Color</span>
+    <div class="ed-sw-row" id="pe_col_sw">
+     <button type="button" class="ed-sw on" data-c="#111827" style="background:#111827" title="Ink Black"></button>
+     <button type="button" class="ed-sw" data-c="#2563eb" style="background:#2563eb" title="Blue"></button>
+     <button type="button" class="ed-sw" data-c="#dc2626" style="background:#dc2626" title="Red"></button>
+     <button type="button" class="ed-sw" data-c="#059669" style="background:#059669" title="Green"></button>
+     <button type="button" class="ed-sw" data-c="#facc15" style="background:#facc15" title="Yellow"></button>
+    </div>
+    <input id="pe_col" type="color" value="#111827" title="Custom color" aria-label="Custom color" style="width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card);flex:none">
+   </div>
+   <div class="pe-row pe-row-sp">
+    <div class="pe-lw-wrap">
+     <label for="pe_lw">Size <b id="pe_lw_val">3px</b></label>
+     <input id="pe_lw" type="range" min="1" max="32" value="3">
+    </div>
+    <div class="pe-act-grp">
+     <button type="button" class="g sm ico-btn" id="pe_undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-tip="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+     <button type="button" class="g sm ico-btn" id="pe_redo" disabled title="Redo (Ctrl+Y)" aria-label="Redo" data-tip="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
+     <button type="button" class="g sm ico-btn danger" id="pe_del" disabled title="Delete selected" aria-label="Delete selected" data-tip="Delete selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+     <button type="button" class="g sm ico-btn danger" id="pe_clr_pg" title="Clear page edits" aria-label="Clear page edits" data-tip="Clear edits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></button>
+    </div>
    </div>
   </div>
   <button type="button" id="pe_go">Export Edited PDF</button>
