@@ -1375,7 +1375,22 @@
     return null;
   }
 
+  function isWindowsRuntime() {
+    try {
+      if (isCapacitorRuntime()) return false;
+      if (navigator.userAgentData && typeof navigator.userAgentData.platform === 'string') {
+        return /^win/i.test(navigator.userAgentData.platform);
+      }
+      const plat = String(navigator.platform || '');
+      const ua = String(navigator.userAgent || '');
+      return /^win/i.test(plat) || /\bWindows NT\b/i.test(ua) || /\bWin64\b|\bWin32\b/i.test(ua);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function getTransportMode() {
+    if (isWindowsRuntime()) return 'none';
     if (getCapacitorUsbPlugin()) return 'capacitor';
     if (typeof navigator !== 'undefined' && !!navigator.usb && !!window.isSecureContext) return 'webusb';
     return 'none';
@@ -2400,6 +2415,12 @@
   }
 
   async function openPrintModal(docRec) {
+    if (isWindowsRuntime()) {
+      const m = $id('print_modal');
+      if (m) m.hidden = true;
+      window.print();
+      return;
+    }
     bindModalEvents();
     bindTransportListeners();
     activeDocRec = docRec || window._curViewerDoc || null;
@@ -2447,6 +2468,7 @@
 
   window.PocketPrint = {
     open: openPrintModal,
+    isWindowsRuntime,
     isUsbSupported,
     getTransportMode,
     connectUsbPrinter,
@@ -2470,8 +2492,12 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { bindModalEvents(); refreshConnectedUsb(); });
-  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (isWindowsRuntime()) return;
+      bindModalEvents();
+      refreshConnectedUsb();
+    });
+  } else if (!isWindowsRuntime()) {
     bindModalEvents();
     refreshConnectedUsb();
   }
