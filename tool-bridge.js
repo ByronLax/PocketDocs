@@ -7,7 +7,6 @@
   { id:'vector',   title:'Vector Studio',    sub:'Edit logos, icons & SVG',      accepts:['img','svg'],       color:'#6366f1', svg:'<path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/>' },
   { id:'imgedit',  title:'Image Studio',     sub:'Layers, object select & FX',   accepts:['img','svg'],       color:'#8b5cf6', svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
   { id:'bgrem',    title:'Background Cutout',sub:'Transparent cutout & backdrop',accepts:['img','svg'],       color:'#0ea5e9', svg:'<path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/>' },
-  { id:'crop',     title:'Advanced Crop',    sub:'Trim, round or perspective',   accepts:['img','svg','pdf'], color:'#0d9488', svg:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>' },
   { id:'comp',     title:'Resize',           sub:'Shrink KB/MB or pixel size',   accepts:['img','svg','pdf'], color:'#059669', svg:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' },
   { id:'collage',  title:'Image Collage',    sub:'Arrange in grid or strip',     accepts:['img','svg'],       color:'#ec4899', svg:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/>' },
   { id:'pp',       title:'Passport Photo',   sub:'Tile print sheet (4×6 / A4)',  accepts:['img','svg'],       color:'#db2777', svg:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>' },
@@ -123,9 +122,6 @@
   if (sourceToolId === 'bgrem') {
    return await snapshotFromCanvas('bg_cv', 'cutout.png', 'image/png');
   }
-  if (sourceToolId === 'crop') {
-   return await snapshotFromCanvas('cp_cv', 'cropped.png', 'image/png');
-  }
   if (sourceToolId === 'collage') {
    return await snapshotFromCanvas('cg_cv', 'collage.png', 'image/png');
   }
@@ -240,7 +236,6 @@
 
   addStudioSendBtn('#v-imgedit .studio-top-acts', 'imgedit', 'ie_send_btn');
   addStudioSendBtn('#v-bgrem .studio-top-acts', 'bgrem', 'bg_send_btn');
-  addStudioSendBtn('#v-crop .studio-top-acts', 'crop', 'cp_send_btn');
   addStudioSendBtn('#v-collage .studio-top-acts', 'collage', 'cg_send_btn');
 
   // Light / Dark Checkerboard Stage Toggle for Image Editor & Background Cutout

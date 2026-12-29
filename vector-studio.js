@@ -2808,22 +2808,13 @@
    const isMulti = mode === 'multi';
    const isDesktopRail = window.innerWidth >= 960;
    toolsLayoutBtn.setAttribute('aria-pressed', isMulti ? 'true' : 'false');
-   if (isDesktopRail) {
-    toolsLayoutBtn.title = isMulti
-     ? 'Collapse toolbar to 1 vertical column'
-     : 'Expand toolbar to 2 vertical columns';
-    toolsLayoutBtn.setAttribute('aria-label', toolsLayoutBtn.title);
-    toolsLayoutBtn.innerHTML = isMulti
-     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>'
-     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 17 5-5-5-5"/><path d="m6 17 5-5-5-5"/></svg>';
-   } else {
-    toolsLayoutBtn.title = isMulti
-     ? 'Switch toolbar to a single scrollable row'
-     : 'Expand toolbar to multiple rows';
-    toolsLayoutBtn.setAttribute('aria-label', toolsLayoutBtn.title);
-    toolsLayoutBtn.innerHTML = isMulti
-     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M8.5 8v8M15.5 8v8"/></svg>'
-     : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor" stroke="none"/></svg>';
+   const label = isDesktopRail
+    ? (isMulti ? 'Collapse toolbar to 1 column' : 'Expand toolbar to 2 columns')
+    : (isMulti ? 'Switch toolbar to a single scrollable row' : 'Expand toolbar to multiple rows');
+   toolsLayoutBtn.title = label;
+   toolsLayoutBtn.setAttribute('aria-label', label);
+   if (!toolsLayoutBtn.querySelector('.ie-tl-bar')) {
+    toolsLayoutBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg><span class="ie-tl-bar" aria-hidden="true"></span><span class="ie-tl-bar ie-tl-bar-2" aria-hidden="true"></span>';
    }
   }
   function applyToolsLayout(mode, save) {
