@@ -5591,7 +5591,7 @@ html.pe-fs-open,html.pe-fs-open body{overflow:hidden!important}
 .view:not(#v-home) input[type="url"],
 .view:not(#v-home) input[type="email"],
 .view:not(#v-home) textarea{
- background:var(--soft);border:1px solid var(--bd);border-radius:11px;color:var(--fg);
+ background-color:var(--soft);border:1px solid var(--bd);border-radius:11px;color:var(--fg);
  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
 }
 .view:not(#v-home) select:focus,
@@ -6216,21 +6216,28 @@ html.pe-fs-open,html.pe-fs-open body{overflow:hidden!important}
  }
 }
 @media (max-width:520px){
- .view:not(#v-home) #vs_tabs.studio-tabs,
- .view:not(#v-home) #ie_tabs.studio-tabs{
+ .view:not(#v-home) #vs_tabs.studio-tabs{
   display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
   overflow-x:auto!important;overflow-y:hidden!important;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   scroll-snap-type:x proximity;gap:4px!important;padding:0 0 8px!important;
  }
- .view:not(#v-home) #vs_tabs.studio-tabs::-webkit-scrollbar,
- .view:not(#v-home) #ie_tabs.studio-tabs::-webkit-scrollbar{display:none}
- .view:not(#v-home) #vs_tabs .studio-tab,
- .view:not(#v-home) #ie_tabs .studio-tab{
+ .view:not(#v-home) #vs_tabs.studio-tabs::-webkit-scrollbar{display:none}
+ .view:not(#v-home) #vs_tabs .studio-tab{
   flex:0 0 auto!important;width:auto!important;min-width:74px!important;
   padding:6px 10px!important;white-space:nowrap!important;
   scroll-snap-align:center;
  }
+ .view:not(#v-home) #ie_tabs.studio-tabs{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:3px!important;padding:0 0 8px!important;overflow:visible!important;
+ }
+ .view:not(#v-home) #ie_tabs .studio-tab{
+  width:100%!important;min-width:0!important;min-height:46px!important;
+  padding:5px 2px!important;gap:3px!important;font-size:10.5px!important;
+  white-space:nowrap!important;
+ }
+ .view:not(#v-home) #ie_tabs .studio-tab svg{width:17px!important;height:17px!important}
 }
 /* Vector Studio Organized Style & Canvas Tabs (flat hairline-divided sections) */
 #vs_pan_style,#vs_pan_canvas{display:flex;flex-direction:column;gap:10px}
@@ -6524,6 +6531,20 @@ html.pe-fs-open,html.pe-fs-open body{overflow:hidden!important}
 #v-imgedit .ie-sl-row label{margin:0!important;font-size:11.5px!important;font-weight:650!important;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-imgedit .ie-sl-row input[type="range"]{margin:0!important;width:100%}
 #v-imgedit .ie-sl-row b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:var(--fg)}
+#v-imgedit .vs-dock select,
+#v-imgedit .ie-mv-dlg select{
+ height:36px!important;min-height:36px!important;line-height:normal!important;
+ padding:0 30px 0 11px!important;font-size:12.5px!important;font-weight:600!important;
+ border-radius:9px!important;background-color:var(--soft)!important;color:var(--fg)!important;
+ background-position:right 9px center!important;background-size:14px 14px!important;
+ box-sizing:border-box!important;margin:0!important;
+}
+#v-imgedit .ie-blend-row{display:grid;grid-template-columns:minmax(112px,.95fr) minmax(0,1.25fr);gap:8px;align-items:center}
+@media (max-width:520px){
+ #v-imgedit .ie-blend-row{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #v-imgedit .ie-lyr-row{grid-template-columns:28px 34px minmax(0,1fr) auto;padding:6px 7px}
+ #v-imgedit .ie-lyr-vis,#v-imgedit .ie-lyr-acts button{width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important}
+}
 #v-imgedit .ie-chip-row{display:flex;flex-wrap:wrap;gap:4px}
 #v-imgedit .ie-chip{height:28px!important;min-height:28px!important;padding:0 9px!important;margin:0!important;border-radius:7px!important;font-size:11.5px!important;font-weight:650!important;border:1px solid var(--bd)!important;background:var(--card)!important;color:var(--fg)!important;flex:0 0 auto;width:auto!important}
 #v-imgedit .ie-chip.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
@@ -11694,8 +11715,8 @@ html[data-land="1"][data-land-scroll="1"] body{
    <div class="studio-panel ie-pan" id="ie_pan_layers" hidden>
     <div class="vs-arr-sec">
      <div class="vs-arr-hd"><span>Active Layer Blending</span></div>
-     <div class="vs-arr-grid cols-2" style="align-items:center">
-      <select id="ie_lyr_blend" aria-label="Layer blend mode" style="width:100%;height:32px;font-size:12px;margin:0">
+     <div class="ie-blend-row">
+      <select id="ie_lyr_blend" aria-label="Layer blend mode">
        <option value="source-over">Normal</option>
        <option value="multiply">Multiply</option>
        <option value="screen">Screen</option>
@@ -11712,8 +11733,8 @@ html[data-land="1"][data-land-scroll="1"] body{
        <option value="color">Color</option>
        <option value="luminosity">Luminosity</option>
       </select>
-      <div class="ie-sl-row" style="grid-template-columns:28px minmax(0,1fr) 34px;gap:4px">
-       <label for="ie_lyr_op">Op</label>
+      <div class="ie-sl-row" style="grid-template-columns:50px minmax(0,1fr) 38px;gap:6px">
+       <label for="ie_lyr_op">Opacity</label>
        <input id="ie_lyr_op" type="range" min="0" max="100" step="1" value="100">
        <b id="ie_lyr_op_v">100%</b>
       </div>
