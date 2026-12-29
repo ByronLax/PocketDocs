@@ -6536,6 +6536,45 @@ html.pe-fs-open,html.pe-fs-open body{overflow:hidden!important}
  #v-imgedit .vs-shell:not(.vs-full) .vs-dock{max-height:clamp(460px,calc(100dvh - 180px),780px);overflow-y:auto;overscroll-behavior:contain}
  #v-imgedit .vs-shell.vs-full .vs-dock{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
 }
+#v-imgedit .ie-doc-tabs{display:flex;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;padding:4px 6px;margin:0;border-radius:10px;background:color-mix(in srgb,var(--soft) 88%,var(--bg));border:1px solid var(--bd);scrollbar-width:thin;-webkit-overflow-scrolling:touch;flex:none}
+#v-imgedit .ie-doc-tabs[hidden]{display:none!important}
+#v-imgedit .ie-doc-tab{display:inline-flex!important;align-items:center!important;gap:6px!important;height:28px!important;min-height:28px!important;padding:0 8px 0 10px!important;margin:0!important;border-radius:7px!important;border:1px solid var(--bd)!important;background:var(--card)!important;color:var(--mut)!important;font-size:11.5px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important;flex:0 0 auto;width:auto!important;cursor:pointer;transition:border-color .14s,background .14s,color .14s}
+#v-imgedit .ie-doc-tab.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 14%,var(--card))!important;color:var(--fg)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 26%,transparent)}
+#v-imgedit .ie-doc-tab .ie-dt-nm{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-imgedit .ie-doc-tab .ie-dt-sz{font-size:10px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;opacity:.85}
+#v-imgedit .ie-doc-tab .ie-dt-x{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font-size:12px;line-height:1;color:var(--mut);margin-left:1px}
+#v-imgedit .ie-doc-tab .ie-dt-x:hover{background:color-mix(in srgb,#e11d48 16%,transparent);color:#e11d48}
+#v-imgedit .ie-doc-add{display:inline-flex!important;align-items:center!important;gap:4px!important;height:28px!important;min-height:28px!important;padding:0 10px!important;margin:0!important;border-radius:7px!important;border:1px dashed var(--bd)!important;background:transparent!important;color:var(--mut)!important;font-size:11.5px!important;font-weight:650!important;white-space:nowrap!important;flex:0 0 auto;width:auto!important;cursor:pointer}
+#v-imgedit .ie-doc-add:hover{border-color:var(--acc)!important;color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 8%,transparent)!important}
+#v-imgedit .ie-blank-bg-row{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;align-items:center}
+#v-imgedit .ie-blank-bg-row input[type="color"]{width:40px!important;height:32px!important;min-height:32px!important;padding:2px!important;margin:0!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--card)!important;cursor:pointer}
+.ie-mv-backdrop{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(2,6,23,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ie-mv-backdrop[hidden]{display:none!important}
+.ie-mv-dlg{width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.45);color:var(--fg)}
+.ie-mv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ie-mv-hd h3{margin:0;font-size:15.5px;font-weight:750;color:var(--fg)}
+.ie-mv-x{width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--soft)!important;color:var(--mut)!important;font-size:14px!important;display:inline-grid!important;place-items:center!important;cursor:pointer}
+.ie-mv-sec{display:flex;flex-direction:column;gap:6px}
+.ie-mv-lbl{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ie-mv-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ie-mv-pills.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ie-mv-pill{height:32px!important;min-height:32px!important;padding:0 8px!important;margin:0!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--soft)!important;color:var(--fg)!important;font-size:11.5px!important;font-weight:650!important;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%!important}
+.ie-mv-pill.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.ie-mv-pill:disabled{opacity:.42!important;cursor:not-allowed!important}
+.ie-mv-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media (max-width:440px){.ie-mv-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ie-mv-pre{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;height:auto!important;min-height:42px!important;padding:5px 4px!important;margin:0!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--soft)!important;color:var(--fg)!important;font-size:11px!important;font-weight:700!important;line-height:1.1!important;cursor:pointer;width:100%!important}
+.ie-mv-pre small{font-size:9.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.ie-mv-pre.on{background:color-mix(in srgb,var(--acc) 16%,var(--soft))!important;border-color:var(--acc)!important;color:var(--acc-txt)!important}
+.ie-mv-pre.on small{color:var(--acc-txt)}
+.ie-mv-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ie-mv-bgrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.ie-mv-bgrow input[type="color"]{width:44px!important;height:34px!important;min-height:34px!important;padding:2px!important;margin:0!important;border-radius:8px!important;border:1px solid var(--bd)!important;background:var(--card)!important;cursor:pointer}
+.ie-mv-chk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--fg);cursor:pointer;margin:0}
+.ie-mv-chk input{width:16px!important;height:16px!important;margin:0!important;accent-color:var(--acc)}
+.ie-mv-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding-top:4px}
+.ie-mv-acts button{height:36px!important;min-height:36px!important;border-radius:9px!important;font-size:12.5px!important;font-weight:700!important;margin:0!important;width:100%!important}
+.ie-mv-note{font-size:11px;color:var(--mut);margin:0;line-height:1.35}
 /* PrintFit (#v-add): remove redundant inner confined boxes while preserving main outer containers */
 #v-add .dz-tips{
  background:transparent!important;border:0!important;
@@ -10092,10 +10131,10 @@ html[data-land="1"][data-land-scroll="1"] body{
 
 <section class="view" id="v-imgedit" hidden>
 <section class="card">
-<input id="ie_f" type="file" accept="image/*" hidden>
-<input id="ie_place_f" type="file" accept="image/*" hidden>
+<input id="ie_f" type="file" accept="image/*" multiple hidden>
+<input id="ie_place_f" type="file" accept="image/*" multiple hidden>
 <div id="ie_launch" class="ie-launch">
- <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select a photo to edit</b><small>Full Image Studio with layers, smart object selection, brush, clone stamp, retouch, crop, color grading, and full-screen mode</small></button>
+ <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select photo(s) to edit</b><small>Open multiple images in separate editable tabs with layers, smart object selection, crop, retouch, and color grading</small></button>
  <div class="ie-blank-row">
   <span>Or start a blank canvas:</span>
   <button type="button" class="g sm" data-ie-blank="1080,1080">Square 1080×1080</button>
@@ -10138,6 +10177,8 @@ html[data-land="1"][data-land-scroll="1"] body{
    <button type="button" class="studio-save" id="ie_go">Export</button>
   </div>
  </div>
+
+ <div class="ie-doc-tabs" id="ie_doc_tabs" role="tablist" aria-label="Open canvases" hidden></div>
 
  <div class="vs-body">
   <div class="vs-canvas-col">
@@ -10265,37 +10306,84 @@ html[data-land="1"][data-land-scroll="1"] body{
      </div>
      <div class="vs-arr-grid cols-2">
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_lift">Lift to Layer</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_sel_tocanvas">Move to Canvas…</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_all">Select All</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_inv">Invert</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_fill">Fill Selection</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_clear">Clear Pixels</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_crop">Crop Selection</button>
-      <button type="button" class="g sm vs-arr-btn" id="ie_sel_none" style="grid-column:1 / -1">Deselect</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_sel_none">Deselect</button>
      </div>
      <p class="ie-hint-note" id="ie_sel_hint">Drag to select an area. Brush, Eraser, Fill, and Clear respect active selections.</p>
     </div>
 
-    <!-- Crop & Straighten options -->
+    <!-- Crop & Straighten options (Photoshop-grade) -->
     <div class="vs-arr-sec" id="ie_opt_crop" hidden>
-     <div class="vs-arr-hd"><span>Crop &amp; Straighten</span></div>
+     <div class="vs-arr-hd"><span>Crop &amp; Straighten</span><button type="button" class="g sm" id="ie_crop_reset" style="height:22px!important;min-height:22px!important;padding:0 7px!important;font-size:10.5px!important;border-radius:6px!important;width:auto!important">Reset</button></div>
      <div class="ie-chip-row" id="ie_crop_ratios">
       <button type="button" class="ie-chip on" data-cr="0">Free</button>
+      <button type="button" class="ie-chip" data-cr="orig">Orig</button>
       <button type="button" class="ie-chip" data-cr="1">1:1</button>
       <button type="button" class="ie-chip" data-cr="1.3333">4:3</button>
       <button type="button" class="ie-chip" data-cr="1.5">3:2</button>
       <button type="button" class="ie-chip" data-cr="1.7778">16:9</button>
       <button type="button" class="ie-chip" data-cr="0.8">4:5</button>
       <button type="button" class="ie-chip" data-cr="0.5625">9:16</button>
+      <button type="button" class="ie-chip" data-cr="0.7143">5:7</button>
+      <button type="button" class="ie-chip" data-cr="0.6667">2:3</button>
+     </div>
+     <div style="display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:5px;align-items:center">
+      <div class="vs-xf-cell"><label for="ie_crop_rw">R</label><input id="ie_crop_rw" type="number" min="1" max="999" step="any" placeholder="W" aria-label="Custom ratio width"></div>
+      <button type="button" class="g sm vs-arr-btn" id="ie_crop_swap" title="Swap orientation (X)" aria-label="Swap crop orientation" style="padding:0!important;height:30px!important;min-height:30px!important">⇄</button>
+      <div class="vs-xf-cell"><label for="ie_crop_rh">:</label><input id="ie_crop_rh" type="number" min="1" max="999" step="any" placeholder="H" aria-label="Custom ratio height"></div>
+     </div>
+     <div class="vs-xform-grid">
+      <div class="vs-xf-cell"><label for="ie_crop_x">X</label><input id="ie_crop_x" type="number" step="1" value="0"><span class="vs-xf-unit">px</span></div>
+      <div class="vs-xf-cell"><label for="ie_crop_y">Y</label><input id="ie_crop_y" type="number" step="1" value="0"><span class="vs-xf-unit">px</span></div>
+      <div class="vs-xf-cell"><label for="ie_crop_w">W</label><input id="ie_crop_w" type="number" min="8" max="8000" step="1" value="0"><span class="vs-xf-unit">px</span></div>
+      <div class="vs-xf-cell"><label for="ie_crop_h">H</label><input id="ie_crop_h" type="number" min="8" max="8000" step="1" value="0"><span class="vs-xf-unit">px</span></div>
      </div>
      <div class="ie-sl-row">
       <label for="ie_crop_ang">Straighten</label>
-      <input id="ie_crop_ang" type="range" min="-45" max="45" step="0.5" value="0">
+      <input id="ie_crop_ang" type="range" min="-45" max="45" step="0.1" value="0">
       <b id="ie_crop_ang_v">0°</b>
+     </div>
+     <div class="vs-arr-grid cols-3">
+      <button type="button" class="g sm vs-arr-btn" id="ie_crop_rotl" title="Rotate 90° CCW">↺ 90°</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_crop_rotr" title="Rotate 90° CW">↻ 90°</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_crop_autofit" title="Shrink crop box inside rotated image">Fit Angle</button>
+     </div>
+     <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center">
+      <select id="ie_crop_ov" aria-label="Crop overlay guide" style="width:100%;height:30px;font-size:11.5px;margin:0">
+       <option value="thirds" selected>Rule of Thirds</option>
+       <option value="grid">Grid</option>
+       <option value="diag">Diagonal</option>
+       <option value="golden">Golden Ratio</option>
+       <option value="spiral">Golden Spiral</option>
+       <option value="tri">Triangle</option>
+       <option value="none">No Overlay</option>
+      </select>
+      <select id="ie_crop_bg" aria-label="Canvas extension fill" style="width:100%;height:30px;font-size:11.5px;margin:0">
+       <option value="transparent" selected>Fill: Clear</option>
+       <option value="#ffffff">Fill: White</option>
+       <option value="#000000">Fill: Black</option>
+       <option value="bg">Fill: BG Color</option>
+      </select>
+     </div>
+     <div class="ie-sl-row">
+      <label for="ie_crop_shd">Shield</label>
+      <input id="ie_crop_shd" type="range" min="0" max="90" step="5" value="60">
+      <b id="ie_crop_shd_v">60%</b>
+     </div>
+     <div class="vs-arr-grid cols-2">
+      <button type="button" class="g sm vs-arr-btn vs-pill-tog on" id="ie_crop_expand" title="Allow dragging crop outside image edges to add canvas borders">Allow Expand</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_crop_trim" title="Snap crop box tightly to non-transparent pixels">Trim Empty</button>
      </div>
      <div class="vs-arr-grid cols-2">
       <button type="button" class="studio-save" id="ie_crop_apply" style="height:32px!important;min-height:32px!important;font-size:12px!important;border-radius:8px!important;padding:0 10px!important">Apply Crop</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_crop_cancel">Cancel</button>
      </div>
+     <p class="ie-hint-note">Drag corners (Alt = center, Shift = lock ratio), draw outside to re-crop, press O for guide, Enter to apply.</p>
     </div>
 
     <!-- Brush / Eraser / Clone / Retouch shared brush engine -->
@@ -10523,6 +10611,7 @@ html[data-land="1"][data-land-scroll="1"] body{
       <button type="button" class="g sm vs-arr-btn" id="ie_lyr_merge">Merge Down</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_lyr_flat">Flatten</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_lyr_del" style="color:#e11d48!important">Delete</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_lyr_tocanvas" style="grid-column:1 / -1">Move to Canvas…</button>
      </div>
      <div class="ie-lyr-list" id="ie_lyr_list"></div>
     </div>
@@ -10567,13 +10656,27 @@ html[data-land="1"][data-land-scroll="1"] body{
      </div>
     </div>
     <div class="vs-arr-sec">
-     <div class="vs-arr-hd"><span>Quick Blank Presets</span></div>
-     <div class="vs-arr-grid cols-2">
-      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1080,1080">1080×1080</button>
-      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1920,1080">1920×1080</button>
-      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1080,1920">1080×1920</button>
-      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1200,628">1200×628</button>
+     <div class="vs-arr-hd"><span>New Solid Canvas Tab</span></div>
+     <div class="ie-blank-bg-row">
+      <select id="ie_blank_bg" aria-label="New canvas background" style="width:100%;height:32px;font-size:12px;margin:0">
+       <option value="#ffffff" selected>White Background</option>
+       <option value="#000000">Black Background</option>
+       <option value="transparent">Transparent</option>
+       <option value="custom">Custom Solid Color</option>
+      </select>
+      <input id="ie_blank_col" type="color" value="#e2e8f0" aria-label="Custom solid canvas color">
      </div>
+     <div class="vs-arr-grid cols-2">
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="2480,3508,A4">A4 Portrait</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="3508,2480,A4-L">A4 Landscape</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="2550,3300,Letter">US Letter</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1200,1800,4x6">4×6" Photo</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1500,2100,5x7">5×7" Photo</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1080,1080,Square">1080×1080</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1920,1080,HD">1920×1080</button>
+      <button type="button" class="g sm vs-arr-btn" data-ie-blank="1080,1920,Story">1080×1920</button>
+     </div>
+     <p class="ie-hint-note">Opens in a new tab so your current photo stays open.</p>
     </div>
    </div>
   </div>
@@ -10581,6 +10684,68 @@ html[data-land="1"][data-land-scroll="1"] body{
 
  <div class="hint" id="ie_st" style="margin:0"></div>
  <div id="ie_out" style="display:none"><div id="ie_out_pv" class="pdf-pv" style="margin:0 0 10px" hidden></div><a class="pick" id="ie_dl" download="edited.png" href="#">Download Image</a></div>
+</div>
+
+<div class="ie-mv-backdrop" id="ie_mv_dlg" role="dialog" aria-modal="true" aria-labelledby="ie_mv_title" hidden>
+ <div class="ie-mv-dlg">
+  <div class="ie-mv-hd">
+   <h3 id="ie_mv_title">Move to Solid Canvas</h3>
+   <button type="button" class="ie-mv-x" id="ie_mv_close" aria-label="Close">✕</button>
+  </div>
+  <div class="ie-mv-sec" id="ie_mv_src_sec">
+   <span class="ie-mv-lbl">What to move</span>
+   <div class="ie-mv-pills" id="ie_mv_src_pills">
+    <button type="button" class="ie-mv-pill" data-mvsrc="sel">Selection</button>
+    <button type="button" class="ie-mv-pill on" data-mvsrc="layer">Active Layer</button>
+    <button type="button" class="ie-mv-pill" data-mvsrc="all">Whole Image</button>
+   </div>
+  </div>
+  <div class="ie-mv-sec" id="ie_mv_dest_sec">
+   <span class="ie-mv-lbl">Destination</span>
+   <div class="ie-mv-pills cols-2" id="ie_mv_dest_pills">
+    <button type="button" class="ie-mv-pill on" data-mvdest="new">New Solid Canvas</button>
+    <button type="button" class="ie-mv-pill" data-mvdest="tab">Open Canvas Tab</button>
+   </div>
+  </div>
+  <div class="ie-mv-sec" id="ie_mv_tab_sec" hidden>
+   <span class="ie-mv-lbl">Target open canvas</span>
+   <select id="ie_mv_tab_sel" aria-label="Target canvas tab" style="width:100%;height:34px;font-size:12.5px;margin:0"></select>
+   <p class="ie-mv-note" id="ie_mv_tab_note" hidden>No other canvas tabs are open yet. Choose New Solid Canvas to create one.</p>
+  </div>
+  <div class="ie-mv-sec" id="ie_mv_new_sec">
+   <span class="ie-mv-lbl">Canvas Size Preset</span>
+   <div class="ie-mv-presets" id="ie_mv_presets">
+    <button type="button" class="ie-mv-pre on" data-mvpre="2480,3508,A4">A4 Portrait<small>2480×3508</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="3508,2480,A4-L">A4 Land.<small>3508×2480</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="2550,3300,Letter">US Letter<small>2550×3300</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="1200,1800,4x6">4×6" Photo<small>1200×1800</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="1500,2100,5x7">5×7" Photo<small>1500×2100</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="1080,1080,Square">Square<small>1080×1080</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="1920,1080,HD">HD 16:9<small>1920×1080</small></button>
+    <button type="button" class="ie-mv-pre" data-mvpre="1080,1920,Story">Story 9:16<small>1080×1920</small></button>
+   </div>
+   <div class="ie-mv-row2">
+    <div class="vs-xf-cell"><label for="ie_mv_w">W</label><input id="ie_mv_w" type="number" min="64" max="8000" value="2480"><span class="vs-xf-unit">px</span></div>
+    <div class="vs-xf-cell"><label for="ie_mv_h">H</label><input id="ie_mv_h" type="number" min="64" max="8000" value="3508"><span class="vs-xf-unit">px</span></div>
+   </div>
+   <span class="ie-mv-lbl">Background Fill</span>
+   <div class="ie-mv-bgrow">
+    <select id="ie_mv_bg" aria-label="Canvas background fill" style="width:100%;height:34px;font-size:12.5px;margin:0">
+     <option value="#ffffff" selected>White</option>
+     <option value="#000000">Black</option>
+     <option value="transparent">Transparent</option>
+     <option value="custom">Custom Solid Color</option>
+    </select>
+    <input id="ie_mv_col" type="color" value="#f1f5f9" aria-label="Custom solid background color">
+   </div>
+  </div>
+  <label class="ie-mv-chk" id="ie_mv_fit_wrap"><input id="ie_mv_fit" type="checkbox" checked><span>Auto-fit &amp; center with comfortable margin</span></label>
+  <p class="ie-mv-note" id="ie_mv_hint">Your current photo stays open in its tab so you can return and move more objects.</p>
+  <div class="ie-mv-acts">
+   <button type="button" class="g sm" id="ie_mv_cancel">Cancel</button>
+   <button type="button" class="studio-save" id="ie_mv_ok">Move to Canvas</button>
+  </div>
+ </div>
 </div>
 </section>
 </section>
@@ -27848,11 +28013,13 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  let shKind='rect',shFillOn=true,shStrokeOn=true,shSw=4,shOp=100;
  let txtFont="'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif",txtSize=56,txtBold=true,txtItal=false,txtStroke=false,txtShadow=true;
  let szLockAr=true,comparing=false,spaceDown=false;
- let sel=null,cropBox=null,antsOffset=0,antsTimer=0;
+ let sel=null,cropBox=null,cropOv='thirds',cropShield=60,cropExpand=true,cropBg='transparent',antsOffset=0,antsTimer=0;
  let viewZoom=1,panX=0,panY=0,vpW=600,vpH=420,dpr=1;
  let drag=null,hoverDocPt=null,pinchPts=new Map(),pinchInit=null,lastTapAt=0;
  let undoStack=[],redoStack=[],compDirty=true,compCv=null,compFullCv=null,rafId=0,histoTm=0,dlUrl=null;
- const MAX_HIST=18;
+ const MAX_HIST=18,MAX_DOCS=8;
+ let docs=[],curDocId=null,nextDocId=1;
+ let mvMode='move',mvSrc='layer',mvDest='new',mvPresetLabel='A4';
 
  const mkCv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
  const cloneCv=src=>{const c=mkCv(src.width,src.height);c.getContext('2d').drawImage(src,0,0);return c;};
@@ -28308,16 +28475,41 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   // Draw image (or original if comparing)
   const imgToDraw=(comparing&&origSnap)?origSnap:compCv;
   vcx.imageSmoothingEnabled=viewZoom<3;
-  if(tool==='crop'&&cropBox&&Math.abs(cropBox.angle||0)>0.1){
-   vcx.save();
-   vcx.translate(x0+dw/2,y0+dh/2);
-   vcx.rotate((cropBox.angle||0)*Math.PI/180);
-   vcx.drawImage(imgToDraw,-dw/2,-dh/2,dw,dh);
-   vcx.restore();
-  }else{
+  const isCropRot=(tool==='crop'&&cropBox&&Math.abs(cropBox.angle||0)>0.05);
+  if(!isCropRot){
    vcx.drawImage(imgToDraw,x0,y0,dw,dh);
   }
   vcx.restore();
+
+  // During Crop: preview extension fill inside expanded box + full unclipped rotated image
+  if(tool==='crop'&&cropBox){
+   const[cx1,cy1]=docToStage(cropBox.x,cropBox.y);
+   const cw=cropBox.w*viewZoom,ch=cropBox.h*viewZoom;
+   const fillCol=cropBg==='bg'?bgCol:cropBg;
+   if(cropBox.x<0||cropBox.y<0||cropBox.x+cropBox.w>docW||cropBox.y+cropBox.h>docH||isCropRot){
+    vcx.save();
+    vcx.beginPath();vcx.rect(cx1,cy1,cw,ch);vcx.clip();
+    if(fillCol&&fillCol!=='transparent'){
+     vcx.fillStyle=fillCol;vcx.fillRect(cx1,cy1,cw,ch);
+    }else{
+     const cs2=10;
+     for(let y=Math.floor(cy1);y<cy1+ch;y+=cs2){
+      for(let x=Math.floor(cx1);x<cx1+cw;x+=cs2){
+       vcx.fillStyle=(((Math.floor((x-cx1)/cs2)+Math.floor((y-cy1)/cs2))&1)===0)?'#334155':'#1e293b';
+       vcx.fillRect(x,y,cs2,cs2);
+      }
+     }
+    }
+    if(isCropRot){
+     vcx.translate(x0+dw/2,y0+dh/2);
+     vcx.rotate((cropBox.angle||0)*Math.PI/180);
+     vcx.drawImage(imgToDraw,-dw/2,-dh/2,dw,dh);
+    }else{
+     vcx.drawImage(imgToDraw,x0,y0,dw,dh);
+    }
+    vcx.restore();
+   }
+  }
 
   // Live Shape or Gradient drag preview
   if(drag&&drag.type==='shape'&&drag.cur){
@@ -28400,29 +28592,107 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    }
   }
 
-  // Crop Tool Overlay
+  // Crop Tool Overlay (Photoshop guides, shield opacity & L-bracket handles)
   if(tool==='crop'&&cropBox){
    const[cx1,cy1]=docToStage(cropBox.x,cropBox.y);
    const cw=cropBox.w*viewZoom,ch=cropBox.h*viewZoom;
+   const rx0=Math.min(x0,cx1)-16,ry0=Math.min(y0,cy1)-16;
+   const rx1=Math.max(x0+dw,cx1+cw)+16,ry1=Math.max(y0+dh,cy1+ch)+16;
    vcx.save();
-   vcx.fillStyle='rgba(0,0,0,0.56)';
-   vcx.beginPath();
-   vcx.rect(x0,y0,dw,dh);
-   vcx.rect(cx1,cy1,cw,ch);
-   vcx.fill('evenodd');
-   // Rule-of-thirds grid
-   vcx.strokeStyle='rgba(255,255,255,0.42)';vcx.lineWidth=1;
-   for(let i=1;i<=2;i++){
-    vcx.beginPath();vcx.moveTo(cx1+cw*i/3,cy1);vcx.lineTo(cx1+cw*i/3,cy1+ch);vcx.stroke();
-    vcx.beginPath();vcx.moveTo(cx1,cy1+ch*i/3);vcx.lineTo(cx1+cw,cy1+ch*i/3);vcx.stroke();
+   if(cropShield>0){
+    vcx.fillStyle=`rgba(0,0,0,${(cropShield/100).toFixed(2)})`;
+    vcx.beginPath();
+    vcx.rect(rx0,ry0,rx1-rx0,ry1-ry0);
+    vcx.rect(cx1,cy1,cw,ch);
+    vcx.fill('evenodd');
    }
-   vcx.strokeStyle='#ffffff';vcx.lineWidth=1.8;vcx.strokeRect(cx1,cy1,cw,ch);
-   // 8 Crop Handles
-   const hs=[[cx1,cy1],[cx1+cw/2,cy1],[cx1+cw,cy1],[cx1+cw,cy1+ch/2],[cx1+cw,cy1+ch],[cx1+cw/2,cy1+ch],[cx1,cy1+ch],[cx1,cy1+ch/2]];
-   hs.forEach(([hx,hy])=>{
-    vcx.fillStyle='#ffffff';vcx.strokeStyle='#2563eb';vcx.lineWidth=1.6;
-    vcx.fillRect(hx-5,hy-5,10,10);vcx.strokeRect(hx-5,hy-5,10,10);
-   });
+   // Overlay Composition Guides
+   vcx.strokeStyle='rgba(255,255,255,0.48)';vcx.lineWidth=1;
+   if(cropOv==='thirds'){
+    for(let i=1;i<=2;i++){
+     vcx.beginPath();vcx.moveTo(cx1+cw*i/3,cy1);vcx.lineTo(cx1+cw*i/3,cy1+ch);vcx.stroke();
+     vcx.beginPath();vcx.moveTo(cx1,cy1+ch*i/3);vcx.lineTo(cx1+cw,cy1+ch*i/3);vcx.stroke();
+    }
+   }else if(cropOv==='grid'){
+    for(let i=1;i<=5;i++){
+     vcx.beginPath();vcx.moveTo(cx1+cw*i/6,cy1);vcx.lineTo(cx1+cw*i/6,cy1+ch);vcx.stroke();
+     vcx.beginPath();vcx.moveTo(cx1,cy1+ch*i/6);vcx.lineTo(cx1+cw,cy1+ch*i/6);vcx.stroke();
+    }
+   }else if(cropOv==='diag'){
+    vcx.beginPath();
+    vcx.moveTo(cx1,cy1);vcx.lineTo(cx1+cw,cy1+ch);
+    vcx.moveTo(cx1+cw,cy1);vcx.lineTo(cx1,cy1+ch);
+    vcx.stroke();
+   }else if(cropOv==='golden'){
+    const g1=0.381966,g2=0.618034;
+    vcx.beginPath();
+    vcx.moveTo(cx1+cw*g1,cy1);vcx.lineTo(cx1+cw*g1,cy1+ch);
+    vcx.moveTo(cx1+cw*g2,cy1);vcx.lineTo(cx1+cw*g2,cy1+ch);
+    vcx.moveTo(cx1,cy1+ch*g1);vcx.lineTo(cx1+cw,cy1+ch*g1);
+    vcx.moveTo(cx1,cy1+ch*g2);vcx.lineTo(cx1+cw,cy1+ch*g2);
+    vcx.stroke();
+   }else if(cropOv==='tri'){
+    vcx.beginPath();
+    vcx.moveTo(cx1,cy1+ch);vcx.lineTo(cx1+cw,cy1);
+    const len2=cw*cw+ch*ch||1;
+    const t1=(ch*ch)/len2;
+    vcx.moveTo(cx1,cy1);vcx.lineTo(cx1+cw*t1,cy1+ch*(1-t1));
+    vcx.moveTo(cx1+cw,cy1+ch);vcx.lineTo(cx1+cw*(1-t1),cy1+ch*t1);
+    vcx.stroke();
+   }else if(cropOv==='spiral'){
+    let bx=cx1,by=cy1,bw=cw,bh=ch;
+    const g=0.618034;
+    vcx.beginPath();
+    for(let s=0;s<6;s++){
+     const d=s%4;
+     if(d===0){const sw=bw*g;vcx.moveTo(bx+sw,by);vcx.lineTo(bx+sw,by+bh);bx+=sw;bw-=sw;}
+     else if(d===1){const sh=bh*g;vcx.moveTo(bx,by+sh);vcx.lineTo(bx+bw,by+sh);by+=sh;bh-=sh;}
+     else if(d===2){const sw=bw*(1-g);vcx.moveTo(bx+sw,by);vcx.lineTo(bx+sw,by+bh);bw=sw;}
+     else{const sh=bh*(1-g);vcx.moveTo(bx,by+sh);vcx.lineTo(bx+bw,by+sh);bh=sh;}
+    }
+    vcx.stroke();
+    vcx.strokeStyle='rgba(255,255,255,0.75)';vcx.lineWidth=1.2;
+    let sx=cx1,sy=cy1,sw=cw,sh=ch;
+    vcx.beginPath();
+    for(let s=0;s<6;s++){
+     const d=s%4;
+     if(d===0){const w1=sw*g;vcx.ellipse(sx+w1,sy+sh,w1,sh,0,Math.PI,Math.PI*1.5);sx+=w1;sw-=w1;}
+     else if(d===1){const h1=sh*g;vcx.ellipse(sx,sy+h1,sw,h1,0,Math.PI*1.5,Math.PI*2);sy+=h1;sh-=h1;}
+     else if(d===2){const w1=sw*g;vcx.ellipse(sx+sw-w1,sy,w1,sh,0,0,Math.PI*0.5);sw-=w1;}
+     else{const h1=sh*g;vcx.ellipse(sx+sw,sy+sh-h1,sw,h1,0,Math.PI*0.5,Math.PI);sh-=h1;}
+    }
+    vcx.stroke();
+   }
+   // Border
+   vcx.strokeStyle='rgba(255,255,255,0.92)';vcx.lineWidth=1.5;vcx.strokeRect(cx1,cy1,cw,ch);
+   // Photoshop-style thick white L-bracket corners & edge bars
+   const arm=Math.max(10,Math.min(20,Math.min(cw,ch)*0.22));
+   const bar=Math.max(10,Math.min(22,Math.min(cw,ch)*0.25));
+   vcx.strokeStyle='#0f172a';vcx.lineWidth=5.2;vcx.lineCap='square';
+   vcx.beginPath();
+   vcx.moveTo(cx1,cy1+arm);vcx.lineTo(cx1,cy1);vcx.lineTo(cx1+arm,cy1);
+   vcx.moveTo(cx1+cw-arm,cy1);vcx.lineTo(cx1+cw,cy1);vcx.lineTo(cx1+cw,cy1+arm);
+   vcx.moveTo(cx1+cw,cy1+ch-arm);vcx.lineTo(cx1+cw,cy1+ch);vcx.lineTo(cx1+cw-arm,cy1+ch);
+   vcx.moveTo(cx1+arm,cy1+ch);vcx.lineTo(cx1,cy1+ch);vcx.lineTo(cx1,cy1+ch-arm);
+   vcx.moveTo(cx1+cw/2-bar/2,cy1);vcx.lineTo(cx1+cw/2+bar/2,cy1);
+   vcx.moveTo(cx1+cw/2-bar/2,cy1+ch);vcx.lineTo(cx1+cw/2+bar/2,cy1+ch);
+   vcx.moveTo(cx1,cy1+ch/2-bar/2);vcx.lineTo(cx1,cy1+ch/2+bar/2);
+   vcx.moveTo(cx1+cw,cy1+ch/2-bar/2);vcx.lineTo(cx1+cw,cy1+ch/2+bar/2);
+   vcx.stroke();
+   vcx.strokeStyle='#ffffff';vcx.lineWidth=2.8;
+   vcx.stroke();
+   // Live pixel dimension pill while dragging
+   if(drag&&drag.type==='crop'){
+    const lbl=`${Math.round(cropBox.w)} × ${Math.round(cropBox.h)} px${Math.abs(cropBox.angle||0)>0.05?' · '+cropBox.angle.toFixed(1)+'°':''}`;
+    vcx.font='650 11px system-ui,sans-serif';
+    const tw=vcx.measureText(lbl).width+14;
+    const lx=clamp(cx1+cw/2-tw/2,6,Math.max(6,vpW-tw-6));
+    const ly=cy1>30?cy1-26:cy1+8;
+    vcx.fillStyle='rgba(15,23,42,0.88)';
+    vcx.beginPath();vcx.roundRect?vcx.roundRect(lx,ly,tw,20,6):vcx.rect(lx,ly,tw,20);vcx.fill();
+    vcx.fillStyle='#f8fafc';vcx.textAlign='center';vcx.textBaseline='middle';
+    vcx.fillText(lbl,lx+tw/2,ly+10.5);
+   }
    vcx.restore();
   }
 
@@ -28964,12 +29234,31 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }
  };
 
- const liftSelectionToLayer=()=>{
-  const lyr=getActiveLayer();
-  if(!lyr||!sel){if(typeof showToast==='function')showToast('Make a selection first.');return;}
-  pushHistory();
+ const trimTransparentCanvas=(srcCv,pad=0)=>{
+  const w=srcCv.width,h=srcCv.height;
+  const g=srcCv.getContext('2d'),d=g.getImageData(0,0,w,h).data;
+  let minX=w,minY=h,maxX=-1,maxY=-1;
+  for(let y=0;y<h;y++){
+   const row=y*w*4;
+   for(let x=0;x<w;x++){
+    if(d[row+x*4+3]>8){
+     if(x<minX)minX=x;if(x>maxX)maxX=x;
+     if(y<minY)minY=y;if(y>maxY)maxY=y;
+    }
+   }
+  }
+  if(maxX<minX||maxY<minY)return null;
+  const x0=Math.max(0,minX-pad),y0=Math.max(0,minY-pad);
+  const x1=Math.min(w-1,maxX+pad),y1=Math.min(h-1,maxY+pad);
+  const tw=x1-x0+1,th=y1-y0+1;
+  const out=mkCv(tw,th);
+  out.getContext('2d').drawImage(srcCv,x0,y0,tw,th,0,0,tw,th);
+  return{cv:out,x:x0,y:y0,w:tw,h:th};
+ };
+
+ const maskCanvasBySel=(srcCv)=>{
   const out=mkCv(docW,docH),og=out.getContext('2d');
-  drawLayerTransformed(og,Object.assign({},lyr,{opacity:100,blend:'source-over',visible:true}),1);
+  og.drawImage(srcCv,0,0,docW,docH);
   if(sel.type==='mask'&&sel.maskCv){
    og.globalCompositeOperation=sel.inverted?'destination-out':'destination-in';
    og.drawImage(sel.maskCv,0,0,docW,docH);
@@ -28989,7 +29278,48 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    og.clearRect(0,0,docW,docH);
    og.drawImage(clipped,0,0);
   }
-  const newLyr=makeLayer({name:'Lifted Object',cv:out});
+  return out;
+ };
+
+ const extractSelectionTrimmed=(preferActive=true)=>{
+  if(!sel)return null;
+  if(preferActive){
+   const lyr=getActiveLayer();
+   if(lyr){
+    const base=mkCv(docW,docH);
+    drawLayerTransformed(base.getContext('2d'),Object.assign({},lyr,{opacity:100,blend:'source-over',visible:true}),1);
+    const trimmed=trimTransparentCanvas(maskCanvasBySel(base),1);
+    if(trimmed)return trimmed;
+   }
+  }
+  const comp=buildComposite(0,true);
+  return trimTransparentCanvas(maskCanvasBySel(comp),1);
+ };
+
+ const extractTransferCanvas=kind=>{
+  if(kind==='sel'&&sel){
+   const res=extractSelectionTrimmed(true);
+   if(res)return{cv:res.cv,name:'Cutout Object'};
+  }
+  if(kind==='layer'){
+   const lyr=getActiveLayer();
+   if(lyr){
+    const base=mkCv(docW,docH);
+    drawLayerTransformed(base.getContext('2d'),Object.assign({},lyr,{opacity:100,blend:'source-over',visible:true}),1);
+    const trimmed=trimTransparentCanvas(base,0);
+    return{cv:trimmed?trimmed.cv:base,name:lyr.name||'Layer'};
+   }
+  }
+  return{cv:buildComposite(0,true),name:ieFileName||'Image'};
+ };
+
+ const liftSelectionToLayer=()=>{
+  const lyr=getActiveLayer();
+  if(!lyr||!sel){if(typeof showToast==='function')showToast('Make a selection first.');return;}
+  const res=extractSelectionTrimmed(true);
+  if(!res){if(typeof showToast==='function')showToast('Selected area is empty.');return;}
+  pushHistory();
+  const newLyr=makeLayer({name:'Lifted Object',cv:res.cv,x:res.x,y:res.y});
   const idx=layers.findIndex(l=>l.id===lyr.id);
   layers.splice(idx>=0?idx+1:layers.length,0,newLyr);
   activeId=newLyr.id;
@@ -29080,14 +29410,17 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(before)maskLayerOpWithMask(lyr,before);
   markDirty();renderLayersUi();
  };
- const cropToRect=(rx,ry,rw,rh,angleDeg=0)=>{
+ const cropToRect=(rx,ry,rw,rh,angleDeg=0,bgSpec='transparent')=>{
   const cw=Math.max(8,Math.round(rw)),ch=Math.max(8,Math.round(rh));
   const cx=Math.round(rx),cy=Math.round(ry);
+  const fillCol=bgSpec==='bg'?bgCol:bgSpec;
+  const needFill=fillCol&&fillCol!=='transparent'&&(Math.abs(angleDeg)>0.05||cx<0||cy<0||cx+cw>docW||cy+ch>docH);
   pushHistory();
-  if(Math.abs(angleDeg)>0.1){
+  if(Math.abs(angleDeg)>0.05){
    const rad=angleDeg*Math.PI/180;
-   layers.forEach(l=>{
+   layers.forEach((l,idx)=>{
     const nc=mkCv(cw,ch),ng=nc.getContext('2d');
+    if(idx===0&&needFill){ng.fillStyle=fillCol;ng.fillRect(0,0,cw,ch);}
     ng.translate(docW/2-cx,docH/2-cy);
     ng.rotate(rad);
     ng.translate(-docW/2,-docH/2);
@@ -29095,18 +29428,50 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     l.cv=nc;l.x=0;l.y=0;l.scale=1;l.rot=0;l.flipH=false;l.flipV=false;l.type='raster';l.text=null;
    });
   }else{
-   layers.forEach(l=>{
+   layers.forEach((l,idx)=>{
     if(l.type==='text'){l.x-=cx;l.y-=cy;}
     else{
      const nc=mkCv(cw,ch),ng=nc.getContext('2d');
+     if(idx===0&&needFill){ng.fillStyle=fillCol;ng.fillRect(0,0,cw,ch);}
      ng.translate(-cx,-cy);
      drawLayerTransformed(ng,Object.assign({},l,{opacity:100,blend:'source-over',visible:true}),1);
      l.cv=nc;l.x=0;l.y=0;l.scale=1;l.rot=0;l.flipH=false;l.flipV=false;
     }
    });
+   if(needFill&&layers.length&&layers[0].type==='text'){
+    const bgc=mkCv(cw,ch),bgx=bgc.getContext('2d');bgx.fillStyle=fillCol;bgx.fillRect(0,0,cw,ch);
+    layers.unshift(makeLayer({name:'Background',cv:bgc}));
+   }
   }
-  docW=cw;docH=ch;sel=null;objBaseProb=null;cropBox=null;
+  docW=cw;docH=ch;sel=null;objBaseProb=null;objGuideCv=null;objLastClick=null;cropBox=null;
   syncAntsAnim();syncAllUi();markDirty();fitView();
+ };
+
+ const syncCropUi=()=>{
+  if(!cropBox)return;
+  if($('ie_crop_x'))$('ie_crop_x').value=String(Math.round(cropBox.x));
+  if($('ie_crop_y'))$('ie_crop_y').value=String(Math.round(cropBox.y));
+  if($('ie_crop_w'))$('ie_crop_w').value=String(Math.round(cropBox.w));
+  if($('ie_crop_h'))$('ie_crop_h').value=String(Math.round(cropBox.h));
+  const ang=Number(cropBox.angle||0);
+  if($('ie_crop_ang'))$('ie_crop_ang').value=String(ang);
+  if($('ie_crop_ang_v'))$('ie_crop_ang_v').textContent=(Math.abs(ang)<0.05?'0':ang.toFixed(1).replace(/\.0$/,''))+'°';
+  if($('ie_crop_ov'))$('ie_crop_ov').value=cropOv;
+  if($('ie_crop_bg'))$('ie_crop_bg').value=cropBg;
+  if($('ie_crop_shd'))$('ie_crop_shd').value=String(cropShield);
+  if($('ie_crop_shd_v'))$('ie_crop_shd_v').textContent=cropShield+'%';
+  if($('ie_crop_expand'))$('ie_crop_expand').classList.toggle('on',cropExpand);
+ };
+
+ const fitCropInRotatedImage=(angleDeg,ratioOpt)=>{
+  if(!docW||!docH)return null;
+  const a=Math.abs(angleDeg||0)*Math.PI/180;
+  const c=Math.cos(a),s=Math.sin(a);
+  const r=ratioOpt>0?ratioOpt:(docW/Math.max(1,docH));
+  const hh=Math.min(docW/(2*(r*c+s)),docH/(2*(r*s+c)));
+  const hw=r*hh;
+  const nw=Math.max(16,hw*2),nh=Math.max(16,hh*2);
+  return{x:(docW-nw)/2,y:(docH-nh)/2,w:nw,h:nh};
  };
 
  // ---- Whole-Canvas Transforms ----
@@ -29142,10 +29507,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    bar.innerHTML='<span>Detecting object…</span>';
   }else if(tool==='crop'&&cropBox){
    bar.hidden=false;
-   bar.innerHTML=`<span>${Math.round(cropBox.w)}×${Math.round(cropBox.h)} px</span><button type="button" class="prim" data-ctx="crop-ok">Apply Crop</button><button type="button" data-ctx="crop-no">Cancel</button>`;
+   const ang=Math.abs(cropBox.angle||0)>0.05?` · ${(cropBox.angle||0).toFixed(1)}°`:'';
+   bar.innerHTML=`<span>${Math.round(cropBox.w)}×${Math.round(cropBox.h)} px${ang}</span><button type="button" class="prim" data-ctx="crop-ok">Apply Crop</button><button type="button" data-ctx="crop-rst">Reset</button><button type="button" data-ctx="crop-no">Cancel</button>`;
   }else if(sel){
    bar.hidden=false;
-   bar.innerHTML=`<span>Selection${sel.inverted?' (Inv)':''}</span><button type="button" class="prim" data-ctx="sel-lift">Lift Layer</button><button type="button" data-ctx="sel-inv">Invert</button><button type="button" data-ctx="sel-fill">Fill</button><button type="button" class="dng" data-ctx="sel-clr">Clear</button><button type="button" data-ctx="sel-crop">Crop</button><button type="button" data-ctx="sel-no">Deselect</button>`;
+   bar.innerHTML=`<span>Selection${sel.inverted?' (Inv)':''}</span><button type="button" class="prim" data-ctx="sel-lift">Lift Layer</button><button type="button" data-ctx="sel-canvas">To Canvas</button><button type="button" data-ctx="sel-inv">Invert</button><button type="button" data-ctx="sel-fill">Fill</button><button type="button" class="dng" data-ctx="sel-clr">Clear</button><button type="button" data-ctx="sel-crop">Crop</button><button type="button" data-ctx="sel-no">Deselect</button>`;
   }else if(tool==='clone'){
    bar.hidden=false;
    bar.innerHTML=cloneSrc?`<span>Source set · Paint to clone</span><button type="button" data-ctx="cl-pick">Re-pick</button>`:`<span>Alt+Click or tap Pick Source</span><button type="button" class="prim" data-ctx="cl-pick">Pick Source</button>`;
@@ -29159,9 +29525,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  $('ie_ctx_bar').onclick=e=>{
   const b=e.target.closest('button[data-ctx]');if(!b)return;
   const act=b.dataset.ctx;
-  if(act==='crop-ok'&&cropBox){cropToRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h,cropBox.angle||0);setTool('move');}
+  if(act==='crop-ok'&&cropBox){cropToRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h,cropBox.angle||0,cropBg);setTool('move');}
+  else if(act==='crop-rst'&&cropBox){cropBox={x:0,y:0,w:docW,h:docH,ratio:0,angle:0};document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(c=>c.classList.toggle('on',c.dataset.cr==='0'));syncCropUi();syncCtxBar();schedRender();}
   else if(act==='crop-no'){cropBox=null;setTool('move');}
   else if(act==='sel-lift'){liftSelectionToLayer();}
+  else if(act==='sel-canvas'){openMoveToCanvasDlg('move','sel');}
   else if(act==='obj-subj'){runSmartObjectSelect({mode:'subject'},objMode);}
   else if(act==='sel-inv'&&sel){sel.inverted=!sel.inverted;syncCtxBar();schedRender();}
   else if(act==='sel-fill'){fillSelection();}
@@ -29186,9 +29554,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(tool==='crop'&&t!=='crop')cropBox=null;
   tool=t;
   if(t==='crop'&&docW&&docH&&!cropBox){
-   cropBox={x:Math.round(docW*0.05),y:Math.round(docH*0.05),w:Math.round(docW*0.9),h:Math.round(docH*0.9),ratio:0,angle:0};
-   $('ie_crop_ang').value='0';$('ie_crop_ang_v').textContent='0°';
+   cropBox={x:0,y:0,w:docW,h:docH,ratio:0,angle:0};
    document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(c=>c.classList.toggle('on',c.dataset.cr==='0'));
+   syncCropUi();
   }
   document.querySelectorAll('#ie_tools .vs-tbtn[data-ietool]').forEach(b=>b.classList.toggle('on',b.dataset.ietool===t));
   const m=TOOL_META[t];
@@ -29322,6 +29690,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
  if($('ie_obj_subject'))$('ie_obj_subject').onclick=()=>runSmartObjectSelect({mode:'subject'},objMode);
  if($('ie_sel_lift'))$('ie_sel_lift').onclick=liftSelectionToLayer;
+ if($('ie_sel_tocanvas'))$('ie_sel_tocanvas').onclick=()=>openMoveToCanvasDlg('move',sel?'sel':'layer');
  $('ie_sel_all').onclick=()=>{if(!docW)return;objBaseProb=null;sel={type:'rect',x:0,y:0,w:docW,h:docH,inverted:false};syncAntsAnim();syncCtxBar();schedRender();};
  $('ie_sel_inv').onclick=()=>{if(!sel)return;sel.inverted=!sel.inverted;syncCtxBar();schedRender();};
  $('ie_sel_fill').onclick=fillSelection;
@@ -29329,26 +29698,135 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  $('ie_sel_crop').onclick=()=>{if(sel)cropToRect(sel.x,sel.y,sel.w,sel.h,0);};
  $('ie_sel_none').onclick=()=>{sel=null;objBaseProb=null;syncAntsAnim();syncCtxBar();schedRender();};
 
- document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(b=>b.onclick=()=>{
-  const r=parseFloat(b.dataset.cr)||0;
-  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(x=>x.classList.toggle('on',x===b));
+ const applyCropRatio=(r)=>{
   if(!cropBox)return;
   cropBox.ratio=r;
   if(r>0){
    const cx=cropBox.x+cropBox.w/2,cy=cropBox.y+cropBox.h/2;
    let nw=cropBox.w,nh=nw/r;
-   if(nh>docH){nh=docH*0.92;nw=nh*r;}
-   if(nw>docW){nw=docW*0.92;nh=nw/r;}
-   cropBox.w=nw;cropBox.h=nh;cropBox.x=clamp(cx-nw/2,0,docW-nw);cropBox.y=clamp(cy-nh/2,0,docH-nh);
+   if(!cropExpand){
+    if(nh>docH){nh=docH;nw=nh*r;}
+    if(nw>docW){nw=docW;nh=nw/r;}
+    cropBox.x=clamp(cx-nw/2,0,docW-nw);cropBox.y=clamp(cy-nh/2,0,docH-nh);
+   }else{
+    if(nh>cropBox.h*1.6&&nw>docW){nh=docH;nw=nh*r;}
+    cropBox.x=cx-nw/2;cropBox.y=cy-nh/2;
+   }
+   cropBox.w=Math.max(16,nw);cropBox.h=Math.max(16,nh);
   }
-  syncCtxBar();schedRender();
+  syncCropUi();syncCtxBar();schedRender();
+ };
+ document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(b=>b.onclick=()=>{
+  const raw=b.dataset.cr;
+  const r=raw==='orig'?(docW/Math.max(1,docH)):(parseFloat(raw)||0);
+  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(x=>x.classList.toggle('on',x===b));
+  if($('ie_crop_rw')&&$('ie_crop_rh')){
+   if(raw==='orig'){$('ie_crop_rw').value=String(docW);$('ie_crop_rh').value=String(docH);}
+   else if(r>0){const p=b.textContent.split(':');$('ie_crop_rw').value=p[0]||'';$('ie_crop_rh').value=p[1]||'';}
+   else{$('ie_crop_rw').value='';$('ie_crop_rh').value='';}
+  }
+  applyCropRatio(r);
+ });
+ const applyCustomCropRatio=()=>{
+  const rw=parseFloat($('ie_crop_rw').value)||0,rh=parseFloat($('ie_crop_rh').value)||0;
+  if(rw>0&&rh>0){
+   document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(x=>x.classList.remove('on'));
+   applyCropRatio(rw/rh);
+  }
+ };
+ if($('ie_crop_rw'))$('ie_crop_rw').oninput=applyCustomCropRatio;
+ if($('ie_crop_rh'))$('ie_crop_rh').oninput=applyCustomCropRatio;
+ if($('ie_crop_swap'))$('ie_crop_swap').onclick=()=>{
+  if(!cropBox)return;
+  const rw=$('ie_crop_rw').value,rh=$('ie_crop_rh').value;
+  $('ie_crop_rw').value=rh;$('ie_crop_rh').value=rw;
+  const cx=cropBox.x+cropBox.w/2,cy=cropBox.y+cropBox.h/2;
+  const nw=cropBox.h,nh=cropBox.w;
+  cropBox.w=nw;cropBox.h=nh;
+  if(cropBox.ratio>0)cropBox.ratio=1/cropBox.ratio;
+  if(!cropExpand){
+   const sc=Math.min(1,docW/nw,docH/nh);
+   cropBox.w=nw*sc;cropBox.h=nh*sc;
+   cropBox.x=clamp(cx-cropBox.w/2,0,docW-cropBox.w);
+   cropBox.y=clamp(cy-cropBox.h/2,0,docH-cropBox.h);
+  }else{
+   cropBox.x=cx-nw/2;cropBox.y=cy-nh/2;
+  }
+  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(x=>{
+   const raw=x.dataset.cr;
+   const xr=raw==='orig'?(docW/Math.max(1,docH)):(parseFloat(raw)||0);
+   x.classList.toggle('on',cropBox.ratio>0&&Math.abs(xr-cropBox.ratio)<0.01);
+  });
+  syncCropUi();syncCtxBar();schedRender();
+ };
+ ['x','y','w','h'].forEach(k=>{
+  const el=$('ie_crop_'+k);if(!el)return;
+  el.oninput=()=>{
+   if(!cropBox)return;
+   const v=parseFloat(el.value);if(isNaN(v))return;
+   if(k==='x')cropBox.x=cropExpand?v:clamp(v,0,Math.max(0,docW-cropBox.w));
+   else if(k==='y')cropBox.y=cropExpand?v:clamp(v,0,Math.max(0,docH-cropBox.h));
+   else if(k==='w'){
+    const nw=clamp(v,16,cropExpand?8000:docW-Math.max(0,cropBox.x));
+    cropBox.w=nw;
+    if(cropBox.ratio>0)cropBox.h=Math.max(16,nw/cropBox.ratio);
+   }else if(k==='h'){
+    const nh=clamp(v,16,cropExpand?8000:docH-Math.max(0,cropBox.y));
+    cropBox.h=nh;
+    if(cropBox.ratio>0)cropBox.w=Math.max(16,nh*cropBox.ratio);
+   }
+   syncCtxBar();schedRender();
+  };
  });
  $('ie_crop_ang').oninput=()=>{
   const a=parseFloat($('ie_crop_ang').value)||0;
-  $('ie_crop_ang_v').textContent=a+'°';
-  if(cropBox){cropBox.angle=a;schedRender();}
+  $('ie_crop_ang_v').textContent=(Math.abs(a)<0.05?'0':a.toFixed(1).replace(/\.0$/,''))+'°';
+  if(cropBox){cropBox.angle=a;syncCtxBar();schedRender();}
  };
- $('ie_crop_apply').onclick=()=>{if(cropBox){cropToRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h,cropBox.angle||0);setTool('move');}};
+ if($('ie_crop_rotl'))$('ie_crop_rotl').onclick=()=>{transformCanvas('rot270');setTool('crop',false);};
+ if($('ie_crop_rotr'))$('ie_crop_rotr').onclick=()=>{transformCanvas('rot90');setTool('crop',false);};
+ if($('ie_crop_autofit'))$('ie_crop_autofit').onclick=()=>{
+  if(!cropBox)return;
+  const r=fitCropInRotatedImage(cropBox.angle||0,cropBox.ratio||0);
+  if(r){cropBox.x=r.x;cropBox.y=r.y;cropBox.w=r.w;cropBox.h=r.h;syncCropUi();syncCtxBar();schedRender();}
+ };
+ if($('ie_crop_ov'))$('ie_crop_ov').onchange=e=>{cropOv=e.target.value||'thirds';schedRender();};
+ if($('ie_crop_bg'))$('ie_crop_bg').onchange=e=>{cropBg=e.target.value||'transparent';schedRender();};
+ if($('ie_crop_shd'))$('ie_crop_shd').oninput=e=>{
+  cropShield=clamp(parseInt(e.target.value,10)||0,0,90);
+  if($('ie_crop_shd_v'))$('ie_crop_shd_v').textContent=cropShield+'%';
+  schedRender();
+ };
+ if($('ie_crop_expand'))$('ie_crop_expand').onclick=()=>{
+  cropExpand=!cropExpand;
+  $('ie_crop_expand').classList.toggle('on',cropExpand);
+  if(!cropExpand&&cropBox){
+   cropBox.x=clamp(cropBox.x,0,Math.max(0,docW-16));
+   cropBox.y=clamp(cropBox.y,0,Math.max(0,docH-16));
+   cropBox.w=clamp(cropBox.w,16,docW-cropBox.x);
+   cropBox.h=clamp(cropBox.h,16,docH-cropBox.y);
+   syncCropUi();schedRender();
+  }
+ };
+ if($('ie_crop_trim'))$('ie_crop_trim').onclick=()=>{
+  if(!docW||!docH)return;
+  const comp=buildComposite(0,false);
+  const res=trimTransparentCanvas(comp,0);
+  if(!res){if(typeof showToast==='function')showToast('No transparent edges to trim.');return;}
+  cropBox={x:res.x,y:res.y,w:res.w,h:res.h,ratio:0,angle:0};
+  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(c=>c.classList.toggle('on',c.dataset.cr==='0'));
+  syncCropUi();syncCtxBar();schedRender();
+  if(typeof showToast==='function')showToast(`Trimmed to ${res.w} × ${res.h} px.`);
+ };
+ if($('ie_crop_reset'))$('ie_crop_reset').onclick=()=>{
+  if(!docW||!docH)return;
+  cropBox={x:0,y:0,w:docW,h:docH,ratio:0,angle:0};
+  if($('ie_crop_rw'))$('ie_crop_rw').value='';
+  if($('ie_crop_rh'))$('ie_crop_rh').value='';
+  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(c=>c.classList.toggle('on',c.dataset.cr==='0'));
+  syncCropUi();syncCtxBar();schedRender();
+ };
+ $('ie_crop_apply').onclick=()=>{if(cropBox){cropToRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h,cropBox.angle||0,cropBg);setTool('move');}};
  $('ie_crop_cancel').onclick=()=>{cropBox=null;setTool('move');};
 
  document.querySelectorAll('#ie_retouch_modes .ie-chip').forEach(b=>b.onclick=()=>{
@@ -29551,6 +30029,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const cp=makeLayer({name:l.name+' copy',type:l.type,visible:l.visible,opacity:l.opacity,blend:l.blend,x:l.x+12,y:l.y+12,scale:l.scale,rot:l.rot,flipH:l.flipH,flipV:l.flipV,cv:cloneCv(l.cv),text:l.text});
   const i=layers.indexOf(l);layers.splice(i+1,0,cp);activeId=cp.id;markDirty();renderLayersUi();
  };
+ if($('ie_lyr_tocanvas'))$('ie_lyr_tocanvas').onclick=()=>openMoveToCanvasDlg('move',sel?'sel':'layer');
  $('ie_lyr_merge').onclick=()=>{
   const l=getActiveLayer(),i=layers.indexOf(l);if(!l||i<=0)return;
   pushHistory();
@@ -29743,7 +30222,12 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }
   if(tool==='crop'&&cropBox){
    const h=hitCropHandle(sx,sy);
-   if(h)drag={type:'crop',handle:h,dx,dy,orig:Object.assign({},cropBox)};
+   if(h){drag={type:'crop',handle:h,dx,dy,orig:Object.assign({},cropBox)};}
+   else{
+    const x0c=cropExpand?dx:clamp(dx,0,docW),y0c=cropExpand?dy:clamp(dy,0,docH);
+    cropBox={x:x0c,y:y0c,w:1,h:1,ratio:cropBox.ratio||0,angle:cropBox.angle||0};
+    drag={type:'crop-new',x0:x0c,y0:y0c,origRatio:cropBox.ratio||0};
+   }
    return;
   }
   if(tool==='marquee'){
@@ -29831,23 +30315,61 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    drag.lyr.scale=clamp(drag.initScale*(dist/drag.initDist),0.05,8);
    syncTransformUi();markDirty();return;
   }
+  if(drag.type==='crop-new'&&cropBox){
+   const cx=cropExpand?dx:clamp(dx,0,docW),cy=cropExpand?dy:clamp(dy,0,docH);
+   let nw=Math.max(8,Math.abs(cx-drag.x0)),nh=Math.max(8,Math.abs(cy-drag.y0));
+   const r=drag.origRatio>0?drag.origRatio:(e.shiftKey?1:0);
+   if(r>0){if(nw/nh>r)nw=nh*r;else nh=nw/r;}
+   cropBox.x=cx>=drag.x0?drag.x0:drag.x0-nw;
+   cropBox.y=cy>=drag.y0?drag.y0:drag.y0-nh;
+   cropBox.w=nw;cropBox.h=nh;
+   syncCropUi();syncCtxBar();schedRender();return;
+  }
   if(drag.type==='crop'&&cropBox){
    const o=drag.orig,ddx=dx-drag.dx,ddy=dy-drag.dy,h=drag.handle;
+   const r=cropBox.ratio>0?cropBox.ratio:(e.shiftKey?(o.w/Math.max(1,o.h)):0);
+   const centerMode=e.altKey;
+   const minSz=16;
    let nx=o.x,ny=o.y,nw=o.w,nh=o.h;
    if(h==='move'){
-    nx=clamp(o.x+ddx,0,docW-o.w);ny=clamp(o.y+ddy,0,docH-o.h);
+    nx=cropExpand?(o.x+ddx):clamp(o.x+ddx,0,Math.max(0,docW-o.w));
+    ny=cropExpand?(o.y+ddy):clamp(o.y+ddy,0,Math.max(0,docH-o.h));
    }else{
-    if(h.includes('w')){nx=clamp(o.x+ddx,0,o.x+o.w-16);nw=o.x+o.w-nx;}
-    if(h.includes('e')){nw=clamp(o.w+ddx,16,docW-o.x);}
-    if(h.includes('n')){ny=clamp(o.y+ddy,0,o.y+o.h-16);nh=o.y+o.h-ny;}
-    if(h.includes('s')){nh=clamp(o.h+ddy,16,docH-o.y);}
-    if(cropBox.ratio>0){
-     if(h==='n'||h==='s')nw=Math.min(docW-nx,nh*cropBox.ratio);
-     else nh=Math.min(docH-ny,nw/cropBox.ratio);
+    const ocx=o.x+o.w/2,ocy=o.y+o.h/2;
+    if(centerMode){
+     if(h.includes('w')||h.includes('e'))nw=Math.max(minSz,o.w+(h.includes('e')?2:-2)*ddx);
+     if(h.includes('n')||h.includes('s'))nh=Math.max(minSz,o.h+(h.includes('s')?2:-2)*ddy);
+     if(r>0){
+      if(h==='n'||h==='s')nw=nh*r;
+      else if(h==='e'||h==='w')nh=nw/r;
+      else{if(nw/nh>r)nw=nh*r;else nh=nw/r;}
+     }
+     nx=ocx-nw/2;ny=ocy-nh/2;
+    }else{
+     const ax=h.includes('w')?(o.x+o.w):o.x;
+     const ay=h.includes('n')?(o.y+o.h):o.y;
+     if(h.includes('w')){nx=o.x+ddx;nw=ax-nx;}
+     if(h.includes('e')){nw=o.w+ddx;}
+     if(h.includes('n')){ny=o.y+ddy;nh=ay-ny;}
+     if(h.includes('s')){nh=o.h+ddy;}
+     nw=Math.max(minSz,nw);nh=Math.max(minSz,nh);
+     if(r>0){
+      if(h==='n'||h==='s'){nw=nh*r;nx=ocx-nw/2;}
+      else if(h==='e'||h==='w'){nh=nw/r;ny=ocy-nh/2;}
+      else{if(nw/nh>r)nh=nw/r;else nw=nh*r;}
+     }
+     if(h.includes('w'))nx=ax-nw;
+     if(h.includes('n'))ny=ay-nh;
+    }
+    if(!cropExpand){
+     if(nx<0){if(r>0){nw=o.x+o.w;nh=nw/r;}else nw=Math.max(minSz,nw+nx);nx=0;}
+     if(ny<0){if(r>0){nh=o.y+o.h;nw=nh*r;}else nh=Math.max(minSz,nh+ny);ny=0;}
+     if(nx+nw>docW){nw=Math.max(minSz,docW-nx);if(r>0)nh=nw/r;}
+     if(ny+nh>docH){nh=Math.max(minSz,docH-ny);if(r>0)nw=nh*r;}
     }
    }
-   cropBox.x=nx;cropBox.y=ny;cropBox.w=Math.max(16,nw);cropBox.h=Math.max(16,nh);
-   syncCtxBar();schedRender();return;
+   cropBox.x=nx;cropBox.y=ny;cropBox.w=Math.max(minSz,nw);cropBox.h=Math.max(minSz,nh);
+   syncCropUi();syncCtxBar();schedRender();return;
   }
   if(drag.type==='marquee'&&sel){
    let x2=clamp(dx,0,docW),y2=clamp(dy,0,docH);
@@ -29964,6 +30486,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  // ---- Keyboard Shortcuts (Photoshop Standard) ----
  document.addEventListener('keydown',e=>{
   const v=$('v-imgedit');if(!v||v.hidden||wsEl.style.display==='none')return;
+  const mvDlg=$('ie_mv_dlg');
+  if(mvDlg&&!mvDlg.hidden){
+   if(e.key==='Escape'){e.preventDefault();closeMoveToCanvasDlg();}
+   return;
+  }
   if(e.code==='Space'&&!spaceDown){
    const tag=(document.activeElement&&document.activeElement.tagName||'').toLowerCase();
    if(!['input','textarea','select'].includes(tag)){spaceDown=true;viewCv.style.cursor='grab';e.preventDefault();}
@@ -29976,6 +30503,18 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if((e.ctrlKey||e.metaKey)&&k==='d'){e.preventDefault();sel=null;objBaseProb=null;syncAntsAnim();syncCtxBar();schedRender();return;}
   if((e.ctrlKey||e.metaKey)&&k==='a'){e.preventDefault();$('ie_sel_all').click();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(tool==='crop'&&cropBox){
+   if(k==='o'){e.preventDefault();const ord=['thirds','grid','diag','golden','spiral','tri','none'];cropOv=ord[(ord.indexOf(cropOv)+1)%ord.length];syncCropUi();schedRender();return;}
+   if(k==='x'){e.preventDefault();if($('ie_crop_swap'))$('ie_crop_swap').click();return;}
+   if(k==='escape'){e.preventDefault();cropBox=null;setTool('move');return;}
+   if(k==='arrowleft'||k==='arrowright'||k==='arrowup'||k==='arrowdown'){
+    e.preventDefault();const st=e.shiftKey?10:1;
+    if(k==='arrowleft')cropBox.x-=st;else if(k==='arrowright')cropBox.x+=st;
+    else if(k==='arrowup')cropBox.y-=st;else cropBox.y+=st;
+    if(!cropExpand){cropBox.x=clamp(cropBox.x,0,Math.max(0,docW-cropBox.w));cropBox.y=clamp(cropBox.y,0,Math.max(0,docH-cropBox.h));}
+    syncCropUi();syncCtxBar();schedRender();return;
+   }
+  }
   const map={v:'move',m:'marquee',l:'lasso',w:'wand',o:'objsel',c:'crop',b:'brush',e:'eraser',g:'fill',s:'clone',j:'retouch',i:'eyedrop',u:'shape',t:'text',h:'hand',z:'zoom'};
   if(map[k]){e.preventDefault();setTool(map[k],false);return;}
   if(k==='f'){e.preventDefault();setIeFs(!wsEl.classList.contains('vs-full'));}
@@ -30000,18 +30539,282 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   syncAdjUi();syncColorUi();syncCanvasSizeUi();syncHistoryBtns();syncCtxBar();renderLayersUi();
  };
 
- // ---- Open Photo / Blank Canvas / Place Image Layer ----
- const openWorkspace=(w,h,bgLayer,fileName,srcFile)=>{
-  docW=w;docH=h;ieFile=srcFile||null;ieFileName=fileName||'image';
-  layers=[bgLayer];activeId=bgLayer.id;
-  origSnap=cloneCv(bgLayer.cv);docModified=!srcFile;
-  adj=DEF_ADJ();preset='none';fltStr=100;sel=null;objBaseProb=null;objGuideCv=null;objLastClick=null;objBusy=false;objJobId++;cropBox=null;cloneSrc=null;
-  undoStack=[];redoStack=[];compDirty=true;compCv=null;
+ // ---- Multi-Canvas Document Tabs & Move to Solid Canvas ----
+ const saveActiveDoc=()=>{
+  if(curDocId==null||!docW||!docH)return;
+  const d=docs.find(x=>x.id===curDocId);
+  if(!d)return;
+  d.w=docW;d.h=docH;d.ieFile=ieFile;d.name=ieFileName;
+  d.layers=layers;d.activeId=activeId;d.origSnap=origSnap;d.docModified=docModified;
+  d.adj=adj;d.preset=preset;d.fltStr=fltStr;
+  d.sel=sel;d.objBaseProb=objBaseProb;d.objProbW=objProbW;d.objProbH=objProbH;
+  d.objGuideCv=objGuideCv;d.objLastClick=objLastClick;d.objLastMode=objLastMode;
+  d.cropBox=cropBox;d.cloneSrc=cloneSrc;
+  d.undoStack=undoStack;d.redoStack=redoStack;
+  d.viewZoom=viewZoom;d.panX=panX;d.panY=panY;d.hasView=true;
+ };
+
+ const renderDocTabs=()=>{
+  const bar=$('ie_doc_tabs');if(!bar)return;
+  if(!docs.length){bar.hidden=true;bar.innerHTML='';return;}
+  bar.hidden=false;
+  const esc=s=>String(s||'Canvas').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  bar.innerHTML=docs.map(d=>{
+   const active=d.id===curDocId?' on':'';
+   const lbl=`${esc(d.name)} (${d.w}×${d.h})`;
+   return `<button type="button" class="ie-doc-tab${active}" role="tab" aria-selected="${d.id===curDocId}" data-doc-id="${d.id}" title="${lbl}"><span class="ie-dt-nm">${esc(d.name)}</span><span class="ie-dt-sz">${d.w}×${d.h}</span><span class="ie-dt-x" data-doc-close="${d.id}" role="button" aria-label="Close ${esc(d.name)}">×</span></button>`;
+  }).join('')+(docs.length<MAX_DOCS?`<button type="button" class="ie-doc-add" id="ie_doc_open" title="Open one or more images in new editable tabs">+ Open</button><button type="button" class="ie-doc-add" id="ie_doc_add" title="Open new solid canvas tab">+ Canvas</button>`:'');
+ };
+
+ const restoreDocObj=(d,fitAlways=false)=>{
+  curDocId=d.id;
+  docW=d.w;docH=d.h;ieFile=d.ieFile||null;ieFileName=d.name||'canvas';
+  layers=d.layers||[];activeId=d.activeId||(layers[layers.length-1]?layers[layers.length-1].id:null);
+  origSnap=d.origSnap||null;docModified=!!d.docModified;
+  adj=d.adj||DEF_ADJ();preset=d.preset||'none';fltStr=d.fltStr!=null?d.fltStr:100;
+  sel=d.sel||null;objBaseProb=d.objBaseProb||null;objProbW=d.objProbW||0;objProbH=d.objProbH||0;
+  objGuideCv=d.objGuideCv||null;objLastClick=d.objLastClick||null;objLastMode=d.objLastMode||'subject';
+  objBusy=false;objJobId++;cropBox=d.cropBox||null;cloneSrc=d.cloneSrc||null;
+  undoStack=d.undoStack||[];redoStack=d.redoStack||[];
+  compDirty=true;compCv=null;
   if(launchEl)launchEl.hidden=true;
   wsEl.style.display='flex';
   $('ie_out').style.display='none';$('ie_st').textContent='';
-  syncAllUi();setTool('move',false);setTab('tool');
-  requestAnimationFrame(()=>{resizeViewport();fitView();renderFilterThumbs();});
+  syncAntsAnim();syncAllUi();renderDocTabs();
+  requestAnimationFrame(()=>{
+   resizeViewport();
+   if(!fitAlways&&d.hasView&&d.viewZoom>0){
+    viewZoom=d.viewZoom;panX=d.panX||0;panY=d.panY||0;syncZoomLabel();renderViewport();
+   }else{
+    fitView();
+   }
+   renderFilterThumbs();
+  });
+ };
+
+ const switchToDoc=id=>{
+  if(id===curDocId)return;
+  const target=docs.find(d=>d.id===id);
+  if(!target)return;
+  saveActiveDoc();
+  restoreDocObj(target,false);
+ };
+
+ const closeDocTab=id=>{
+  const idx=docs.findIndex(d=>d.id===id);
+  if(idx<0)return;
+  if(docs.length<=1){resetIe();return;}
+  const wasActive=id===curDocId;
+  if(!wasActive){saveActiveDoc();}
+  docs.splice(idx,1);
+  if(wasActive){
+   const next=docs[Math.min(idx,docs.length-1)];
+   restoreDocObj(next,false);
+  }else{
+   renderDocTabs();
+  }
+ };
+
+ if($('ie_doc_tabs')){
+  $('ie_doc_tabs').onclick=e=>{
+   const openB=e.target.closest('#ie_doc_open');
+   if(openB){if(docs.length>=MAX_DOCS){if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open tabs — close one first.`);return;}$('ie_f').click();return;}
+   const add=e.target.closest('#ie_doc_add');
+   if(add){openMoveToCanvasDlg('new');return;}
+   const cls=e.target.closest('[data-doc-close]');
+   if(cls){e.stopPropagation();closeDocTab(Number(cls.dataset.docClose));return;}
+   const tab=e.target.closest('[data-doc-id]');
+   if(tab){switchToDoc(Number(tab.dataset.docId));}
+  };
+ }
+
+ const makeBgCanvas=(w,h,bgSpec)=>{
+  const c=mkCv(w,h);
+  if(bgSpec&&bgSpec!=='transparent'){
+   const g=c.getContext('2d');g.fillStyle=bgSpec;g.fillRect(0,0,w,h);
+  }
+  return c;
+ };
+
+ const makePlacedLayer=(cv,destW,destH,autoFit,name)=>{
+  const w=cv.width,h=cv.height;
+  const sc=autoFit?clamp(Math.min((destW*0.84)/Math.max(1,w),(destH*0.84)/Math.max(1,h)),0.05,3):1;
+  return makeLayer({
+   name:(name||'Object').slice(0,24),cv,scale:sc,
+   x:Math.round((destW-w)/2),y:Math.round((destH-h)/2)
+  });
+ };
+
+ const createDocTab=(w,h,bgLayer,fileName,srcFile,extraLayer)=>{
+  if(docs.length>0&&curDocId!=null)saveActiveDoc();
+  const lyrArr=[bgLayer];
+  let actId=bgLayer.id;
+  if(extraLayer){lyrArr.push(extraLayer);actId=extraLayer.id;}
+  const docObj={
+   id:nextDocId++,w,h,ieFile:srcFile||null,name:fileName||'image',
+   layers:lyrArr,activeId:actId,origSnap:cloneCv(bgLayer.cv),docModified:!srcFile||!!extraLayer,
+   adj:DEF_ADJ(),preset:'none',fltStr:100,
+   sel:null,objBaseProb:null,objProbW:0,objProbH:0,objGuideCv:null,objLastClick:null,objLastMode:'subject',
+   cropBox:null,cloneSrc:null,undoStack:[],redoStack:[],
+   viewZoom:1,panX:0,panY:0,hasView:false
+  };
+  if(docs.length>=MAX_DOCS){
+   const curIdx=docs.findIndex(d=>d.id===curDocId);
+   if(curIdx>=0)docs[curIdx]=docObj;else docs[docs.length-1]=docObj;
+  }else{
+   docs.push(docObj);
+  }
+  restoreDocObj(docObj,true);
+  setTool('move',false);
+  setTab(extraLayer?'tool':'layers');
+  return docObj;
+ };
+
+ // ---- Move to Solid Canvas Dialog ----
+ const getSelectedBgSpec=(selId,colId)=>{
+  const v=$(selId)?$(selId).value:'#ffffff';
+  if(v==='transparent')return'transparent';
+  if(v==='custom')return $(colId)?$(colId).value:'#ffffff';
+  return v;
+ };
+
+ const syncMvDlgUi=()=>{
+  const isNewOnly=mvMode==='new';
+  $('ie_mv_title').textContent=isNewOnly?'New Solid Canvas':'Move to Solid Canvas';
+  $('ie_mv_src_sec').hidden=isNewOnly;
+  $('ie_mv_dest_sec').hidden=isNewOnly;
+  $('ie_mv_fit_wrap').hidden=isNewOnly;
+  $('ie_mv_ok').textContent=isNewOnly?'Create Canvas':'Move to Canvas';
+
+  const selBtn=document.querySelector('#ie_mv_src_pills [data-mvsrc="sel"]');
+  if(selBtn)selBtn.disabled=!sel;
+  if(!sel&&mvSrc==='sel')mvSrc='layer';
+  document.querySelectorAll('#ie_mv_src_pills [data-mvsrc]').forEach(b=>b.classList.toggle('on',b.dataset.mvsrc===mvSrc));
+
+  const otherDocs=docs.filter(d=>d.id!==curDocId);
+  const tabBtn=document.querySelector('#ie_mv_dest_pills [data-mvdest="tab"]');
+  if(tabBtn)tabBtn.disabled=!otherDocs.length;
+  if((!otherDocs.length||isNewOnly)&&mvDest==='tab')mvDest='new';
+  document.querySelectorAll('#ie_mv_dest_pills [data-mvdest]').forEach(b=>b.classList.toggle('on',b.dataset.mvdest===mvDest));
+
+  const showTab=!isNewOnly&&mvDest==='tab';
+  $('ie_mv_tab_sec').hidden=!showTab;
+  $('ie_mv_new_sec').hidden=showTab;
+  if(showTab){
+   const tabSel=$('ie_mv_tab_sel');
+   tabSel.innerHTML=otherDocs.map(d=>`<option value="${d.id}">${String(d.name).replace(/[<>&]/g,'')} (${d.w}×${d.h})</option>`).join('');
+   tabSel.hidden=!otherDocs.length;
+   $('ie_mv_tab_note').hidden=!!otherDocs.length;
+  }
+  const bgVal=$('ie_mv_bg').value;
+  $('ie_mv_col').hidden=(bgVal==='transparent');
+  $('ie_mv_col').style.opacity=bgVal==='custom'?'1':'0.55';
+  $('ie_mv_hint').textContent=isNewOnly
+   ?'Opens a fresh solid canvas tab while keeping your current photo open.'
+   :(showTab?'Adds your cutout or layer onto the chosen open canvas tab.'
+     :'Your current photo stays open in its tab so you can return and move more objects.');
+ };
+
+ const closeMoveToCanvasDlg=()=>{
+  const dlg=$('ie_mv_dlg');
+  if(dlg)dlg.hidden=true;
+ };
+
+ const openMoveToCanvasDlg=(mode='move',defaultSrc)=>{
+  if(mode==='new'&&docs.length>=MAX_DOCS){
+   if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open canvases — close a tab first.`);
+   return;
+  }
+  mvMode=mode==='new'?'new':'move';
+  if(mvMode==='move'){
+   if(defaultSrc==='sel'&&sel)mvSrc='sel';
+   else if(defaultSrc==='all')mvSrc='all';
+   else if(defaultSrc==='layer')mvSrc='layer';
+   else mvSrc=sel?'sel':'layer';
+   mvDest='new';
+  }else{
+   mvDest='new';
+  }
+  syncMvDlgUi();
+  $('ie_mv_dlg').hidden=false;
+ };
+
+ if($('ie_mv_close'))$('ie_mv_close').onclick=closeMoveToCanvasDlg;
+ if($('ie_mv_cancel'))$('ie_mv_cancel').onclick=closeMoveToCanvasDlg;
+ if($('ie_mv_dlg'))$('ie_mv_dlg').onclick=e=>{if(e.target===$('ie_mv_dlg'))closeMoveToCanvasDlg();};
+ document.querySelectorAll('#ie_mv_src_pills [data-mvsrc]').forEach(b=>b.onclick=()=>{
+  if(b.disabled)return;mvSrc=b.dataset.mvsrc;syncMvDlgUi();
+ });
+ document.querySelectorAll('#ie_mv_dest_pills [data-mvdest]').forEach(b=>b.onclick=()=>{
+  if(b.disabled)return;mvDest=b.dataset.mvdest;syncMvDlgUi();
+ });
+ document.querySelectorAll('#ie_mv_presets [data-mvpre]').forEach(b=>b.onclick=()=>{
+  const[pw,ph,lbl]=(b.dataset.mvpre||'2480,3508,A4').split(',');
+  $('ie_mv_w').value=pw;$('ie_mv_h').value=ph;mvPresetLabel=lbl||'Custom';
+  document.querySelectorAll('#ie_mv_presets [data-mvpre]').forEach(x=>x.classList.toggle('on',x===b));
+ });
+ ['ie_mv_w','ie_mv_h'].forEach(id=>{
+  if($(id))$(id).oninput=()=>{
+   mvPresetLabel='Custom';
+   document.querySelectorAll('#ie_mv_presets [data-mvpre]').forEach(x=>x.classList.remove('on'));
+  };
+ });
+ if($('ie_mv_bg'))$('ie_mv_bg').onchange=syncMvDlgUi;
+ if($('ie_mv_col'))$('ie_mv_col').oninput=()=>{if($('ie_mv_bg').value!=='custom'){$('ie_mv_bg').value='custom';syncMvDlgUi();}};
+ if($('ie_blank_bg'))$('ie_blank_bg').onchange=()=>{
+  const t=$('ie_blank_bg').value==='transparent';
+  $('ie_blank_col').style.opacity=t?'0.35':'1';
+  $('ie_blank_col').disabled=t;
+ };
+ if($('ie_blank_col'))$('ie_blank_col').oninput=()=>{if($('ie_blank_bg').value!=='custom')$('ie_blank_bg').value='custom';};
+
+ if($('ie_mv_ok'))$('ie_mv_ok').onclick=()=>{
+  const autoFit=!!$('ie_mv_fit').checked;
+  if(mvMode==='new'){
+   const cw=clamp(Math.round(Number($('ie_mv_w').value)||2480),64,8000);
+   const ch=clamp(Math.round(Number($('ie_mv_h').value)||3508),64,8000);
+   const bgSpec=getSelectedBgSpec('ie_mv_bg','ie_mv_col');
+   closeMoveToCanvasDlg();
+   const nm=`canvas-${mvPresetLabel&&mvPresetLabel!=='Custom'?mvPresetLabel.toLowerCase():(cw+'x'+ch)}`;
+   createDocTab(cw,ch,makeLayer({name:'Background',cv:makeBgCanvas(cw,ch,bgSpec)}),nm,null,null);
+   if(typeof showToast==='function')showToast(`Opened new ${cw}×${ch} canvas tab.`);
+   return;
+  }
+  const src=extractTransferCanvas(mvSrc);
+  if(!src||!src.cv){if(typeof showToast==='function')showToast('Nothing to move.');return;}
+
+  if(mvDest==='tab'){
+   const targetId=Number($('ie_mv_tab_sel').value);
+   const target=docs.find(d=>d.id===targetId);
+   if(!target){if(typeof showToast==='function')showToast('Choose a target canvas tab.');return;}
+   closeMoveToCanvasDlg();
+   saveActiveDoc();
+   restoreDocObj(target,false);
+   pushHistory();
+   const placed=makePlacedLayer(src.cv,docW,docH,autoFit,src.name);
+   layers.push(placed);activeId=placed.id;
+   markDirty();renderLayersUi();setTool('move',false);
+   if(typeof showToast==='function')showToast(`Added to ${docW}×${docH} canvas — drag or resize!`);
+   return;
+  }
+
+  if(docs.length>=MAX_DOCS){
+   if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open canvases — close a tab first.`);
+   return;
+  }
+  const cw=clamp(Math.round(Number($('ie_mv_w').value)||2480),64,8000);
+  const ch=clamp(Math.round(Number($('ie_mv_h').value)||3508),64,8000);
+  const bgSpec=getSelectedBgSpec('ie_mv_bg','ie_mv_col');
+  closeMoveToCanvasDlg();
+  const placed=makePlacedLayer(src.cv,cw,ch,autoFit,src.name);
+  const nm=`${mvPresetLabel&&mvPresetLabel!=='Custom'?mvPresetLabel:'canvas'}-${ieFileName}`.slice(0,26);
+  createDocTab(cw,ch,makeLayer({name:'Background',cv:makeBgCanvas(cw,ch,bgSpec)}),nm,null,placed);
+  if(typeof showToast==='function')showToast('Moved to solid canvas — drag, edit, or Send to PrintFit!');
+ };
+
+ // ---- Open Photo / Blank Canvas / Place Image Layer ----
+ const openWorkspace=(w,h,bgLayer,fileName,srcFile)=>{
+  createDocTab(w,h,bgLayer,fileName,srcFile,null);
  };
 
  const loadImgFile=f=>new Promise((res,rej)=>{
@@ -30033,6 +30836,24 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }catch(err){$('ie_st').textContent='Could not open image.';}
  };
 
+ const handleIeFiles=async fileList=>{
+  const arr=Array.from(fileList||[]).filter(f=>f&&(typeof isImgFile==='function'?isImgFile(f):/^image\//i.test(f.type||'')));
+  if(!arr.length)return;
+  const avail=Math.max(0,MAX_DOCS-docs.length);
+  if(docs.length>0&&avail===0){
+   if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open images — close a tab first.`);
+   return;
+  }
+  const toOpen=docs.length>0?arr.slice(0,avail):arr.slice(0,MAX_DOCS);
+  let opened=0;
+  for(const f of toOpen){
+   await handleIeFile(f);
+   opened++;
+  }
+  if(opened>1&&typeof showToast==='function')showToast(`Opened ${opened} images in separate tabs.`);
+  if(arr.length>toOpen.length&&typeof showToast==='function')showToast(`Opened first ${toOpen.length} images (max ${MAX_DOCS} tabs).`);
+ };
+
  const placeImageAsLayer=async f=>{
   if(!f)return;
   if(!docW||!docH){handleIeFile(f);return;}
@@ -30048,13 +30869,41 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }catch(_){$('ie_st').textContent='Could not place image layer.';}
  };
 
- const startBlankCanvas=(w,h)=>{
-  const c=mkCv(w,h),g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
-  openWorkspace(w,h,makeLayer({name:'Background',cv:c}),`canvas-${w}x${h}`,null);
+ const placeImageAsLayers=async fileList=>{
+  const arr=Array.from(fileList||[]).filter(f=>f&&(typeof isImgFile==='function'?isImgFile(f):/^image\//i.test(f.type||'')));
+  if(!arr.length)return;
+  if(!docW||!docH){await handleIeFiles(arr);return;}
+  try{
+   pushHistory();
+   let added=0;
+   for(const f of arr){
+    const im=await loadImgFile(f);
+    const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+    const c=mkCv(w,h);c.getContext('2d').drawImage(im,0,0,w,h);
+    const sc=Math.min(1,Math.min((docW*0.85)/w,(docH*0.85)/h));
+    const off=added*24;
+    const lyr=makeLayer({name:f.name.replace(/\.[^.]+$/,'').slice(0,20),cv:c,scale:sc,x:Math.round((docW-w)/2+off),y:Math.round((docH-h)/2+off)});
+    layers.push(lyr);activeId=lyr.id;added++;
+   }
+   markDirty();renderLayersUi();setTool('move',true);
+   if(added>1&&typeof showToast==='function')showToast(`Added ${added} images as layers.`);
+  }catch(_){$('ie_st').textContent='Could not place image layers.';}
+ };
+
+ const startBlankCanvas=(w,h,bgSpec='#ffffff',label)=>{
+  if(docs.length>=MAX_DOCS){
+   if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open canvases — close a tab first.`);
+   return;
+  }
+  const c=makeBgCanvas(w,h,bgSpec);
+  const nm=label?`canvas-${label.toLowerCase()}`:`canvas-${w}x${h}`;
+  openWorkspace(w,h,makeLayer({name:'Background',cv:c}),nm,null);
  };
  document.querySelectorAll('[data-ie-blank]').forEach(b=>b.onclick=()=>{
-  const[w,h]=(b.dataset.ieBlank||'1080,1080').split(',').map(Number);
-  startBlankCanvas(w||1080,h||1080);
+  const parts=(b.dataset.ieBlank||'1080,1080').split(',');
+  const w=Number(parts[0])||1080,h=Number(parts[1])||1080,lbl=parts[2]||'';
+  const bgSpec=getSelectedBgSpec('ie_blank_bg','ie_blank_col');
+  startBlankCanvas(w,h,bgSpec,lbl);
  });
 
  // ---- Export & Universal PocketBridge Send ----
@@ -30122,9 +30971,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   return blob?new File([blob],`${ieFileName}-edited.png`,{type:'image/png'}):null;
  };
  $('ie_dz').onclick=()=>$('ie_f').click();
- $('ie_f').onchange=e=>{const f=e.target.files[0];e.target.value='';handleIeFile(f);};
- $('ie_place_f').onchange=e=>{const f=e.target.files[0];e.target.value='';placeImageAsLayer(f);};
- wireDropZone($('v-imgedit'),fs=>handleIeFile(fs[0]),isImgFile,'ie_dz',()=>{$('ie_st').textContent='Drop an image file.';});
+ $('ie_f').onchange=e=>{const fs=e.target.files;e.target.value='';handleIeFiles(fs);};
+ $('ie_place_f').onchange=e=>{const fs=e.target.files;e.target.value='';placeImageAsLayers(fs);};
+ wireDropZone($('v-imgedit'),fs=>handleIeFiles(fs),isImgFile,'ie_dz',()=>{$('ie_st').textContent='Drop image file(s).';});
 
  if(typeof ResizeObserver!=='undefined'){
   new ResizeObserver(()=>{if(wsEl.style.display!=='none'&&!$('v-imgedit').hidden)resizeViewport();}).observe(vpEl);
@@ -30132,8 +30981,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  window.addEventListener('resize',()=>{if(wsEl.style.display!=='none'&&!$('v-imgedit').hidden)resizeViewport();});
 
  const resetIe=()=>{
-  setIeFs(false);setQlOpen(false);
-  ieFile=null;origSnap=null;layers=[];activeId=null;docW=0;docH=0;sel=null;cropBox=null;
+  setIeFs(false);setQlOpen(false);closeMoveToCanvasDlg();
+  docs=[];curDocId=null;renderDocTabs();
+  ieFile=null;origSnap=null;layers=[];activeId=null;docW=0;docH=0;sel=null;objBaseProb=null;objGuideCv=null;objLastClick=null;objBusy=false;objJobId++;cropBox=null;cloneSrc=null;
   undoStack=[];redoStack=[];adj=DEF_ADJ();preset='none';fltStr=100;compCv=null;docModified=false;
   syncAntsAnim();
   if($('ie_f'))$('ie_f').value='';
