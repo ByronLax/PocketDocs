@@ -143,10 +143,10 @@ jobs:
           sed -i "s/version: \"[^\"]*\"/version: \"$VER\"/" build-android/www/downloads.js
           cp -r vendor build-android/www/vendor
           [ -d src ] && cp -r src build-android/www/src
-          cat > build-android/package.json << 'EOF'
+          cat > build-android/package.json << EOF
           {
             "name": "pocketdocs-android",
-            "version": "1.0.0",
+            "version": "$VER",
             "private": true
           }
           EOF
@@ -163,6 +163,12 @@ jobs:
 
       - name: Build Android APK
         working-directory: build-android
+        env:
+          VER: ${{ needs.prepare.outputs.version }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
@@ -172,8 +178,51 @@ jobs:
           cp ../android-usb/PocketFileSaverPlugin.java android/app/src/main/java/com/pocketdocs/app/PocketFileSaverPlugin.java
           cp ../android-usb/MainActivity.java android/app/src/main/java/com/pocketdocs/app/MainActivity.java
           cp ../android-usb/usb_printer_filter.xml android/app/src/main/res/xml/usb_printer_filter.xml
+
+          HAS_RELEASE_KEYSTORE=0
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            export ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS:-pocketdocs}"
+            export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/release.keystore
+            keytool -list -keystore android/app/release.keystore -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" >/dev/null
+            HAS_RELEASE_KEYSTORE=1
+            echo "Configured persistent Android release signing keystore (alias: $ANDROID_KEY_ALIAS)."
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD secrets are not set. Building with an ephemeral debug key — Android will require uninstalling the previous version before installing updates until a persistent signing keystore secret is added."
+          fi
+          export HAS_RELEASE_KEYSTORE
+
           node -e '
             const fs = require("fs");
+            const ver = String(process.env.VER || "1.0.0").trim();
+            const m = ver.match(/^(\d+)\.(\d+)\.(\d+)/);
+            const versionCode = m ? (Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3])) : 10000;
+            const gradlePath = "android/app/build.gradle";
+            let gradle = fs.readFileSync(gradlePath, "utf8");
+            gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
+            gradle = gradle.replace(/versionName\s+"[^"]*"/, `versionName "${ver}"`);
+            if (process.env.HAS_RELEASE_KEYSTORE === "1") {
+              const signingBlock = [
+                "    signingConfigs {",
+                "        release {",
+                "            storeFile file(\"release.keystore\")",
+                "            storePassword System.getenv(\"ANDROID_KEYSTORE_PASSWORD\")",
+                "            keyAlias System.getenv(\"ANDROID_KEY_ALIAS\")",
+                "            keyPassword System.getenv(\"ANDROID_KEY_PASSWORD\")",
+                "        }",
+                "    }",
+                "    buildTypes {"
+              ].join("\n");
+              if (!gradle.includes("signingConfig signingConfigs.release")) {
+                gradle = gradle.replace(/(buildTypes\s*\{\s*release\s*\{)/, "$1\n            signingConfig signingConfigs.release");
+              }
+              if (!gradle.includes("signingConfigs {")) {
+                gradle = gradle.replace(/    buildTypes\s*\{/, signingBlock);
+              }
+            }
+            fs.writeFileSync(gradlePath, gradle, "utf8");
+            console.log(`Patched build.gradle: versionCode=${versionCode}, versionName=${ver}, releaseSigning=${process.env.HAS_RELEASE_KEYSTORE === "1"}`);
+
             const p = "android/app/src/main/AndroidManifest.xml";
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android.hardware.usb.host")) {
@@ -222,8 +271,14 @@ jobs:
           EOF
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../pocketdocs.apk
+          if [ "$HAS_RELEASE_KEYSTORE" = "1" ]; then
+            ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../pocketdocs.apk
+            rm -f app/release.keystore
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../pocketdocs.apk
+          fi
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
