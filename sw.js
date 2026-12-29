@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pocketdocs-shell-v433';
+const SHELL_CACHE = 'pocketdocs-shell-v449';
 const ASSETS_CACHE = 'pocketdocs-assets-v1';
 const RUNTIME_CACHE = 'pocketdocs-runtime-v1';
 const KEEP_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, RUNTIME_CACHE]);
@@ -227,7 +227,7 @@ function refreshShellOnline() {
       const shellCache = await caches.open(SHELL_CACHE);
       const prevRes = await shellCache.match('/', { ignoreSearch: true });
       const prevText = prevRes ? await prevRes.clone().text().catch(() => '') : '';
-      const freshRes = await fetchWithTimeout('/', { cache: 'no-store', credentials: 'same-origin' }, 6000);
+      const freshRes = await fetchWithTimeout('/', { cache: 'no-store', credentials: 'same-origin' }, 12000);
       const ct = (freshRes && freshRes.headers && freshRes.headers.get('content-type')) || '';
       let changed = false;
       if (freshRes && freshRes.ok && ct.includes('text/html')) {
@@ -318,7 +318,7 @@ self.addEventListener('fetch', e => {
           const r = await fetchWithTimeout(
             parsed.pathname === '/index.html' ? '/' : req.url,
             { cache: 'no-store', credentials: 'same-origin' },
-            cached ? 2500 : 10000
+            cached ? 10000 : 15000
           );
           const ct = (r && r.headers && r.headers.get('content-type')) || '';
           if (r && r.ok && ct.includes('text/html')) {
