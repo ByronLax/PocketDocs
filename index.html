@@ -4918,61 +4918,26 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  box-shadow:0 14px 0 4px var(--bg),0 -6px 0 0 var(--bg)!important;
 }
 #v-pdfed .pe-rail{
- display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;
- background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 2px!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;
 }
 #v-pdfed .pe-tools-sec{
  grid-column:1 / -1;display:flex;align-items:center;gap:6px;
  font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);
- padding:2px 4px 2px;user-select:none;
+ padding:0 2px 2px;user-select:none;
 }
-#v-pdfed .pe-tools-sec:not(:first-child){
- margin-top:9px;padding-top:11px;border-top:1px solid var(--pe-sep)!important;
-}
-#v-pdfed #pe_tools button[data-t="select"],
-#v-pdfed #pe_tools button[data-t="edittext"]{grid-column:span 3}
-#v-pdfed #pe_tools button[data-t="text"],
-#v-pdfed #pe_tools button[data-t="eraser"],
-#v-pdfed #pe_tools button[data-action="ocr"]{grid-column:span 2}
-#v-pdfed #pe_tools button[data-t="draw"],
-#v-pdfed #pe_tools button[data-t="hi"],
-#v-pdfed #pe_tools button[data-t="shape"],
-#v-pdfed #pe_tools button[data-t="stamp"]{grid-column:span 3}
 #v-pdfed .pe-rail button{
  position:relative;
- width:100%!important;min-height:46px!important;padding:6px 4px!important;border-radius:10px!important;
+ width:100%!important;min-height:44px!important;padding:6px 4px!important;border-radius:10px!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
- font-size:10.5px!important;font-weight:650!important;line-height:1.12!important;
- background:transparent!important;color:var(--mut)!important;border:0!important;box-shadow:none!important;
- transition:background .12s,color .12s,box-shadow .12s;
+ font-size:10.5px!important;font-weight:650!important;line-height:1.12!important;white-space:nowrap!important;
+ background:color-mix(in srgb,var(--fg) 4%,transparent)!important;color:var(--mut)!important;border:0!important;box-shadow:none!important;
+ transition:background .12s,color .12s,box-shadow .12s,transform .1s;
 }
-#v-pdfed #pe_tools button[data-t="edittext"]::before,
-#v-pdfed #pe_tools button[data-t="eraser"]::before,
-#v-pdfed #pe_tools button[data-action="ocr"]::before,
-#v-pdfed #pe_tools button[data-t="hi"]::before,
-#v-pdfed #pe_tools button[data-t="stamp"]::before{
- content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%);
- width:1px;height:22px;background:var(--pe-sep);pointer-events:none;
-}
-#v-pdfed #pe_tools button[data-t="text"]::after,
-#v-pdfed #pe_tools button[data-t="eraser"]::after,
-#v-pdfed #pe_tools button[data-action="ocr"]::after,
-#v-pdfed #pe_tools button[data-t="shape"]::after,
-#v-pdfed #pe_tools button[data-t="stamp"]::after{
- content:"";position:absolute;left:10px;right:10px;top:-4px;
- height:1px;background:var(--pe-sep);pointer-events:none;
-}
-#v-pdfed #pe_tools button.on::before,
-#v-pdfed #pe_tools button[data-t="select"].on+button[data-t="edittext"]::before,
-#v-pdfed #pe_tools button[data-t="text"].on+button[data-t="eraser"]::before,
-#v-pdfed #pe_tools button[data-t="eraser"].on+button[data-action="ocr"]::before,
-#v-pdfed #pe_tools button[data-t="draw"].on+button[data-t="hi"]::before,
-#v-pdfed #pe_tools button[data-t="shape"].on+button[data-t="stamp"]::before{
- opacity:0;
-}
-#v-pdfed #pe_tools button[data-action="ocr"]{color:var(--acc-txt)!important}
+#v-pdfed .pe-rail button:active{transform:scale(.97)}
+#v-pdfed #pe_tools button[data-action="ocr"]{color:var(--acc-txt)!important;background:color-mix(in srgb,var(--acc) 9%,transparent)!important}
 #v-pdfed #pe_tools button[data-action="ocr"]:disabled{opacity:.62!important;cursor:wait!important}
-#v-pdfed .pe-rail button:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)!important;color:var(--fg)!important}
+#v-pdfed .pe-rail button:hover{background:color-mix(in srgb,var(--fg) 9%,transparent)!important;color:var(--fg)!important}
 #v-pdfed .pe-rail button.on{
  background:var(--studio-cta-grad)!important;color:#fff!important;
  box-shadow:0 5px 14px -4px color-mix(in srgb,var(--acc) 55%,transparent)!important;
@@ -5001,16 +4966,25 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
 :root[data-theme="light"] .pe-stamp-pill[data-st="CONFIDENTIAL"]{color:#be123c!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="VERIFIED"]{color:#0f766e!important}
 :root[data-theme="light"] .pe-stamp-pill[data-st="DRAFT"]{color:#b45309!important}
-/* PDF Editor Organized Sidebar Sections & Font Controls (borderless, separated by hairlines) */
-.pe-side{gap:4px!important}
+/* PDF Editor Organized Sidebar Sections & Font Controls (borderless, compact, clean) */
+.pe-side{gap:6px!important}
+.pe-shape-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+.pe-shape-pill{
+ width:100%!important;min-height:30px!important;padding:4px 6px!important;border-radius:9px!important;
+ font-size:11px!important;font-weight:650!important;border:0!important;box-shadow:none!important;
+ background:color-mix(in srgb,var(--fg) 5%,transparent)!important;color:var(--fg)!important;
+ white-space:nowrap;transition:background .12s,color .12s;
+}
+.pe-shape-pill:hover{background:color-mix(in srgb,var(--fg) 10%,transparent)!important}
+.pe-shape-pill.on{background:var(--acc)!important;color:#fff!important}
 #pe_sub_edittext,#pe_sub_text,#pe_sub_shape,#pe_sub_stamp,#pe_sub_zoom,#pe_sub_eraser,#pe_style_bar{
- display:flex;flex-direction:column;align-items:stretch;gap:8px;
+ display:flex;flex-direction:column;align-items:stretch;gap:6px;
  background:transparent!important;border:0!important;border-top:1px solid var(--pe-sep)!important;
- border-radius:0!important;box-shadow:none!important;padding:12px 4px 8px!important;margin:6px 0 0!important;
+ border-radius:0!important;box-shadow:none!important;padding:9px 2px 6px!important;margin:4px 0 0!important;
 }
 #pe_style_bar{
  border-bottom:1px solid var(--pe-sep)!important;
- padding-bottom:12px!important;margin-bottom:8px!important;
+ padding-bottom:9px!important;margin-bottom:6px!important;
 }
 #pe_sub_edittext::before,#pe_sub_text::before,#pe_sub_shape::before,#pe_sub_stamp::before,#pe_sub_zoom::before,#pe_sub_eraser::before,#pe_style_bar::before{
  display:block;font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);
@@ -5058,21 +5032,12 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  padding:0!important;font-size:13.5px!important;line-height:1!important;
  background:transparent!important;border:0!important;box-shadow:none!important;color:var(--fg)!important;
 }
-.pe-sty-btn:not(:first-child)::before{
- content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%);
- width:1px;height:16px;background:var(--pe-sep);pointer-events:none;
-}
-.pe-sty-btn.on::before,.pe-sty-btn.on+.pe-sty-btn::before{opacity:0}
 .pe-sty-btn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)!important}
 .pe-sty-btn.on{background:var(--acc)!important;color:#fff!important}
 .pe-col-pick{display:inline-flex;align-items:center;gap:5px;flex:none}
 .pe-col-pick input[type="color"]{width:30px;height:28px;padding:1px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
 .pe-act-grp{display:inline-flex;align-items:center;gap:7px;flex:none;margin-left:auto}
 .pe-act-grp .ico-btn{position:relative;background:transparent!important;border:0!important;box-shadow:none!important}
-.pe-act-grp .ico-btn:not(:first-child)::before{
- content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%);
- width:1px;height:16px;background:var(--pe-sep);pointer-events:none;
-}
 .pe-act-grp .ico-btn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)!important}
 .pe-hist-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%}
 .pe-hist-row button{
@@ -5080,10 +5045,6 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  padding:0 2px!important;font-size:10.5px!important;font-weight:650!important;border-radius:9px!important;
  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:nowrap;
  background:transparent!important;border:0!important;box-shadow:none!important;color:var(--fg)!important;
-}
-.pe-hist-row button:not(:first-child)::before{
- content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%);
- width:1px;height:16px;background:var(--pe-sep);pointer-events:none;
 }
 .pe-hist-row button:hover:not(:disabled){background:color-mix(in srgb,var(--fg) 8%,transparent)!important}
 .pe-hist-row button.danger{color:#fb7185!important}
@@ -5101,10 +5062,6 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
 .pe-font-hint .pe-hint-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc-txt);margin-left:4px;vertical-align:middle}
 .pe-stamp-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
 .pe-stamp-acts button{position:relative;width:100%!important;font-size:12px!important;padding:7px 8px!important;border:0!important;background:color-mix(in srgb,var(--fg) 7%,transparent)!important;box-shadow:none!important}
-.pe-stamp-acts button:not(:first-child)::before{
- content:"";position:absolute;left:-5px;top:50%;transform:translateY(-50%);
- width:1px;height:18px;background:var(--pe-sep);pointer-events:none;
-}
 .pe-stamp-acts button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)!important}
 .pe-sub-note{font-size:12px;color:var(--mut);line-height:1.35}
 .pe-lw-wrap{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0}
@@ -5213,7 +5170,8 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
 #pe_stage #pe_cv,
 :root[data-land="1"] #pe_stage #pe_cv{
  flex:0 0 auto!important;margin:auto!important;display:block!important;
- object-fit:contain!important;
+ object-fit:contain!important;outline:none!important;
+ user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent!important;
  box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 0 1px color-mix(in srgb,var(--bd) 45%,transparent)!important;
 }
 #pe_stage #pe_cv.pe-pinching{will-change:transform}
@@ -5404,13 +5362,6 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  .pe-page-rail #pe_zm_val{position:relative;width:100%;min-width:0;font-size:10px;padding:3px 0}
  .pe-page-rail .pe-rail-end{margin-top:0}
 
- /* Minor horizontal hairlines between stacked buttons in 1-column mode */
- .pe-page-rail:not(.pe-cols-2) .pe-rail-grp>.ico-btn:not(:first-child)::before,
- .pe-page-rail:not(.pe-cols-2) .pe-rail-grp>#pe_zm_val::before{
-  content:"";position:absolute;left:50%;top:-4px;transform:translateX(-50%);
-  width:18px;height:1px;background:var(--pe-sep);pointer-events:none;
- }
-
  /* 2-column compact mode (strictly max 2 columns) */
  .pe-page-rail.pe-cols-2{flex:0 0 99px;width:99px;padding:7px 4px 7px 10px}
  .pe-page-rail.pe-cols-2 #pe_rail_cols{width:100%!important;min-width:0!important}
@@ -5438,24 +5389,6 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  .pe-page-rail.pe-cols-2 #pe_zm_in{order:2}
  .pe-page-rail.pe-cols-2 #pe_zm_out{order:3}
  .pe-page-rail.pe-cols-2 #pe_zm_val{order:4}
-
- /* Minor vertical ticks between left/right paired buttons & horizontal ticks between rows in 2-column mode */
- .pe-page-rail.pe-cols-2 #pe_pg_right::before,
- .pe-page-rail.pe-cols-2 #pe_pg_rot::before,
- .pe-page-rail.pe-cols-2 #pe_pg_ins::before,
- .pe-page-rail.pe-cols-2 #pe_zm_out::before,
- .pe-page-rail.pe-cols-2 .pe-rail-end .rst-btn::before{
-  content:"";position:absolute;left:-5px;top:50%;transform:translateY(-50%);
-  width:1px;height:18px;background:var(--pe-sep);pointer-events:none;
- }
- .pe-page-rail.pe-cols-2 #pe_pg_dup::before,
- .pe-page-rail.pe-cols-2 #pe_pg_blank::before,
- .pe-page-rail.pe-cols-2 #pe_pg_del::before,
- .pe-page-rail.pe-cols-2 #pe_zm_in::before,
- .pe-page-rail.pe-cols-2 #pe_zm_val::before{
-  content:"";position:absolute;left:4px;top:-4px;
-  width:73px;height:1px;background:var(--pe-sep);pointer-events:none;
- }
 }
 /* Position hover tooltips cleanly to the LEFT of the right-side toolbar on large screens */
 @media (min-width:900px) and (hover:hover) and (min-height:680px){
@@ -5524,11 +5457,6 @@ body.vs-fs-open:has(#v-imgedit:not([hidden]) #ie_ws.vs-full){overflow:hidden!imp
  .pe-page-rail #pe_rail_cols,.pe-page-rail .pe-rail-col-sep{display:none!important}
  .pe-rail-grp{flex-direction:row!important;flex:0 0 auto!important;width:auto!important;gap:7px!important}
  .pe-rail-grp>.ico-btn,.pe-rail-grp>#pe_zm_val{position:relative}
- .pe-rail-grp>.ico-btn:not(:first-child)::before,
- .pe-rail-grp>#pe_zm_val::before{
-  content:"";position:absolute;left:-4px;top:50%;transform:translateY(-50%);
-  width:1px;height:16px;background:var(--pe-sep);pointer-events:none;
- }
  .pe-rail-sep{width:1px!important;height:22px!important;margin:0 4px!important;background:var(--pe-sep)!important;opacity:1!important}
  .pe-page-rail .pe-rail-end{margin-top:0;margin-left:0}
  .pe-page-rail .ico-btn[data-tip]::after,
@@ -8881,7 +8809,7 @@ html[data-land="1"][data-land-scroll="1"] body{
    <button type="button" class="tcard" id="open_crop" data-cat="creative id pdf" data-kw="crop trim perspective circle round corner straighten angle cut photo pdf"><div class="tcard-hd"><span class="tic" style="background:#0d9488"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><b data-i18n="t_crop">Advanced Crop</b></div><small data-i18n="d_crop">Trim photos and PDFs with ratio presets, rounded corners, or straighten edges.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_pdfed" data-cat="pdf" data-kw="pdf editor edit text annotate draw highlight whiteout shape stamp organize pages"><div class="tcard-hd"><span class="tic" style="background:#dc2626"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M12 12v6"/></svg></span><b data-i18n="t_pdfed">PDF Editor</b></div><small data-i18n="d_pdfed">Type text, highlight, cover mistakes with whiteout, draw, and reorder PDF pages.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_collage" data-cat="creative" data-kw="collage photo grid layout stitch combine pictures frame gallery memories"><div class="tcard-hd"><span class="tic" style="background:#ec4899"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></span><b data-i18n="t_collage">Image Collage</b></div><small data-i18n="d_collage">Combine favorite photos into stylish grids, strips, and ready-to-share frames.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
-   <button type="button" class="tcard" id="open_imgedit" data-cat="creative" data-kw="image photo editor brightness contrast saturation sharpen filter enhance rotate draw text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Editor</b></div><small data-i18n="d_imgedit">Enhance photos with filters, brightness, color tuning, rotation, and quick text.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
+   <button type="button" class="tcard" id="open_imgedit" data-cat="creative" data-kw="image studio photo editor smart object select layers brush filter enhance rotate text"><div class="tcard-hd"><span class="tic" style="background:#8b5cf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><b data-i18n="t_imgedit">Image Studio</b></div><small data-i18n="d_imgedit">Layers, smart object selection, retouch brushes, color grading, and crisp filters.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_zip" data-cat="pdf" data-kw="zip compress reduce size archive extract unzip files folder deflate"><div class="tcard-hd"><span class="tic" style="background:#ca8a04"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><b data-i18n="t_zip">ZIP &amp; Unzip</b></div><small data-i18n="d_zip">Pack multiple files into one compact ZIP folder, or open and extract any ZIP.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_bgrem" data-cat="creative" data-kw="background remover transparent cutout eraser portrait sticker signature backdrop png"><div class="tcard-hd"><span class="tic" style="background:#0ea5e9"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span><b data-i18n="t_bgrem">Background Cutout</b></div><small data-i18n="d_bgrem">Remove photo or signature backgrounds in seconds and swap in clean backdrops.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
    <button type="button" class="tcard" id="open_vector" data-cat="creative" data-kw="vector svg logo icon maker design draw pen bezier shape badge emblem illustration graphic"><div class="tcard-hd"><span class="tic" style="background:#6366f1"><svg viewBox="0 0 24 24"><path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/></svg></span><b data-i18n="t_vector">Vector Studio</b></div><small data-i18n="d_vector">Design crisp SVG logos, icons, badges &amp; vector graphics, then send straight to PrintFit or export.</small><span class="tcta" data-i18n="open_tool">Open tool →</span></button>
@@ -8952,7 +8880,7 @@ html[data-land="1"][data-land-scroll="1"] body{
      <div class="age-chips">
       <button type="button" class="age-chip" data-go="add">PrintFit ID</button>
       <button type="button" class="age-chip" data-go="pp">Passport Photo</button>
-      <button type="button" class="age-chip" data-go="imgedit">Image Editor</button>
+      <button type="button" class="age-chip" data-go="imgedit">Image Studio</button>
      </div>
     </article>
     <article class="age-card">
@@ -9897,13 +9825,12 @@ html[data-land="1"][data-land-scroll="1"] body{
  </div>
  <div class="pe-side">
   <div class="ed-seg pe-rail" id="pe_tools" aria-label="PDF Editor tools">
-   <div class="pe-tools-sec">Select &amp; Text</div>
+   <div class="pe-tools-sec">Tools</div>
    <button type="button" class="on" data-t="select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6 1.5L10 20z"/></svg><span>Select</span></button>
    <button type="button" data-t="edittext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span>Edit Text</span></button>
    <button type="button" data-t="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M10 6v12M18 11v6M15 14h6"/></svg><span>Add Text</span></button>
    <button type="button" data-t="eraser" title="Tap any PDF text to erase it or drag over any area to wipe it clean"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg><span>Erase Text</span></button>
    <button type="button" id="pe_ocr_quick" data-action="ocr" title="Run offline OCR so you can click and edit scanned or image text directly on the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 12h10M9 8h6M9 16h6"/></svg><span>Scan OCR</span></button>
-   <div class="pe-tools-sec">Markup &amp; Insert</div>
    <button type="button" data-t="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Draw</span></button>
    <button type="button" data-t="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span>Highlight</span></button>
    <button type="button" data-t="shape"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span>Shapes</span></button>
@@ -9962,17 +9889,22 @@ html[data-land="1"][data-land-scroll="1"] body{
    </div>
   </div>
   <div class="ed-bar" id="pe_sub_shape" hidden>
-   <div class="pe-row">
-    <span class="pe-row-lbl">Shape</span>
-    <select id="pe_shape_kind" aria-label="Shape type" style="flex:1 1 0;min-width:0;margin:0">
-     <option value="whiteout">Whiteout Cover-Up Box</option>
-     <option value="rect">Rectangle Outline</option>
-     <option value="fillrect">Filled Rectangle</option>
-     <option value="ellipse">Circle / Ellipse</option>
-     <option value="line">Straight Line</option>
-     <option value="arrow">Arrow</option>
-    </select>
+   <div class="pe-shape-pills" id="pe_shape_pills" role="group" aria-label="Shape type">
+    <button type="button" class="pe-shape-pill on" data-sh="whiteout">Whiteout</button>
+    <button type="button" class="pe-shape-pill" data-sh="rect">Rect</button>
+    <button type="button" class="pe-shape-pill" data-sh="fillrect">Fill Box</button>
+    <button type="button" class="pe-shape-pill" data-sh="ellipse">Circle</button>
+    <button type="button" class="pe-shape-pill" data-sh="line">Line</button>
+    <button type="button" class="pe-shape-pill" data-sh="arrow">Arrow</button>
    </div>
+   <select id="pe_shape_kind" aria-label="Shape type" hidden>
+    <option value="whiteout">Whiteout Cover-Up Box</option>
+    <option value="rect">Rectangle Outline</option>
+    <option value="fillrect">Filled Rectangle</option>
+    <option value="ellipse">Circle / Ellipse</option>
+    <option value="line">Straight Line</option>
+    <option value="arrow">Arrow</option>
+   </select>
    <span class="pe-sub-note">Drag on the page to draw the selected shape.</span>
   </div>
   <div class="ed-bar" id="pe_sub_stamp" hidden>
@@ -10163,7 +10095,7 @@ html[data-land="1"][data-land-scroll="1"] body{
 <input id="ie_f" type="file" accept="image/*" hidden>
 <input id="ie_place_f" type="file" accept="image/*" hidden>
 <div id="ie_launch" class="ie-launch">
- <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select a photo to edit</b><small>Full Photoshop-style studio with layers, selections, brush, clone stamp, retouch, crop, color grading, and full-screen mode</small></button>
+ <button type="button" class="pick big" id="ie_dz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Drop or select a photo to edit</b><small>Full Image Studio with layers, smart object selection, brush, clone stamp, retouch, crop, color grading, and full-screen mode</small></button>
  <div class="ie-blank-row">
   <span>Or start a blank canvas:</span>
   <button type="button" class="g sm" data-ie-blank="1080,1080">Square 1080×1080</button>
@@ -10214,6 +10146,7 @@ html[data-land="1"][data-land-scroll="1"] body{
     <button type="button" class="vs-tbtn" data-ietool="marquee" title="Marquee Selection — Rect / Ellipse (M)" aria-label="Marquee Select"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5" stroke-dasharray="3 2.5"/></svg><span>Marquee</span></button>
     <button type="button" class="vs-tbtn" data-ietool="lasso" title="Lasso Freehand Selection (L)" aria-label="Lasso Select"><svg viewBox="0 0 24 24"><path d="M7 17c-3-2-4-6-2-9 2.5-3.5 8-4.5 12-2 3 2 3.5 6.5 1 9.5-2.2 2.5-7 3-11 1.5z"/><circle cx="8" cy="18" r="2"/><path d="M7 20c-1 1-1 2 1 2"/></svg><span>Lasso</span></button>
     <button type="button" class="vs-tbtn" data-ietool="wand" title="Magic Wand Color Selection (W)" aria-label="Magic Wand"><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5"/><path d="m3 21 9-9"/></svg><span>Wand</span></button>
+    <button type="button" class="vs-tbtn" data-ietool="objsel" title="Smart Object Selection — Tap or drag box around any object (O)" aria-label="Smart Object Select"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><circle cx="12" cy="10" r="2.6"/><path d="M8.5 16.5c.8-2 2-3 3.5-3s2.7 1 3.5 3"/></svg><span>Object</span></button>
     <button type="button" class="vs-tbtn" data-ietool="crop" title="Crop &amp; Straighten (C)" aria-label="Crop"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg><span>Crop</span></button>
     <span class="vs-tsep" aria-hidden="true"></span>
     <button type="button" class="vs-tbtn" data-ietool="brush" title="Brush Tool (B) — [ / ] for size" aria-label="Brush"><svg viewBox="0 0 24 24"><path d="m18.4 3.6 2 2a2.1 2.1 0 0 1 0 3L11 18l-4 1 1-4 9.4-11.4a2.1 2.1 0 0 1 1 0z"/><path d="M5 19c-1.2 1.2-2 1.5-2 2 1.5.5 3.5 0 4.5-1"/></svg><span>Brush</span></button>
@@ -10310,13 +10243,34 @@ html[data-land="1"][data-land-scroll="1"] body{
      <div class="ie-chip-row" id="ie_wand_ctg_row" hidden>
       <button type="button" class="ie-chip on" id="ie_wand_ctg">Contiguous</button>
      </div>
+     <div id="ie_obj_opts" hidden>
+      <div class="ie-chip-row" id="ie_obj_mode_row">
+       <button type="button" class="ie-chip on" data-objm="replace">Select</button>
+       <button type="button" class="ie-chip" data-objm="add">+ Add</button>
+       <button type="button" class="ie-chip" data-objm="sub">− Subtract</button>
+      </div>
+      <div class="ie-sl-row">
+       <label for="ie_obj_edge">Edge</label>
+       <input id="ie_obj_edge" type="range" min="10" max="90" step="1" value="50">
+       <b id="ie_obj_edge_v">50</b>
+      </div>
+      <div class="ie-sl-row">
+       <label for="ie_obj_smooth">Smooth</label>
+       <input id="ie_obj_smooth" type="range" min="0" max="10" step="1" value="2">
+       <b id="ie_obj_smooth_v">2</b>
+      </div>
+      <div class="vs-arr-grid" style="grid-template-columns:minmax(0,1fr);margin-bottom:6px">
+       <button type="button" class="g sm vs-arr-btn" id="ie_obj_subject">Auto Select Subject</button>
+      </div>
+     </div>
      <div class="vs-arr-grid cols-2">
+      <button type="button" class="g sm vs-arr-btn" id="ie_sel_lift">Lift to Layer</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_all">Select All</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_inv">Invert</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_fill">Fill Selection</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_clear">Clear Pixels</button>
       <button type="button" class="g sm vs-arr-btn" id="ie_sel_crop">Crop Selection</button>
-      <button type="button" class="g sm vs-arr-btn" id="ie_sel_none">Deselect</button>
+      <button type="button" class="g sm vs-arr-btn" id="ie_sel_none" style="grid-column:1 / -1">Deselect</button>
      </div>
      <p class="ie-hint-note" id="ie_sel_hint">Drag to select an area. Brush, Eraser, Fill, and Clear respect active selections.</p>
     </div>
@@ -10865,7 +10819,7 @@ html[data-land="1"][data-land-scroll="1"] body{
     <option value="ico">ICO</option>
    </select>
    <select id="vs_scale" aria-label="Raster scale" hidden><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
-   <button type="button" class="g sm pb-send-btn" id="vs_send" title="Send design directly to PrintFit, Image Editor, Resize, or other tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span>Send</span></button>
+   <button type="button" class="g sm pb-send-btn" id="vs_send" title="Send design directly to PrintFit, Image Studio, Resize, or other tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span>Send</span></button>
    <button type="button" class="studio-save" id="vs_go">Export</button>
   </div>
  </div>
@@ -11616,7 +11570,7 @@ html[data-land="1"][data-land-scroll="1"] body{
 <script src="downloads.js"></script>
 <script src="usb-print.js?v=3"></script>
 <script src="converter-engine.js"></script>
-<script src="tool-bridge.js?v=6"></script>
+<script src="tool-bridge.js?v=7"></script>
 <script src="vector-pathfinder.js?v=1"></script>
 <script src="vector-studio.js?v=26"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
@@ -14758,7 +14712,7 @@ const I18N={
   qdrop_title:'त्वरित ड्रॉप और लॉन्च',qdrop_badge:'लोकल और तुरंत',qdrop_cta:'PDF या फ़ोटो यहाँ छोड़ें',qdrop_sub:'खींचें और छोड़ें, पेस्ट करें (Ctrl+V), या किसी टूल में खोलने के लिए टैप करें',qdrop_chg:'बदलें',qdrop_foot:'फ़ाइलें आपके ब्राउज़र में ही रहती हैं और सीधे चुने हुए टूल में खुलती हैं।',
   sec_pinned:'पिन किए गए शॉर्टकट',sec_tools:'दस्तावेज़ और PDF टूल',open_tool:'टूल खोलें →',tool_empty:'कोई मिलता टूल नहीं मिला। "मर्ज", "रीसाइज़", "प्रिंट" या "साइन" खोजें।',
   doc_how:'इस टूल का उपयोग कैसे करें',doc_what:'यह क्या करता है',doc_steps:'3 त्वरित चरण',doc_fmt:'समर्थित फ़ॉर्मेट',
-  t_ms:'मर्ज और स्प्लिट',t_ms_full:'PDF मर्ज और स्प्लिट',t_comp:'रीसाइज़',t_conv:'फ़ाइल कन्वर्टर',t_pf:'प्रिंटफिट',t_ocr:'OCR स्कैनर',t_sign:'हस्ताक्षर और स्टैम्प',t_pp:'पासपोर्ट फ़ोटो',t_red:'रिडैक्ट और मास्क',t_lock:'PDF लॉक और अनलॉक',t_meta:'मेटाडेटा हटाएँ',t_qr:'QR स्टूडियो',t_inv:'इनवॉइस और रसीद',t_crop:'एडवांस्ड क्रॉप',t_pdfed:'PDF एडिटर',t_collage:'इमेज कोलाज',t_imgedit:'इमेज एडिटर',t_zip:'ZIP संपीड़ित और अनज़िप',t_bgrem:'बैकग्राउंड रिमूवर',t_vector:'वेक्टर स्टूडियो',
+  t_ms:'मर्ज और स्प्लिट',t_ms_full:'PDF मर्ज और स्प्लिट',t_comp:'रीसाइज़',t_conv:'फ़ाइल कन्वर्टर',t_pf:'प्रिंटफिट',t_ocr:'OCR स्कैनर',t_sign:'हस्ताक्षर और स्टैम्प',t_pp:'पासपोर्ट फ़ोटो',t_red:'रिडैक्ट और मास्क',t_lock:'PDF लॉक और अनलॉक',t_meta:'मेटाडेटा हटाएँ',t_qr:'QR स्टूडियो',t_inv:'इनवॉइस और रसीद',t_crop:'एडवांस्ड क्रॉप',t_pdfed:'PDF एडिटर',t_collage:'इमेज कोलाज',t_imgedit:'इमेज स्टूडियो',t_zip:'ZIP संपीड़ित और अनज़िप',t_bgrem:'बैकग्राउंड रिमूवर',t_vector:'वेक्टर स्टूडियो',
   set_app:'दिखावट',theme_light:'लाइट',theme_dark:'डार्क',theme_light_using:'लाइट थीम सक्रिय है।',theme_dark_using:'डार्क थीम सक्रिय है।',
   set_lang_def:'भाषा और डिफ़ॉल्ट',set_lang_lbl:'ऐप भाषा',set_lang_sub:'(इंटरफ़ेस व डिफ़ॉल्ट OCR)',set_rem:'मेरी पसंद याद रखें',set_rem_sub:'पिछला आकार, पेपर और फ़ाइल प्रकार सहेजता है',
   set_sync:'क्लाउड सिंक और बैकअप',set_sync_auto:'मेरे दस्तावेज़ Google Drive में ऑटो-बैकअप करें',set_sync_sub:'नए दस्तावेज़ स्वचालित रूप से बैकअप करता है और सभी डिवाइस पर सिंक रखता है',set_sync_now:'अभी सिंक करें',set_sync_out:'साइन आउट',
@@ -14774,7 +14728,7 @@ const I18N={
   qdrop_title:'দ্রুত ড্রপ ও লঞ্চ',qdrop_badge:'লোকাল ও তাৎক্ষণিক',qdrop_cta:'এখানে PDF বা ছবি ছাড়ুন',qdrop_sub:'টেনে আনুন, পেস্ট করুন (Ctrl+V), বা ট্যাপ করে যেকোনো টুলে খুলুন',qdrop_chg:'পরিবর্তন',qdrop_foot:'ফাইল আপনার ব্রাউজারেই থাকে এবং সরাসরি নির্বাচিত টুলে খোলে।',
   sec_pinned:'পিন করা শর্টকাট',sec_tools:'ডকুমেন্ট ও PDF টুল',open_tool:'টুল খুলুন →',tool_empty:'মিলছে এমন কোনো টুল পাওয়া যায়নি। "মার্জ", "রিসাইজ" বা "প্রিন্ট" লিখে খুঁজুন।',
   doc_how:'এই টুলটি কীভাবে ব্যবহার করবেন',doc_what:'এটি কী করে',doc_steps:'৩টি সহজ ধাপ',doc_fmt:'সমর্থিত ফরম্যাট',
-  t_ms:'মার্জ ও স্প্লিট',t_ms_full:'PDF মার্জ ও স্প্লিট',t_comp:'রিসাইজ',t_conv:'ফাইল কনভার্টার',t_pf:'প্রিন্টফিট',t_ocr:'OCR স্ক্যানার',t_sign:'সাক্ষর ও স্ট্যাম্প',t_pp:'পাসপোর্ট ফটো',t_red:'রিড্যাক্ট ও মাস্ক',t_lock:'PDF লক ও আনলক',t_meta:'মেটাডেটা মুছুন',t_qr:'QR স্টুডিও',t_inv:'ইনভয়েস ও রসিদ',t_crop:'অ্যাডভান্সড ক্রপ',t_pdfed:'PDF এডিটর',t_collage:'ইমেজ কোলাজ',t_imgedit:'ইমেজ এডিটর',t_zip:'ZIP কম্প্রেস ও আনজিপ',t_bgrem:'ব্যাকগ্রাউন্ড রিমুভার',t_vector:'ভেক্টর স্টুডিও',
+  t_ms:'মার্জ ও স্প্লিট',t_ms_full:'PDF মার্জ ও স্প্লিট',t_comp:'রিসাইজ',t_conv:'ফাইল কনভার্টার',t_pf:'প্রিন্টফিট',t_ocr:'OCR স্ক্যানার',t_sign:'সাক্ষর ও স্ট্যাম্প',t_pp:'পাসপোর্ট ফটো',t_red:'রিড্যাক্ট ও মাস্ক',t_lock:'PDF লক ও আনলক',t_meta:'মেটাডেটা মুছুন',t_qr:'QR স্টুডিও',t_inv:'ইনভয়েস ও রসিদ',t_crop:'অ্যাডভান্সড ক্রপ',t_pdfed:'PDF এডিটর',t_collage:'ইমেজ কোলাজ',t_imgedit:'ইমেজ স্টুডিও',t_zip:'ZIP কম্প্রেস ও আনজিপ',t_bgrem:'ব্যাকগ্রাউন্ড রিমুভার',t_vector:'ভেক্টর স্টুডিও',
   set_app:'চেহারা',theme_light:'লাইট',theme_dark:'ডার্ক',theme_light_using:'লাইট থিম চালু আছে।',theme_dark_using:'ডার্ক থিম চালু আছে।',
   set_lang_def:'ভাষা ও ডিফল্ট',set_lang_lbl:'অ্যাপের ভাষা',set_lang_sub:'(ইন্টারফেস ও ডিফল্ট OCR)',set_rem:'আমার পছন্দ মনে রাখুন',set_rem_sub:'শেষ ব্যবহৃত সাইজ, কাগজ ও ফাইল টাইপ সংরক্ষণ করে',
   set_sync:'ক্লাউড সিঙ্ক ও ব্যাকআপ',set_sync_auto:'Google Drive-এ ডকুমেন্ট অটো-ব্যাকআপ করুন',set_sync_sub:'নতুন ডকুমেন্ট স্বয়ংক্রিয়ভাবে ব্যাকআপ নেয় ও সব ডিভাইসে সিঙ্ক রাখে',set_sync_now:'এখনই সিঙ্ক করুন',set_sync_out:'সাইন আউট',
@@ -14790,7 +14744,7 @@ const I18N={
   qdrop_title:'விரைவு இழுத்து விடு & தொடங்கு',qdrop_badge:'உடனடி & உள்ளூர்',qdrop_cta:'PDF அல்லது புகைப்படத்தை இங்கே இடவும்',qdrop_sub:'இழுத்து விடவும், ஒட்டவும் (Ctrl+V), அல்லது கருவியில் திறக்க தட்டவும்',qdrop_chg:'மாற்று',qdrop_foot:'கோப்புகள் உங்கள் உலாவியிலேயே பாதுகாப்பாக இருக்கும்.',
   sec_pinned:'பொருத்தப்பட்ட குறுக்குவழிகள்',sec_tools:'ஆவணம் & PDF கருவிகள்',open_tool:'கருவியைத் திற →',tool_empty:'பொருந்தும் கருவி இல்லை.',
   doc_how:'பயன்படுத்தும் முறை',doc_what:'என்ன செய்கிறது',doc_steps:'3 எளிய படிகள்',doc_fmt:'ஆதரிக்கும் வடிவங்கள்',
-  t_ms:'இணை & பிரி',t_ms_full:'PDF இணை & பிரி',t_comp:'அளவு மாற்று',t_conv:'கோப்பு மாற்றி',t_pf:'பிரிண்ட்ஃபிட்',t_ocr:'OCR ஸ்கேனர்',t_sign:'கையொப்பம் & முத்திரை',t_pp:'பாஸ்போர்ட் புகைப்படம்',t_red:'மறை & தணிக்கை',t_lock:'PDF பூட்டு & திற',t_meta:'மெட்டாடேட்டா நீக்கி',t_qr:'QR ஸ்டுடியோ',t_inv:'விலைப்பட்டியல் & ரசீது',t_crop:'மேம்பட்ட வெட்டு',t_pdfed:'PDF எடிட்டர்',t_collage:'படக் கொலாஜ்',t_imgedit:'பட எடிட்டர்',t_zip:'ZIP சுருக்கு & பிரி',t_bgrem:'பின்னணி நீக்கி',t_vector:'வெக்டர் ஸ்டுடியோ',
+  t_ms:'இணை & பிரி',t_ms_full:'PDF இணை & பிரி',t_comp:'அளவு மாற்று',t_conv:'கோப்பு மாற்றி',t_pf:'பிரிண்ட்ஃபிட்',t_ocr:'OCR ஸ்கேனர்',t_sign:'கையொப்பம் & முத்திரை',t_pp:'பாஸ்போர்ட் புகைப்படம்',t_red:'மறை & தணிக்கை',t_lock:'PDF பூட்டு & திற',t_meta:'மெட்டாடேட்டா நீக்கி',t_qr:'QR ஸ்டுடியோ',t_inv:'விலைப்பட்டியல் & ரசீது',t_crop:'மேம்பட்ட வெட்டு',t_pdfed:'PDF எடிட்டர்',t_collage:'படக் கொலாஜ்',t_imgedit:'பட ஸ்டுடியோ',t_zip:'ZIP சுருக்கு & பிரி',t_bgrem:'பின்னணி நீக்கி',t_vector:'வெக்டர் ஸ்டுடியோ',
   set_app:'தோற்றம்',theme_light:'வெளிச்சம்',theme_dark:'இருள்',theme_light_using:'வெளிச்ச தீம் பயன்பாட்டில் உள்ளது.',theme_dark_using:'இருள் தீம் பயன்பாட்டில் உள்ளது.',
   set_lang_def:'மொழி & இயல்புநிலைகள்',set_lang_lbl:'ஆப் மொழி',set_lang_sub:'(இடைமுகம் & OCR மொழி)',set_rem:'என் தேர்வுகளை நினைவில் வை',set_rem_sub:'கடைசி அளவு, தாள் மற்றும் கோப்பு வகையைச் சேமிக்கும்',
   set_sync:'கிளவுட் ஒத்திசைவு & காப்பு',set_sync_auto:'ஆவணங்களை Google Drive-ல் தானாகச் சேமி',set_sync_sub:'புதிய ஆவணங்களைத் தானாக காப்பு எடுத்து சாதனங்களில் ஒத்திசைக்கும்',set_sync_now:'இப்போது ஒத்திசை',set_sync_out:'வெளியேறு',
@@ -14806,7 +14760,7 @@ const I18N={
   qdrop_title:'Soltar y abrir rápido',qdrop_badge:'Local e instantáneo',qdrop_cta:'Suelta un PDF o foto aquí',qdrop_sub:'Arrastra, pega (Ctrl+V) o toca para abrir en cualquier herramienta',qdrop_chg:'Cambiar',qdrop_foot:'Tus archivos permanecen en la memoria del navegador.',
   sec_pinned:'Accesos fijados',sec_tools:'Herramientas PDF y de Documentos',open_tool:'Abrir herramienta →',tool_empty:'No se encontraron herramientas.',
   doc_how:'Cómo usar esta herramienta',doc_what:'Qué hace',doc_steps:'3 pasos rápidos',doc_fmt:'Formatos compatibles',
-  t_ms:'Unir y Dividir',t_ms_full:'Unir y Dividir PDF',t_comp:'Redimensionar',t_conv:'Convertidor',t_pf:'PrintFit',t_ocr:'Escáner OCR',t_sign:'Firmar y Sellar',t_pp:'Foto Carnet',t_red:'Ocultar y Censurar',t_lock:'Bloquear PDF',t_meta:'Quitar Metadatos',t_qr:'Estudio QR',t_inv:'Factura y Recibo',t_crop:'Recorte Avanzado',t_pdfed:'Editor PDF',t_collage:'Collage de Fotos',t_imgedit:'Editor de Imagen',t_zip:'Comprimir y Extraer ZIP',t_bgrem:'Quitar Fondo',t_vector:'Estudio Vectorial',
+  t_ms:'Unir y Dividir',t_ms_full:'Unir y Dividir PDF',t_comp:'Redimensionar',t_conv:'Convertidor',t_pf:'PrintFit',t_ocr:'Escáner OCR',t_sign:'Firmar y Sellar',t_pp:'Foto Carnet',t_red:'Ocultar y Censurar',t_lock:'Bloquear PDF',t_meta:'Quitar Metadatos',t_qr:'Estudio QR',t_inv:'Factura y Recibo',t_crop:'Recorte Avanzado',t_pdfed:'Editor PDF',t_collage:'Collage de Fotos',t_imgedit:'Estudio de Imagen',t_zip:'Comprimir y Extraer ZIP',t_bgrem:'Quitar Fondo',t_vector:'Estudio Vectorial',
   set_app:'Apariencia',theme_light:'Claro',theme_dark:'Oscuro',theme_light_using:'Usando tema Claro.',theme_dark_using:'Usando tema Oscuro.',
   set_lang_def:'Idioma y Valores',set_lang_lbl:'Idioma de la app',set_lang_sub:'(Interfaz y OCR)',set_rem:'Recordar mis opciones',set_rem_sub:'Guarda tu último tamaño, papel y formato',
   set_sync:'Sincronización y Respaldo',set_sync_auto:'Respaldar Mis Documentos en Google Drive',set_sync_sub:'Respalda nuevos documentos automáticamente entre dispositivos',set_sync_now:'Sincronizar ahora',set_sync_out:'Cerrar sesión',
@@ -14822,7 +14776,7 @@ const I18N={
   qdrop_title:'Dépôt & Lancement rapide',qdrop_badge:'Local et instantané',qdrop_cta:'Déposez un PDF ou une photo ici',qdrop_sub:'Glissez-déposez, collez (Ctrl+V) ou cliquez pour ouvrir dans un outil',qdrop_chg:'Changer',qdrop_foot:'Vos fichiers restent dans la mémoire de votre navigateur.',
   sec_pinned:'Raccourcis épinglés',sec_tools:'Outils Documents & PDF',open_tool:'Ouvrir l’outil →',tool_empty:'Aucun outil trouvé.',
   doc_how:'Comment utiliser cet outil',doc_what:'Ce qu’il fait',doc_steps:'3 étapes rapides',doc_fmt:'Formats pris en charge',
-  t_ms:'Fusionner & Diviser',t_ms_full:'Fusionner & Diviser PDF',t_comp:'Redimensionner',t_conv:'Convertisseur',t_pf:'PrintFit',t_ocr:'Scanner OCR',t_sign:'Signer & Tamponner',t_pp:'Photo d’identité',t_red:'Masquer & Biffer',t_lock:'Verrouiller PDF',t_meta:'Effacer Métadonnées',t_qr:'Studio QR',t_inv:'Facture & Reçu',t_crop:'Recadrage Avancé',t_pdfed:'Éditeur PDF',t_collage:'Collage Photo',t_imgedit:'Éditeur Image',t_zip:'Compresser & Extraire ZIP',t_bgrem:'Supprimer le Fond',t_vector:'Studio Vectoriel',
+  t_ms:'Fusionner & Diviser',t_ms_full:'Fusionner & Diviser PDF',t_comp:'Redimensionner',t_conv:'Convertisseur',t_pf:'PrintFit',t_ocr:'Scanner OCR',t_sign:'Signer & Tamponner',t_pp:'Photo d’identité',t_red:'Masquer & Biffer',t_lock:'Verrouiller PDF',t_meta:'Effacer Métadonnées',t_qr:'Studio QR',t_inv:'Facture & Reçu',t_crop:'Recadrage Avancé',t_pdfed:'Éditeur PDF',t_collage:'Collage Photo',t_imgedit:'Studio Image',t_zip:'Compresser & Extraire ZIP',t_bgrem:'Supprimer le Fond',t_vector:'Studio Vectoriel',
   set_app:'Apparence',theme_light:'Clair',theme_dark:'Sombre',theme_light_using:'Thème Clair activé.',theme_dark_using:'Thème Sombre activé.',
   set_lang_def:'Langue & Préférences',set_lang_lbl:'Langue de l’app',set_lang_sub:'(Interface & OCR)',set_rem:'Mémoriser mes choix',set_rem_sub:'Conserve la dernière taille, le papier et le format',
   set_sync:'Sync Cloud & Sauvegarde',set_sync_auto:'Sauvegarder Mes Documents sur Google Drive',set_sync_sub:'Sauvegarde automatiquement les nouveaux documents entre appareils',set_sync_now:'Synchroniser',set_sync_out:'Déconnexion',
@@ -14838,7 +14792,7 @@ const I18N={
   qdrop_title:'Schnell-Ablage & Start',qdrop_badge:'Lokal & sofort',qdrop_cta:'PDF oder Foto hier ablegen',qdrop_sub:'Ziehen, einfügen (Strg+V) oder antippen zum Öffnen in einem Tool',qdrop_chg:'Ändern',qdrop_foot:'Ihre Dateien bleiben lokal im Browser-Speicher.',
   sec_pinned:'Angeheftete Shortcuts',sec_tools:'Dokument- & PDF-Tools',open_tool:'Tool öffnen →',tool_empty:'Keine passenden Tools gefunden.',
   doc_how:'Anleitung',doc_what:'Funktion',doc_steps:'3 schnelle Schritte',doc_fmt:'Unterstützte Formate',
-  t_ms:'Verbinden & Teilen',t_ms_full:'PDF verbinden & teilen',t_comp:'Größe ändern',t_conv:'Dateikonverter',t_pf:'PrintFit',t_ocr:'OCR-Scanner',t_sign:'Unterschreiben',t_pp:'Passfoto-Bogen',t_red:'Schwärzen & Verdecken',t_lock:'PDF Sperren & Entsperren',t_meta:'Metadaten entfernen',t_qr:'QR-Studio',t_inv:'Rechnung & Beleg',t_crop:'Profi-Zuschnitt',t_pdfed:'PDF-Editor',t_collage:'Fotocollage',t_imgedit:'Bildeditor',t_zip:'ZIP Packen & Entpacken',t_bgrem:'Hintergrund entfernen',t_vector:'Vektor-Studio',
+  t_ms:'Verbinden & Teilen',t_ms_full:'PDF verbinden & teilen',t_comp:'Größe ändern',t_conv:'Dateikonverter',t_pf:'PrintFit',t_ocr:'OCR-Scanner',t_sign:'Unterschreiben',t_pp:'Passfoto-Bogen',t_red:'Schwärzen & Verdecken',t_lock:'PDF Sperren & Entsperren',t_meta:'Metadaten entfernen',t_qr:'QR-Studio',t_inv:'Rechnung & Beleg',t_crop:'Profi-Zuschnitt',t_pdfed:'PDF-Editor',t_collage:'Fotocollage',t_imgedit:'Bild-Studio',t_zip:'ZIP Packen & Entpacken',t_bgrem:'Hintergrund entfernen',t_vector:'Vektor-Studio',
   set_app:'Darstellung',theme_light:'Hell',theme_dark:'Dunkel',theme_light_using:'Helles Design aktiv.',theme_dark_using:'Dunkles Design aktiv.',
   set_lang_def:'Sprache & Standards',set_lang_lbl:'App-Sprache',set_lang_sub:'(Oberfläche & OCR)',set_rem:'Auswahl merken',set_rem_sub:'Speichert zuletzt gewählte Größe, Papier und Dateityp',
   set_sync:'Cloud-Sync & Backup',set_sync_auto:'Dokumente automatisch in Google Drive sichern',set_sync_sub:'Sichert neue Dokumente automatisch geräteübergreifend',set_sync_now:'Jetzt syncen',set_sync_out:'Abmelden',
@@ -14854,7 +14808,7 @@ const I18N={
   qdrop_title:'إفلات وتشغيل سريع',qdrop_badge:'محلي وفوري',qdrop_cta:'أفلت ملف PDF أو صورة هنا',qdrop_sub:'اسحب وأفلت أو الصق (Ctrl+V) أو انقر للفتح في أي أداة',qdrop_chg:'تغيير',qdrop_foot:'تبقى ملفاتك داخل ذاكرة المتصفح ولا تُرفع لأي خادم.',
   sec_pinned:'الاختصارات المثبتة',sec_tools:'أدوات المستندات و PDF',open_tool:'فتح الأداة ←',tool_empty:'لم يتم العثور على أدوات مطابقة.',
   doc_how:'كيفية استخدام هذه الأداة',doc_what:'ماذا تفعل',doc_steps:'3 خطوات سريعة',doc_fmt:'الصيغ المدعومة',
-  t_ms:'دمج وتقسيم',t_ms_full:'دمج وتقسيم PDF',t_comp:'تغيير الحجم',t_conv:'محول الملفات',t_pf:'PrintFit',t_ocr:'ماسح OCR',t_sign:'التوقيع والختم',t_pp:'صور جواز السفر',t_red:'تنقيح وإخفاء',t_lock:'قفل وفتح PDF',t_meta:'حذف البيانات الوصفية',t_qr:'استوديو QR',t_inv:'الفاتورة والإيصال',t_crop:'قص متقدم',t_pdfed:'محرر PDF',t_collage:'مجمّع الصور',t_imgedit:'محرر الصور',t_zip:'ضغط وفك ZIP',t_bgrem:'إزالة الخلفية',t_vector:'استوديو الفيكتور',
+  t_ms:'دمج وتقسيم',t_ms_full:'دمج وتقسيم PDF',t_comp:'تغيير الحجم',t_conv:'محول الملفات',t_pf:'PrintFit',t_ocr:'ماسح OCR',t_sign:'التوقيع والختم',t_pp:'صور جواز السفر',t_red:'تنقيح وإخفاء',t_lock:'قفل وفتح PDF',t_meta:'حذف البيانات الوصفية',t_qr:'استوديو QR',t_inv:'الفاتورة والإيصال',t_crop:'قص متقدم',t_pdfed:'محرر PDF',t_collage:'مجمّع الصور',t_imgedit:'استوديو الصور',t_zip:'ضغط وفك ZIP',t_bgrem:'إزالة الخلفية',t_vector:'استوديو الفيكتور',
   set_app:'المظهر',theme_light:'فاتح',theme_dark:'داكن',theme_light_using:'الوضع الفاتح مفعّل.',theme_dark_using:'الوضع الداكن مفعّل.',
   set_lang_def:'اللغة والإعدادات الافتراضية',set_lang_lbl:'لغة التطبيق',set_lang_sub:'(الواجهة و OCR)',set_rem:'تذكر اختياراتي',set_rem_sub:'يحفظ آخر حجم وورق ونوع ملف اخترته',
   set_sync:'المزامنة والنسخ الاحتياطي',set_sync_auto:'نسخ احتياطي تلقائي إلى Google Drive',set_sync_sub:'يحفظ المستندات الجديدة تلقائياً ويزامنها عبر أجهزتك',set_sync_now:'مزامنة الآن',set_sync_out:'تسجيل الخروج',
@@ -15044,7 +14998,7 @@ document.addEventListener('keydown',e=>{
 matchMedia('(min-width:900px)').addEventListener('change',closeD);
 let tx0=null;dr.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 dr.addEventListener('touchend',e=>{if(tx0!==null&&e.changedTouches[0].clientX-tx0<-70)closeD();tx0=null;});
-const VIEWS={home:'Home',add:'PrintFit',ocr:'OCR Scanner',conv:'File Converter',ms:'Merge & Split PDF',comp:'Resize',sign:'Sign & Stamp PDF',pp:'Passport Photo Sheet',qr:'QR Studio',red:'Redact & Mask PDF',lock:'PDF Lock & Unlock',meta:'Metadata Stripper',inv:'Invoice & Receipt',crop:'Advanced Crop',pdfed:'PDF Editor',collage:'Image Collage',imgedit:'Image Editor',zip:'ZIP Compress & Unzip',bgrem:'Background Remover',vector:'Vector Studio',done:'Document Ready',docs:'My Documents',profile:'Profile & Sync',settings:'Settings',help:'Help & Support',get:'Install & Downloads'};
+const VIEWS={home:'Home',add:'PrintFit',ocr:'OCR Scanner',conv:'File Converter',ms:'Merge & Split PDF',comp:'Resize',sign:'Sign & Stamp PDF',pp:'Passport Photo Sheet',qr:'QR Studio',red:'Redact & Mask PDF',lock:'PDF Lock & Unlock',meta:'Metadata Stripper',inv:'Invoice & Receipt',crop:'Advanced Crop',pdfed:'PDF Editor',collage:'Image Collage',imgedit:'Image Studio',zip:'ZIP Compress & Unzip',bgrem:'Background Remover',vector:'Vector Studio',done:'Document Ready',docs:'My Documents',profile:'Profile & Sync',settings:'Settings',help:'Help & Support',get:'Install & Downloads'};
 const BASE_VIEWS=Object.assign({},VIEWS);
 const VIEW_SUBS={
  home:'',
@@ -15063,7 +15017,7 @@ const VIEW_SUBS={
  crop:'Precision crop photos and PDF pages with ratio locks, rounded/circular masks, straighten angle, and 4-corner perspective flatten.',
  pdfed:'Edit PDFs with custom text, whiteout cover-ups, freehand ink, highlights, shapes, stamps, and page management.',
  collage:'Arrange multiple photos into customizable collage grids, strips, frames, and printable sheets.',
- imgedit:'Quickly tune brightness, contrast, saturation, warmth, filters, sharpness, orientation, and labels.',
+ imgedit:'Layers, smart object selection, retouch brushes, color grading, filters, and crisp export.',
  zip:'Compress large files into smaller ZIP archives or inspect and extract ZIP contents directly in your browser.',
  bgrem:'Remove photo, product, and signature backgrounds offline with smart cutout, refine brush, and custom backdrops.',
  vector:'Design crisp SVG logos, icons, badges, and vector graphics with shapes, Bezier pen, gradients, and layers.',
@@ -15198,9 +15152,9 @@ const TOOL_DOCS={
   fmt:'Input: Multiple JPG, PNG, WebP · Output: PNG, JPG, or A4 PDF'
  },
  imgedit:{
-  hint:'Filters, color & simple markup',
-  what:'Quickly adjusts brightness, contrast, saturation, warmth, and sharpness, applies 1-tap photo or document presets, and adds simple ink or text.',
-  steps:['Drop an image and pick a preset (like Auto Boost or Crisp Doc) or tune sliders manually.','Rotate or flip as needed, hold Compare to check against the original, and add optional draw/text markup.','Choose JPG, PNG, or WebP quality and click Export Edited Image.'],
+  hint:'Layers, smart object select & filters',
+  what:'Full multi-layer studio with smart object selection (tap or draw a box around any object), clone stamp, retouch brushes, color grading, filters, and text.',
+  steps:['Drop an image or start a blank canvas.','Pick Object (O) to tap or box-select any subject, Lift to Layer, or edit with brushes, retouch, and filters.','Choose JPG, PNG, or WebP quality and click Export.'],
   fmt:'Input & Output: JPG, PNG, WebP'
  },
  zip:{
@@ -15778,6 +15732,12 @@ document.querySelectorAll('#pe_stamp_pills .pe-stamp-pill').forEach(btn=>{
   document.querySelectorAll('#pe_stamp_pills .pe-stamp-pill').forEach(x=>x.classList.toggle('on',x===btn));
  };
 });
+document.querySelectorAll('#pe_shape_pills .pe-shape-pill').forEach(btn=>{
+ btn.onclick=()=>{
+  const sel=$('pe_shape_kind');if(sel){sel.value=btn.dataset.sh;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+  document.querySelectorAll('#pe_shape_pills .pe-shape-pill').forEach(x=>x.classList.toggle('on',x===btn));
+ };
+});
 if($('nav_profile'))$('nav_profile').onclick=()=>go('profile');
 const isStandaloneApp=()=>!!(window.navigator.standalone||window.Capacitor||/\bElectron\//i.test(navigator.userAgent||'')||/^capacitor:/i.test(location.protocol)||/[?&]app=1(?:&|$)/.test(location.search)||document.referrer.startsWith('android-app://')||(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: window-controls-overlay)').matches||window.matchMedia('(display-mode: minimal-ui)').matches)));
 const syncPwaMode=()=>{const on=isStandaloneApp();document.documentElement.classList.toggle('pwa-app',on);document.documentElement.dataset.standalone=on?'1':'0';syncLandMetrics();};
@@ -15793,8 +15753,8 @@ syncPwaMode();
   if(/\.zip$/i.test(nm)||f.type==='application/zip')return[['zip','Unzip / Extract Archive'],['conv','Inspect Archive']];
   if(isPdfFile(f))return[['pdfed','PDF Editor'],['ms','Merge / Split'],['crop','Crop PDF'],['comp','Resize PDF'],['sign','Sign PDF'],['red','Redact PDF'],['ocr','OCR / Text'],['lock','Lock / Unlock'],['zip','Compress to ZIP'],['meta','Edit Metadata']];
   if(/\.(psd|psb|afphoto|afdesign|afpub|xlsx|xls|ods|pptx|docx|rtf|odt|epub)$/i.test(nm))return[['conv','Open in File Converter'],['zip','Compress to ZIP']];
-  if(/\.svg$/i.test(nm)||f.type==='image/svg+xml')return[['vector','Vector Studio'],['add','PrintFit ID / Card'],['conv','File Converter'],['imgedit','Image Editor'],['crop','Advanced Crop'],['comp','Resize Photo'],['zip','Compress to ZIP']];
-  if(isImgFile(f))return[['bgrem','Remove Background'],['crop','Advanced Crop'],['imgedit','Image Editor'],['vector','Vector Studio'],['collage','Image Collage'],['add','PrintFit ID / Card'],['pp','Passport Sheet'],['comp','Resize Photo'],['pdfed','Open in PDF Editor'],['zip','Compress to ZIP']];
+  if(/\.svg$/i.test(nm)||f.type==='image/svg+xml')return[['vector','Vector Studio'],['add','PrintFit ID / Card'],['conv','File Converter'],['imgedit','Image Studio'],['crop','Advanced Crop'],['comp','Resize Photo'],['zip','Compress to ZIP']];
+  if(isImgFile(f))return[['bgrem','Remove Background'],['crop','Advanced Crop'],['imgedit','Image Studio'],['vector','Vector Studio'],['collage','Image Collage'],['add','PrintFit ID / Card'],['pp','Passport Sheet'],['comp','Resize Photo'],['pdfed','Open in PDF Editor'],['zip','Compress to ZIP']];
   return[['zip','Compress to ZIP'],['conv','File Converter'],['ocr','Open in OCR Reader']];
  };
  const setQFile=f=>{
@@ -17970,7 +17930,7 @@ $('vc').onclick=()=>{$('viewer').hidden=true;};
   crop:{title:'Advanced Crop',sub:'Trim, round or warp',svg:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'},
   pdfed:{title:'PDF Editor',sub:'Add text & shapes',svg:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15h6M12 12v6"/>'},
   collage:{title:'Image Collage',sub:'Combine in grid',svg:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/>'},
-  imgedit:{title:'Image Editor',sub:'Tune light & filters',svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
+  imgedit:{title:'Image Studio',sub:'Layers, object select & FX',svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
   zip:{title:'ZIP Archive',sub:'Compress or extract',svg:'<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>'},
   bgrem:{title:'Remove BG',sub:'Transparent cutout',svg:'<path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/>'},
   vector:{title:'Vector Studio',sub:'Edit logos & SVG',svg:'<path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/>'}
@@ -26283,8 +26243,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     if(Math.abs(gm.angle)>0.5)cx.rotate(gm.rad);
     if(peTool==='edittext'){
      if(idx===peHoverBlock){
-      cx.fillStyle='rgba(37,99,235,0.08)';cx.fillRect(-1,-1,gm.lenPx+2,gm.hPx+2);
-      cx.strokeStyle='rgba(37,99,235,0.55)';cx.lineWidth=1;
+      cx.strokeStyle='rgba(37,99,235,0.65)';cx.lineWidth=1.4;
       cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
      }else if(idx===peEditIdx){
       cx.strokeStyle='rgba(37,99,235,0.5)';cx.lineWidth=1.2;
@@ -26308,8 +26267,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
       cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
      }
     }else if(peTool==='select'&&idx===peHoverBlock&&!peLive){
-     cx.fillStyle='rgba(37,99,235,0.05)';cx.fillRect(-1,-1,gm.lenPx+2,gm.hPx+2);
-     cx.strokeStyle='rgba(37,99,235,0.38)';cx.lineWidth=1;
+     cx.strokeStyle='rgba(37,99,235,0.45)';cx.lineWidth=1.1;
      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
     }
     cx.restore();
@@ -26317,7 +26275,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   });
   pg.annots.forEach((a,i)=>{
    if(!(peLive&&peLive.kind==='annot'&&peLive.idx===i))drawAnnot(cx,a,dw,dh,pg.wPt);
-   if(i===peSel&&!(peLive&&peLive.kind==='annot'&&peLive.idx===i)){
+   if(peTool==='select'&&i===peSel&&!(peLive&&peLive.kind==='annot'&&peLive.idx===i)){
     const b=annotBox(a,dw,dh);
     cx.save();cx.strokeStyle='#2563eb';cx.lineWidth=1.8;cx.setLineDash([5,4]);
     cx.strokeRect(b.x,b.y,b.w,b.h);
@@ -26540,15 +26498,15 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(peTool==='stamp'){
    const lbl=$('pe_stamp_kind').value||'APPROVED',wN=0.26,hN=wN*(pg.wPt/Math.max(1,pg.hPt))*0.34;
    pg.annots.push({type:'stamp',x:Math.max(0,Math.min(1-wN,nx-wN/2)),y:Math.max(0,Math.min(1-hN,ny-hN/2)),w:wN,h:hN,label:lbl,color:peColor});
-   peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();return;
+   pg._redo=[];peSel=-1;syncSubBars();renderPeCanvas();return;
   }
   if(peTool==='draw'||peTool==='hi'){
    const a={type:'path',hi:peTool==='hi',color:peColor,widthPt:peLw,pts:[[nx,ny]]};
-   pg.annots.push(a);peSel=pg.annots.length-1;peDrag={type:'draw',justAdded:true,t0:performance.now()};cv.setPointerCapture(e.pointerId);renderPeCanvas();return;
+   pg.annots.push(a);pg._redo=[];peSel=-1;peDrag={type:'draw',annot:a,justAdded:true,t0:performance.now()};cv.setPointerCapture(e.pointerId);renderPeCanvas();return;
   }
   if(peTool==='shape'){
    const a={type:'shape',kind:$('pe_shape_kind').value,color:peColor,widthPt:peLw,x1:nx,y1:ny,x2:nx,y2:ny};
-   pg.annots.push(a);peSel=pg.annots.length-1;peDrag={type:'shape',justAdded:true,t0:performance.now()};cv.setPointerCapture(e.pointerId);renderPeCanvas();
+   pg.annots.push(a);pg._redo=[];peSel=-1;peDrag={type:'shape',annot:a,justAdded:true,t0:performance.now()};cv.setPointerCapture(e.pointerId);renderPeCanvas();
   }
  };
  if($('pe_er_sz'))$('pe_er_sz').oninput=()=>setEraserSize(+$('pe_er_sz').value||16,true);
@@ -26629,7 +26587,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    }
    return;
   }
-  const a=pg.annots[peSel];if(!a)return;
+  const a=(peDrag.type==='draw'||peDrag.type==='shape')?(peDrag.annot||pg.annots[peSel]):pg.annots[peSel];if(!a)return;
   if(peDrag.type==='draw'){a.pts.push([nx,ny]);}
   else if(peDrag.type==='shape'){a.x2=nx;a.y2=ny;}
   else if(peDrag.type==='move'){
@@ -26896,7 +26854,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(pg.annots.length){pg._redo=pg._redo||[];pg._redo.push(pg.annots.pop());peSel=-1;syncEraserBar();renderPeCanvas();return;}
   if(pg._erUndo&&pg._erUndo.length)undoLastErase();
  };
- if($('pe_redo'))$('pe_redo').onclick=()=>{const pg=curPage();if(pg&&pg._redo&&pg._redo.length){pg.annots.push(pg._redo.pop());peSel=pg.annots.length-1;renderPeCanvas();}};
+ if($('pe_redo'))$('pe_redo').onclick=()=>{const pg=curPage();if(pg&&pg._redo&&pg._redo.length){pg.annots.push(pg._redo.pop());peSel=peTool==='select'?pg.annots.length-1:-1;renderPeCanvas();}};
  document.addEventListener('keydown',e=>{
   const v=$('v-pdfed');if(!v||v.hidden||!curPage())return;
   const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
@@ -27850,6 +27808,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   marquee:{t:'Marquee Selection',k:'M'},
   lasso:{t:'Lasso Selection',k:'L'},
   wand:{t:'Magic Wand',k:'W'},
+  objsel:{t:'Object Selection',k:'O'},
   crop:{t:'Crop & Straighten',k:'C'},
   brush:{t:'Brush Tool',k:'B'},
   eraser:{t:'Eraser Tool',k:'E'},
@@ -27882,7 +27841,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  let layers=[],activeId=null,nextLid=1;
  let adj=DEF_ADJ(),preset='none',fltStr=100;
  let tool='move',fgCol='#2563eb',bgCol='#ffffff';
- let mqShape='rect',wandTol=32,wandCtg=true;
+ let mqShape='rect',wandTol=32,wandCtg=true,objMode='replace',objEdge=50,objSmooth=2,objBaseProb=null,objProbW=0,objProbH=0,objJobId=0,objBusy=false,objGuideCv=null,objLastClick=null,objLastMode='subject';
  let brSize=24,brHard=75,brOp=100,retouchMode='blur';
  let cloneSrc=null,clonePickMode=false,cloneStrokeStart=null;
  let fillMode='bucket',fillTol=32,fillOp=100;
@@ -28423,6 +28382,24 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    vcx.restore();
   }
 
+  // Smart Object Selection live drag box
+  if(drag&&drag.type==='objsel'&&drag.cur){
+   const bx=Math.min(drag.x0,drag.cur[0]),by=Math.min(drag.y0,drag.cur[1]);
+   const bw=Math.abs(drag.cur[0]-drag.x0),bh=Math.abs(drag.cur[1]-drag.y0);
+   if(bw>3||bh>3){
+    const[sx,sy]=docToStage(bx,by);
+    const sw=bw*viewZoom,sh=bh*viewZoom;
+    vcx.save();
+    vcx.fillStyle='rgba(59,130,246,0.14)';
+    vcx.fillRect(sx,sy,sw,sh);
+    vcx.strokeStyle='#0f172a';vcx.lineWidth=2.2;vcx.setLineDash([]);
+    vcx.strokeRect(sx,sy,sw,sh);
+    vcx.strokeStyle='#60a5fa';vcx.lineWidth=1.5;vcx.setLineDash([6,4]);vcx.lineDashOffset=-antsOffset;
+    vcx.strokeRect(sx,sy,sw,sh);
+    vcx.restore();
+   }
+  }
+
   // Crop Tool Overlay
   if(tool==='crop'&&cropBox){
    const[cx1,cy1]=docToStage(cropBox.x,cropBox.y);
@@ -28689,6 +28666,339 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   $('ie_st').textContent=`Selected ${cnt.toLocaleString()} px (Tolerance ${wandTol}). Tap Clear Pixels to erase or Fill Selection.`;
  };
 
+ // ---- Smart Object Selection (Photoshop-grade AI Multi-Probe + GrabCut + Color Guided Edge Snap) ----
+ const cleanupObjMaskBin=(bin,w,h,mode,clickPt)=>{
+  const n=w*h;
+  const visited=new Uint8Array(n);
+  const q=new Int32Array(n);
+  const comps=[];
+  let total=0;
+  for(let i=0;i<n;i++)if(bin[i])total++;
+  if(!total)return 0;
+  let clickCompId=-1;
+  const cIdx=clickPt?clamp(Math.round(clickPt.y*(h-1)),0,h-1)*w+clamp(Math.round(clickPt.x*(w-1)),0,w-1):-1;
+  for(let i=0;i<n;i++){
+   if(!bin[i]||visited[i])continue;
+   const cid=comps.length;
+   let head=0,tail=0,hasClick=false;
+   q[tail++]=i;visited[i]=1;
+   while(head<tail){
+    const u=q[head++];
+    if(u===cIdx)hasClick=true;
+    const x=u%w,y=(u/w)|0;
+    if(x>0&&bin[u-1]&&!visited[u-1]){visited[u-1]=1;q[tail++]=u-1;}
+    if(x+1<w&&bin[u+1]&&!visited[u+1]){visited[u+1]=1;q[tail++]=u+1;}
+    if(y>0&&bin[u-w]&&!visited[u-w]){visited[u-w]=1;q[tail++]=u-w;}
+    if(y+1<h&&bin[u+w]&&!visited[u+w]){visited[u+w]=1;q[tail++]=u+w;}
+   }
+   comps.push({start:i,size:tail,keep:false});
+   if(hasClick)clickCompId=cid;
+  }
+  if(mode==='point'&&comps.length>1){
+   if(clickCompId<0&&cIdx>=0){
+    const cx=cIdx%w,cy=(cIdx/w)|0;
+    let bestD=999;
+    for(let dy=-6;dy<=6;dy++){
+     const yy=cy+dy;if(yy<0||yy>=h)continue;
+     for(let dx=-6;dx<=6;dx++){
+      const xx=cx+dx;if(xx<0||xx>=w)continue;
+      const d=dx*dx+dy*dy;
+      if(bin[yy*w+xx]&&d<bestD){
+       bestD=d;
+       // Find component via quick flood later by marking seed
+       clickPt={x:xx/Math.max(1,w-1),y:yy/Math.max(1,h-1)};
+      }
+     }
+    }
+   }
+   const sIdx=clickPt?clamp(Math.round(clickPt.y*(h-1)),0,h-1)*w+clamp(Math.round(clickPt.x*(w-1)),0,w-1):-1;
+   let targetStart=-1,largestSize=0,largestStart=-1;
+   for(let k=0;k<comps.length;k++){
+    if(comps[k].size>largestSize){largestSize=comps[k].size;largestStart=comps[k].start;}
+   }
+   if(sIdx>=0&&bin[sIdx]){
+    // Flood from sIdx to mark only clicked component
+    const keep=new Uint8Array(n);
+    let head=0,tail=0;q[tail++]=sIdx;keep[sIdx]=1;
+    while(head<tail){
+     const u=q[head++],x=u%w,y=(u/w)|0;
+     if(x>0&&bin[u-1]&&!keep[u-1]){keep[u-1]=1;q[tail++]=u-1;}
+     if(x+1<w&&bin[u+1]&&!keep[u+1]){keep[u+1]=1;q[tail++]=u+1;}
+     if(y>0&&bin[u-w]&&!keep[u-w]){keep[u-w]=1;q[tail++]=u-w;}
+     if(y+1<h&&bin[u+w]&&!keep[u+w]){keep[u+w]=1;q[tail++]=u+w;}
+    }
+    if(tail>=total*0.08){
+     for(let i=0;i<n;i++)bin[i]=keep[i];
+     total=tail;
+    }else targetStart=largestStart;
+   }else targetStart=largestStart;
+   if(targetStart>=0&&clickCompId<0){
+    const keep=new Uint8Array(n);
+    let head=0,tail=0;q[tail++]=targetStart;keep[targetStart]=1;
+    while(head<tail){
+     const u=q[head++],x=u%w,y=(u/w)|0;
+     if(x>0&&bin[u-1]&&!keep[u-1]){keep[u-1]=1;q[tail++]=u-1;}
+     if(x+1<w&&bin[u+1]&&!keep[u+1]){keep[u+1]=1;q[tail++]=u+1;}
+     if(y>0&&bin[u-w]&&!keep[u-w]){keep[u-w]=1;q[tail++]=u-w;}
+     if(y+1<h&&bin[u+w]&&!keep[u+w]){keep[u+w]=1;q[tail++]=u+w;}
+    }
+    for(let i=0;i<n;i++)bin[i]=keep[i];
+    total=tail;
+   }
+  }else if(comps.length>1){
+   const minIsland=Math.max(18,Math.round(total*0.002));
+   const keep=new Uint8Array(n);
+   visited.fill(0);
+   let kept=0;
+   for(let k=0;k<comps.length;k++){
+    if(comps[k].size<minIsland)continue;
+    let head=0,tail=0;q[tail++]=comps[k].start;keep[comps[k].start]=1;
+    while(head<tail){
+     const u=q[head++],x=u%w,y=(u/w)|0;
+     if(x>0&&bin[u-1]&&!keep[u-1]){keep[u-1]=1;q[tail++]=u-1;}
+     if(x+1<w&&bin[u+1]&&!keep[u+1]){keep[u+1]=1;q[tail++]=u+1;}
+     if(y>0&&bin[u-w]&&!keep[u-w]){keep[u-w]=1;q[tail++]=u-w;}
+     if(y+1<h&&bin[u+w]&&!keep[u+w]){keep[u+w]=1;q[tail++]=u+w;}
+    }
+    kept+=tail;
+   }
+   if(kept>0){for(let i=0;i<n;i++)bin[i]=keep[i];total=kept;}
+  }
+  // Fill tiny enclosed background pinholes (< 0.25% of selected area)
+  const maxHole=Math.max(12,Math.round(total*0.0025));
+  visited.fill(0);
+  for(let i=0;i<n;i++){
+   if(bin[i]||visited[i])continue;
+   let head=0,tail=0,touchesBorder=false;
+   q[tail++]=i;visited[i]=1;
+   while(head<tail){
+    const u=q[head++],x=u%w,y=(u/w)|0;
+    if(x===0||y===0||x===w-1||y===h-1)touchesBorder=true;
+    if(x>0&&!bin[u-1]&&!visited[u-1]){visited[u-1]=1;q[tail++]=u-1;}
+    if(x+1<w&&!bin[u+1]&&!visited[u+1]){visited[u+1]=1;q[tail++]=u+1;}
+    if(y>0&&!bin[u-w]&&!visited[u-w]){visited[u-w]=1;q[tail++]=u-w;}
+    if(y+1<h&&!bin[u+w]&&!visited[u+w]){visited[u+w]=1;q[tail++]=u+w;}
+   }
+   if(!touchesBorder&&tail<=maxHole){
+    for(let k=0;k<tail;k++){bin[q[k]]=1;total++;}
+   }
+  }
+  return total;
+ };
+
+ const applyObjProbToSelection=(prob,pw,ph,edgeVal,smoothVal)=>{
+  if(!prob||!docW||!docH)return 0;
+  const w=docW,h=docH,n=w*h;
+  const bias=(clamp(edgeVal,10,90)-50)*0.0085;
+  const thresh=clamp(0.5-bias,0.12,0.88);
+  const sm=clamp(smoothVal!=null?smoothVal:objSmooth,0,10);
+
+  // 1. Clean components & pinholes at working resolution (fast & accurate)
+  const wBin=new Uint8Array(pw*ph);
+  for(let i=0;i<pw*ph;i++)if(prob[i]>=thresh)wBin[i]=1;
+  cleanupObjMaskBin(wBin,pw,ph,objLastMode,objLastClick);
+
+  // Build cleaned probability preserving soft edge band near contour
+  const pCv=mkCv(pw,ph),pg=pCv.getContext('2d'),pId=pg.createImageData(pw,ph);
+  const cleanP=new Float32Array(pw*ph);
+  for(let y=0;y<ph;y++){
+   const row=y*pw;
+   for(let x=0;x<pw;x++){
+    const idx=row+x;
+    const raw=prob[idx];
+    // Softly zero out removed islands, softly lift filled holes
+    const hasFgN=(wBin[idx]||(x>0&&wBin[idx-1])||(x+1<pw&&wBin[idx+1])||(y>0&&wBin[idx-pw])||(y+1<ph&&wBin[idx+pw]));
+    const hasBgN=(!wBin[idx]||(x>0&&!wBin[idx-1])||(x+1<pw&&!wBin[idx+1])||(y>0&&!wBin[idx-pw])||(y+1<ph&&!wBin[idx+pw]));
+    let v=raw;
+    if(wBin[idx]&&!hasBgN)v=Math.max(raw,thresh+0.25);
+    else if(!wBin[idx]&&!hasFgN)v=Math.min(raw,thresh-0.25);
+    cleanP[idx]=clamp(v,0,1);
+    const p4=idx*4,a=Math.round(cleanP[idx]*255);
+    pId.data[p4]=255;pId.data[p4+1]=255;pId.data[p4+2]=255;pId.data[p4+3]=a;
+   }
+  }
+  pg.putImageData(pId,0,0);
+
+  // 2. Smooth high-quality upsample to full document resolution
+  const upCv=mkCv(w,h),ug=upCv.getContext('2d');
+  ug.imageSmoothingEnabled=true;ug.imageSmoothingQuality='high';
+  ug.drawImage(pCv,0,0,w,h);
+  const upData=ug.getImageData(0,0,w,h).data;
+
+  // 3. Fast full-res narrow-band RGB edge snapping along contour pixels
+  let fullData=null;
+  if(objGuideCv&&objGuideCv.width===w&&objGuideCv.height===h){
+   try{fullData=objGuideCv.getContext('2d').getImageData(0,0,w,h).data;}catch(_){}
+  }
+  const alphaOut=new Float32Array(n);
+  const softW=Math.max(0.035,0.035+sm*0.024);
+  const thLow=Math.max(0.02,thresh-softW),thHigh=Math.min(0.98,thresh+softW);
+  const bin=new Uint8Array(n);
+  let cnt=0,minX=w,minY=h,maxX=0,maxY=0;
+  for(let y=0;y<h;y++){
+   const row=y*w;
+   for(let x=0;x<w;x++){
+    const p=row+x;
+    let pv=upData[p*4+3]/255;
+    // Narrow-band high-res edge snap: refine uncertain pixels toward closer local FG/BG neighbor color
+    if(fullData&&pv>0.12&&pv<0.88&&x>=2&&x<w-2&&y>=2&&y<h-2){
+     const pi=p*4,cr=fullData[pi],cg=fullData[pi+1],cb=fullData[pi+2];
+     let fgSum=0,fgW=0,bgSum=0,bgW=0;
+     for(let dy=-2;dy<=2;dy+=2){
+      const nr=(y+dy)*w;
+      for(let dx=-2;dx<=2;dx+=2){
+       if(!dx&&!dy)continue;
+       const np=nr+x+dx,nv=upData[np*4+3]/255;
+       if(nv>=0.62||nv<=0.38){
+        const ni=np*4;
+        const dr=cr-fullData[ni],dg=cg-fullData[ni+1],db=cb-fullData[ni+2];
+        const sim=Math.exp(-(dr*dr+dg*dg+db*db)/(2*26*26));
+        if(nv>=0.62){fgSum+=sim;fgW++;}
+        else{bgSum+=sim;bgW++;}
+       }
+      }
+     }
+     if(fgW>0&&bgW>0){
+      const fgS=fgSum/fgW,bgS=bgSum/bgW,den=fgS+bgS;
+      if(den>1e-4){
+       const colP=fgS/den;
+       pv=pv*0.42+colP*0.58;
+      }
+     }
+    }
+    const aa=pv<=thLow?0:(pv>=thHigh?1:(pv-thLow)/(thHigh-thLow));
+    // Smoothstep S-curve for crisp anti-aliased Photoshop edge
+    const sAa=aa*aa*(3-2*aa);
+    alphaOut[p]=sAa;
+    if(sAa>=0.5){
+     bin[p]=1;cnt++;
+     if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+    }
+   }
+  }
+  if(!cnt){sel=null;syncAntsAnim();syncCtxBar();schedRender();return 0;}
+
+  // 4. Optional slight mask smoothing for ultra-clean curves when Smooth > 0
+  let finalAlpha=alphaOut;
+  if(sm>=3&&w*h<=1600*1600){
+   finalAlpha=new Float32Array(alphaOut);
+   for(let y=1;y<h-1;y++){
+    const row=y*w;
+    for(let x=1;x<w-1;x++){
+     const p=row+x;
+     const a=alphaOut[p];
+     if(a>0.01&&a<0.99){
+      finalAlpha[p]=(a*4+alphaOut[p-1]+alphaOut[p+1]+alphaOut[p-w]+alphaOut[p+w])/8;
+     }
+    }
+   }
+  }
+
+  const mCv=mkCv(w,h),mg=mCv.getContext('2d'),mId=mg.createImageData(w,h);
+  const oCv=mkCv(w,h),og=oCv.getContext('2d'),oId=og.createImageData(w,h);
+  for(let y=0;y<h;y++){
+   const row=y*w;
+   for(let x=0;x<w;x++){
+    const p=row+x,i=p*4;
+    const al=clamp(Math.round(finalAlpha[p]*255),0,255);
+    if(al>0){
+     mId.data[i]=255;mId.data[i+1]=255;mId.data[i+2]=255;mId.data[i+3]=al;
+    }
+    if(!bin[p])continue;
+    const edge=(x===0||y===0||x===w-1||y===h-1||!bin[p-1]||!bin[p+1]||!bin[p-w]||!bin[p+w]);
+    if(edge){
+     const dash=((x+y)&6)<3;
+     oId.data[i]=dash?255:15;oId.data[i+1]=dash?255:23;oId.data[i+2]=dash?255:42;oId.data[i+3]=255;
+    }else{
+     oId.data[i]=99;oId.data[i+1]=102;oId.data[i+2]=241;oId.data[i+3]=38;
+    }
+   }
+  }
+  mg.putImageData(mId,0,0);og.putImageData(oId,0,0);
+  sel={type:'mask',x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1,maskCv:mCv,maskData:mId.data,outlineCv:oCv,inverted:false,isSmart:true};
+  syncAntsAnim();syncCtxBar();schedRender();
+  return cnt;
+ };
+
+ const runSmartObjectSelect=async(opts,modeOverride)=>{
+  if(!docW||!docH||typeof window._smartSelectOnCanvas!=='function'){
+   if(typeof showToast==='function')showToast('Smart selection is unavailable right now.');
+   return;
+  }
+  const useMode=modeOverride||objMode||'replace';
+  const myJob=++objJobId;
+  objBusy=true;
+  syncCtxBar();
+  $('ie_st').textContent=opts.mode==='subject'?'Detecting main subject…':(opts.mode==='box'?'Detecting object inside box…':'Detecting object…');
+  try{
+   const full=buildComposite(0,true);
+   objGuideCv=full;
+   objLastMode=useMode==='replace'?opts.mode:'multi';
+   objLastClick=opts.mode==='point'?{x:opts.x,y:opts.y}:null;
+   const res=await window._smartSelectOnCanvas(full,opts);
+   if(myJob!==objJobId)return;
+   if(!res||!res.prob){
+    $('ie_st').textContent='No clear object found — try dragging a tighter box around it.';
+    return;
+   }
+   const{prob,ww,wh,engine}=res;
+   if(useMode==='replace'||!objBaseProb||objProbW!==ww||objProbH!==wh){
+    objBaseProb=new Float32Array(prob);
+    objProbW=ww;objProbH=wh;
+   }else if(useMode==='add'){
+    for(let i=0;i<objBaseProb.length;i++)objBaseProb[i]=Math.max(objBaseProb[i],prob[i]);
+   }else if(useMode==='sub'){
+    for(let i=0;i<objBaseProb.length;i++)objBaseProb[i]=objBaseProb[i]*(1-prob[i]);
+   }
+   const cnt=applyObjProbToSelection(objBaseProb,objProbW,objProbH,objEdge,objSmooth);
+   if(cnt){
+    const lbl=engine==='ai'?'AI + Edge Snap':(engine==='selfie'?'AI Subject + Edge Snap':'GrabCut Edge');
+    $('ie_st').textContent=`Object selected (${lbl} · ${cnt.toLocaleString()} px). Refine Edge/Smooth or tap Lift to Layer.`;
+   }else{
+    $('ie_st').textContent='Nothing selected — try clicking directly on the object or dragging a box.';
+   }
+  }catch(err){
+   if(myJob===objJobId)$('ie_st').textContent='Object selection failed: '+(err&&err.message||err);
+  }finally{
+   if(myJob===objJobId){objBusy=false;syncCtxBar();}
+  }
+ };
+
+ const liftSelectionToLayer=()=>{
+  const lyr=getActiveLayer();
+  if(!lyr||!sel){if(typeof showToast==='function')showToast('Make a selection first.');return;}
+  pushHistory();
+  const out=mkCv(docW,docH),og=out.getContext('2d');
+  drawLayerTransformed(og,Object.assign({},lyr,{opacity:100,blend:'source-over',visible:true}),1);
+  if(sel.type==='mask'&&sel.maskCv){
+   og.globalCompositeOperation=sel.inverted?'destination-out':'destination-in';
+   og.drawImage(sel.maskCv,0,0,docW,docH);
+   og.globalCompositeOperation='source-over';
+  }else{
+   const clipped=mkCv(docW,docH),cg=clipped.getContext('2d');
+   cg.beginPath();
+   if(sel.inverted)cg.rect(0,0,docW,docH);
+   if(sel.type==='rect')cg.rect(sel.x,sel.y,sel.w,sel.h);
+   else if(sel.type==='ellipse')cg.ellipse(sel.x+sel.w/2,sel.y+sel.h/2,Math.max(1,sel.w/2),Math.max(1,sel.h/2),0,0,Math.PI*2);
+   else if(sel.type==='lasso'&&sel.pts&&sel.pts.length>2){
+    sel.pts.forEach((pt,i)=>{if(i===0)cg.moveTo(pt[0],pt[1]);else cg.lineTo(pt[0],pt[1]);});
+    cg.closePath();
+   }
+   cg.clip(sel.inverted?'evenodd':'nonzero');
+   cg.drawImage(out,0,0);
+   og.clearRect(0,0,docW,docH);
+   og.drawImage(clipped,0,0);
+  }
+  const newLyr=makeLayer({name:'Lifted Object',cv:out});
+  const idx=layers.findIndex(l=>l.id===lyr.id);
+  layers.splice(idx>=0?idx+1:layers.length,0,newLyr);
+  activeId=newLyr.id;
+  sel=null;objBaseProb=null;
+  syncAntsAnim();markDirty();renderLayersUi();syncCtxBar();
+  setTool('move',false);
+  if(typeof showToast==='function')showToast('Object lifted to new layer — drag to move!');
+ };
+
  const runPaintBucket=(lyr,dx,dy)=>{
   if(!lyr||lyr.locked)return;
   if(lyr.type==='text'){if(typeof showToast==='function')showToast('Select a raster layer or add a new layer to paint.');return;}
@@ -28795,7 +29105,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     }
    });
   }
-  docW=cw;docH=ch;sel=null;cropBox=null;
+  docW=cw;docH=ch;sel=null;objBaseProb=null;cropBox=null;
   syncAntsAnim();syncAllUi();markDirty();fitView();
  };
 
@@ -28827,15 +29137,21 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  // ---- Contextual Floating Bar (Crop / Selection / Clone) ----
  const syncCtxBar=()=>{
   const bar=$('ie_ctx_bar');if(!bar)return;
-  if(tool==='crop'&&cropBox){
+  if(objBusy){
+   bar.hidden=false;
+   bar.innerHTML='<span>Detecting object…</span>';
+  }else if(tool==='crop'&&cropBox){
    bar.hidden=false;
    bar.innerHTML=`<span>${Math.round(cropBox.w)}×${Math.round(cropBox.h)} px</span><button type="button" class="prim" data-ctx="crop-ok">Apply Crop</button><button type="button" data-ctx="crop-no">Cancel</button>`;
   }else if(sel){
    bar.hidden=false;
-   bar.innerHTML=`<span>Selection${sel.inverted?' (Inv)':''}</span><button type="button" data-ctx="sel-inv">Invert</button><button type="button" data-ctx="sel-fill">Fill</button><button type="button" class="dng" data-ctx="sel-clr">Clear</button><button type="button" data-ctx="sel-crop">Crop</button><button type="button" data-ctx="sel-no">Deselect</button>`;
+   bar.innerHTML=`<span>Selection${sel.inverted?' (Inv)':''}</span><button type="button" class="prim" data-ctx="sel-lift">Lift Layer</button><button type="button" data-ctx="sel-inv">Invert</button><button type="button" data-ctx="sel-fill">Fill</button><button type="button" class="dng" data-ctx="sel-clr">Clear</button><button type="button" data-ctx="sel-crop">Crop</button><button type="button" data-ctx="sel-no">Deselect</button>`;
   }else if(tool==='clone'){
    bar.hidden=false;
    bar.innerHTML=cloneSrc?`<span>Source set · Paint to clone</span><button type="button" data-ctx="cl-pick">Re-pick</button>`:`<span>Alt+Click or tap Pick Source</span><button type="button" class="prim" data-ctx="cl-pick">Pick Source</button>`;
+  }else if(tool==='objsel'){
+   bar.hidden=false;
+   bar.innerHTML=`<span>Tap object or drag box</span><button type="button" class="prim" data-ctx="obj-subj">Auto Subject</button>`;
   }else{
    bar.hidden=true;bar.innerHTML='';
   }
@@ -28845,11 +29161,13 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const act=b.dataset.ctx;
   if(act==='crop-ok'&&cropBox){cropToRect(cropBox.x,cropBox.y,cropBox.w,cropBox.h,cropBox.angle||0);setTool('move');}
   else if(act==='crop-no'){cropBox=null;setTool('move');}
+  else if(act==='sel-lift'){liftSelectionToLayer();}
+  else if(act==='obj-subj'){runSmartObjectSelect({mode:'subject'},objMode);}
   else if(act==='sel-inv'&&sel){sel.inverted=!sel.inverted;syncCtxBar();schedRender();}
   else if(act==='sel-fill'){fillSelection();}
   else if(act==='sel-clr'){clearSelectedPixels();}
   else if(act==='sel-crop'&&sel){cropToRect(sel.x,sel.y,sel.w,sel.h,0);}
-  else if(act==='sel-no'){sel=null;syncAntsAnim();syncCtxBar();schedRender();}
+  else if(act==='sel-no'){sel=null;objBaseProb=null;syncAntsAnim();syncCtxBar();schedRender();}
   else if(act==='cl-pick'){clonePickMode=true;$('ie_clone_pick').classList.add('on');$('ie_st').textContent='Click anywhere on the image to set the Clone Stamp source point.';}
  };
 
@@ -28877,10 +29195,16 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if($('ie_tool_title'))$('ie_tool_title').textContent=m.t;
   if($('ie_tool_key'))$('ie_tool_key').textContent=m.k;
   $('ie_opt_move').hidden=t!=='move';
-  $('ie_opt_sel').hidden=!['marquee','lasso','wand'].includes(t);
+  $('ie_opt_sel').hidden=!['marquee','lasso','wand','objsel'].includes(t);
   $('ie_mq_shape_row').hidden=t!=='marquee';
   $('ie_wand_tol_row').hidden=t!=='wand';
   $('ie_wand_ctg_row').hidden=t!=='wand';
+  if($('ie_obj_opts'))$('ie_obj_opts').hidden=t!=='objsel';
+  if($('ie_sel_hint')){
+   $('ie_sel_hint').textContent=t==='objsel'
+    ?'Tap any object or drag a box around it. Hold Shift to add, Alt to subtract, or tap Lift to Layer.'
+    :(t==='wand'?'Tap any color region to select similar pixels. Adjust Tolerance for wider matching.':'Drag to select an area. Brush, Eraser, Fill, and Clear respect active selections.');
+  }
   $('ie_opt_crop').hidden=t!=='crop';
   const isBr=['brush','eraser','clone','retouch'].includes(t);
   $('ie_opt_brush').hidden=!isBr;
@@ -28981,12 +29305,29 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  });
  $('ie_wand_tol').oninput=()=>{wandTol=+$('ie_wand_tol').value||32;$('ie_wand_tol_v').textContent=String(wandTol);};
  $('ie_wand_ctg').onclick=()=>{wandCtg=!wandCtg;$('ie_wand_ctg').classList.toggle('on',wandCtg);};
- $('ie_sel_all').onclick=()=>{if(!docW)return;sel={type:'rect',x:0,y:0,w:docW,h:docH,inverted:false};syncAntsAnim();syncCtxBar();schedRender();};
+ document.querySelectorAll('#ie_obj_mode_row .ie-chip').forEach(b=>b.onclick=()=>{
+  objMode=b.dataset.objm||'replace';
+  document.querySelectorAll('#ie_obj_mode_row .ie-chip').forEach(x=>x.classList.toggle('on',x===b));
+ });
+ if($('ie_obj_edge'))$('ie_obj_edge').oninput=()=>{
+  objEdge=+$('ie_obj_edge').value||50;
+  if($('ie_obj_edge_v'))$('ie_obj_edge_v').textContent=String(objEdge);
+  if(objBaseProb&&sel&&sel.isSmart)applyObjProbToSelection(objBaseProb,objProbW,objProbH,objEdge,objSmooth);
+ };
+ if($('ie_obj_smooth'))$('ie_obj_smooth').oninput=()=>{
+  objSmooth=+$('ie_obj_smooth').value;
+  if(isNaN(objSmooth))objSmooth=2;
+  if($('ie_obj_smooth_v'))$('ie_obj_smooth_v').textContent=String(objSmooth);
+  if(objBaseProb&&sel&&sel.isSmart)applyObjProbToSelection(objBaseProb,objProbW,objProbH,objEdge,objSmooth);
+ };
+ if($('ie_obj_subject'))$('ie_obj_subject').onclick=()=>runSmartObjectSelect({mode:'subject'},objMode);
+ if($('ie_sel_lift'))$('ie_sel_lift').onclick=liftSelectionToLayer;
+ $('ie_sel_all').onclick=()=>{if(!docW)return;objBaseProb=null;sel={type:'rect',x:0,y:0,w:docW,h:docH,inverted:false};syncAntsAnim();syncCtxBar();schedRender();};
  $('ie_sel_inv').onclick=()=>{if(!sel)return;sel.inverted=!sel.inverted;syncCtxBar();schedRender();};
  $('ie_sel_fill').onclick=fillSelection;
  $('ie_sel_clear').onclick=clearSelectedPixels;
  $('ie_sel_crop').onclick=()=>{if(sel)cropToRect(sel.x,sel.y,sel.w,sel.h,0);};
- $('ie_sel_none').onclick=()=>{sel=null;syncAntsAnim();syncCtxBar();schedRender();};
+ $('ie_sel_none').onclick=()=>{sel=null;objBaseProb=null;syncAntsAnim();syncCtxBar();schedRender();};
 
  document.querySelectorAll('#ie_crop_ratios .ie-chip').forEach(b=>b.onclick=()=>{
   const r=parseFloat(b.dataset.cr)||0;
@@ -29380,6 +29721,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    return;
   }
   if(tool==='wand'){runMagicWand(dx,dy);return;}
+  if(tool==='objsel'){
+   const mod=e.shiftKey?'add':(e.altKey?'sub':objMode);
+   drag={type:'objsel',x0:clamp(dx,0,docW),y0:clamp(dy,0,docH),cur:[clamp(dx,0,docW),clamp(dy,0,docH)],mod};
+   schedRender();return;
+  }
   if(tool==='text'){addTextLayerAt(dx,dy);setTool('move');return;}
 
   const lyr=getActiveLayer();
@@ -29510,6 +29856,10 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    sel.w=Math.abs(x2-drag.x0);sel.h=Math.abs(y2-drag.y0);
    schedRender();return;
   }
+  if(drag.type==='objsel'){
+   drag.cur=[clamp(dx,0,docW),clamp(dy,0,docH)];
+   schedRender();return;
+  }
   if(drag.type==='lasso'&&sel){
    const px=clamp(dx,0,docW),py=clamp(dy,0,docH),last=sel.pts[sel.pts.length-1];
    if(Math.hypot(px-last[0],py-last[1])>=3){sel.pts.push([px,py]);schedRender();}
@@ -29546,6 +29896,17 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const d=drag;drag=null;
   if((d.type==='brush'||d.type==='eraser'||d.type==='clone'||d.type==='retouch')&&d.before){
    maskLayerOpWithMask(d.lyr,d.before);markDirty();
+  }
+  if(d.type==='objsel'){
+   const x1=d.x0,y1=d.y0,x2=d.cur?d.cur[0]:x1,y2=d.cur?d.cur[1]:y1;
+   const bw=Math.abs(x2-x1),bh=Math.abs(y2-y1);
+   schedRender();
+   if(bw>=14&&bh>=14){
+    runSmartObjectSelect({mode:'box',box:{x:Math.min(x1,x2),y:Math.min(y1,y2),w:bw,h:bh}},d.mod);
+   }else{
+    runSmartObjectSelect({mode:'point',x:x1/Math.max(1,docW),y:y1/Math.max(1,docH)},d.mod);
+   }
+   return;
   }
   if(d.type==='marquee'){
    if(!sel||sel.w<3||sel.h<3){sel=null;}
@@ -29612,10 +29973,10 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();if(e.shiftKey)doRedo();else doUndo();return;}
   if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();doRedo();return;}
-  if((e.ctrlKey||e.metaKey)&&k==='d'){e.preventDefault();sel=null;syncAntsAnim();syncCtxBar();schedRender();return;}
+  if((e.ctrlKey||e.metaKey)&&k==='d'){e.preventDefault();sel=null;objBaseProb=null;syncAntsAnim();syncCtxBar();schedRender();return;}
   if((e.ctrlKey||e.metaKey)&&k==='a'){e.preventDefault();$('ie_sel_all').click();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  const map={v:'move',m:'marquee',l:'lasso',w:'wand',c:'crop',b:'brush',e:'eraser',g:'fill',s:'clone',j:'retouch',i:'eyedrop',u:'shape',t:'text',h:'hand',z:'zoom'};
+  const map={v:'move',m:'marquee',l:'lasso',w:'wand',o:'objsel',c:'crop',b:'brush',e:'eraser',g:'fill',s:'clone',j:'retouch',i:'eyedrop',u:'shape',t:'text',h:'hand',z:'zoom'};
   if(map[k]){e.preventDefault();setTool(map[k],false);return;}
   if(k==='f'){e.preventDefault();setIeFs(!wsEl.classList.contains('vs-full'));}
   else if(k==='x'){e.preventDefault();$('ie_swap_col').click();}
@@ -29644,7 +30005,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   docW=w;docH=h;ieFile=srcFile||null;ieFileName=fileName||'image';
   layers=[bgLayer];activeId=bgLayer.id;
   origSnap=cloneCv(bgLayer.cv);docModified=!srcFile;
-  adj=DEF_ADJ();preset='none';fltStr=100;sel=null;cropBox=null;cloneSrc=null;
+  adj=DEF_ADJ();preset='none';fltStr=100;sel=null;objBaseProb=null;objGuideCv=null;objLastClick=null;objBusy=false;objJobId++;cropBox=null;cloneSrc=null;
   undoStack=[];redoStack=[];compDirty=true;compCv=null;
   if(launchEl)launchEl.hidden=true;
   wsEl.style.display='flex';
@@ -29729,11 +30090,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    $('ie_out').style.display='block';$('ie_st').textContent=`Exported (${w} × ${h} px).`;
    renderBlobPreview($('ie_out_pv'),blob,dlName,{title:'Edited Image'});
    showToolResult({
-    toolId:'imgedit',toolName:'Image Editor',blob,filename:dlName,ext:fmt,
+    toolId:'imgedit',toolName:'Image Studio',blob,filename:dlName,ext:fmt,
     headline:'Your edited image is ready',
     summary:`${w} × ${h} px · ${fmt.toUpperCase()}`,
     onSave:async title=>{
-     const rec={id:Date.now(),ts:Date.now(),n:1,ext:fmt,tool:'Image Editor',paper:`${w}×${h}`,title,pdf:blob,text:null,pages:[]};
+     const rec={id:Date.now(),ts:Date.now(),n:1,ext:fmt,tool:'Image Studio',paper:`${w}×${h}`,title,pdf:blob,text:null,pages:[]};
      await tx('readwrite',s=>s.put(rec));if(gTok())driveUploadDoc(rec).catch(()=>{});renderHist();return rec;
     }
    });
@@ -31643,6 +32004,540 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const meta={srcCv,ww,wh,luma,baseProb,bgAvgCol};
   const resultCv=ppRecompositeBg(meta,opts);
   return{meta,resultCv};
+ };
+
+ // ---- Photoshop-Grade Object Selection Engine (3-Channel Color Guided Filter + Lab GrabCut + Multi-Probe AI) ----
+ const rgbPlanesFromRgba=(d,n)=>{
+  const R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n);
+  const L=new Float32Array(n),A=new Float32Array(n),Bb=new Float32Array(n);
+  for(let i=0;i<n;i++){
+   const p=i*4,r=d[p]/255,g=d[p+1]/255,b=d[p+2]/255;
+   R[i]=r;G[i]=g;B[i]=b;
+   L[i]=0.299*r+0.587*g+0.114*b;
+   A[i]=(r-g)*1.15;
+   Bb[i]=(0.5*(r+g)-b)*1.1;
+  }
+  return{R,G,B,L,A,Bb};
+ };
+
+ // True 3-channel RGB Color Guided Image Filter (He et al. 2013, exact 3x3 covariance inversion)
+ const colorGuidedFilterF32=(p,R,G,B,w,h,rad,eps)=>{
+  const n=w*h;
+  if(rad<=0)return new Float32Array(p);
+  const mR=new Float32Array(n),mG=new Float32Array(n),mB=new Float32Array(n),mP=new Float32Array(n);
+  boxMeanF32(R,w,h,rad,mR);boxMeanF32(G,w,h,rad,mG);boxMeanF32(B,w,h,rad,mB);boxMeanF32(p,w,h,rad,mP);
+  const t=new Float32Array(n);
+  const mRR=new Float32Array(n),mRG=new Float32Array(n),mRB=new Float32Array(n);
+  const mGG=new Float32Array(n),mGB=new Float32Array(n),mBB=new Float32Array(n);
+  const cRP=new Float32Array(n),cGP=new Float32Array(n),cBP=new Float32Array(n);
+  for(let i=0;i<n;i++)t[i]=R[i]*R[i];boxMeanF32(t,w,h,rad,mRR);
+  for(let i=0;i<n;i++)t[i]=R[i]*G[i];boxMeanF32(t,w,h,rad,mRG);
+  for(let i=0;i<n;i++)t[i]=R[i]*B[i];boxMeanF32(t,w,h,rad,mRB);
+  for(let i=0;i<n;i++)t[i]=G[i]*G[i];boxMeanF32(t,w,h,rad,mGG);
+  for(let i=0;i<n;i++)t[i]=G[i]*B[i];boxMeanF32(t,w,h,rad,mGB);
+  for(let i=0;i<n;i++)t[i]=B[i]*B[i];boxMeanF32(t,w,h,rad,mBB);
+  for(let i=0;i<n;i++)t[i]=R[i]*p[i];boxMeanF32(t,w,h,rad,cRP);
+  for(let i=0;i<n;i++)t[i]=G[i]*p[i];boxMeanF32(t,w,h,rad,cGP);
+  for(let i=0;i<n;i++)t[i]=B[i]*p[i];boxMeanF32(t,w,h,rad,cBP);
+  const aR=new Float32Array(n),aG=new Float32Array(n),aB=new Float32Array(n),bv=new Float32Array(n);
+  for(let i=0;i<n;i++){
+   const mr=mR[i],mg=mG[i],mb=mB[i],mp=mP[i];
+   const sRR=mRR[i]-mr*mr+eps,sRG=mRG[i]-mr*mg,sRB=mRB[i]-mr*mb;
+   const sGG=mGG[i]-mg*mg+eps,sGB=mGB[i]-mg*mb,sBB=mBB[i]-mb*mb+eps;
+   const cr=cRP[i]-mr*mp,cg=cGP[i]-mg*mp,cb=cBP[i]-mb*mp;
+   // Cofactors of symmetric 3x3 matrix
+   const co00=sGG*sBB-sGB*sGB,co01=sRB*sGB-sRG*sBB,co02=sRG*sGB-sRB*sGG;
+   const co11=sRR*sBB-sRB*sRB,co12=sRG*sRB-sRR*sGB,co22=sRR*sGG-sRG*sRG;
+   const det=sRR*co00+sRG*co01+sRB*co02;
+   let ar=0,ag=0,ab=0;
+   if(det>1e-10){
+    const invD=1/det;
+    ar=(co00*cr+co01*cg+co02*cb)*invD;
+    ag=(co01*cr+co11*cg+co12*cb)*invD;
+    ab=(co02*cr+co12*cg+co22*cb)*invD;
+   }
+   aR[i]=ar;aG[i]=ag;aB[i]=ab;bv[i]=mp-(ar*mr+ag*mg+ab*mb);
+  }
+  const maR=new Float32Array(n),maG=new Float32Array(n),maB=new Float32Array(n),mbv=new Float32Array(n);
+  boxMeanF32(aR,w,h,rad,maR);boxMeanF32(aG,w,h,rad,maG);boxMeanF32(aB,w,h,rad,maB);boxMeanF32(bv,w,h,rad,mbv);
+  const q=new Float32Array(n);
+  for(let i=0;i<n;i++)q[i]=clamp(maR[i]*R[i]+maG[i]*G[i]+maB[i]*B[i]+mbv[i],0,1);
+  return q;
+ };
+
+ const computePerceptualEdge=(d,w,h)=>{
+  const edge=new Float32Array(w*h);
+  const {L,A,Bb}=rgbPlanesFromRgba(d,w*h);
+  for(let y=1;y<h-1;y++){
+   const r0=(y-1)*w,r1=y*w,r2=(y+1)*w;
+   for(let x=1;x<w-1;x++){
+    let mg=0;
+    const ch=[L,A,Bb];
+    for(let c=0;c<3;c++){
+     const chA=ch[c],wt=c===0?1:1.25;
+     const gx=-chA[r0+x-1]+chA[r0+x+1]-2*chA[r1+x-1]+2*chA[r1+x+1]-chA[r2+x-1]+chA[r2+x+1];
+     const gy=-chA[r0+x-1]-2*chA[r0+x]-chA[r0+x+1]+chA[r2+x-1]+2*chA[r2+x]+chA[r2+x+1];
+     const g=Math.hypot(gx,gy)*0.25*wt;
+     if(g>mg)mg=g;
+    }
+    edge[r1+x]=clamp(mg*255,0,255);
+   }
+  }
+  return edge;
+ };
+
+ // Build perceptual GMM-like color palette (clusters with mean + spread variance)
+ const buildColorModel=(L,A,Bb,idxs,weights,maxK)=>{
+  const bins=new Map();
+  for(let k=0;k<idxs.length;k++){
+   const i=idxs[k],wt=weights?weights[k]:1;
+   if(wt<=0.05)continue;
+   const lv=L[i],av=A[i],bv=Bb[i];
+   const ql=clamp(Math.floor(lv*14),0,13);
+   const qa=clamp(Math.floor((av+1.15)*6),0,13);
+   const qb=clamp(Math.floor((bv+1.1)*6),0,13);
+   const key=(ql<<8)|(qa<<4)|qb;
+   let cur=bins.get(key);
+   if(!cur){cur={l:0,a:0,b:0,l2:0,a2:0,b2:0,w:0};bins.set(key,cur);}
+   cur.l+=lv*wt;cur.a+=av*wt;cur.b+=bv*wt;
+   cur.l2+=lv*lv*wt;cur.a2+=av*av*wt;cur.b2+=bv*bv*wt;
+   cur.w+=wt;
+  }
+  return[...bins.values()].sort((x,y)=>y.w-x.w).slice(0,maxK||14).map(c=>{
+   const iw=1/Math.max(1e-6,c.w);
+   const ml=c.l*iw,ma=c.a*iw,mb=c.b*iw;
+   const vl=Math.max(0.0025,c.l2*iw-ml*ml);
+   const va=Math.max(0.0020,c.a2*iw-ma*ma);
+   const vb=Math.max(0.0020,c.b2*iw-mb*mb);
+   return{l:ml,a:ma,b:mb,vl,va,vb,w:c.w};
+  });
+ };
+
+ const modelNLL=(mod,l,a,b)=>{
+  if(!mod.length)return 6.0;
+  let best=999;
+  for(let k=0;k<mod.length;k++){
+   const c=mod[k];
+   const dl=l-c.l,da=a-c.a,db=b-c.b;
+   // Diagonal Mahalanobis + gentle variance log penalty
+   const d2=(dl*dl)/c.vl+(da*da)/c.va+(db*db)/c.vb;
+   const score=Math.min(18,d2*0.42+0.35*Math.log(c.vl*c.va*c.vb*1e7+1));
+   if(score<best)best=score;
+  }
+  return best;
+ };
+
+ // 8-neighbor perceptual geodesic barrier + 3-iteration GrabCut EM refinement
+ const grabCutRefine=(d,edge,w,h,fgSeeds,bgSeeds,priorProb,boxClamp)=>{
+  const maxG=168,sc=Math.min(1,maxG/Math.max(w,h));
+  const gw=Math.max(28,Math.round(w*sc)),gh=Math.max(28,Math.round(h*sc)),gn=gw*gh;
+  const gL=new Float32Array(gn),gA=new Float32Array(gn),gBb=new Float32Array(gn),gE=new Float32Array(gn);
+  const gPrior=new Float32Array(gn);
+  const gBox=boxClamp?new Uint8Array(gn):null;
+  const {L,A,Bb}=rgbPlanesFromRgba(d,w*h);
+  for(let y=0;y<gh;y++){
+   const ny=y/Math.max(1,gh-1);
+   const sy=Math.min(h-1,Math.round(ny*(h-1)));
+   for(let x=0;x<gw;x++){
+    const nx=x/Math.max(1,gw-1);
+    const sx=Math.min(w-1,Math.round(nx*(w-1)));
+    const si=sy*w+sx,gi=y*gw+x;
+    gL[gi]=L[si];gA[gi]=A[si];gBb[gi]=Bb[si];gE[gi]=edge[si];
+    gPrior[gi]=priorProb?priorProb[si]:0.5;
+    if(gBox){
+     gBox[gi]=(nx>=boxClamp.x0&&nx<=boxClamp.x1&&ny>=boxClamp.y0&&ny<=boxClamp.y1)?1:0;
+    }
+   }
+  }
+  const toIdx=(nx,ny)=>clamp(Math.round(ny*(gh-1)),0,gh-1)*gw+clamp(Math.round(nx*(gw-1)),0,gw-1);
+  const fgIdx=[],bgIdx=[];
+  if(fgSeeds&&fgSeeds.length){for(let k=0;k<fgSeeds.length;k++)fgIdx.push(toIdx(fgSeeds[k][0],fgSeeds[k][1]));}
+  if(bgSeeds&&bgSeeds.length){for(let k=0;k<bgSeeds.length;k++)bgIdx.push(toIdx(bgSeeds[k][0],bgSeeds[k][1]));}
+  if(priorProb){
+   for(let i=0;i<gn;i++){
+    if(priorProb){
+     if(gPrior[i]>=0.90&&(!gBox||gBox[i]))fgIdx.push(i);
+     else if(gPrior[i]<=0.08||(gBox&&!gBox[i]))bgIdx.push(i);
+    }
+   }
+  }
+  const fgSet=new Uint8Array(gn),bgSet=new Uint8Array(gn);
+  for(let k=0;k<fgIdx.length;k++)fgSet[fgIdx[k]]=1;
+  for(let k=0;k<bgIdx.length;k++)bgSet[bgIdx[k]]=1;
+
+  // Initial probability
+  const curP=new Float32Array(gn);
+  for(let i=0;i<gn;i++){
+   if(gBox&&!gBox[i])curP[i]=0;
+   else if(priorProb)curP[i]=gPrior[i];
+   else curP[i]=fgSet[i]?1:(bgSet[i]?0:0.5);
+  }
+
+  // 8-neighbor geodesic distance solver (Dial buckets)
+  const dx8=[-1,1,0,0,-1,1,-1,1],dy8=[0,0,-1,1,-1,-1,1,1],stepLen=[1,1,1,1,1.414,1.414,1.414,1.414];
+  const runGeo=(seeds,biasArr)=>{
+   const MAXB=2048,dist=new Int32Array(gn);dist.fill(MAXB);
+   const buckets=Array.from({length:MAXB},()=>[]);
+   let curB=0;
+   for(let s=0;s<seeds.length;s++){const idx=seeds[s];if(dist[idx]>0){dist[idx]=0;buckets[0].push(idx);}}
+   while(curB<MAXB){
+    const q=buckets[curB];if(!q.length){curB++;continue;}
+    const u=q.pop();if(dist[u]!==curB)continue;
+    const x=u%gw,y=(u/gw)|0,lu=gL[u],au=gA[u],bu=gBb[u],eu=gE[u];
+    for(let dir=0;dir<8;dir++){
+     const nx=x+dx8[dir],ny=y+dy8[dir];
+     if(nx<0||nx>=gw||ny<0||ny>=gh)continue;
+     const v=ny*gw+nx;
+     const dc=Math.hypot(lu-gL[v],(au-gA[v])*1.15,(bu-gBb[v])*1.1);
+     const ew=Math.max(eu,gE[v]);
+     const cost=(1.0+dc*68.0+ew*0.52+(biasArr?biasArr[v]:0))*stepLen[dir];
+     const wgt=Math.max(1,Math.min(56,Math.round(cost)));
+     const nd=curB+wgt;
+     if(nd<MAXB&&nd<dist[v]){dist[v]=nd;buckets[nd].push(v);}
+    }
+   }
+   return dist;
+  };
+
+  // Iterative GrabCut EM (3 passes when offline, 2 passes when refining AI mask)
+  const iters=priorProb?2:3;
+  const nllDiff=new Float32Array(gn),fgBias=new Float32Array(gn),bgBias=new Float32Array(gn);
+  for(let it=0;it<iters;it++){
+   const fI=[],fW=[],bI=[],bW=[];
+   for(let i=0;i<gn;i++){
+    const pv=curP[i];
+    if(pv>=0.70&&(!gBox||gBox[i])){fI.push(i);fW.push(pv);}
+    else if(pv<=0.30||(gBox&&!gBox[i])){bI.push(i);bW.push(1-pv);}
+   }
+   // Seed safety on pass 0
+   if(!fI.length){for(let k=0;k<fgIdx.length;k++){fI.push(fgIdx[k]);fW.push(1);}}
+   if(!bI.length){for(let k=0;k<bgIdx.length;k++){bI.push(bgIdx[k]);bW.push(1);}}
+   const fgMod=buildColorModel(gL,gA,gBb,fI,fW,14);
+   const bgMod=buildColorModel(gL,gA,gBb,bI,bW,14);
+   for(let i=0;i<gn;i++){
+    const fn=modelNLL(fgMod,gL[i],gA[i],gBb[i]);
+    const bn=modelNLL(bgMod,gL[i],gA[i],gBb[i]);
+    const df=bn-fn; // positive => more likely FG
+    nllDiff[i]=df;
+    fgBias[i]=clamp(fn*0.9,0,10);
+    bgBias[i]=clamp(bn*0.9,0,10);
+   }
+   if(priorProb){
+    // Light GrabCut lock only inside uncertain AI perimeter band
+    for(let i=0;i<gn;i++){
+     if(gBox&&!gBox[i]){curP[i]=0;continue;}
+     const pr=gPrior[i];
+     if(pr>=0.92||pr<=0.08){curP[i]=pr;continue;}
+     const colP=1/(1+Math.exp(-clamp(nllDiff[i]*0.85,-10,10)));
+     curP[i]=pr*0.62+colP*0.38;
+    }
+   }else{
+    const distBg=runGeo(bgIdx,bgBias),distFg=runGeo(fgIdx,fgBias);
+    for(let i=0;i<gn;i++){
+     if(gBox&&!gBox[i]){curP[i]=0;continue;}
+     const geoDiff=(distBg[i]-distFg[i])*0.068;
+     const score=geoDiff+nllDiff[i]*0.68;
+     curP[i]=1/(1+Math.exp(-clamp(score,-10,10)));
+    }
+    // Single edge-aware spatial smoothing pass between EM iterations
+    const sm=new Float32Array(gn);
+    for(let y=0;y<gh;y++){
+     for(let x=0;x<gw;x++){
+      const i=y*gw+x;
+      if(gBox&&!gBox[i]){sm[i]=0;continue;}
+      let num=curP[i]*2.2,den=2.2;
+      const li=gL[i],ai=gA[i],bi=gBb[i];
+      for(let dir=0;dir<4;dir++){
+       const nx=x+dx8[dir],ny=y+dy8[dir];
+       if(nx<0||nx>=gw||ny<0||ny>=gh)continue;
+       const j=ny*gw+nx;
+       const dc2=(li-gL[j])*(li-gL[j])+(ai-gA[j])*(ai-gA[j])+(bi-gBb[j])*(bi-gBb[j]);
+       const wgt=Math.exp(-dc2/0.0085);
+       num+=curP[j]*wgt;den+=wgt;
+      }
+      sm[i]=num/den;
+     }
+    }
+    curP.set(sm);
+   }
+  }
+  // Upsample back to (w, h)
+  const out=new Float32Array(w*h);
+  for(let y=0;y<h;y++){
+   const gy=y*(gh-1)/Math.max(1,h-1),y0=Math.floor(gy),y1=Math.min(gh-1,y0+1),fy=gy-y0;
+   for(let x=0;x<w;x++){
+    const gx=x*(gw-1)/Math.max(1,w-1),x0=Math.floor(gx),x1=Math.min(gw-1,x0+1),fx=gx-x0;
+    const v00=curP[y0*gw+x0],v10=curP[y0*gw+x1],v01=curP[y1*gw+x0],v11=curP[y1*gw+x1];
+    out[y*w+x]=(v00*(1-fx)+v10*fx)*(1-fy)+(v01*(1-fx)+v11*fx)*fy;
+   }
+  }
+  return out;
+ };
+
+ // Score a candidate mask against a drawn bounding box & perceptual border separation
+ const scoreBoxMask=(prob,L,A,Bb,cw,ch,bx0,by0,bx1,by1)=>{
+  let inFg=0,outFg=0,boxPx=0,inL=0,inA=0,inB=0,inCnt=0,outL=0,outA=0,outB=0,outCnt=0;
+  for(let y=0;y<ch;y++){
+   const ny=y/Math.max(1,ch-1);
+   for(let x=0;x<cw;x++){
+    const nx=x/Math.max(1,cw-1),i=y*cw+x,fg=prob[i]>=0.5;
+    const inside=(nx>=bx0&&nx<=bx1&&ny>=by0&&ny<=by1);
+    if(inside){
+     boxPx++;if(fg)inFg++;
+    }else{
+     if(fg)outFg++;
+     if(!fg){outL+=L[i];outA+=A[i];outB+=Bb[i];outCnt++;}
+    }
+    if(fg&&inside){inL+=L[i];inA+=A[i];inB+=Bb[i];inCnt++;}
+   }
+  }
+  const totFg=inFg+outFg;
+  if(!boxPx||totFg<boxPx*0.03)return -1;
+  const containment=inFg/Math.max(1,totFg);
+  const coverage=inFg/Math.max(1,boxPx);
+  if(coverage>0.96)return -1;
+  // Ideal coverage curve peaks around 0.25–0.78 of the drawn box
+  const covScore=coverage<0.12?(coverage/0.12)*0.7:(coverage>0.85?Math.max(0.1,(0.98-coverage)/0.13):1.0);
+  let sep=0.5;
+  if(inCnt&&outCnt){
+   const d=Math.hypot(inL/inCnt-outL/outCnt,inA/inCnt-outA/outCnt,inB/inCnt-outB/outCnt);
+   sep=clamp(d/0.35,0,1);
+  }
+  return containment*0.52+covScore*0.28+sep*0.20;
+ };
+
+ // Find highest perceptual border-contrast saliency point inside region
+ const findSalientPoints=(L,A,Bb,w,h,bx0,by0,bx1,by1,count)=>{
+  const bgIdx=[];
+  for(let y=0;y<h;y+=3){
+   const ny=y/Math.max(1,h-1);
+   for(let x=0;x<w;x+=3){
+    const nx=x/Math.max(1,w-1);
+    if(nx<bx0||nx>bx1||ny<by0||ny>by1)bgIdx.push(y*w+x);
+   }
+  }
+  if(!bgIdx.length){
+   for(let y=0;y<h;y+=3){bgIdx.push(y*w,y*w+w-1);}
+   for(let x=0;x<w;x+=3){bgIdx.push(x,(h-1)*w+x);}
+  }
+  const bgMod=buildColorModel(L,A,Bb,bgIdx,null,12);
+  const cx=(bx0+bx1)*0.5,cy=(by0+by1)*0.5,bw=Math.max(0.05,bx1-bx0),bh=Math.max(0.05,by1-by0);
+  const cands=[];
+  const steps=9;
+  for(let sy=1;sy<steps;sy++){
+   const ny=by0+bh*(sy/steps);
+   for(let sx=1;sx<steps;sx++){
+    const nx=bx0+bw*(sx/steps);
+    const ix=clamp(Math.round(nx*(w-1)),0,w-1),iy=clamp(Math.round(ny*(h-1)),0,h-1);
+    const i=iy*w+ix;
+    const sal=modelNLL(bgMod,L[i],A[i],Bb[i]);
+    const dx=(nx-cx)/(bw*0.5),dy=(ny-cy)/(bh*0.5);
+    const centerBell=Math.exp(-(dx*dx+dy*dy)*0.55);
+    cands.push({x:nx,y:ny,score:sal*(0.45+0.55*centerBell)});
+   }
+  }
+  cands.sort((a,b)=>b.score-a.score);
+  const picked=[{x:clamp(cx,0.04,0.96),y:clamp(cy,0.04,0.96)}];
+  for(let k=0;k<cands.length&&picked.length<count;k++){
+   const p=cands[k];
+   let far=true;
+   for(let j=0;j<picked.length;j++){
+    if(Math.hypot((p.x-picked[j].x)/bw,(p.y-picked[j].y)/bh)<0.28){far=false;break;}
+   }
+   if(far)picked.push({x:clamp(p.x,0.04,0.96),y:clamp(p.y,0.04,0.96)});
+  }
+  return picked;
+ };
+
+ const finishColorSnap=(prob,planes,w,h)=>{
+  const p1=colorGuidedFilterF32(prob,planes.R,planes.G,planes.B,w,h,4,0.0014);
+  return colorGuidedFilterF32(p1,planes.R,planes.G,planes.B,w,h,2,0.00045);
+ };
+
+ window._smartSelectOnCanvas=async(srcCv,opts)=>{
+  opts=opts||{mode:'subject'};
+  const sw=srcCv.width,sh=srcCv.height;
+  const maxDim=opts.maxDim||640;
+  const workCv=buildCanvasMax(srcCv,maxDim);
+  const ww=workCv.width,wh=workCv.height,wn=ww*wh;
+  const wd=workCv.getContext('2d').getImageData(0,0,ww,wh).data;
+  const planes=rgbPlanesFromRgba(wd,wn);
+  const luma=planes.L;
+  let prob=null,engine='edge';
+
+  if(opts.mode==='box'&&opts.box){
+   const b=opts.box;
+   const padX=Math.max(18,b.w*0.22),padY=Math.max(18,b.h*0.22);
+   const cx0=clamp(Math.floor(b.x-padX),0,sw-1),cy0=clamp(Math.floor(b.y-padY),0,sh-1);
+   const cx1=clamp(Math.ceil(b.x+b.w+padX),cx0+1,sw),cy1=clamp(Math.ceil(b.y+b.h+padY),cy0+1,sh);
+   const rW=cx1-cx0,rH=cy1-cy0;
+   const sc=Math.min(1,560/Math.max(rW,rH));
+   const cw=Math.max(28,Math.round(rW*sc)),ch=Math.max(28,Math.round(rH*sc));
+   const cCv=document.createElement('canvas');cCv.width=cw;cCv.height=ch;
+   cCv.getContext('2d').drawImage(srcCv,cx0,cy0,rW,rH,0,0,cw,ch);
+   const cData=cCv.getContext('2d').getImageData(0,0,cw,ch).data;
+   const cPlanes=rgbPlanesFromRgba(cData,cw*ch);
+   const cEdge=computePerceptualEdge(cData,cw,ch);
+   const bx0=clamp((b.x-cx0)/rW,0.01,0.94),by0=clamp((b.y-cy0)/rH,0.01,0.94);
+   const bx1=clamp((b.x+b.w-cx0)/rW,bx0+0.05,0.99),by1=clamp((b.y+b.h-cy0)/rH,by0+0.05,0.99);
+
+   // Multi-point smart AI probing inside drawn box (Photoshop-style)
+   const probes=findSalientPoints(cPlanes.L,cPlanes.A,cPlanes.Bb,cw,ch,bx0,by0,bx1,by1,4);
+   let bestMask=null,bestScore=-1,secondMask=null,secondScore=-1;
+   for(let pi=0;pi<Math.min(3,probes.length);pi++){
+    const pt=probes[pi];
+    const cand=await evalMagicTouchOnCanvas(cCv,pt.x,pt.y,cw,ch).catch(()=>null);
+    if(!cand)break; // AI unavailable offline
+    const scVal=scoreBoxMask(cand,cPlanes.L,cPlanes.A,cPlanes.Bb,cw,ch,bx0,by0,bx1,by1);
+    if(scVal>bestScore){
+     secondMask=bestMask;secondScore=bestScore;
+     bestMask=cand;bestScore=scVal;
+    }else if(scVal>secondScore){
+     secondMask=cand;secondScore=scVal;
+    }
+    if(bestScore>=0.78)break; // Strong hit immediately!
+   }
+   let cProb=null;
+   if(bestMask&&bestScore>=0.32){
+    cProb=new Float32Array(bestMask);
+    // Merge complementary well-contained part (e.g. shirt + face or bike frame + wheels)
+    if(secondMask&&secondScore>=0.48){
+     let inter=0,uCnt=0;
+     for(let i=0;i<cw*ch;i++){
+      const a=cProb[i]>=0.5,bb=secondMask[i]>=0.5;
+      if(a&&bb)inter++;if(a||bb)uCnt++;
+     }
+     if(uCnt>0&&(inter/uCnt)<0.55){
+      const merged=new Float32Array(cw*ch);
+      for(let i=0;i<cw*ch;i++)merged[i]=Math.max(cProb[i],secondMask[i]);
+      if(scoreBoxMask(merged,cPlanes.L,cPlanes.A,cPlanes.Bb,cw,ch,bx0,by0,bx1,by1)>=bestScore-0.06){
+       cProb=merged;
+      }
+     }
+    }
+    // Light GrabCut perimeter lock on AI mask
+    cProb=grabCutRefine(cData,cEdge,cw,ch,null,null,cProb,{x0:clamp(bx0-0.025,0,1),y0:clamp(by0-0.025,0,1),x1:clamp(bx1+0.025,0,1),y1:clamp(by1+0.025,0,1)});
+    engine='ai';
+   }else{
+    // High-accuracy offline GrabCut-Geodesic strictly bounded by drawn box
+    const fg=[],bg=[];
+    for(let t=0;t<=1;t+=0.06){
+     bg.push([t,0.015],[t,0.985],[0.015,t],[0.985,t]);
+     if(bx0>0.03)bg.push([Math.max(0.01,bx0*0.65),by0+(by1-by0)*t]);
+     if(bx1<0.97)bg.push([Math.min(0.99,bx1+(1-bx1)*0.35),by0+(by1-by0)*t]);
+     if(by0>0.03)bg.push([bx0+(bx1-bx0)*t,Math.max(0.01,by0*0.65)]);
+     if(by1<0.97)bg.push([bx0+(bx1-bx0)*t,Math.min(0.99,by1+(1-by1)*0.35)]);
+    }
+    for(let k=0;k<probes.length;k++)fg.push([probes[k].x,probes[k].y]);
+    for(let iy=0.28;iy<=0.72;iy+=0.14){
+     for(let ix=0.28;ix<=0.72;ix+=0.14){
+      fg.push([bx0+(bx1-bx0)*ix,by0+(by1-by0)*iy]);
+     }
+    }
+    cProb=grabCutRefine(cData,cEdge,cw,ch,fg,bg,null,{x0:bx0,y0:by0,x1:bx1,y1:by1});
+    engine='edge';
+   }
+
+   // Crisp 2-stage 3-channel RGB Color Guided Filter edge snap
+   cProb=finishColorSnap(cProb,cPlanes,cw,ch);
+
+   // Soft suppression strictly outside drawn box (+ tiny 2% margin for AA)
+   const gx0=clamp(bx0-0.02,0,1),gx1=clamp(bx1+0.02,0,1);
+   const gy0=clamp(by0-0.02,0,1),gy1=clamp(by1+0.02,0,1);
+   for(let y=0;y<ch;y++){
+    const ny=y/Math.max(1,ch-1);
+    for(let x=0;x<cw;x++){
+     const nx=x/Math.max(1,cw-1);
+     const ox=nx<gx0?(gx0-nx):(nx>gx1?(nx-gx1):0);
+     const oy=ny<gy0?(gy0-ny):(ny>gy1?(ny-gy1):0);
+     if(ox>0||oy>0){
+      const fall=Math.max(0,1-Math.hypot(ox,oy)*22);
+      cProb[y*cw+x]*=fall*fall;
+     }
+    }
+   }
+   prob=new Float32Array(wn);
+   const fx0=cx0*ww/sw,fy0=cy0*wh/sh,fW=rW*ww/sw,fH=rH*wh/sh;
+   const xStart=clamp(Math.floor(fx0),0,ww-1),xEnd=clamp(Math.ceil(fx0+fW),xStart+1,ww);
+   const yStart=clamp(Math.floor(fy0),0,wh-1),yEnd=clamp(Math.ceil(fy0+fH),yStart+1,wh);
+   for(let y=yStart;y<yEnd;y++){
+    const sy=clamp(Math.round((y-fy0)*(ch-1)/Math.max(1,fH-1)),0,ch-1);
+    for(let x=xStart;x<xEnd;x++){
+     const sx=clamp(Math.round((x-fx0)*(cw-1)/Math.max(1,fW-1)),0,cw-1);
+     prob[y*ww+x]=cProb[sy*cw+sx];
+    }
+   }
+   return{prob,ww,wh,luma,engine};
+  }
+
+  const edge=computePerceptualEdge(wd,ww,wh);
+
+  if(opts.mode==='point'){
+   const nx=clamp(opts.x!=null?opts.x:0.5,0.02,0.98);
+   const ny=clamp(opts.y!=null?opts.y:0.5,0.02,0.98);
+   prob=await evalMagicTouchOnCanvas(workCv,nx,ny,ww,wh).catch(()=>null);
+   if(prob){
+    let cnt=0;for(let i=0;i<wn;i++)if(prob[i]>=0.5)cnt++;
+    if(cnt>=wn*0.003&&cnt<=wn*0.96){
+     prob=grabCutRefine(wd,edge,ww,wh,[[nx,ny]],null,prob,null);
+     engine='ai';
+    }else prob=null;
+   }
+   if(!prob){
+    // Color-matched local seed patch around click (avoids sampling background on thin objects)
+    const cx=clamp(Math.round(nx*(ww-1)),0,ww-1),cy=clamp(Math.round(ny*(wh-1)),0,wh-1);
+    const ci=cy*ww+cx,cl=planes.L[ci],ca=planes.A[ci],cb=planes.Bb[ci];
+    const fg=[[nx,ny]],bg=[];
+    for(let dy=-10;dy<=10;dy+=5){
+     for(let dx=-10;dx<=10;dx+=5){
+      const xx=clamp(cx+dx,0,ww-1),yy=clamp(cy+dy,0,wh-1),ii=yy*ww+xx;
+      if(Math.hypot(planes.L[ii]-cl,planes.A[ii]-ca,planes.Bb[ii]-cb)<0.12){
+       fg.push([xx/Math.max(1,ww-1),yy/Math.max(1,wh-1)]);
+      }
+     }
+    }
+    for(let t=0;t<=1;t+=0.05)bg.push([t,0.015],[t,0.985],[0.015,t],[0.985,t]);
+    prob=grabCutRefine(wd,edge,ww,wh,fg,bg,null,null);
+    engine='edge';
+   }
+   prob=finishColorSnap(prob,planes,ww,wh);
+   return{prob,ww,wh,luma,engine};
+  }
+
+  // mode === 'subject' — combine Selfie Segmenter & Saliency-Probed MagicTouch!
+  const salProbes=findSalientPoints(planes.L,planes.A,planes.Bb,ww,wh,0.08,0.08,0.92,0.92,3);
+  const selfieP=await evalSelfieOnCanvas(workCv,ww,wh).catch(()=>null);
+  let bestP=null,bestSc=-1,bestEng='edge';
+  if(selfieP){
+   let cnt=0;for(let i=0;i<wn;i++)if(selfieP[i]>=0.5)cnt++;
+   const cov=cnt/wn;
+   if(cov>=0.08&&cov<=0.88){
+    const scVal=scoreBoxMask(selfieP,planes.L,planes.A,planes.Bb,ww,wh,0.04,0.04,0.96,0.96);
+    if(scVal>bestSc){bestSc=scVal;bestP=selfieP;bestEng='selfie';}
+   }
+  }
+  // If Selfie didn't find a strong person silhouette, probe highest-saliency object peak with MagicTouch
+  if(bestSc<0.74){
+   for(let pi=0;pi<Math.min(2,salProbes.length);pi++){
+    const pt=salProbes[pi];
+    const mp=await evalMagicTouchOnCanvas(workCv,pt.x,pt.y,ww,wh).catch(()=>null);
+    if(!mp)break;
+    const scVal=scoreBoxMask(mp,planes.L,planes.A,planes.Bb,ww,wh,0.03,0.03,0.97,0.97);
+    if(scVal>bestSc){bestSc=scVal;bestP=mp;bestEng='ai';}
+    if(bestSc>=0.78)break;
+   }
+  }
+  if(bestP){
+   prob=grabCutRefine(wd,edge,ww,wh,null,null,bestP,null);
+   engine=bestEng;
+  }else{
+   const fg=salProbes.map(p=>[p.x,p.y]),bg=[];
+   for(let t=0;t<=1;t+=0.05)bg.push([t,0.015],[t,0.985],[0.015,t],[0.985,t]);
+   prob=grabCutRefine(wd,edge,ww,wh,fg,bg,null,null);
+   engine='edge';
+  }
+  prob=finishColorSnap(prob,planes,ww,wh);
+  return{prob,ww,wh,luma,engine};
  };
 })();
 </script></body></html>

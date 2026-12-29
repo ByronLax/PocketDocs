@@ -5,7 +5,7 @@
  const BRIDGE_TOOLS = [
   { id:'add',      title:'PrintFit',         sub:'Exact real-size print layout', accepts:['img','svg','pdf'], color:'#2563eb', svg:'<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/>' },
   { id:'vector',   title:'Vector Studio',    sub:'Edit logos, icons & SVG',      accepts:['img','svg'],       color:'#6366f1', svg:'<path d="m12 3 8 8-8 10-8-10 8-8z"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v6"/>' },
-  { id:'imgedit',  title:'Image Editor',     sub:'Filters, color & markup',      accepts:['img','svg'],       color:'#8b5cf6', svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
+  { id:'imgedit',  title:'Image Studio',     sub:'Layers, object select & FX',   accepts:['img','svg'],       color:'#8b5cf6', svg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
   { id:'bgrem',    title:'Background Cutout',sub:'Transparent cutout & backdrop',accepts:['img','svg'],       color:'#0ea5e9', svg:'<path d="M12 3l1.9 3.8L18 8.7l-3 2.9.7 4.2L12 13.8l-3.7 2 .7-4.2-3-2.9 4.1-1.9z"/>' },
   { id:'crop',     title:'Advanced Crop',    sub:'Trim, round or perspective',   accepts:['img','svg','pdf'], color:'#0d9488', svg:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>' },
   { id:'comp',     title:'Resize',           sub:'Shrink KB/MB or pixel size',   accepts:['img','svg','pdf'], color:'#059669', svg:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>' },
