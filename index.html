@@ -11080,12 +11080,30 @@ window._createLocalOcrWorker=async(lang='eng',logger=null)=>{
  const coreCandidates=hasSimd
   ?['tesseract-core-simd-lstm.wasm.js','tesseract-core-lstm.wasm.js']
   :['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js'];
+ const xhrFallback=(url,type)=>new Promise((res,rej)=>{
+  try{
+   const x=new XMLHttpRequest();
+   x.open('GET',url,true);
+   x.responseType=type;
+   x.onload=()=>{
+    if((x.status>=200&&x.status<300)||(x.status===0&&x.response))res(x.response);
+    else rej(new Error('HTTP '+x.status));
+   };
+   x.onerror=()=>rej(new Error('XHR failed for '+url));
+   x.send();
+  }catch(e){rej(e);}
+ });
  const fetchLocalText=async file=>{
   const key='txt:'+file;
   if(window._ocrAssetCache[key])return window._ocrAssetCache[key];
-  const r=await fetch(ocrBase+file,{cache:'default'});
-  if(!r.ok)throw new Error('Failed to load '+file+' (HTTP '+r.status+')');
-  const txt=await r.text();
+  let txt='';
+  try{
+   const r=await fetch(ocrBase+file,{cache:'default'});
+   if(!r.ok)throw new Error('Failed to load '+file+' (HTTP '+r.status+')');
+   txt=await r.text();
+  }catch(_){
+   txt=String(await xhrFallback(ocrBase+file,'text')||'');
+  }
   if(!txt||txt.length<1000)throw new Error('Invalid OCR script: '+file);
   window._ocrAssetCache[key]=txt;
   return txt;
@@ -11093,40 +11111,79 @@ window._createLocalOcrWorker=async(lang='eng',logger=null)=>{
  const fetchLocalBytes=async file=>{
   const key='bin:'+file;
   if(window._ocrAssetCache[key])return window._ocrAssetCache[key];
-  const r=await fetch(ocrBase+file,{cache:'default'});
-  if(!r.ok)throw new Error('Failed to load '+file+' (HTTP '+r.status+')');
-  const buf=new Uint8Array(await r.arrayBuffer());
+  let buf=null;
+  try{
+   const r=await fetch(ocrBase+file,{cache:'default'});
+   if(!r.ok)throw new Error('Failed to load '+file+' (HTTP '+r.status+')');
+   buf=new Uint8Array(await r.arrayBuffer());
+  }catch(_){
+   const ab=await xhrFallback(ocrBase+file,'arraybuffer');
+   buf=ab?new Uint8Array(ab):null;
+  }
   if(!buf||buf.byteLength<1000)throw new Error('Invalid OCR language data: '+file);
   window._ocrAssetCache[key]=buf;
   return buf;
  };
+ const bytesToCachedB64=(cacheKey,u8)=>{
+  if(window._ocrAssetCache[cacheKey])return window._ocrAssetCache[cacheKey];
+  const parts=[],chunk=0x8000;
+  for(let i=0;i<u8.length;i+=chunk){
+   parts.push(String.fromCharCode.apply(null,u8.subarray(i,i+chunk)));
+  }
+  const b64=btoa(parts.join(''));
+  window._ocrAssetCache[cacheKey]=b64;
+  return b64;
+ };
  const safeLogger=m=>{if(typeof logger==='function'){try{logger(m);}catch(_){}}};
+ // Guard Tesseract.createWorker against silent worker errors / Android WebView stalls that otherwise hang forever
+ const createWorkerGuarded=(opts,timeoutMs=24000)=>new Promise((resolve,reject)=>{
+  let settled=false;
+  const tm=setTimeout(()=>{
+   if(settled)return;
+   settled=true;
+   reject(new Error('OCR engine startup timed out.'));
+  },timeoutMs);
+  const done=(ok,val)=>{
+   if(settled)return;
+   settled=true;
+   clearTimeout(tm);
+   if(ok)resolve(val);
+   else reject(val instanceof Error?val:new Error(String(val||'OCR worker failed')));
+  };
+  const guardedOpts=Object.assign({},opts,{
+   errorHandler:err=>done(false,err&&err.message?new Error(err.message):err)
+  });
+  Promise.resolve().then(()=>Tesseract.createWorker(useLang,1,guardedOpts)).then(w=>{
+   if(settled){try{w.terminate();}catch(_){}}
+   else done(true,w);
+  },err=>done(false,err));
+ });
  let lastErr=null;
- // Strategy 1: Self-contained Blob Worker with pre-fetched core + eng.traineddata.gz on main thread.
- // Fixes Android Capacitor WebView and Electron worker importScripts/fetch failures completely.
+ // Strategy 1: 100% Self-contained in-memory Blob Worker (core + worker + base64 traineddata).
+ // Zero fetch(), zero blob-URL fetch, zero importScripts(), zero IndexedDB inside the worker — works reliably in Android Capacitor WebView, Electron, and offline PWA.
  for(const coreFile of coreCandidates){
-  let blobUrls=[];
+  let workerUrl='';
   try{
    const[workerCode,coreCode,engBytes]=await Promise.all([
     fetchLocalText('worker.min.js'),
     fetchLocalText(coreFile),
     useLang==='eng'?fetchLocalBytes('eng.traineddata.gz'):Promise.resolve(null)
    ]);
-   let langBlobUrl='';
-   if(engBytes){
-    langBlobUrl=URL.createObjectURL(new Blob([engBytes],{type:'application/octet-stream'}));
-    blobUrls.push(langBlobUrl);
-   }
+   const langB64=engBytes?bytesToCachedB64('b64:eng.traineddata.gz',engBytes):'';
    const preamble='(function(){\n'
-    +'var _langUrl='+JSON.stringify(langBlobUrl)+';\n'
-    +'if(_langUrl&&typeof self.fetch==="function"){\n'
-    +' var _of=self.fetch.bind(self);\n'
+    +'var _langB64='+JSON.stringify(langB64)+';\n'
+    +'if(_langB64){\n'
+    +' var _of=typeof self.fetch==="function"?self.fetch.bind(self):null;\n'
     +' self.fetch=function(inp,init){\n'
     +'  var u=typeof inp==="string"?inp:(inp&&inp.url)||"";\n'
     +'  if(/\\/eng\\.traineddata(\\.gz)?(\\?|$)/i.test(u)){\n'
-    +'   return _of(_langUrl).catch(function(){return _of(inp,init);});\n'
+    +'   try{\n'
+    +'    var bin=atob(_langB64),n=bin.length,arr=new Uint8Array(n);\n'
+    +'    for(var i=0;i<n;i++)arr[i]=bin.charCodeAt(i);\n'
+    +'    return Promise.resolve(new Response(arr,{status:200,headers:{"Content-Type":"application/octet-stream"}}));\n'
+    +'   }catch(e){}\n'
     +'  }\n'
-    +'  return _of(inp,init);\n'
+    +'  return _of?_of(inp,init):Promise.reject(new Error("fetch unavailable"));\n'
     +' };\n'
     +'}\n'
     +'})();\n';
@@ -11134,8 +11191,7 @@ window._createLocalOcrWorker=async(lang='eng',logger=null)=>{
     [preamble,coreCode,'\n;if(typeof TesseractCore!=="undefined"){self.TesseractCore=TesseractCore;}\n',workerCode],
     {type:'application/javascript'}
    );
-   const workerUrl=URL.createObjectURL(combinedBlob);
-   blobUrls.push(workerUrl);
+   workerUrl=URL.createObjectURL(combinedBlob);
    const opts={
     workerPath:workerUrl,
     corePath:ocrBase+coreFile,
@@ -11145,21 +11201,20 @@ window._createLocalOcrWorker=async(lang='eng',logger=null)=>{
     logger:safeLogger
    };
    if(useLang==='eng')opts.langPath=langBase;
-   const worker=await Tesseract.createWorker(useLang,1,opts);
+   const worker=await createWorkerGuarded(opts,24000);
    const origTerm=worker.terminate.bind(worker);
    worker.terminate=async()=>{
     try{return await origTerm();}finally{
-     blobUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(_){}});
-     blobUrls=[];
+     if(workerUrl){try{URL.revokeObjectURL(workerUrl);}catch(_){}workerUrl='';}
     }
    };
    return worker;
   }catch(err){
-   blobUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(_){}});
+   if(workerUrl){try{URL.revokeObjectURL(workerUrl);}catch(_){}workerUrl='';}
    lastErr=err;
   }
  }
- // Strategy 2: Direct URL worker fallback
+ // Strategy 2: Direct URL worker fallback (guarded with timeout & errorHandler)
  for(const coreFile of coreCandidates){
   try{
    const opts={
@@ -11171,7 +11226,7 @@ window._createLocalOcrWorker=async(lang='eng',logger=null)=>{
     logger:safeLogger
    };
    if(useLang==='eng')opts.langPath=langBase;
-   return await Tesseract.createWorker(useLang,1,opts);
+   return await createWorkerGuarded(opts,24000);
   }catch(err){lastErr=err;}
  }
  throw lastErr||new Error('Could not start offline OCR engine.');
@@ -24480,6 +24535,55 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }catch(_){}
   return out;
  };
+ // Orientation helpers for horizontal, vertical (-90° ↑ / +90° ↓), upside-down (180°), and angled text blocks
+ const normBlockAngle=deg=>{
+  let a=((+deg||0)%360+360)%360;
+  if(a>180)a-=360;
+  if(Math.abs(a)<=3)return 0;
+  if(Math.abs(a-90)<=3)return 90;
+  if(Math.abs(a+90)<=3)return -90;
+  if(Math.abs(Math.abs(a)-180)<=3)return 180;
+  return Math.round(a*10)/10;
+ };
+ const getBlockGeom=(b,W,H,wPt)=>{
+  const ptScale=W/Math.max(1,wPt);
+  const angle=normBlockAngle(b&&b.angle||0);
+  const rad=angle*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
+  if(Math.abs(angle)<=0.5){
+   const ax=b.x*W,ay=b.y*H,lenPx=b.w*W,hPx=b.h*H;
+   const baseOffPx=(typeof b.baseYFrac==='number'&&!b.fromAnnot)?(b.baseYFrac*H-ay):(hPx*0.82);
+   return{angle:0,rad:0,cos:1,sin:0,ax,ay,lenPx,hPx,baseOffPx,ptScale};
+  }
+  const ax=(typeof b.ax==='number'?b.ax:b.x)*W;
+  const ay=(typeof b.ay==='number'?b.ay:b.y)*H;
+  const lenPx=Math.max(6,(b.lenPt||(b.w*wPt))*ptScale);
+  const hPx=Math.max(6,(b.hPtBox||(b.fs||12)*1.16)*ptScale);
+  const baseOffPx=(typeof b.baseOffPt==='number'?b.baseOffPt:(b.hPtBox||(b.fs||12)*1.16)*0.82)*ptScale;
+  return{angle,rad,cos,sin,ax,ay,lenPx,hPx,baseOffPx,ptScale};
+ };
+ // Extract an upright horizontal strip from bgCv for a rotated text block so visual style analysis works identically on vertical/angled text
+ const analyzeRotatedBlockVisuals=(bgCv,b,text,wPt,hPt)=>{
+  if(!bgCv||Math.abs(b.angle||0)<=0.5)return analyzeBlockVisuals(bgCv,b.x,b.y,b.w,b.h,text,hPt);
+  try{
+   const gm=getBlockGeom(b,bgCv.width,bgCv.height,wPt);
+   const pad=Math.max(6,Math.round(gm.hPx*0.45));
+   const sw=Math.max(12,Math.min(2400,Math.ceil(gm.lenPx)+pad*2));
+   const sh=Math.max(12,Math.min(600,Math.ceil(gm.hPx)+pad*2));
+   const tc=document.createElement('canvas');tc.width=sw;tc.height=sh;
+   const tg=tc.getContext('2d');
+   tg.fillStyle='#ffffff';tg.fillRect(0,0,sw,sh);
+   tg.save();
+   tg.translate(pad,pad);
+   tg.rotate(-gm.rad);
+   tg.translate(-gm.ax,-gm.ay);
+   tg.drawImage(bgCv,0,0);
+   tg.restore();
+   const stripHPt=sh/Math.max(0.01,gm.ptScale);
+   return analyzeBlockVisuals(tc,pad/sw,pad/sh,gm.lenPx/sw,gm.hPx/sh,text,stripHPt);
+  }catch(_){
+   return analyzeBlockVisuals(bgCv,b.x,b.y,b.w,b.h,text,hPt);
+  }
+ };
 
  const syncEditTextBar=()=>{
   const pg=curPage();
@@ -24499,7 +24603,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    const styleTags=[];
    if(b.origBold)styleTags.push('Bold');
    if(b.origItalic)styleTags.push('Italic');
-   const origDesc=`${b.origFontName||getPeFont(b.origFont||b.font).label}${styleTags.length?' '+styleTags.join(' '):''} · ${fmtPt(b.origFs||b.fs)} pt`;
+   const ang=normBlockAngle(b.angle||0);
+   const dirTag=ang===-90?' · Vertical ↑':(ang===90?' · Vertical ↓':(ang===180?' · Inverted':(Math.abs(ang)>0.5?` · ${ang}°`:'')));
+   const origDesc=`${b.origFontName||getPeFont(b.origFont||b.font).label}${styleTags.length?' '+styleTags.join(' '):''} · ${fmtPt(b.origFs||b.fs)} pt${dirTag}`;
    const customized=(b.font!==b.origFont||Math.abs((b.fs||12)-(b.origFs||12))>0.01||!!b.bold!==!!b.origBold||!!b.italic!==!!b.origItalic);
    const h=$('pe_et_hint');
    h.textContent='';
@@ -24668,7 +24774,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    }
   }
   peLive=null;
-  if(el){el.hidden=true;el.removeAttribute('data-placeholder');el.blur();}
+  if(el){el.hidden=true;el.style.transform='';el.style.transformOrigin='';el.removeAttribute('data-placeholder');el.blur();}
   if(doRender&&pg)renderPeCanvas();
  };
  const positionLiveEditor=()=>{
@@ -24680,10 +24786,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const ox=cr.left-sr.left+stage.scrollLeft;
   const oy=cr.top-sr.top+stage.scrollTop;
   const dw=cr.width,dh=cr.height,ptScale=dw/Math.max(1,pg.wPt);
-  let fsPx=14,fontSpec='',left=0,top=0,col='#111827',bg='transparent',val='';
+  let fsPx=14,fontSpec='',left=0,top=0,col='#111827',bg='transparent',val='',rotDeg=0;
   if(peLive.kind==='block'){
    const b=(pg.textBlocks||[])[peLive.idx];
    if(!b){closeLiveEditor(false);return;}
+   const gm=getBlockGeom(b,dw,dh,pg.wPt);
    fsPx=Math.max(6,(b.fs||12)*ptScale);
    fontSpec=getPeFontSpec(b.font,fsPx,b.bold,b.italic);
    peMeasureCtx.font=fontSpec;
@@ -24691,8 +24798,15 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    const asc=(typeof m.fontBoundingBoxAscent==='number'&&m.fontBoundingBoxAscent>0)?m.fontBoundingBoxAscent:(m.actualBoundingBoxAscent||fsPx*0.8);
    const desc=(typeof m.fontBoundingBoxDescent==='number'&&m.fontBoundingBoxDescent>0)?m.fontBoundingBoxDescent:(m.actualBoundingBoxDescent||fsPx*0.2);
    const baselineFromTop=(fsPx+asc-desc)/2;
-   left=ox+b.x*dw;
-   top=oy+(typeof b.baseYFrac==='number'&&!b.fromAnnot?(b.baseYFrac*dh-baselineFromTop):(b.y*dh));
+   rotDeg=gm.angle;
+   if(Math.abs(rotDeg)>0.5){
+    const localY=gm.baseOffPx-baselineFromTop;
+    left=ox+gm.ax-localY*gm.sin;
+    top=oy+gm.ay+localY*gm.cos;
+   }else{
+    left=ox+b.x*dw;
+    top=oy+(typeof b.baseYFrac==='number'&&!b.fromAnnot?(b.baseYFrac*dh-baselineFromTop):(b.y*dh));
+   }
    col=b.color||'#111827';
    bg='transparent';
    val=b.newText!=null?b.newText:'';
@@ -24711,6 +24825,8 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }
   el.style.left=left.toFixed(2)+'px';
   el.style.top=top.toFixed(2)+'px';
+  el.style.transformOrigin='0 0';
+  el.style.transform=Math.abs(rotDeg)>0.5?`rotate(${rotDeg}deg)`:'';
   el.style.font=fontSpec;
   el.style.lineHeight='1';
   el.style.color=col;
@@ -24732,15 +24848,16 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
  const openLiveEditor=(kind,idx,opts={})=>{
   const el=liveEl(),pg=curPage();if(!el||!pg)return;
-  let fontSpec='',val='',startXFrac=0;
+  let fontSpec='',val='',startXFrac=0,blockGm=null;
   const cr=cv.getBoundingClientRect();
-  const dw=cr.width||cv.clientWidth||1,ptScale=dw/Math.max(1,pg.wPt);
+  const dw=cr.width||cv.clientWidth||1,dh=cr.height||cv.clientHeight||1,ptScale=dw/Math.max(1,pg.wPt);
   if(kind==='block'){
    const b=(pg.textBlocks||[])[idx];if(!b)return;
    peLive={kind:'block',idx};
    val=b.newText!=null?b.newText:'';
    el.textContent=val;
    startXFrac=b.x;
+   blockGm=getBlockGeom(b,dw,dh,pg.wPt);
    fontSpec=getPeFontSpec(b.font,Math.max(6,(b.fs||12)*ptScale),b.bold,b.italic);
    ensurePeFontLoaded(b.font,b.bold,b.italic,()=>{if(peLive&&peLive.kind==='block'&&peLive.idx===idx)positionLiveEditor();});
   }else if(kind==='annot'){
@@ -24759,7 +24876,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    if(opts.selectAll){
     setLiveCaret(el,0,true);
    }else if(typeof opts.clickNx==='number'){
-    const pos=calcCaretPos(val,fontSpec,(opts.clickNx-startXFrac)*dw);
+    let relPx=(opts.clickNx-startXFrac)*dw;
+    if(blockGm&&Math.abs(blockGm.angle)>0.5&&typeof opts.clickNy==='number'){
+     relPx=(opts.clickNx*dw-blockGm.ax)*blockGm.cos+(opts.clickNy*dh-blockGm.ay)*blockGm.sin;
+    }
+    const pos=calcCaretPos(val,fontSpec,relPx);
     setLiveCaret(el,pos,false);
    }else{
     setLiveCaret(el,val.length,false);
@@ -24918,87 +25039,224 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    if(!pg.bgCv)await renderBgToCache(pg);
    const srcCv=await buildOcrCanvasForPage(pg);
    if(!srcCv||!srcCv.width||!srcCv.height)throw new Error('Page image is not ready yet.');
+   let ocrStage='Scanning text';
    worker=await window._createLocalOcrWorker('eng',m=>{
     if(!m)return;
     if(m.status==='loading tesseract core'||m.status==='loading language traineddata'){
      setOcrBtnLabel('Loading OCR…');
      $('pe_st').textContent='Loading offline OCR engine…';
+    }else if(m.status==='initializing tesseract'||m.status==='initializing api'){
+     setOcrBtnLabel('Init OCR…');
+     $('pe_st').textContent='Initializing offline OCR engine…';
     }else if(m.status==='recognizing text'){
      const pct=Math.round((m.progress||0)*100);
-     setOcrBtnLabel('OCR… '+pct+'%');
-     $('pe_st').textContent='Scanning text (OCR)… '+pct+'%';
+     setOcrBtnLabel(ocrStage==='Scanning text'?('OCR… '+pct+'%'):(ocrStage+' '+pct+'%'));
+     $('pe_st').textContent=`${ocrStage} (OCR)… ${pct}%`;
     }
    });
-   const inputBytes=await window._ocrInputFromSource(srcCv);
-   const res=await worker.recognize(inputBytes,{},{text:true,blocks:true});
-   const d=(res&&res.data)||{};
-   const rawLines=[];
-   const pushSplitLine=ln=>{
-    if(!ln||!ln.bbox)return;
-    const words=Array.isArray(ln.words)?ln.words.filter(w=>w&&w.bbox&&String(w.text||'').trim()):[];
-    const lh=Math.max(8,(ln.bbox.y1-ln.bbox.y0));
-    // Split wide column gaps (e.g. tables / two-column layouts) into independent editable segments
-    if(words.length>1){
-     const segs=[];
-     words.forEach(w=>{
-      const wt=String(w.text||'').trim();
-      const prev=segs[segs.length-1];
-      if(prev&&(w.bbox.x0-prev.bbox.x1)<lh*1.9){
-       prev.text+=' '+wt;
-       prev.words.push(w);
-       prev.bbox={
-        x0:Math.min(prev.bbox.x0,w.bbox.x0),y0:Math.min(prev.bbox.y0,w.bbox.y0),
-        x1:Math.max(prev.bbox.x1,w.bbox.x1),y1:Math.max(prev.bbox.y1,w.bbox.y1)
-       };
+   const collectLinesFromData=d=>{
+    const rawLines=[];
+    const pushSplitLine=ln=>{
+     if(!ln||!ln.bbox)return;
+     const words=Array.isArray(ln.words)?ln.words.filter(w=>w&&w.bbox&&String(w.text||'').trim()):[];
+     const lh=Math.max(8,(ln.bbox.y1-ln.bbox.y0));
+     // Split wide column gaps (e.g. tables / two-column layouts) into independent editable segments
+     if(words.length>1){
+      const segs=[];
+      words.forEach(w=>{
+       const wt=String(w.text||'').trim();
+       const wc=typeof w.confidence==='number'?w.confidence:(typeof ln.confidence==='number'?ln.confidence:75);
+       const prev=segs[segs.length-1];
+       if(prev&&(w.bbox.x0-prev.bbox.x1)<lh*1.9){
+        prev.text+=' '+wt;
+        prev.words.push(w);
+        prev.confSum+=wc;prev.confN++;
+        prev.bbox={
+         x0:Math.min(prev.bbox.x0,w.bbox.x0),y0:Math.min(prev.bbox.y0,w.bbox.y0),
+         x1:Math.max(prev.bbox.x1,w.bbox.x1),y1:Math.max(prev.bbox.y1,w.bbox.y1)
+        };
+       }else{
+        segs.push({
+         text:wt,words:[w],confSum:wc,confN:1,
+         bbox:{x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1},
+         baseline:ln.baseline||null,rowAttributes:ln.rowAttributes||null
+        });
+       }
+      });
+      segs.forEach(s=>{if(s.text)rawLines.push({text:s.text,words:s.words,bbox:s.bbox,baseline:s.baseline,rowAttributes:s.rowAttributes,conf:s.confN?s.confSum/s.confN:75});});
+      return;
+     }
+     const txt=String(ln.text||'').replace(/\s+/g,' ').trim();
+     const conf=words.length&&typeof words[0].confidence==='number'?words[0].confidence:(typeof ln.confidence==='number'?ln.confidence:75);
+     if(txt)rawLines.push({text:txt,bbox:ln.bbox,baseline:ln.baseline||null,rowAttributes:ln.rowAttributes||null,words,conf});
+    };
+    if(Array.isArray(d.blocks)&&d.blocks.length){
+     d.blocks.forEach(bl=>(bl.paragraphs||[]).forEach(pa=>(pa.lines||[]).forEach(pushSplitLine)));
+    }
+    if(!rawLines.length&&Array.isArray(d.lines)){
+     d.lines.forEach(pushSplitLine);
+    }
+    if(!rawLines.length&&Array.isArray(d.words)&&d.words.length){
+     const ws=d.words.filter(w=>w&&w.bbox&&String(w.text||'').trim()).sort((a,b)=>Math.abs(a.bbox.y0-b.bbox.y0)<Math.max(8,(a.bbox.y1-a.bbox.y0)*0.5)?(a.bbox.x0-b.bbox.x0):(a.bbox.y0-b.bbox.y0));
+     ws.forEach(w=>{
+      const prev=rawLines[rawLines.length-1],wh=Math.max(6,w.bbox.y1-w.bbox.y0);
+      const wc=typeof w.confidence==='number'?w.confidence:75;
+      if(prev&&Math.abs(prev.bbox.y0-w.bbox.y0)<wh*0.65&&(w.bbox.x0-prev.bbox.x1)<wh*1.9){
+       prev.text+=' '+String(w.text).trim();
+       prev.conf=(prev.conf+wc)*0.5;
+       prev.bbox={x0:Math.min(prev.bbox.x0,w.bbox.x0),y0:Math.min(prev.bbox.y0,w.bbox.y0),x1:Math.max(prev.bbox.x1,w.bbox.x1),y1:Math.max(prev.bbox.y1,w.bbox.y1)};
       }else{
-       segs.push({
-        text:wt,words:[w],
-        bbox:{x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1},
-        baseline:ln.baseline||null,rowAttributes:ln.rowAttributes||null
-       });
+       rawLines.push({text:String(w.text).trim(),conf:wc,bbox:{x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}});
       }
      });
-     segs.forEach(s=>{if(s.text)rawLines.push(s);});
-     return;
     }
-    const txt=String(ln.text||'').replace(/\s+/g,' ').trim();
-    if(txt)rawLines.push({text:txt,bbox:ln.bbox,baseline:ln.baseline||null,rowAttributes:ln.rowAttributes||null,words});
+    return rawLines.filter(ln=>ln.bbox.x1>ln.bbox.x0&&ln.bbox.y1>ln.bbox.y0&&ln.text.length>0);
    };
-   if(Array.isArray(d.blocks)&&d.blocks.length){
-    d.blocks.forEach(bl=>(bl.paragraphs||[]).forEach(pa=>(pa.lines||[]).forEach(pushSplitLine)));
-   }
-   if(!rawLines.length&&Array.isArray(d.lines)){
-    d.lines.forEach(pushSplitLine);
-   }
-   if(!rawLines.length&&Array.isArray(d.words)&&d.words.length){
-    const ws=d.words.filter(w=>w&&w.bbox&&String(w.text||'').trim()).sort((a,b)=>Math.abs(a.bbox.y0-b.bbox.y0)<Math.max(8,(a.bbox.y1-a.bbox.y0)*0.5)?(a.bbox.x0-b.bbox.x0):(a.bbox.y0-b.bbox.y0));
-    ws.forEach(w=>{
-     const prev=rawLines[rawLines.length-1],wh=Math.max(6,w.bbox.y1-w.bbox.y0);
-     if(prev&&Math.abs(prev.bbox.y0-w.bbox.y0)<wh*0.65&&(w.bbox.x0-prev.bbox.x1)<wh*1.9){
-      prev.text+=' '+String(w.text).trim();
-      prev.bbox={x0:Math.min(prev.bbox.x0,w.bbox.x0),y0:Math.min(prev.bbox.y0,w.bbox.y0),x1:Math.max(prev.bbox.x1,w.bbox.x1),y1:Math.max(prev.bbox.y1,w.bbox.y1)};
-     }else{
-      rawLines.push({text:String(w.text).trim(),bbox:{x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}});
-     }
-    });
-   }
-   $('pe_st').textContent='Detecting font styles, sizes & weights…';
    const W=srcCv.width,H=srcCv.height;
-   const blocks=rawLines.filter(ln=>ln.bbox.x1>ln.bbox.x0&&ln.bbox.y1>ln.bbox.y0&&ln.text.length>0).map(ln=>{
+   // Pass 1: Standard upright horizontal OCR (0°)
+   ocrStage='Scanning text';
+   const inputBytes=await window._ocrInputFromSource(srcCv);
+   const res0=await worker.recognize(inputBytes,{},{text:true,blocks:true});
+   const lines0=collectLinesFromData((res0&&res0.data)||{});
+   const blocks=[];
+   const overlapFrac=(r,list)=>{
+    const area=Math.max(1e-7,r.w*r.h);
+    let maxOv=0;
+    for(let i=0;i<list.length;i++){
+     const o=list[i];
+     const ix=Math.max(0,Math.min(r.x+r.w,o.x+o.w)-Math.max(r.x,o.x));
+     const iy=Math.max(0,Math.min(r.y+r.h,o.y+o.h)-Math.max(r.y,o.y));
+     const ov=(ix*iy)/area;
+     if(ov>maxOv)maxOv=ov;
+    }
+    return maxOv;
+   };
+   lines0.forEach(ln=>{
+    // Skip tiny garbage fragments on Pass 1 that may actually be slices of vertical text (very tall & narrow single char with low conf)
+    const bw=ln.bbox.x1-ln.bbox.x0,bh=ln.bbox.y1-ln.bbox.y0;
+    if(ln.text.length<=2&&(ln.conf||0)<48&&bh>bw*1.6)return;
     const nx=Math.max(0,ln.bbox.x0/W),ny=Math.max(0,ln.bbox.y0/H);
-    const nw=Math.max(0.012,Math.min(1-nx,(ln.bbox.x1-ln.bbox.x0)/W));
-    const nh=Math.max(0.01,Math.min(1-ny,(ln.bbox.y1-ln.bbox.y0)/H));
+    const nw=Math.max(0.012,Math.min(1-nx,bw/W));
+    const nh=Math.max(0.01,Math.min(1-ny,bh/H));
     const vis=analyzeBlockVisuals(srcCv,nx,ny,nw,nh,ln.text,pg.hPt,{baseline:ln.baseline,rowAttributes:ln.rowAttributes});
     const fMeta=getPeFont(vis.font);
-    return{
-     x:nx,y:ny,w:nw,h:nh,baseYFrac:vis.baseYFrac,
+    blocks.push({
+     x:nx,y:ny,w:nw,h:nh,baseYFrac:vis.baseYFrac,angle:0,
      origText:ln.text,newText:ln.text,
      fs:vis.fs,font:vis.font,bold:vis.bold,italic:vis.italic,color:vis.fg,bgColor:vis.bg,
      origFs:vis.fs,origFont:vis.font,origBold:vis.bold,origItalic:vis.italic,origColor:vis.fg,origBgColor:vis.bg,
      origFontName:fMeta.label+' (OCR)',
      manualStyle:false,edited:false,fromOcr:true
-    };
+    });
    });
+
+   // Build a masked canvas hiding already-detected text so vertical OCR passes focus cleanly on vertical/rotated text
+   const maskedCv=document.createElement('canvas');maskedCv.width=W;maskedCv.height=H;
+   const mg=maskedCv.getContext('2d');
+   mg.drawImage(srcCv,0,0);
+   const maskBlocksOnCanvas=list=>{
+    list.forEach(b=>{
+     const pad=Math.max(3,Math.round(Math.min(W,H)*0.0025));
+     mg.save();
+     mg.fillStyle=b.bgColor||'#ffffff';
+     mg.fillRect(Math.max(0,b.x*W-pad),Math.max(0,b.y*H-pad),b.w*W+pad*2,b.h*H+pad*2);
+     mg.restore();
+    });
+   };
+   maskBlocksOnCanvas(blocks);
+
+   // Fast check to see if any non-background ink remains before running vertical passes
+   const hasResidualInk=()=>{
+    try{
+     const tw=220,th=Math.max(60,Math.round(220*(H/Math.max(1,W))));
+     const tc=document.createElement('canvas');tc.width=tw;tc.height=th;
+     const tg=tc.getContext('2d');tg.drawImage(maskedCv,0,0,tw,th);
+     const d=tg.getImageData(0,0,tw,th).data;
+     const corners=[0,(tw-1)*4,((th-1)*tw)*4,((th-1)*tw+tw-1)*4];
+     let br=0,bg=0,bb=0;
+     corners.forEach(o=>{br+=d[o];bg+=d[o+1];bb+=d[o+2];});
+     br/=4;bg/=4;bb/=4;
+     let ink=0;
+     for(let i=0;i<d.length;i+=4){
+      if(Math.abs(d[i]-br)+Math.abs(d[i+1]-bg)+Math.abs(d[i+2]-bb)>70){ink++;if(ink>=18)return true;}
+     }
+     return false;
+    }catch(_){return true;}
+   };
+
+   let vertCount=0;
+   const runRotatedOcrPass=async(passLabel,dirMode)=>{
+    if(!hasResidualInk())return;
+    ocrStage=passLabel;
+    const rc=document.createElement('canvas');rc.width=H;rc.height=W;
+    const rg=rc.getContext('2d');
+    rg.fillStyle='#ffffff';rg.fillRect(0,0,H,W);
+    rg.save();
+    if(dirMode==='cw'){
+     // +90° CW makes vertical bottom-to-top (-90° ↑) text upright horizontal
+     rg.translate(H,0);rg.rotate(Math.PI/2);
+    }else{
+     // -90° CCW makes vertical top-to-bottom (+90° ↓) text upright horizontal
+     rg.translate(0,W);rg.rotate(-Math.PI/2);
+    }
+    rg.drawImage(maskedCv,0,0);
+    rg.restore();
+    const rotBytes=await window._ocrInputFromSource(rc);
+    const resR=await worker.recognize(rotBytes,{},{text:true,blocks:true});
+    const linesR=collectLinesFromData((resR&&resR.data)||{});
+    const added=[];
+    linesR.forEach(ln=>{
+     const txt=ln.text.trim();
+     const conf=typeof ln.conf==='number'?ln.conf:0;
+     const alphaNum=(txt.match(/[A-Za-z0-9]/g)||[]).length;
+     // Filter decorative border/graphic hallucinations while keeping real vertical words, codes & labels
+     if(alphaNum<1)return;
+     if(alphaNum===1&&conf<74)return;
+     if(alphaNum>=2&&conf<52)return;
+     const x0=ln.bbox.x0,y0=ln.bbox.y0,x1=ln.bbox.x1,y1=ln.bbox.y1;
+     const bw=x1-x0,bh=y1-y0;
+     if(bw<bh*0.65&&alphaNum<2)return;
+     let nx,ny,nw,nh,ax,ay,angle;
+     if(dirMode==='cw'){
+      // Inverse of +90° CW: ox = ry, oy = H - rx
+      nx=Math.max(0,y0/W);ny=Math.max(0,(H-x1)/H);
+      nw=Math.max(0.01,Math.min(1-nx,bh/W));nh=Math.max(0.01,Math.min(1-ny,bw/H));
+      ax=Math.max(0,Math.min(1,y0/W));ay=Math.max(0,Math.min(1,(H-x0)/H));
+      angle=-90;
+     }else{
+      // Inverse of -90° CCW: ox = W - ry, oy = rx
+      nx=Math.max(0,(W-y1)/W);ny=Math.max(0,x0/H);
+      nw=Math.max(0.01,Math.min(1-nx,bh/W));nh=Math.max(0.01,Math.min(1-ny,bw/H));
+      ax=Math.max(0,Math.min(1,(W-y0)/W));ay=Math.max(0,Math.min(1,x0/H));
+      angle=90;
+     }
+     if(overlapFrac({x:nx,y:ny,w:nw,h:nh},blocks)>0.35)return;
+     const vis=analyzeBlockVisuals(rc,Math.max(0,x0/H),Math.max(0,y0/W),Math.min(1-x0/H,bw/H),Math.min(1-y0/W,bh/W),txt,pg.wPt,{baseline:ln.baseline,rowAttributes:ln.rowAttributes});
+     const lenPt=Math.max(6,(bw/H)*pg.hPt);
+     const hPtBox=Math.max(6,(bh/W)*pg.wPt);
+     const baseOffPt=Math.max(hPtBox*0.45,Math.min(hPtBox*1.05,(vis.baseYFrac-(y0/W))*pg.wPt));
+     const fMeta=getPeFont(vis.font);
+     const blk={
+      x:nx,y:ny,w:nw,h:nh,baseYFrac:ny+nh*0.82,
+      angle,ax,ay,lenPt,hPtBox,baseOffPt,
+      origText:txt,newText:txt,
+      fs:vis.fs,font:vis.font,bold:vis.bold,italic:vis.italic,color:vis.fg,bgColor:vis.bg,
+      origFs:vis.fs,origFont:vis.font,origBold:vis.bold,origItalic:vis.italic,origColor:vis.fg,origBgColor:vis.bg,
+      origFontName:fMeta.label+' (OCR)',
+      manualStyle:false,edited:false,fromOcr:true
+     };
+     blocks.push(blk);
+     added.push(blk);
+     vertCount++;
+    });
+    if(added.length)maskBlocksOnCanvas(added);
+   };
+   // Pass 2: Vertical bottom-to-top (-90° ↑) text
+   await runRotatedOcrPass('Vertical OCR 1/2','cw');
+   // Pass 3: Vertical top-to-bottom (+90° ↓) text
+   await runRotatedOcrPass('Vertical OCR 2/2','ccw');
+
+   $('pe_st').textContent='Detecting font styles, sizes & directions…';
    pg.textBlocks=blocks;
    pg.textExtracted=true;
    pg.ocrDone=true;
@@ -25006,7 +25264,8 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     peEditIdx=-1;peSel=-1;peTool='edittext';
     syncSubBars();
     await renderPeCanvas();
-    $('pe_st').textContent=blocks.length?`OCR found ${blocks.length} editable text block${blocks.length===1?'':'s'} with font style & size detection — click any text on the page to edit live.`:'OCR found no readable text on this page.';
+    const vNote=vertCount?` (including ${vertCount} vertical)`:'';
+    $('pe_st').textContent=blocks.length?`OCR found ${blocks.length} editable text block${blocks.length===1?'':'s'}${vNote} — click any text on the page to edit live in its original direction.`:'OCR found no readable text on this page.';
    }
   }catch(err){
    $('pe_st').textContent='OCR failed: '+(err&&err.message?err.message:err);
@@ -25066,8 +25325,12 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     const sx=Math.hypot(m[0],m[1]);
     const sy=Math.hypot(m[2],m[3]);
     const fh=Math.max(4,sy||sx||it.height||12);
-    const fw=Math.max(6,(typeof it.width==='number'&&it.width>0)?it.width:(it.str.length*fh*0.5));
-    const xPt=m[4],baseY=m[5],yPt=baseY-fh*0.86,hPt=fh*1.16;
+    const angle=normBlockAngle(Math.atan2(m[1],m[0])*180/Math.PI);
+    const rad=angle*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),vx=-uy,vy=ux;
+    const rawAdv=(typeof it.width==='number'&&it.width>0)?it.width:((typeof it.height==='number'&&it.height>fh*1.4)?it.height:0);
+    const fw=Math.max(6,rawAdv||(it.str.length*fh*0.5));
+    const bx=m[4],by=m[5];
+    const u0=bx*ux+by*uy,u1=u0+fw,vBase=bx*vx+by*vy;
     const fInfo=getFontInfo(it);
     // Detect faux-italic via text transform matrix shear (common in Word/Chrome/LaTeX PDFs)
     const dot=m[0]*m[2]+m[1]*m[3];
@@ -25076,21 +25339,27 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     const isItalic=!!(fInfo.italic||matrixItalic);
     const wt=it.str.trim().length;
     raw.push({
-     str:it.str,x1:xPt,y1:yPt,x2:xPt+fw,y2:yPt+hPt,baseY,fh,
+     str:it.str,angle,angBucket:Math.round(angle/5),ux,uy,vx,vy,
+     u0,u1,vBase,baseY:by,fh,
      font:fInfo.font,bold:fInfo.bold,italic:isItalic,rawLabel:fInfo.rawLabel,opaque:fInfo.opaque,
      wt,
-     runs:[{wt,fh,font:fInfo.font,bold:fInfo.bold,italic:isItalic,rawLabel:fInfo.rawLabel,opaque:fInfo.opaque,baseY}]
+     runs:[{wt,fh,font:fInfo.font,bold:fInfo.bold,italic:isItalic,rawLabel:fInfo.rawLabel,opaque:fInfo.opaque,vBase,baseY:by}]
     });
    });
-   raw.sort((a,b)=>Math.abs(a.baseY-b.baseY)<Math.max(4,Math.min(a.fh,b.fh)*0.45)?(a.x1-b.x1):(a.baseY-b.baseY));
+   raw.sort((a,b)=>{
+    if(a.angBucket!==b.angBucket)return a.angBucket-b.angBucket;
+    if(Math.abs(a.vBase-b.vBase)<Math.max(4,Math.min(a.fh,b.fh)*0.45))return a.u0-b.u0;
+    return a.vBase-b.vBase;
+   });
    const lines=[];
    raw.forEach(it=>{
     const prev=lines[lines.length-1];
-    const sameLine=prev&&Math.abs(prev.baseY-it.baseY)<Math.max(4,Math.min(prev.fh,it.fh)*0.48);
-    const gap=prev?(it.x1-prev.x2):9999;
-    const closeX=prev&&gap<prev.fh*1.45&&gap>-prev.fh*0.5;
+    const sameAng=prev&&Math.abs(prev.angle-it.angle)<=4;
+    const sameLine=sameAng&&Math.abs(prev.vBase-it.vBase)<Math.max(4,Math.min(prev.fh,it.fh)*0.48);
+    const gap=prev?(it.u0-prev.u1):9999;
+    const closeU=prev&&gap<prev.fh*1.45&&gap>-prev.fh*0.5;
     // Detect duplicate-rendered faux-bold text (same string drawn twice with tiny offset)
-    const isDupFauxBold=prev&&sameLine&&Math.abs(it.x1-prev.x1)<Math.max(1.5,prev.fh*0.18)&&it.str.trim()===prev.str.trim();
+    const isDupFauxBold=prev&&sameLine&&Math.abs(it.u0-prev.u0)<Math.max(1.5,prev.fh*0.18)&&it.str.trim()===prev.str.trim();
     if(isDupFauxBold){
      prev.bold=true;
      prev.runs.forEach(r=>{r.bold=true;});
@@ -25098,12 +25367,11 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     }
     const sizeMatch=prev&&(Math.abs(prev.fh-it.fh)/Math.max(1,Math.min(prev.fh,it.fh))<0.15);
     const styleMatch=prev&&(prev.bold===it.bold&&prev.italic===it.italic&&prev.font===it.font);
-    const allowMerge=sameLine&&closeX&&sizeMatch&&(styleMatch||gap<prev.fh*0.18);
+    const allowMerge=sameLine&&closeU&&sizeMatch&&(styleMatch||gap<prev.fh*0.18);
     if(allowMerge){
      if(gap>prev.fh*0.16&&!prev.str.endsWith(' ')&&!it.str.startsWith(' '))prev.str+=' ';
      prev.str+=it.str;
-     prev.x1=Math.min(prev.x1,it.x1);prev.y1=Math.min(prev.y1,it.y1);
-     prev.x2=Math.max(prev.x2,it.x2);prev.y2=Math.max(prev.y2,it.y2);
+     prev.u0=Math.min(prev.u0,it.u0);prev.u1=Math.max(prev.u1,it.u1);
      prev.fh=Math.max(prev.fh,it.fh);
      prev.runs.push(it.runs[0]);
     }else{
@@ -25120,13 +25388,26 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
      if(nw>bestW){bestW=nw;bestKey=k;dom=r;}
     });
     const exactFs=Math.max(4,Math.min(144,Math.round(dom.fh*2)/2));
-    const nx=Math.max(0,ln.x1/Math.max(1,pg.wPt)),ny=Math.max(0,ln.y1/Math.max(1,pg.hPt));
-    const nw=Math.max(0.01,Math.min(1-nx,(ln.x2-ln.x1)/Math.max(1,pg.wPt)));
-    const nh=Math.max(0.01,Math.min(1-ny,(ln.y2-ln.y1)/Math.max(1,pg.hPt)));
+    const lenPt=Math.max(6,ln.u1-ln.u0),hPtBox=ln.fh*1.16,baseOffPt=ln.fh*0.86;
+    const bxPt=ln.u0*ln.ux+dom.vBase*ln.vx,byPt=ln.u0*ln.uy+dom.vBase*ln.vy;
+    const axPt=bxPt-baseOffPt*ln.vx,ayPt=byPt-baseOffPt*ln.vy;
+    const c1x=axPt,c1y=ayPt;
+    const c2x=axPt+lenPt*ln.ux,c2y=ayPt+lenPt*ln.uy;
+    const c3x=axPt+hPtBox*ln.vx,c3y=ayPt+hPtBox*ln.vy;
+    const c4x=c2x+hPtBox*ln.vx,c4y=c2y+hPtBox*ln.vy;
+    const minX=Math.min(c1x,c2x,c3x,c4x),maxX=Math.max(c1x,c2x,c3x,c4x);
+    const minY=Math.min(c1y,c2y,c3y,c4y),maxY=Math.max(c1y,c2y,c3y,c4y);
+    const nx=Math.max(0,minX/Math.max(1,pg.wPt)),ny=Math.max(0,minY/Math.max(1,pg.hPt));
+    const nw=Math.max(0.01,Math.min(1-nx,(maxX-minX)/Math.max(1,pg.wPt)));
+    const nh=Math.max(0.01,Math.min(1-ny,(maxY-minY)/Math.max(1,pg.hPt)));
     const baseYFrac=Math.max(0,Math.min(1,dom.baseY/Math.max(1,pg.hPt)));
+    const ax=Math.max(0,Math.min(1,axPt/Math.max(1,pg.wPt))),ay=Math.max(0,Math.min(1,ayPt/Math.max(1,pg.hPt)));
     const txt=ln.str.trim();
-    // Run visual pixel analysis on pg.bgCv to get accurate ink/bg color AND catch faux-bold / faux-italic / opaque subset fonts
-    const vis=analyzeBlockVisuals(pg.bgCv,nx,ny,nw,nh,txt,pg.hPt);
+    const geomStub={x:nx,y:ny,w:nw,h:nh,baseYFrac,angle:ln.angle,ax,ay,lenPt,hPtBox,baseOffPt};
+    // Run visual pixel analysis (un-rotating first if vertical/angled) for ink/bg color & faux-bold/italic
+    const vis=Math.abs(ln.angle)>0.5
+     ?analyzeRotatedBlockVisuals(pg.bgCv,geomStub,txt,pg.wPt,pg.hPt)
+     :analyzeBlockVisuals(pg.bgCv,nx,ny,nw,nh,txt,pg.hPt);
     let finalFont=dom.font;
     let finalBold=!!dom.bold;
     let finalItalic=!!dom.italic;
@@ -25140,6 +25421,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     if(PE_FONT_MAP[finalFont]&&PE_FONT_MAP[finalFont].gf)fontsToPreload.add(finalFont);
     return{
      x:nx,y:ny,w:nw,h:nh,baseYFrac,
+     angle:ln.angle,ax,ay,lenPt,hPtBox,baseOffPt,
      origText:txt,newText:txt,
      fs:exactFs,font:finalFont,bold:finalBold,italic:finalItalic,color:vis.fg,bgColor:vis.bg,
      origFs:exactFs,origFont:finalFont,origBold:finalBold,origItalic:finalItalic,origColor:vis.fg,origBgColor:vis.bg,
@@ -25331,23 +25613,24 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
 
  const drawTextBlockEdit=(g,b,W,H,wPt,skipText=false)=>{
-  const ptScale=W/Math.max(1,wPt),pad=1.6*ptScale;
-  const rx=b.x*W-pad,ry=b.y*H-pad,rw=b.w*W+pad*2,rh=b.h*H+pad*2;
+  const gm=getBlockGeom(b,W,H,wPt),pad=1.6*gm.ptScale;
   g.save();
+  g.translate(gm.ax,gm.ay);
+  if(Math.abs(gm.angle)>0.5)g.rotate(gm.rad);
   if(!b.noBg){
    g.fillStyle=b.bgColor||'#ffffff';
-   g.fillRect(rx,ry,rw,rh);
+   g.fillRect(-pad,-pad,gm.lenPx+pad*2,gm.hPx+pad*2);
   }
   if(b.newText&&!skipText){
-   const fs=(b.fs||12)*ptScale;
+   const fs=(b.fs||12)*gm.ptScale;
    g.font=getPeFontSpec(b.font,fs,b.bold,b.italic);
    g.fillStyle=b.color||'#111827';
-   if(typeof b.baseYFrac==='number'&&!b.fromAnnot){
+   if(!b.fromAnnot&&(Math.abs(gm.angle)>0.5||typeof b.baseYFrac==='number')){
     g.textBaseline='alphabetic';
-    g.fillText(b.newText,b.x*W,b.baseYFrac*H);
+    g.fillText(b.newText,0,gm.baseOffPx);
    }else{
     g.textBaseline='top';
-    g.fillText(b.newText,b.x*W,b.y*H+pad*0.35);
+    g.fillText(b.newText,0,pad*0.35);
    }
   }
   g.restore();
@@ -25391,47 +25674,43 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     drawTextBlockEdit(cx,b,dw,dh,pg.wPt,true);
    }
    const isLiveBlk=!!(peLive&&peLive.kind==='block'&&peLive.idx===idx);
-   if(peTool==='edittext'&&!isLiveBlk){
-    const bx=b.x*dw,by=b.y*dh,bw=b.w*dw,bh=b.h*dh;
-    const uY=(typeof b.baseYFrac==='number'&&!b.fromAnnot)?(b.baseYFrac*dh+2):(by+bh+1);
+   if((peTool==='edittext'||peTool==='eraser'||(peTool==='select'&&idx===peHoverBlock&&!peLive))&&!isLiveBlk){
+    const gm=getBlockGeom(b,dw,dh,pg.wPt);
+    const uY=(!b.fromAnnot&&(Math.abs(gm.angle)>0.5||typeof b.baseYFrac==='number'))?(gm.baseOffPx+2):(gm.hPx+1);
     cx.save();
-    if(idx===peHoverBlock){
-     cx.fillStyle='rgba(37,99,235,0.08)';cx.fillRect(bx-1,by-1,bw+2,bh+2);
-     cx.strokeStyle='rgba(37,99,235,0.55)';cx.lineWidth=1;
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
-    }else if(idx===peEditIdx){
-     cx.strokeStyle='rgba(37,99,235,0.5)';cx.lineWidth=1.2;
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
-    }else if(b.edited){
-     cx.strokeStyle='rgba(5,150,105,0.45)';cx.lineWidth=1;
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
-    }else{
-     cx.strokeStyle='rgba(37,99,235,0.18)';cx.lineWidth=0.8;
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
+    cx.translate(gm.ax,gm.ay);
+    if(Math.abs(gm.angle)>0.5)cx.rotate(gm.rad);
+    if(peTool==='edittext'){
+     if(idx===peHoverBlock){
+      cx.fillStyle='rgba(37,99,235,0.08)';cx.fillRect(-1,-1,gm.lenPx+2,gm.hPx+2);
+      cx.strokeStyle='rgba(37,99,235,0.55)';cx.lineWidth=1;
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }else if(idx===peEditIdx){
+      cx.strokeStyle='rgba(37,99,235,0.5)';cx.lineWidth=1.2;
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }else if(b.edited){
+      cx.strokeStyle='rgba(5,150,105,0.45)';cx.lineWidth=1;
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }else{
+      cx.strokeStyle='rgba(37,99,235,0.18)';cx.lineWidth=0.8;
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }
+    }else if(peTool==='eraser'){
+     const isErased=!!(b.edited&&!b.newText);
+     const brushing=!!(peDrag&&peDrag.type==='eraseBrush'&&peDrag.brushed);
+     if(idx===peHoverBlock&&!brushing){
+      cx.strokeStyle=isErased?'rgba(5,150,105,0.85)':'rgba(220,38,38,0.85)';
+      cx.lineWidth=1.8;
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }else if(isErased){
+      cx.strokeStyle='rgba(220,38,38,0.32)';cx.lineWidth=1;cx.setLineDash([3,3]);
+      cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
+     }
+    }else if(peTool==='select'&&idx===peHoverBlock&&!peLive){
+     cx.fillStyle='rgba(37,99,235,0.05)';cx.fillRect(-1,-1,gm.lenPx+2,gm.hPx+2);
+     cx.strokeStyle='rgba(37,99,235,0.38)';cx.lineWidth=1;
+     cx.beginPath();cx.moveTo(0,uY);cx.lineTo(gm.lenPx,uY);cx.stroke();
     }
-    cx.restore();
-   }else if(peTool==='eraser'&&!isLiveBlk){
-    const bx=b.x*dw,by=b.y*dh,bw=b.w*dw,bh=b.h*dh;
-    const uY=(typeof b.baseYFrac==='number'&&!b.fromAnnot)?(b.baseYFrac*dh+2):(by+bh+1);
-    const isErased=!!(b.edited&&!b.newText);
-    const brushing=!!(peDrag&&peDrag.type==='eraseBrush'&&peDrag.brushed);
-    cx.save();
-    if(idx===peHoverBlock&&!brushing){
-     cx.strokeStyle=isErased?'rgba(5,150,105,0.85)':'rgba(220,38,38,0.85)';
-     cx.lineWidth=1.8;
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
-    }else if(isErased){
-     cx.strokeStyle='rgba(220,38,38,0.32)';cx.lineWidth=1;cx.setLineDash([3,3]);
-     cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
-    }
-    cx.restore();
-   }else if(peTool==='select'&&idx===peHoverBlock&&!peLive){
-    const bx=b.x*dw,by=b.y*dh,bw=b.w*dw,bh=b.h*dh;
-    const uY=(typeof b.baseYFrac==='number'&&!b.fromAnnot)?(b.baseYFrac*dh+2):(by+bh+1);
-    cx.save();
-    cx.fillStyle='rgba(37,99,235,0.05)';cx.fillRect(bx-1,by-1,bw+2,bh+2);
-    cx.strokeStyle='rgba(37,99,235,0.38)';cx.lineWidth=1;
-    cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
     cx.restore();
    }
   });
@@ -25487,10 +25766,14 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
  const hitTestTextBlock=(pg,nx,ny,dw,dh)=>{
   const blocks=(pg&&pg.textBlocks)||[];
-  const padX=6/Math.max(1,dw),padY=6/Math.max(1,dh);
+  const px=nx*dw,py=ny*dh,pad=6;
   for(let i=blocks.length-1;i>=0;i--){
    const b=blocks[i];
-   if(nx>=b.x-padX&&nx<=b.x+b.w+padX&&ny>=b.y-padY&&ny<=b.y+b.h+padY)return i;
+   const gm=getBlockGeom(b,dw,dh,pg.wPt||595);
+   const dx=px-gm.ax,dy=py-gm.ay;
+   const lx=dx*gm.cos+dy*gm.sin;
+   const ly=-dx*gm.sin+dy*gm.cos;
+   if(lx>=-pad&&lx<=gm.lenPx+pad&&ly>=-pad&&ly<=gm.hPx+pad)return i;
   }
   return -1;
  };
@@ -25544,7 +25827,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    peEditIdx=hit;syncEditTextBar();
    if(hit>=0&&pg.textBlocks[hit]){
     e.preventDefault();
-    openLiveEditor('block',hit,{clickNx:nx,selectAll:e.detail>=2});
+    openLiveEditor('block',hit,{clickNx:nx,clickNy:ny,selectAll:e.detail>=2});
    }else{
     closeLiveEditor(true);
    }
@@ -25582,7 +25865,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     e.preventDefault();
     peTool='edittext';peEditIdx=txtHit;peSel=-1;
     syncSubBars();
-    openLiveEditor('block',txtHit,{clickNx:nx,selectAll:e.detail>=2});
+    openLiveEditor('block',txtHit,{clickNx:nx,clickNy:ny,selectAll:e.detail>=2});
     return;
    }
    const st=$('pe_stage');
@@ -25992,7 +26275,17 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   closeLiveEditor(false);
   pg.rot=(pg.rot+90)%360;pg.bgCv=null;pg.hiBgCv=null;pg._hiTargetW=0;cancelPeHiRender();peEditIdx=-1;
   if(!(pg.textBlocks||[]).some(b=>b.edited)){pg.textExtracted=false;pg.textBlocks=[];pg.ocrDone=false;}
-  else{(pg.textBlocks||[]).forEach(b=>{const nx=1-(b.y+b.h),ny=b.x,nw=b.h,nh=b.w;b.x=nx;b.y=ny;b.w=nw;b.h=nh;});}
+  else{(pg.textBlocks||[]).forEach(b=>{
+   const oldW=b.w,oldH=b.h;
+   const nx=1-(b.y+b.h),ny=b.x,nw=b.h,nh=b.w;
+   const oldAx=typeof b.ax==='number'?b.ax:b.x,oldAy=typeof b.ay==='number'?b.ay:b.y;
+   if(typeof b.lenPt!=='number')b.lenPt=oldW*pg.wPt;
+   if(typeof b.hPtBox!=='number')b.hPtBox=oldH*pg.hPt;
+   if(typeof b.baseOffPt!=='number')b.baseOffPt=(typeof b.baseYFrac==='number'?(b.baseYFrac-b.y)*pg.hPt:b.hPtBox*0.82);
+   b.x=nx;b.y=ny;b.w=nw;b.h=nh;
+   b.ax=1-oldAy;b.ay=oldAx;
+   b.angle=normBlockAngle((b.angle||0)+90);
+  });}
   pg.annots.forEach(a=>{
    if(a.type==='path')a.pts=a.pts.map(([x,y])=>[1-y,x]);
    else if(a.type==='shape'){const x1=1-a.y1,y1=a.x1,x2=1-a.y2,y2=a.x2;a.x1=x1;a.y1=y1;a.x2=x2;a.y2=y2;}
@@ -26173,16 +26466,36 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     for(const b of (pg.textBlocks||[])){
      if(!b.edited)continue;
      const pad=1.6;
-     outPg.drawRectangle({x:Math.max(0,b.x*W-pad),y:Math.max(0,H-(b.y+b.h)*H-pad),width:b.w*W+pad*2,height:b.h*H+pad*2,color:hexRgb(b.bgColor||'#ffffff')});
-     if(b.newText){
-      const fMeta=getPeFont(b.font);
-      if(fMeta.std&&isWinAnsi(b.newText)){
-       const fn=pickStdFont(b.font,b.bold,b.italic);
-       const fs=b.fs||12;
-       const yBase=(typeof b.baseYFrac==='number')?(H-b.baseYFrac*H):(H-b.y*H-fs*0.92);
-       outPg.drawText(b.newText,{x:b.x*W,y:yBase,size:fs,font:fn,color:hexRgb(b.color||'#111827')});
-      }else{
-       overlayList.push({type:'textBlock',x:b.x,y:b.y,w:b.w,h:b.h,baseYFrac:b.baseYFrac,newText:b.newText,font:b.font||'sans',fs:b.fs||12,bold:!!b.bold,italic:!!b.italic,bgColor:b.bgColor||'#ffffff',color:b.color||'#111827',noBg:true,edited:true});
+     const ang=normBlockAngle(b.angle||0);
+     if(Math.abs(ang)>0.5){
+      const gm=getBlockGeom(b,W,H,W);
+      const blSx=gm.ax-pad*gm.cos-(gm.hPx+pad)*gm.sin;
+      const blSy=gm.ay-pad*gm.sin+(gm.hPx+pad)*gm.cos;
+      outPg.drawRectangle({x:blSx,y:H-blSy,width:gm.lenPx+pad*2,height:gm.hPx+pad*2,rotate:PDFLib.degrees(-ang),color:hexRgb(b.bgColor||'#ffffff')});
+      if(b.newText){
+       const fMeta=getPeFont(b.font);
+       if(fMeta.std&&isWinAnsi(b.newText)){
+        const fn=pickStdFont(b.font,b.bold,b.italic);
+        const fs=b.fs||12;
+        const baseSx=gm.ax-gm.baseOffPx*gm.sin;
+        const baseSy=gm.ay+gm.baseOffPx*gm.cos;
+        outPg.drawText(b.newText,{x:baseSx,y:H-baseSy,size:fs,font:fn,color:hexRgb(b.color||'#111827'),rotate:PDFLib.degrees(-ang)});
+       }else{
+        overlayList.push({type:'textBlock',x:b.x,y:b.y,w:b.w,h:b.h,baseYFrac:b.baseYFrac,angle:ang,ax:b.ax,ay:b.ay,lenPt:b.lenPt,hPtBox:b.hPtBox,baseOffPt:b.baseOffPt,newText:b.newText,font:b.font||'sans',fs:b.fs||12,bold:!!b.bold,italic:!!b.italic,bgColor:b.bgColor||'#ffffff',color:b.color||'#111827',noBg:true,edited:true});
+       }
+      }
+     }else{
+      outPg.drawRectangle({x:Math.max(0,b.x*W-pad),y:Math.max(0,H-(b.y+b.h)*H-pad),width:b.w*W+pad*2,height:b.h*H+pad*2,color:hexRgb(b.bgColor||'#ffffff')});
+      if(b.newText){
+       const fMeta=getPeFont(b.font);
+       if(fMeta.std&&isWinAnsi(b.newText)){
+        const fn=pickStdFont(b.font,b.bold,b.italic);
+        const fs=b.fs||12;
+        const yBase=(typeof b.baseYFrac==='number')?(H-b.baseYFrac*H):(H-b.y*H-fs*0.92);
+        outPg.drawText(b.newText,{x:b.x*W,y:yBase,size:fs,font:fn,color:hexRgb(b.color||'#111827')});
+       }else{
+        overlayList.push({type:'textBlock',x:b.x,y:b.y,w:b.w,h:b.h,baseYFrac:b.baseYFrac,angle:0,newText:b.newText,font:b.font||'sans',fs:b.fs||12,bold:!!b.bold,italic:!!b.italic,bgColor:b.bgColor||'#ffffff',color:b.color||'#111827',noBg:true,edited:true});
+       }
       }
      }
     }
