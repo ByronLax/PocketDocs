@@ -9195,8 +9195,8 @@ html[data-land="1"][data-land-scroll="1"] body{
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_fliph{grid-column:9 / span 4!important;grid-row:2!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_flipv{grid-column:13 / span 4!important;grid-row:2!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_undo{grid-column:17 / span 4!important;grid-row:2!important}
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_cmode{grid-column:1 / span 7!important;grid-row:3!important}
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_enh{grid-column:8 / span 8!important;grid-row:3!important}
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools #pf_u_cmode.pf-cmode-seg{grid-column:1 / span 7!important;grid-row:3!important}
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select#pf_u_enh.pf-enh-sel{grid-column:8 / span 8!important;grid-row:3!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-at-more-wrap{grid-column:16 / span 5!important;grid-row:3!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_shield{grid-column:1 / span 6!important;grid-row:4!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_bleed{grid-column:7 / span 4!important;grid-row:4!important}
@@ -9255,23 +9255,23 @@ html[data-land="1"][data-land-scroll="1"] body{
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_fliph{grid-column:17 / span 2!important;grid-row:1!important}
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_flipv{grid-column:19 / span 2!important;grid-row:1!important}
  /* Row 2: Roomy Mode segmented control · Filter selector · Document actions */
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg{
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools #pf_u_cmode.pf-cmode-seg{
   grid-column:1 / span 6!important;grid-row:2!important;
   height:36px!important;min-height:36px!important;padding:3px!important;border-radius:9px!important;
   background:color-mix(in srgb,var(--bd) 26%,var(--soft))!important;
   border:1px solid color-mix(in srgb,var(--bd) 72%,transparent)!important;
  }
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button{
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools #pf_u_cmode.pf-cmode-seg button{
   height:28px!important;min-height:28px!important;padding:0 8px!important;
   font-size:12px!important;font-weight:650!important;border-radius:6.5px!important;
   background:transparent!important;border:1px solid transparent!important;color:var(--mut)!important;box-shadow:none!important;
  }
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-cmode-seg button.on{
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools #pf_u_cmode.pf-cmode-seg button.on{
   background:var(--card)!important;color:var(--fg)!important;
   border-color:color-mix(in srgb,var(--bd) 76%,transparent)!important;
   box-shadow:0 1px 2px rgba(15,23,42,.08)!important;
  }
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_u_enh{
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select#pf_u_enh.pf-enh-sel{
   grid-column:7 / span 9!important;grid-row:2!important;
   height:36px!important;min-height:36px!important;line-height:34px!important;
   padding:0 28px 0 11px!important;font-size:12px!important;font-weight:600!important;border-radius:9px!important;
@@ -9322,7 +9322,7 @@ html[data-land="1"][data-land-scroll="1"] body{
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-lbl-btn:where(:not(#pf_u_more_btn):not(.pf-opt-btn):not(#pf_u_restore_orig)).on,
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools button.pf-opt-btn.on,
  :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools .pf-delpx-chk.on,
- :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools #pf_u_enh.on{
+ :root:not([data-land="1"]) #v-add:not([hidden]):has(#list > .card):not([data-pf-step="preview"]) #pf_active_tools select#pf_u_enh.pf-enh-sel.on{
   background:color-mix(in srgb,var(--acc) 14%,var(--card))!important;
   background-color:color-mix(in srgb,var(--acc) 14%,var(--card))!important;
   border-color:color-mix(in srgb,var(--acc) 62%,var(--bd))!important;
