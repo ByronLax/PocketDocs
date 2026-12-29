@@ -1807,6 +1807,7 @@
    ws.classList.toggle('vs-full', on);
    document.body.classList.toggle('vs-fs-open', on);
    if ($('vs_fs_btn')) {
+    $('vs_fs_btn').classList.toggle('on', on);
     $('vs_fs_btn').innerHTML = on ? FS_EXIT_SVG : FS_ENTER_SVG;
     $('vs_fs_btn').title = on ? 'Exit full-screen edit (Esc)' : 'Full-screen edit (or double-tap stage)';
     $('vs_fs_btn').setAttribute('aria-label', on ? 'Exit full-screen edit' : 'Toggle full-screen edit');
