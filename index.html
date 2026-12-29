@@ -4929,9 +4929,10 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
  margin-top:9px;padding-top:11px;border-top:1px solid var(--pe-sep)!important;
 }
 #v-pdfed #pe_tools button[data-t="select"],
-#v-pdfed #pe_tools button[data-t="edittext"],
+#v-pdfed #pe_tools button[data-t="edittext"]{grid-column:span 3}
 #v-pdfed #pe_tools button[data-t="text"],
-#v-pdfed #pe_tools button[data-action="ocr"]{grid-column:span 3}
+#v-pdfed #pe_tools button[data-t="eraser"],
+#v-pdfed #pe_tools button[data-action="ocr"]{grid-column:span 2}
 #v-pdfed #pe_tools button[data-t="draw"],
 #v-pdfed #pe_tools button[data-t="hi"],
 #v-pdfed #pe_tools button[data-t="shape"],
@@ -4945,6 +4946,7 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
  transition:background .12s,color .12s,box-shadow .12s;
 }
 #v-pdfed #pe_tools button[data-t="edittext"]::before,
+#v-pdfed #pe_tools button[data-t="eraser"]::before,
 #v-pdfed #pe_tools button[data-action="ocr"]::before,
 #v-pdfed #pe_tools button[data-t="hi"]::before,
 #v-pdfed #pe_tools button[data-t="stamp"]::before{
@@ -4952,6 +4954,7 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
  width:1px;height:22px;background:var(--pe-sep);pointer-events:none;
 }
 #v-pdfed #pe_tools button[data-t="text"]::after,
+#v-pdfed #pe_tools button[data-t="eraser"]::after,
 #v-pdfed #pe_tools button[data-action="ocr"]::after,
 #v-pdfed #pe_tools button[data-t="shape"]::after,
 #v-pdfed #pe_tools button[data-t="stamp"]::after{
@@ -4960,7 +4963,8 @@ body.vs-fs-open:has(#v-vector:not([hidden]) #vs_ws.vs-full){overflow:hidden!impo
 }
 #v-pdfed #pe_tools button.on::before,
 #v-pdfed #pe_tools button[data-t="select"].on+button[data-t="edittext"]::before,
-#v-pdfed #pe_tools button[data-t="text"].on+button[data-action="ocr"]::before,
+#v-pdfed #pe_tools button[data-t="text"].on+button[data-t="eraser"]::before,
+#v-pdfed #pe_tools button[data-t="eraser"].on+button[data-action="ocr"]::before,
 #v-pdfed #pe_tools button[data-t="draw"].on+button[data-t="hi"]::before,
 #v-pdfed #pe_tools button[data-t="shape"].on+button[data-t="stamp"]::before{
  opacity:0;
@@ -9685,6 +9689,7 @@ html[data-land="1"][data-land-scroll="1"] body{
    <button type="button" class="on" data-t="select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6 1.5L10 20z"/></svg><span>Select</span></button>
    <button type="button" data-t="edittext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span>Edit Text</span></button>
    <button type="button" data-t="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M10 6v12M18 11v6M15 14h6"/></svg><span>Add Text</span></button>
+   <button type="button" data-t="eraser" title="Tap any PDF text to erase it or drag over any area to wipe it clean"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><path d="M6 11l7 7"/></svg><span>Erase Text</span></button>
    <button type="button" id="pe_ocr_quick" data-action="ocr" title="Run offline OCR so you can click and edit scanned or image text directly on the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 12h10M9 8h6M9 16h6"/></svg><span>Scan OCR</span></button>
    <div class="pe-tools-sec">Markup &amp; Insert</div>
    <button type="button" data-t="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Draw</span></button>
@@ -9791,6 +9796,17 @@ html[data-land="1"][data-land-scroll="1"] body{
     <button type="button" class="g sm" id="pe_zm_done">Done</button>
    </div>
    <span class="pe-sub-note">Tap page to zoom, drag left/right to scrub-zoom, or pinch with 2 fingers.</span>
+  </div>
+  <div class="ed-bar" id="pe_sub_eraser" hidden>
+   <div class="pe-row pe-row-sp" style="flex-wrap:wrap">
+    <label class="lock pe-chk-inline" title="Automatically match the page background color around erased text"><input id="pe_er_auto" type="checkbox" checked><span>Auto-match bg</span></label>
+    <div class="pe-col-pick">
+     <input id="pe_er_col" type="color" value="#ffffff" title="Manual eraser fill color" aria-label="Eraser fill color">
+     <span class="pe-row-lbl-sm">Fill</span>
+    </div>
+    <button type="button" class="g sm" id="pe_er_undo" title="Restore last erased text or area" disabled>Restore</button>
+   </div>
+   <span class="pe-sub-note">Tap any text to erase it instantly, or drag a box over any word or area to wipe it clean.</span>
   </div>
   <div class="ed-bar" id="pe_style_bar">
    <div class="pe-row pe-row-sp">
@@ -24529,6 +24545,12 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   if(isZm)cv.style.cursor=outMode?'zoom-out':'zoom-in';
  };
 
+ const syncEraserBar=()=>{
+  const pg=curPage();
+  const btn=$('pe_er_undo');
+  if(btn)btn.disabled=!(pg&&pg._erUndo&&pg._erUndo.length);
+ };
+
  const syncSubBars=()=>{
   document.querySelectorAll('#pe_tools button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===peTool));
   const selTxt=getSelTextAnnot();
@@ -24537,6 +24559,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   $('pe_sub_shape').hidden=peTool!=='shape';
   $('pe_sub_stamp').hidden=peTool!=='stamp';
   if($('pe_sub_zoom'))$('pe_sub_zoom').hidden=peTool!=='zoom';
+  if($('pe_sub_eraser'))$('pe_sub_eraser').hidden=peTool!=='eraser';
   if(peTool==='zoom'){
    syncZoomToolUi();
   }else{
@@ -24545,6 +24568,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   }
   if(peTool==='edittext')syncEditTextBar();
   if(peTool==='text'||selTxt)syncTextBarForSelected();
+  if(peTool==='eraser')syncEraserBar();
   syncOcrQuick();
  };
  let peLive=null,peOcrBusy=false,peHoverBlock=-1;
@@ -25214,7 +25238,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1);
    const lw=(a.widthPt||2.5)*ptScale;
    g.lineWidth=lw;g.strokeStyle=a.color||'#111827';g.fillStyle=a.color||'#111827';
-   if(a.kind==='whiteout'){g.fillStyle='#ffffff';g.fillRect(rx,ry,rw,rh);}
+   if(a.kind==='whiteout'){g.fillStyle=a.fill||'#ffffff';g.fillRect(rx,ry,rw,rh);}
    else if(a.kind==='fillrect'){g.fillRect(rx,ry,rw,rh);}
    else if(a.kind==='rect'){g.strokeRect(rx,ry,rw,rh);}
    else if(a.kind==='ellipse'){g.beginPath();g.ellipse(rx+rw/2,ry+rh/2,Math.max(2,rw/2),Math.max(2,rh/2),0,0,Math.PI*2);g.stroke();}
@@ -25322,6 +25346,24 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
      cx.beginPath();cx.moveTo(bx,uY);cx.lineTo(bx+bw,uY);cx.stroke();
     }
     cx.restore();
+   }else if(peTool==='eraser'&&!isLiveBlk){
+    const bx=b.x*dw,by=b.y*dh,bw=b.w*dw,bh=b.h*dh;
+    const isErased=!!(b.edited&&!b.newText);
+    cx.save();
+    if(idx===peHoverBlock){
+     cx.fillStyle=isErased?'rgba(16,185,129,0.14)':'rgba(239,68,68,0.16)';
+     cx.fillRect(bx-1,by-1,bw+2,bh+2);
+     cx.strokeStyle=isErased?'rgba(5,150,105,0.78)':'rgba(220,38,38,0.82)';
+     cx.lineWidth=1.3;cx.setLineDash([4,3]);
+     cx.strokeRect(bx-1,by-1,bw+2,bh+2);
+    }else if(isErased){
+     cx.strokeStyle='rgba(220,38,38,0.28)';cx.lineWidth=0.9;cx.setLineDash([3,3]);
+     cx.strokeRect(bx-1,by-1,bw+2,bh+2);
+    }else{
+     cx.strokeStyle='rgba(220,38,38,0.16)';cx.lineWidth=0.8;
+     cx.beginPath();cx.moveTo(bx,by+bh+1);cx.lineTo(bx+bw,by+bh+1);cx.stroke();
+    }
+    cx.restore();
    }else if(peTool==='select'&&idx===peHoverBlock&&!peLive){
     const bx=b.x*dw,by=b.y*dh,bw=b.w*dw,bh=b.h*dh;
     const uY=(typeof b.baseYFrac==='number'&&!b.fromAnnot)?(b.baseYFrac*dh+2):(by+bh+1);
@@ -25343,8 +25385,18 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     cx.restore();
    }
   });
+  if(peDrag&&peDrag.type==='eraseBox'&&peDrag.dragged){
+   const ex=Math.min(peDrag.x1,peDrag.x2)*dw,ey=Math.min(peDrag.y1,peDrag.y2)*dh;
+   const ew=Math.abs(peDrag.x2-peDrag.x1)*dw,eh=Math.abs(peDrag.y2-peDrag.y1)*dh;
+   cx.save();
+   cx.fillStyle='rgba(239,68,68,0.14)';cx.fillRect(ex,ey,ew,eh);
+   cx.strokeStyle='#dc2626';cx.lineWidth=1.5;cx.setLineDash([5,4]);
+   cx.strokeRect(ex,ey,ew,eh);
+   cx.restore();
+  }
   if(peLive)positionLiveEditor();
   if(peTool==='edittext')syncEditTextBar();
+  if(peTool==='eraser')syncEraserBar();
   syncOcrQuick();
   $('pe_del').disabled=peSel<0||peSel>=pg.annots.length;
   if($('pe_redo'))$('pe_redo').disabled=!(pg._redo&&pg._redo.length);
@@ -25478,6 +25530,13 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    }
    syncSubBars();renderPeCanvas();return;
   }
+  if(peTool==='eraser'){
+   e.preventDefault();
+   if(peLive)closeLiveEditor(false);
+   peDrag={type:'eraseBox',x1:nx,y1:ny,x2:nx,y2:ny,sx:e.clientX,sy:e.clientY,dragged:false,t0:performance.now()};
+   try{cv.setPointerCapture(e.pointerId);}catch(_){}
+   return;
+  }
   if(peTool==='text'){
    e.preventDefault();
    const fid=$('pe_txt_font').value||'sans';
@@ -25525,8 +25584,14 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
    return;
   }
   const[nx,ny]=getNormPt(e);
+  if(peDrag&&peDrag.type==='eraseBox'){
+   if(!peDrag.dragged&&Math.hypot(e.clientX-peDrag.sx,e.clientY-peDrag.sy)>5)peDrag.dragged=true;
+   peDrag.x2=nx;peDrag.y2=ny;
+   if(peDrag.dragged)renderPeCanvas();
+   return;
+  }
   if(!peDrag){
-   if((peTool==='edittext'||peTool==='select')&&!peLive){
+   if((peTool==='edittext'||peTool==='select'||peTool==='eraser')&&!peLive){
     const dw=cv.clientWidth||1,dh=cv.clientHeight||1;
     let overAnnot=false;
     if(peTool==='select'){
@@ -25537,6 +25602,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     }
     const nhit=overAnnot?-1:hitTestTextBlock(pg,nx,ny,dw,dh);
     if(peTool==='select')cv.style.cursor=overAnnot?'move':(nhit>=0?'text':'default');
+    else if(peTool==='eraser')cv.style.cursor=nhit>=0?'pointer':'crosshair';
     if(nhit!==peHoverBlock){peHoverBlock=nhit;renderPeCanvas();}
    }
    return;
@@ -25558,6 +25624,42 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   renderPeCanvas();
  };
  cv.onpointerleave=()=>{if(peHoverBlock!==-1){peHoverBlock=-1;if(curPage())renderPeCanvas();}};
+ const sampleBgAroundRect=(pg,xN,yN,wN,hN)=>{
+  try{
+   const srcCv=pg&&(pg.hiBgCv||pg.bgCv);
+   if(!srcCv||!srcCv.width||!srcCv.height)return '#ffffff';
+   const W=srcCv.width,H=srcCv.height;
+   const x0=Math.max(0,Math.min(W-1,Math.round(xN*W)));
+   const y0=Math.max(0,Math.min(H-1,Math.round(yN*H)));
+   const x1=Math.max(0,Math.min(W-1,Math.round((xN+wN)*W)));
+   const y1=Math.max(0,Math.min(H-1,Math.round((yN+hN)*H)));
+   const pad=Math.max(2,Math.round(Math.min(W,H)*0.004));
+   const sx=Math.max(0,x0-pad),sy=Math.max(0,y0-pad);
+   const sw=Math.max(1,Math.min(W-sx,(x1-x0)+pad*2+1));
+   const sh=Math.max(1,Math.min(H-sy,(y1-y0)+pad*2+1));
+   const data=srcCv.getContext('2d',{willReadFrequently:true}).getImageData(sx,sy,sw,sh).data;
+   const samples=[];
+   const pushPx=(px,py)=>{
+    if(px<0||py<0||px>=sw||py>=sh)return;
+    const o=(py*sw+px)*4;
+    const r=data[o],g=data[o+1],b=data[o+2];
+    samples.push([r,g,b,0.299*r+0.587*g+0.114*b]);
+   };
+   const stepX=Math.max(1,Math.floor(sw/20)),stepY=Math.max(1,Math.floor(sh/20));
+   for(let x=0;x<sw;x+=stepX){pushPx(x,0);pushPx(x,sh-1);}
+   for(let y=0;y<sh;y+=stepY){pushPx(0,y);pushPx(sw-1,y);}
+   if(!samples.length)return '#ffffff';
+   samples.sort((a,b)=>a[3]-b[3]);
+   const pick=samples[Math.min(samples.length-1,Math.floor(samples.length*0.75))];
+   const hex=n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0');
+   return '#'+hex(pick[0])+hex(pick[1])+hex(pick[2]);
+  }catch(_){return '#ffffff';}
+ };
+ const getEraserFill=(pg,xN,yN,wN,hN,fallback)=>{
+  const auto=$('pe_er_auto')?$('pe_er_auto').checked:true;
+  if(!auto)return ($('pe_er_col')&&$('pe_er_col').value)||'#ffffff';
+  return fallback||sampleBgAroundRect(pg,xN,yN,wN,hN);
+ };
  const finishPePointer=e=>{
   if(peZoomDrag&&(!e||e.pointerId===peZoomDrag.pointerId)){
    const zd=peZoomDrag;peZoomDrag=null;
@@ -25573,6 +25675,54 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
     $('pe_zm_val').textContent=Math.round(peZoom*100)+'%';
    }
    syncZoomToolUi();
+  }
+  if(peDrag&&peDrag.type==='eraseBox'){
+   const dr=peDrag;peDrag=null;
+   const pg=curPage();
+   if(pg&&e&&e.type==='pointerup'){
+    pg._erUndo=pg._erUndo||[];
+    if(dr.dragged){
+     const bx=Math.min(dr.x1,dr.x2),by=Math.min(dr.y1,dr.y2);
+     const bw=Math.abs(dr.x2-dr.x1),bh=Math.abs(dr.y2-dr.y1);
+     if(bw>0.004&&bh>0.003){
+      const bgCol=getEraserFill(pg,bx,by,bw,bh);
+      pg.annots.push({type:'shape',kind:'whiteout',fill:bgCol,color:bgCol,widthPt:0,x1:bx,y1:by,x2:bx+bw,y2:by+bh});
+      pg._redo=[];
+      pg._erUndo.push({kind:'annotAdd',annot:pg.annots[pg.annots.length-1],ts:Date.now()});
+     }
+    }else{
+     const dw=cv.clientWidth||1,dh=cv.clientHeight||1;
+     let hitAnnot=-1;
+     for(let i=pg.annots.length-1;i>=0;i--){
+      const ab=annotBox(pg.annots[i],dw,dh);
+      if(dr.x1*dw>=ab.x&&dr.x1*dw<=ab.x+ab.w&&dr.y1*dh>=ab.y&&dr.y1*dh<=ab.y+ab.h){hitAnnot=i;break;}
+     }
+     if(hitAnnot>=0){
+      const removed=pg.annots.splice(hitAnnot,1)[0];
+      pg._redo=pg._redo||[];pg._redo.push(removed);
+      pg._erUndo.push({kind:'annotDel',idx:hitAnnot,annot:removed,ts:Date.now()});
+      peSel=-1;
+     }else{
+      const hitBlk=hitTestTextBlock(pg,dr.x1,dr.y1,dw,dh);
+      if(hitBlk>=0&&pg.textBlocks[hitBlk]){
+       const b=pg.textBlocks[hitBlk];
+       const prev={edited:!!b.edited,newText:b.newText,bgColor:b.bgColor};
+       if(b.edited&&!b.newText){
+        b.newText=b.origText;b.edited=false;b.bgColor=b.origBgColor||b.bgColor;
+       }else{
+        b.bgColor=getEraserFill(pg,b.x,b.y,b.w,b.h,b.origBgColor);
+        b.newText='';b.edited=true;
+       }
+       pg._erUndo.push({kind:'block',idx:hitBlk,prev,ts:Date.now()});
+      }
+     }
+    }
+    syncEraserBar();
+    renderPeCanvas();
+   }else{
+    renderPeCanvas();
+   }
+   return;
   }
   if(peDrag&&peDrag.type==='pan')cv.style.cursor='default';
   peDrag=null;
@@ -25695,7 +25845,27 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   pg.annots.push({type:'img',x:0.36,y:0.38,w:wN,h:hN,imgEl:im,bytes:new Uint8Array(await f.arrayBuffer()),mime:f.type||'image/png'});
   pg._redo=[];peSel=pg.annots.length-1;peTool='select';syncSubBars();renderPeCanvas();
  };
- $('pe_undo').onclick=()=>{const pg=curPage();if(pg&&pg.annots.length){pg._redo=pg._redo||[];pg._redo.push(pg.annots.pop());peSel=-1;renderPeCanvas();}};
+ const undoLastErase=()=>{
+  const pg=curPage();if(!pg||!pg._erUndo||!pg._erUndo.length)return false;
+  const act=pg._erUndo.pop();
+  if(act.kind==='block'&&pg.textBlocks&&pg.textBlocks[act.idx]){
+   const b=pg.textBlocks[act.idx];
+   b.edited=!!act.prev.edited;b.newText=act.prev.newText;b.bgColor=act.prev.bgColor;
+  }else if(act.kind==='annotDel'&&act.annot){
+   pg.annots.splice(Math.min(act.idx,pg.annots.length),0,act.annot);
+  }else if(act.kind==='annotAdd'&&act.annot){
+   const idx=pg.annots.lastIndexOf(act.annot);
+   if(idx>=0)pg.annots.splice(idx,1);
+  }
+  peSel=-1;syncEraserBar();renderPeCanvas();return true;
+ };
+ if($('pe_er_undo'))$('pe_er_undo').onclick=()=>undoLastErase();
+ $('pe_undo').onclick=()=>{
+  const pg=curPage();if(!pg)return;
+  if(peTool==='eraser'&&pg._erUndo&&pg._erUndo.length){undoLastErase();return;}
+  if(pg.annots.length){pg._redo=pg._redo||[];pg._redo.push(pg.annots.pop());peSel=-1;syncEraserBar();renderPeCanvas();return;}
+  if(pg._erUndo&&pg._erUndo.length)undoLastErase();
+ };
  if($('pe_redo'))$('pe_redo').onclick=()=>{const pg=curPage();if(pg&&pg._redo&&pg._redo.length){pg.annots.push(pg._redo.pop());peSel=pg.annots.length-1;renderPeCanvas();}};
  document.addEventListener('keydown',e=>{
   const v=$('v-pdfed');if(!v||v.hidden||!curPage())return;
@@ -25918,7 +26088,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
       const x1=a.x1*W,y1=H-a.y1*H,x2=a.x2*W,y2=H-a.y2*H;
       const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1);
       const col=hexRgb(a.color),lw=a.widthPt||2.5;
-      if(a.kind==='whiteout')outPg.drawRectangle({x:rx,y:ry,width:rw,height:rh,color:PDFLib.rgb(1,1,1)});
+      if(a.kind==='whiteout')outPg.drawRectangle({x:rx,y:ry,width:rw,height:rh,color:a.fill?hexRgb(a.fill):PDFLib.rgb(1,1,1)});
       else if(a.kind==='fillrect')outPg.drawRectangle({x:rx,y:ry,width:rw,height:rh,color:col});
       else if(a.kind==='rect')outPg.drawRectangle({x:rx,y:ry,width:rw,height:rh,borderColor:col,borderWidth:lw});
       else if(a.kind==='ellipse')outPg.drawEllipse({x:rx+rw/2,y:ry+rh/2,xScale:Math.max(1,rw/2),yScale:Math.max(1,rh/2),borderColor:col,borderWidth:lw});
