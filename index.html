@@ -30818,27 +30818,60 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
  };
 
  const loadImgFile=f=>new Promise((res,rej)=>{
-  const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{URL.revokeObjectURL(u);res(im);};
-  im.onerror=err=>{URL.revokeObjectURL(u);rej(err);};
-  im.src=u;
+  const tryDataUrl=()=>{
+   const fr=new FileReader();
+   fr.onload=()=>{
+    const im=new Image();
+    im.onload=()=>res(im);
+    im.onerror=err=>rej(err);
+    im.src=fr.result;
+   };
+   fr.onerror=err=>rej(err);
+   fr.readAsDataURL(f);
+  };
+  try{
+   const u=URL.createObjectURL(f),im=new Image();
+   im.onload=()=>{URL.revokeObjectURL(u);res(im);};
+   im.onerror=()=>{URL.revokeObjectURL(u);tryDataUrl();};
+   im.src=u;
+  }catch(_){tryDataUrl();}
  });
 
+ const isIeImgFile=(f,fromPicker=false)=>{
+  if(!f)return false;
+  if(typeof isImgFile==='function'&&isImgFile(f))return true;
+  if(/^image\//i.test(f.type||''))return true;
+  if(/\.(png|jpe?g|jfif|webp|bmp|gif|avif|ico|svg|heic|heif|tiff?)$/i.test(f.name||''))return true;
+  if(fromPicker&&(!f.type||f.type==='application/octet-stream')&&!/\.(pdf|zip|docx?|xlsx?|pptx?|txt|csv|json|mp4|mov|mp3|wav)$/i.test(f.name||''))return true;
+  return false;
+ };
+
  const handleIeFile=async f=>{
-  if(!f)return;
+  if(!f)return false;
   $('ie_st').textContent='Opening image…';
   try{
    const im=await loadImgFile(f);
    const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+   if(!w||!h)throw new Error('Empty image dimensions');
    const c=mkCv(w,h);c.getContext('2d').drawImage(im,0,0,w,h);
    const lyr=makeLayer({name:'Background',cv:c});
-   openWorkspace(w,h,lyr,f.name.replace(/\.[^.]+$/,''),f);
-  }catch(err){$('ie_st').textContent='Could not open image.';}
+   const baseName=((f.name||'image').replace(/\.[^.]+$/,'')||'image');
+   openWorkspace(w,h,lyr,baseName,f);
+   return true;
+  }catch(err){
+   $('ie_st').textContent='Could not open image. Please try PNG, JPG, WebP, or GIF.';
+   return false;
+  }
  };
 
- const handleIeFiles=async fileList=>{
-  const arr=Array.from(fileList||[]).filter(f=>f&&(typeof isImgFile==='function'?isImgFile(f):/^image\//i.test(f.type||'')));
-  if(!arr.length)return;
+ const handleIeFiles=async(fileList,fromPicker=false)=>{
+  const raw=Array.from(fileList||[]).filter(Boolean);
+  if(!raw.length)return;
+  const arr=raw.filter(f=>isIeImgFile(f,fromPicker));
+  if(!arr.length){
+   $('ie_st').textContent='Please select an image file (PNG, JPG, WebP, GIF, SVG).';
+   return;
+  }
   const avail=Math.max(0,MAX_DOCS-docs.length);
   if(docs.length>0&&avail===0){
    if(typeof showToast==='function')showToast(`Maximum ${MAX_DOCS} open images — close a tab first.`);
@@ -30847,8 +30880,7 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   const toOpen=docs.length>0?arr.slice(0,avail):arr.slice(0,MAX_DOCS);
   let opened=0;
   for(const f of toOpen){
-   await handleIeFile(f);
-   opened++;
+   if(await handleIeFile(f))opened++;
   }
   if(opened>1&&typeof showToast==='function')showToast(`Opened ${opened} images in separate tabs.`);
   if(arr.length>toOpen.length&&typeof showToast==='function')showToast(`Opened first ${toOpen.length} images (max ${MAX_DOCS} tabs).`);
@@ -30860,29 +30892,38 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   try{
    const im=await loadImgFile(f);
    const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+   if(!w||!h)throw new Error('Empty image dimensions');
    const c=mkCv(w,h);c.getContext('2d').drawImage(im,0,0,w,h);
    pushHistory();
    const sc=Math.min(1,Math.min((docW*0.85)/w,(docH*0.85)/h));
-   const lyr=makeLayer({name:f.name.replace(/\.[^.]+$/,'').slice(0,20),cv:c,scale:sc,x:Math.round((docW-w)/2),y:Math.round((docH-h)/2)});
+   const lyrName=((f.name||'Layer').replace(/\.[^.]+$/,'').slice(0,20)||'Layer');
+   const lyr=makeLayer({name:lyrName,cv:c,scale:sc,x:Math.round((docW-w)/2),y:Math.round((docH-h)/2)});
    layers.push(lyr);activeId=lyr.id;
    markDirty();renderLayersUi();setTool('move',true);
   }catch(_){$('ie_st').textContent='Could not place image layer.';}
  };
 
- const placeImageAsLayers=async fileList=>{
-  const arr=Array.from(fileList||[]).filter(f=>f&&(typeof isImgFile==='function'?isImgFile(f):/^image\//i.test(f.type||'')));
-  if(!arr.length)return;
-  if(!docW||!docH){await handleIeFiles(arr);return;}
+ const placeImageAsLayers=async(fileList,fromPicker=false)=>{
+  const raw=Array.from(fileList||[]).filter(Boolean);
+  if(!raw.length)return;
+  const arr=raw.filter(f=>isIeImgFile(f,fromPicker));
+  if(!arr.length){
+   $('ie_st').textContent='Please select an image file to place as a layer.';
+   return;
+  }
+  if(!docW||!docH){await handleIeFiles(arr,fromPicker);return;}
   try{
    pushHistory();
    let added=0;
    for(const f of arr){
     const im=await loadImgFile(f);
     const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+    if(!w||!h)continue;
     const c=mkCv(w,h);c.getContext('2d').drawImage(im,0,0,w,h);
     const sc=Math.min(1,Math.min((docW*0.85)/w,(docH*0.85)/h));
     const off=added*24;
-    const lyr=makeLayer({name:f.name.replace(/\.[^.]+$/,'').slice(0,20),cv:c,scale:sc,x:Math.round((docW-w)/2+off),y:Math.round((docH-h)/2+off)});
+    const lyrName=((f.name||'Layer').replace(/\.[^.]+$/,'').slice(0,20)||'Layer');
+    const lyr=makeLayer({name:lyrName,cv:c,scale:sc,x:Math.round((docW-w)/2+off),y:Math.round((docH-h)/2+off)});
     layers.push(lyr);activeId=lyr.id;added++;
    }
    markDirty();renderLayersUi();setTool('move',true);
@@ -30971,9 +31012,9 @@ if(!isCapNative&&!isNativeDesktop()&&'serviceWorker' in navigator&&location.prot
   return blob?new File([blob],`${ieFileName}-edited.png`,{type:'image/png'}):null;
  };
  $('ie_dz').onclick=()=>$('ie_f').click();
- $('ie_f').onchange=e=>{const fs=e.target.files;e.target.value='';handleIeFiles(fs);};
- $('ie_place_f').onchange=e=>{const fs=e.target.files;e.target.value='';placeImageAsLayers(fs);};
- wireDropZone($('v-imgedit'),fs=>handleIeFiles(fs),isImgFile,'ie_dz',()=>{$('ie_st').textContent='Drop image file(s).';});
+ $('ie_f').onchange=e=>{const fs=Array.from(e.target.files||[]);e.target.value='';if(fs.length)handleIeFiles(fs,true);};
+ $('ie_place_f').onchange=e=>{const fs=Array.from(e.target.files||[]);e.target.value='';if(fs.length)placeImageAsLayers(fs,true);};
+ wireDropZone($('v-imgedit'),fs=>handleIeFiles(fs,false),f=>isIeImgFile(f,false),'ie_dz',()=>{$('ie_st').textContent='Drop image file(s).';});
 
  if(typeof ResizeObserver!=='undefined'){
   new ResizeObserver(()=>{if(wsEl.style.display!=='none'&&!$('v-imgedit').hidden)resizeViewport();}).observe(vpEl);
