@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, shell, dialog } = require('electron');
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox');
 const http = require('http');
 const https = require('https');
@@ -181,6 +181,50 @@ function startLocalServer(rootDir) {
     return;
    }
 
+   if (urlPath === '/__app_api/save-file' && req.method === 'POST') {
+    const tmpPath = path.join(os.tmpdir(), 'pocketdocs-save-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.tmp');
+    try {
+     const qStr = (req.url || '').split('?')[1] || '';
+     const params = new URLSearchParams(qStr);
+     const rawName = String(params.get('name') || 'document.pdf').replace(/^.*[\\/]/, '');
+     const safeName = rawName.replace(/[\x00-\x1f:*?"<>|]+/g, '-').replace(/^-+|-+$/g, '') || 'document.pdf';
+     await new Promise((resolve, reject) => {
+      const ws = fs.createWriteStream(tmpPath);
+      req.pipe(ws);
+      ws.on('finish', () => ws.close(resolve));
+      ws.on('error', reject);
+      req.on('error', reject);
+     });
+     const defDir = app.getPath('downloads') || os.homedir();
+     const ext = path.extname(safeName).replace(/^\./, '').toLowerCase();
+     const filters = ext ? [{ name: ext.toUpperCase() + ' File', extensions: [ext] }, { name: 'All Files', extensions: ['*'] }] : [{ name: 'All Files', extensions: ['*'] }];
+     const picked = await dialog.showSaveDialog(mainWin, {
+      title: 'Save Document',
+      defaultPath: path.join(defDir, safeName),
+      filters
+     });
+     if (picked.canceled || !picked.filePath) {
+      try { fs.unlinkSync(tmpPath); } catch (_) {}
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ ok: true, canceled: true }));
+      return;
+     }
+     try {
+      fs.renameSync(tmpPath, picked.filePath);
+     } catch (_) {
+      fs.copyFileSync(tmpPath, picked.filePath);
+      try { fs.unlinkSync(tmpPath); } catch (_e) {}
+     }
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({ ok: true, saved: true, path: picked.filePath, filename: path.basename(picked.filePath) }));
+    } catch (err) {
+     try { fs.unlinkSync(tmpPath); } catch (_) {}
+     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     res.end(JSON.stringify({ ok: false, error: err.message || 'Could not save file.' }));
+    }
+    return;
+   }
+
    const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
    const safePath = path.normalize(path.join(rootDir, rel));
    if (!safePath.startsWith(rootDir)) {
@@ -234,6 +278,16 @@ async function createWindow() {
   const list = (details && details.deviceList) || [];
   if (list.length > 0) callback(list[0].deviceId);
   else callback();
+ });
+ ses.on('will-download', (_event, item) => {
+  try {
+   const defDir = app.getPath('downloads') || os.homedir();
+   const fname = String(item.getFilename() || 'document.pdf').replace(/^.*[\\/]/, '').replace(/[\x00-\x1f:*?"<>|]+/g, '-') || 'document.pdf';
+   item.setSaveDialogOptions({
+    title: 'Save Document',
+    defaultPath: path.join(defDir, fname)
+   });
+  } catch (_) {}
  });
  mainWin.webContents.setWindowOpenHandler(({ url }) => {
   if (/^https?:\/\//i.test(url) && !url.startsWith(baseUrl)) {

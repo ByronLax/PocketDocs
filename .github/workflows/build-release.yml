@@ -169,6 +169,7 @@ jobs:
           npx cap sync android
           mkdir -p android/app/src/main/java/com/pocketdocs/app android/app/src/main/res/xml
           cp ../android-usb/PocketUsbPrinterPlugin.java android/app/src/main/java/com/pocketdocs/app/PocketUsbPrinterPlugin.java
+          cp ../android-usb/PocketFileSaverPlugin.java android/app/src/main/java/com/pocketdocs/app/PocketFileSaverPlugin.java
           cp ../android-usb/MainActivity.java android/app/src/main/java/com/pocketdocs/app/MainActivity.java
           cp ../android-usb/usb_printer_filter.xml android/app/src/main/res/xml/usb_printer_filter.xml
           node -e '
@@ -177,6 +178,9 @@ jobs:
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android.hardware.usb.host")) {
               xml = xml.replace("<application", "    <uses-feature android:name=\"android.hardware.usb.host\" android:required=\"false\" />\n\n    <application");
+            }
+            if (!xml.includes("WRITE_EXTERNAL_STORAGE")) {
+              xml = xml.replace("<application", "    <uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"28\" />\n\n    <application");
             }
             if (!xml.includes("USB_DEVICE_ATTACHED")) {
               const usbBlock = [
@@ -191,7 +195,7 @@ jobs:
               xml = xml.replace("</activity>", usbBlock);
             }
             fs.writeFileSync(p, xml, "utf8");
-            console.log("Patched AndroidManifest.xml with USB Host support.");
+            console.log("Patched AndroidManifest.xml with USB Host & Downloads support.");
           '
           for d in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
             if [ -d "$d" ]; then

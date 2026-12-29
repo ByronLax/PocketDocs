@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PocketUsbPrinterPlugin.class);
+        registerPlugin(PocketFileSaverPlugin.class);
         super.onCreate(savedInstanceState);
 
         backCallback = new OnBackPressedCallback(true) {
